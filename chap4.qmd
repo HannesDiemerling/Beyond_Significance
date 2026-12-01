@@ -55,19 +55,21 @@ Ordne ein d deshalb durch Vergleiche ein: mit anderen Effekten im selben Feld, m
 
 **Entdeckbarkeit.** SmartRail spart im Mittel 2 Minuten pro Fahrt, das kennst du aus Kapitel 3. Die Verspätungen streuen um 4 Minuten. Also ist d = 2 ÷ 4 = 0.50.
 
-Bei 2 Minuten Streuung wären dieselben 2 Minuten ein d von 1.00, bei 8 Minuten Streuung nur ein d von 0.25. Cohens d setzt den Effekt (das Signal) ins Verhältnis zur zufälligen Schwankung (dem Rauschen).
+Was passiert mit d, wenn die Streuung kleiner oder größer ist? Das probierst du gleich aus. Cohens d setzt den Effekt (das Signal) ins Verhältnis zur zufälligen Schwankung (dem Rauschen).
 
 **Vergleichbarkeit.** Zwei Teams messen, wie zufrieden die Fahrgäste mit SmartRail sind. Sie nutzen verschiedene Fragebögen. Team Nord fragt auf einer Skala von 1 bis 5. Die Antworten streuen dort um 0,6 Punkte, die Verbesserung beträgt 0,3 Punkte. Team Süd fragt auf einer Skala von 0 bis 100. Dort streuen die Antworten um 12 Punkte, die Verbesserung beträgt 6 Punkte.
 
-Rechne nach: 0,3 ÷ 0,6 = 0.50 und 6 ÷ 12 = 0.50. **Beide Teams haben denselben Effekt gefunden.** An den Punktwerten war das nicht zu sehen.
+Welches Team hat den größeren Effekt gefunden? An den Punktwerten siehst du es nicht. Du findest es gleich in der App heraus.
 
 ## Deine Aufgabe
 
-Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Über den Hügeln liegen zwei Strecken: Die korallrote zeigt den Unterschied der Mittelwerte, die türkise die Streuung. **Cohens d sagt, wie oft die türkise Strecke in die korallrote passt.**
+Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Unter den Hügeln liegen zwei Balken, die am selben Punkt beginnen: Der korallrote zeigt den Unterschied der Mittelwerte, der türkise die Streuung. **Cohens d sagt, wie oft der türkise Balken in den korallroten passt.** Ist der türkise doppelt so lang, passt er nur ein halbes Mal hinein: d = 0.5.
+
+Anders als in Kapitel 3 ändert der Regler hier die Streuung in beiden Gruppen, ohne und mit SmartRail. Deshalb zeigt der Direktvergleich bei gleicher Reglerstellung andere Zahlen als dort.
 
 1. **Entdeckbarkeit.** Die App startet mit 2 Minuten Unterschied und 4,0 Minuten Streuung. Lies d ab. Schiebe die Streuung dann auf 2,0 und auf 8,0 und notiere jeweils d. In welcher Stellung lassen sich die beiden Hügel am besten auseinanderhalten?
 2. **Zielwert.** Bei welcher Streuung ist d = 0.80?
-3. **Vergleichbarkeit.** Wähle die zweite Ansicht. Eingestellt ist d = 0.5. Wie viele Punkte Verbesserung misst Team Nord, wie viele Team Süd? Stelle d auf 1 und lies noch einmal ab.
+3. **Vergleichbarkeit.** Wähle die zweite Ansicht. Sie startet mit den Werten aus dem Beispiel: 0,3 und 6 Punkte Verbesserung. Welches d hat Team Nord, welches Team Süd? Stelle den Regler dann auf d = 1. Wie viele Punkte Verbesserung misst jetzt jedes Team?
 4. **Rückfrage.** Ein Team berichtet nur „d = 0.5“. Was weißt du dann nicht?
 
 ::: {.ws-loading}
@@ -183,27 +185,42 @@ BASE_NORD, BASE_SUED = 2.7, 45.0     # Zufriedenheit ohne SmartRail
 def dichte_max(sd):
     return 1.0 / (sd * np.sqrt(2 * np.pi))
 
-def strecke(ax, x0, x1, y, farbe, label=None):
-    """Waagerechte Strecke mit Endstrichen."""
-    ax.plot([x0, x1], [y, y], color=farbe, linewidth=3, marker="|",
-            markersize=9, markeredgewidth=3, solid_capstyle="butt", label=label)
-
 def huegel(ax, x, m_alt, m_neu, sd, y_max):
-    """Zwei Verteilungen, Unterschied und Streuung als Strecken darüber."""
+    """Zwei Verteilungen mit ihren Mittelwerten."""
     ax.fill_between(x, norm.pdf(x, m_alt, sd), color=GRAU, alpha=0.55, label="Ohne SmartRail")
     ax.fill_between(x, norm.pdf(x, m_neu, sd), color=NAVY, alpha=0.55, label="Mit SmartRail")
     ax.axvline(m_alt, color=GRAU, linestyle="dotted", linewidth=2)
     ax.axvline(m_neu, color=NAVY, linestyle="dotted", linewidth=2)
-    strecke(ax, m_alt, m_neu, 0.93 * y_max, CORAL, "Unterschied der Mittelwerte")
-    strecke(ax, m_alt, m_alt + (sd if m_neu < m_alt else -sd), 0.85 * y_max, TEAL,
-            "Streuung (eine Standardabweichung)")
     ax.set_ylim(0, y_max)
     ax.set_yticks([])
     ax.set_ylabel("Häufigkeit")
 
+def balken(ax, unterschied, sd, x_max, text_u, text_s, namen=True):
+    """Unterschied und Streuung als zwei Balken: gleicher Startpunkt, gleiche Richtung,
+    eigener Maßstab. So sieht man, wie oft die Streuung in den Unterschied passt."""
+    ax.barh([1], [unterschied], height=0.62, color=CORAL)
+    ax.barh([0], [sd], height=0.62, color=TEAL)
+    ax.text(unterschied, 1, " " + text_u, ha="left", va="center", in_layout=False)
+    ax.text(sd, 0, " " + text_s, ha="left", va="center", in_layout=False)
+    ax.set_xlim(0, x_max)
+    ax.set_ylim(-0.6, 1.6)
+    ax.set_xticks([])
+    ax.set_yticks([0, 1])
+    ax.set_yticklabels(["Streuung", "Unterschied"] if namen else ["", ""])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["bottom"].set_visible(False)
+
 # Der Regler für die Streuung zeigt Dezimalkomma statt Dezimalpunkt.
+# Bis das Komma gesetzt ist, bleiben die Zahlen am Regler unsichtbar.
+# So steht dort nie kurz ein Dezimalpunkt.
+KOMMA_CSS = """
+body:not(.komma) .irs--shiny .irs-single, body:not(.komma) .irs--shiny .irs-min,
+body:not(.komma) .irs--shiny .irs-max { visibility: hidden; }
+"""
 KOMMA_JS = """
+setTimeout(function () { document.body.classList.add("komma"); }, 6000);
 $(document).on("shiny:sessioninitialized", function () {
+  setTimeout(function () { document.body.classList.add("komma"); }, 0);
   var s = $("#sd_val").data("ionRangeSlider");
   if (s) {
     s.update({ prettify_enabled: true,
@@ -216,7 +233,10 @@ app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
     ui.card(
         ui.card_header("SmartRail: Cohens d in zwei Ansichten"),
+        # Am Laptop drei Spalten. Im schmalen Fenster stehen die beiden Bedienfelder
+        # untereinander und das Infofeld daneben, damit die App flach bleibt.
         ui.layout_columns(
+          ui.layout_columns(
             ui.div(
                 ui.h5("Ansicht"),
                 ui.input_radio_buttons(
@@ -243,11 +263,14 @@ app_ui = ui.page_fluid(
                                     min=0.1, max=1.2, value=0.5, step=0.05),
                 ),
             ),
+            col_widths={"sm": (12, 12), "md": (5, 7)},
+          ),
             ui.output_ui("info_panel"),
-            col_widths={"sm": (6, 6, 12), "md": (3, 4, 5)},
+            col_widths={"sm": (5, 7), "md": (7, 5)},
         ),
         ui.output_plot("main_plot", height="300px"),
     ),
+    ui.tags.style(KOMMA_CSS),
     ui.tags.script(KOMMA_JS),
 )
 
@@ -255,40 +278,51 @@ def server(input, output, session):
 
     @render.plot
     def main_plot():
+        hoehen = {"height_ratios": [2.3, 1]}
+
         if input.aspekt() == "detect":
             sd = input.sd_val()
 
-            fig, ax = figur()
+            fig, (ax, axb) = figur(2, 1, gridspec_kw=hoehen)
             x = np.linspace(-15, 40, 600)
             # Feste Höhe: reicht für die schmalste Verteilung (Streuung 2,0).
-            huegel(ax, x, MEAN_OLD, MEAN_NEW, sd, 1.3 * dichte_max(SD_MIN))
+            huegel(ax, x, MEAN_OLD, MEAN_NEW, sd, 1.15 * dichte_max(SD_MIN))
             ax.set_xlim(-15, 40)
             ax.set_xticks([-10, 0, 10, 20, 30, 40])
             ax.xaxis.set_major_formatter(
-                FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
+                FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "\u2212")))
             ax.set_xlabel("Verspätung (Minuten)")
+            # Fester Maßstab der Balken: reicht für die größte Streuung (8,0).
+            balken(axb, EFFECT_MIN, sd, 1.9 * SD_MAX,
+                   f"{de(EFFECT_MIN)} Minuten", f"{de(sd)} Minuten")
             titel(fig, "Verspätungen ohne und mit\nSmartRail")
             legende_unten(fig, ax)
             return fig
 
         d = input.d_val()
-        fig, (ax1, ax2) = figur(1, 2)
+        fig, ((ax1, ax2), (b1, b2)) = figur(2, 2, gridspec_kw=hoehen)
 
         x_n = np.linspace(1, 5, 400)
-        huegel(ax1, x_n, BASE_NORD, BASE_NORD + d * SD_NORD, SD_NORD, 1.3 * dichte_max(SD_NORD))
+        huegel(ax1, x_n, BASE_NORD, BASE_NORD + d * SD_NORD, SD_NORD, 1.15 * dichte_max(SD_NORD))
         ax1.set_xlim(1, 5)
         ax1.set_xticks([1, 2, 3, 4, 5])
         ax1.set_xlabel("Punkte")
         ax1.set_title("Team Nord\nSkala 1 bis 5", fontsize=10.5)
 
         x_s = np.linspace(0, 100, 400)
-        huegel(ax2, x_s, BASE_SUED, BASE_SUED + d * SD_SUED, SD_SUED, 1.3 * dichte_max(SD_SUED))
+        huegel(ax2, x_s, BASE_SUED, BASE_SUED + d * SD_SUED, SD_SUED, 1.15 * dichte_max(SD_SUED))
         ax2.set_xlim(0, 100)
         ax2.set_xticks([0, 25, 50, 75, 100])
         ax2.set_xlabel("Punkte")
         ax2.set_ylabel("")
         ax2.set_title("Team Süd\nSkala 0 bis 100", fontsize=10.5)
-        fig.get_layout_engine().set(wspace=0.08)   # Abstand zwischen den beiden Achsen
+
+        # Fester Maßstab je Team: reicht für das größte d des Reglers (1.2).
+        balken(b1, d * SD_NORD, SD_NORD, 2.3 * 1.2 * SD_NORD,
+               f"{de(d * SD_NORD, 2)} Punkte", f"{de(SD_NORD)} Punkte")
+        balken(b2, d * SD_SUED, SD_SUED, 2.3 * 1.2 * SD_SUED,
+               f"{de(d * SD_SUED)} Punkte", f"{de(SD_SUED, 0)} Punkte", namen=False)
+        fig.get_layout_engine().set(wspace=0.08)   # Abstand zwischen den beiden Spalten
 
         titel(fig, "Zufriedenheit ohne und mit\nSmartRail")
         legende_unten(fig, ax1)
@@ -332,7 +366,7 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Beim Start ist d = 0.50. Bei Streuung 2,0 ist d = 1.00, bei Streuung 8,0 nur 0.25. Am besten trennen sich die Hügel bei Streuung 2,0. Das zeigt auch der Direktvergleich: 76 von 100 bei Streuung 2,0, aber nur 57 von 100 bei Streuung 8,0. Der Unterschied in Minuten war dabei immer derselbe.
 2. Bei Streuung 2,5 Minuten: 2,0 ÷ 2,5 = 0.80.
-3. Bei d = 0.5 misst Team Nord 0,30 Punkte und Team Süd 6,0 Punkte. Bei d = 1 sind es 0,60 und 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
+3. Beide Teams haben d = 0.50: 0,30 ÷ 0,6 bei Nord und 6,0 ÷ 12 bei Süd. Sie haben also denselben Effekt gefunden. Bei d = 1 misst Nord 0,60 Punkte und Süd 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
 4. Du weißt nicht, wie viele Minuten oder Punkte der Effekt ausmacht. Und du weißt nicht, ob er sich lohnt. Dafür brauchst du die echten Einheiten.
 
 **Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar.
