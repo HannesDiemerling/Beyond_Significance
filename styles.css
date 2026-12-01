@@ -252,6 +252,17 @@ main.content a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* Formeln (MathML, vom Browser gesetzt, ohne fremdes Skript) */
+main.content math {
+  font-size: 1.08em;
+}
+main.content math[display="block"] {
+  max-width: var(--ws-measure);
+  margin: 1.2rem 0;
+  font-size: 1.25em;
+  overflow-x: auto;
+}
+
 /* ---------- Meta-Pille (Kapiteldauer) ---------- */
 .ws-meta {
   display: flex;

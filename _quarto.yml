@@ -64,6 +64,9 @@ format:
     toc-title: "Auf dieser Seite"
     anchor-sections: false
     callout-icon: false
+    # Formeln als MathML: der Browser setzt sie selbst, es wird kein MathJax
+    # von einem fremden Server geladen.
+    html-math-method: mathml
     include-after-body: assets/ws.html
     grid:
       sidebar-width: 290px
