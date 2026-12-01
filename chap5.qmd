@@ -15,12 +15,12 @@ Danach kannst du Signifikanz und praktische Bedeutsamkeit auseinanderhalten. Und
 
 ## Theorie: Messbar ist nicht gleich wichtig
 
-Statistische Signifikanz wird oft mit praktischer Bedeutsamkeit verwechselt. Dabei sind das zwei verschiedene Fragen. Signifikanz fragt: Ist der Effekt wohl von null verschieden? Praktische Bedeutsamkeit fragt: Ist er groß genug, um etwas zu ändern? **Ob eine Maßnahme praktisch etwas bringt, siehst du am Effekt, nicht am p-Wert.**
+Statistische Signifikanz wird oft mit praktischer Bedeutsamkeit verwechselt. Dabei sind das zwei verschiedene Fragen. Signifikanz fragt: Wären solche Daten selten, wenn es keinen Effekt gäbe? Praktische Bedeutsamkeit fragt: Ist er groß genug, um etwas zu ändern? **Ob eine Maßnahme praktisch etwas bringt, siehst du am Effekt, nicht am p-Wert.**
 
 ::: {.callout-note title="Begriff: Praktische Bedeutsamkeit"}
 Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um im Alltag oder für eine Entscheidung zu zählen.
 
-Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen lässt sich das nachweisen. Geholfen ist damit niemandem.
+Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen wird das signifikant. Geholfen ist damit niemandem.
 :::
 
 **Für die praktische Bedeutsamkeit zählt meist der unstandardisierte Effekt.** Ob sich etwas lohnt, entscheidet sich in echten Einheiten: gesparte Sekunden, eingesparte Euro, gewonnene Lebensjahre. Cohens d macht Studien vergleichbar. Es sagt aber nicht, ob ein Effekt seine Kosten wert ist.
@@ -37,7 +37,7 @@ Beispiel: Du wechselst den Handyvertrag erst, wenn du mindestens 5 Euro im Monat
 
 ## Beispiel SmartRail: Das hochsignifikante Nichts
 
-Noch ein Gedankenexperiment, wie in Kapitel 2. Nimm an, SmartRail brächte im Mittel nicht 2 Minuten, sondern nur 4 Sekunden pro Fahrt. Die Bahn hat 180 Millionen Euro bezahlt, um das System bundesweit einzuführen. Eine riesige Studie mit 200.000 ICE-Fahrten zeigt: SmartRail verbessert die Pünktlichkeit, p < 0.001. Das Projektteam präsentiert den winzigen p-Wert als Beleg für einen großen Erfolg.
+Noch ein Gedankenexperiment, wie in Kapitel 2. Nimm an, SmartRail brächte im Mittel nicht 2 Minuten, sondern nur 4 Sekunden pro Fahrt. Die Bahn hat 180 Millionen Euro bezahlt, um das System bundesweit einzuführen. Eine riesige Studie mit 200.000 ICE-Fahrten zeigt: SmartRail verbessert die Pünktlichkeit, p&nbsp;<&nbsp;0.001. Das Projektteam präsentiert den winzigen p-Wert als Beleg für einen großen Erfolg.
 
 Du schaust als Fahrgast auf den unstandardisierten Effekt: 4 Sekunden pro Fahrt. Dein Anschlusszug fährt weiter ohne dich ab. Die Frage ist nicht: „Gibt es überhaupt einen Effekt?“ **Die Frage ist: „Ist der Effekt groß genug, um die Kosten zu rechtfertigen?“**
 
@@ -51,9 +51,17 @@ Ist das viel? Eine Zahl allein sagt das nicht, du brauchst einen Vergleich. Die 
 
 ## Deine Aufgabe
 
-Die App zeigt zwei Balken auf derselben Achse: den gemessenen Zeitgewinn und deine Relevanzschwelle. Beide stellst du mit den Reglern ein. Das Infofeld meldet, ob der Zeitgewinn deine Schwelle erreicht. Darunter steht der Investitionsrechner.
+Die App zeigt zwei Balken auf derselben Achse: den gemessenen Zeitgewinn und deine Relevanzschwelle. Beide stellst du mit den Reglern ein.
 
-1. **Ablesen.** Die App startet mit 4 Sekunden Zeitgewinn und einer Schwelle von 120 Sekunden. Vergleiche die beiden Balken. Was kostet eine gesparte Stunde? Was würde sie an der Schwelle kosten?
+Im Infofeld steht oben, ob der Zeitgewinn deine Schwelle erreicht. Darunter steht der Investitionsrechner mit drei Zeilen:
+
+- **Gesparte Zeit:** So viele Stunden kommen alle Züge zusammen in 10 Jahren früher an.
+- **Kosten je Stunde:** 180 Millionen Euro geteilt durch die gesparte Zeit. So viel kostet eine gesparte Stunde beim gemessenen Zeitgewinn.
+- **Kosten an der Schwelle:** So viel würde eine gesparte Stunde kosten, wenn SmartRail genau deine Relevanzschwelle erreichte. Das ist dein Vergleichswert. Sind die Kosten je Stunde höher, ist SmartRail teurer, als du es gerade noch gelten lässt.
+
+Die kleine Zeile darunter nennt, womit gerechnet wird: 180 Millionen Euro und 5 Millionen Fahrten.
+
+1. **Ablesen.** Die App startet mit 4 Sekunden Zeitgewinn und einer Schwelle von 120 Sekunden. Vergleiche die beiden Balken. Was kostet eine gesparte Stunde? Wie hoch sind die Kosten an der Schwelle?
 2. **Eigene Schwelle.** Überlege zuerst: Ab wie vielen Sekunden würdest du den Zeitgewinn im Alltag merken? Stelle den Regler „Deine Relevanzschwelle“ auf deinen Wert. Womit begründest du ihn?
 3. **Zielwert.** Erhöhe den Regler „Gemessener Zeitgewinn“. Ab wie vielen Sekunden kostet eine gesparte Stunde weniger als 1.000 Euro?
 4. **Nachdenken.** Die Studie hatte 200.000 Fahrten. Stell dir vor, sie hätte doppelt so viele gehabt. Was würde sich am p-Wert ändern? Was an den Balken?
@@ -64,7 +72,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 530
+#| viewerHeight: 560
 
 from shiny import App, render, ui
 import textwrap
@@ -200,7 +208,10 @@ def server(input, output, session):
         # Zwei Balken auf derselben Achse, beide beginnen bei null.
         ax.barh([1], [eff], color=CORAL, height=0.42)
         ax.barh([0], [schwelle], color=NAVY, height=0.42)
-        ax.axvline(schwelle, color=NAVY, linestyle="dotted", linewidth=2)
+        # Schwellenlinie nur durch die beiden Balken, nicht durch die Beschriftung
+        for y0 in (0, 1):
+            ax.plot([schwelle, schwelle], [y0 - 0.22, y0 + 0.22], color=INK,
+                    linestyle="dotted", linewidth=2)
 
         # Beschriftung über jedem Balken, immer an derselben Stelle
         ax.text(0.01, 1.30, f"Gemessen: {eff} Sekunde" + ("" if eff == 1 else "n"), in_layout=False,
@@ -231,11 +242,12 @@ def server(input, output, session):
                 ui.tags.strong("erreicht" if erreicht else "nicht erreicht",
                                style=f"color:{CORAL if erreicht else NAVY};"),
             ),
+            ui.tags.p(ui.tags.strong("Investitionsrechner")),
             ui.tags.p("Gesparte Zeit: ",
                       ui.tags.span(de_ganz(stunden_gesamt(eff)), class_="ws-zahl"), " Stunden"),
             ui.tags.p("Kosten je Stunde: ",
                       ui.tags.span(de_ganz(kosten_je_stunde(eff)), class_="ws-zahl"), " €"),
-            ui.tags.p("An der Schwelle: ",
+            ui.tags.p("Kosten an der Schwelle: ",
                       ui.tags.span(de_ganz(kosten_je_stunde(schwelle)), class_="ws-zahl"),
                       " €"),
             ui.tags.p("180 Mio. € · 5 Mio. Fahrten · p < 0.001", class_="ws-klein"),
@@ -251,7 +263,7 @@ app = App(app_ui, server)
 3. Ab 130 Sekunden. Dann kostet eine gesparte Stunde 997 Euro.
 4. Der p-Wert würde noch kleiner. An den Balken ändert sich nichts: Der Zeitgewinn bleibt bei 4 Sekunden und weit unter der Schwelle.
 
-**Mehr Daten machen einen Effekt sicherer, aber nicht größer und nicht wichtiger.** Ob er zählt, zeigt erst der Vergleich mit einer Schwelle, die du inhaltlich begründest.
+**Mehr Daten machen die Schätzung genauer. Sie machen den Effekt aber nicht größer und nicht wichtiger.** Ob er zählt, zeigt erst der Vergleich mit einer Schwelle, die du inhaltlich begründest.
 :::
 
 ## Prüfe dich
@@ -260,7 +272,7 @@ app = App(app_ui, server)
 **Frage 1.** Jemand sagt: „p < 0.001, also lohnt sich SmartRail.“ Was antwortest du?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Der p-Wert sagt nur, dass der Effekt wohl nicht null ist. Ob er sich lohnt, hängt an seiner Größe (hier 4 Sekunden) und an einer begründeten Schwelle. Erst der Vergleich von beidem beantwortet die Frage.
+Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob er sich lohnt, hängt an seiner Größe (hier 4 Sekunden) und an einer begründeten Schwelle. Erst der Vergleich von beidem beantwortet die Frage.
 :::
 
 **Frage 2.** Zwei Lern-Apps werden getestet. App A verbessert das Klausurergebnis um 0,5 von 100 Punkten (50.000 Teilnehmende, p < 0.001). App B verbessert es um 6 Punkte (40 Teilnehmende, p = 0.08). Welche App würdest du eher weiter untersuchen?
