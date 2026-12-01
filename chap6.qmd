@@ -7,27 +7,52 @@ format: html
 [Dauer: 15 min]{.ws-pill}
 :::
 
+## Worum es geht
+
+Bisher ging es um eine einzelne Studie. Jetzt geht es um viele Studien zur selben Frage und darum, welche davon veröffentlicht werden.
+
+Danach kannst du erklären, wie ein verzerrtes Bild entsteht, obwohl niemand betrügt. Am Ende des Kapitels steht, was du statt des p-Werts berichten kannst.
+
 ## Theorie: Die Schubladen voller Fehlschläge
-Die Wissenschaft hat ein systemisches Problem mit der Veröffentlichung von Ergebnissen. Niemand muss aktiv lügen oder manipulieren, dennoch entsteht ein massiv verzerrtes Bild der Realität.
 
-Der Mechanismus ist einfach: Forscher reichen signifikante Ergebnisse nahezu immer zur Publikation ein, weil sie publizierbar sind. Nicht-signifikante Ergebnisse landen dagegen häufiger in der Schublade. Dies geschieht nicht aus Böswilligkeit, sondern weil Fachzeitschriften sie ohnehin seltener annehmen und Forschende daher oft gar nicht erst die Mühe des Einreichens auf sich nehmen. Das Ergebnis ist eine wissenschaftliche Literatur, die systematisch zu positiv ist.
+Die Wissenschaft hat ein Problem mit dem, was veröffentlicht wird. Niemand muss dafür lügen oder Daten fälschen. Trotzdem entsteht ein verzerrtes Bild.
 
-Wenn Forschende später den Durchschnitt aller publizierten Studien berechnen (z. B. im Rahmen einer Metaanalyse), überschätzen sie den wahren Effekt, weil die zahlreichen Null-Ergebnisse schlicht fehlen. Kein Betrug, kein Vorsatz. Nur ein System, das die falsche Frage belohnt: "Ist es signifikant?" statt "Wie groß ist der Effekt wirklich?"
+Der Mechanismus ist einfach. Forschende reichen signifikante Ergebnisse fast immer bei einer Fachzeitschrift ein, denn Zeitschriften drucken sie gern. Nicht signifikante Ergebnisse bleiben oft in der Schublade. Das ist keine Böswilligkeit: Zeitschriften nehmen solche Studien seltener an, also sparen sich viele die Mühe.
+
+::: {.callout-note title="Begriff: Publikationsbias"}
+Publikationsbias ist die Verzerrung der veröffentlichten Forschung, die entsteht, weil signifikante Ergebnisse eher veröffentlicht werden als nicht signifikante. „Bias“ ist das englische Wort für Verzerrung.
+
+Beispiel: Du hörst nur von den Bekannten, die mit einer Diät abgenommen haben. Wer nicht abgenommen hat, erzählt es nicht. Die Diät wirkt dadurch besser, als sie ist.
+:::
+
+Später fasst jemand alle veröffentlichten Studien zu einem Durchschnitt zusammen. **Weil die Studien mit kleinen gemessenen Effekten fehlen, fällt dieser Durchschnitt zu hoch aus.** Kein Betrug, kein Vorsatz. Nur ein System, das die falsche Frage belohnt: „Ist es signifikant?“ statt „Wie groß ist der Effekt?“
+
+::: {.callout-note title="Begriff: Metaanalyse"}
+Eine Metaanalyse fasst die Ergebnisse vieler Studien zur selben Frage zu einem Gesamtwert zusammen. Genaue Studien zählen dabei stärker als ungenaue.
+
+Beispiel: Zehn Studien messen die Wirkung desselben Lerntrainings. Die Metaanalyse berechnet daraus einen gemeinsamen Effekt.
+:::
 
 ## Beispiel SmartRail: 40 unabhängige Tests, ein verzerrtes Bild
 
-Unabhängige Forschungsteams testen SmartRail auf 40 weiteren Strecken. Das System hat dort tatsächlich eine echte, aber kleine Wirkung: Der wahre mittlere Zeitgewinn beträgt 2 Minuten pro Fahrt. Weil die Teams unterschiedlich große Stichproben erheben und auf unterschiedlich störungsanfälligen Strecken messen, variiert die Präzision ihrer Schätzungen stark. Gut ausgestattete Teams messen den Effekt zuverlässig und signifikant. Schlechter ausgestattete Teams erhalten zwar im Durchschnitt ebenfalls rund 2 Minuten, verfehlen aber die Signifikanzschwelle, weil ihre Stichproben zu klein oder ihre Streuung zu groß ist.
+Unabhängige Teams testen SmartRail auf 40 weiteren Strecken. Der wahre Effekt ist überall derselbe: 2 Minuten pro Fahrt, wie in Kapitel 3. Trotzdem misst jedes Team etwas anderes, denn jede Stichprobe schwankt zufällig.
 
-Teams mit signifikantem Ergebnis reichen sofort ein. Teams ohne signifikantes Ergebnis zweifeln: "Haben wir etwas falsch gemacht? Lohnt sich der Aufwand der Einreichung?" Viele legen die Daten in die Schublade.
+Manche Teams haben viele Fahrten und ruhige Strecken. Sie messen genau und erhalten meist ein signifikantes Ergebnis. Andere haben wenige Fahrten oder störanfällige Strecken. Ihre Messung schwankt stärker, und sie verfehlen oft die Signifikanz, **obwohl der wahre Effekt überall derselbe ist.**
 
-Die Folge: In die Literatur und damit in jede spätere Metaanalyse fließen vor allem die präziseren Studien mit den höheren gemessenen Effekten ein. Der metaanalytische Durchschnitt der publizierten Studien liegt damit über dem wahren Effekt von 2 Minuten. Das System wirkt, aber die Literatur zeichnet ein zu positives Bild davon. Niemand hat gelogen.
+Teams mit signifikantem Ergebnis reichen sofort ein. Die anderen zweifeln: „Haben wir etwas falsch gemacht? Lohnt sich der Aufwand?“ Viele legen ihre Daten in die Schublade.
+
+Was bleibt, ist eine Auswahl. Signifikant wird eine Studie vor allem dann, wenn sie zufällig einen eher hohen Wert gemessen hat. Der Durchschnitt der veröffentlichten Studien liegt deshalb über 2 Minuten. SmartRail wirkt, aber die Literatur zeichnet ein zu gutes Bild.
 
 ## Deine Aufgabe
-Die Applikation zeigt alle 40 Testergebnisse als Balkenchart. Du steuerst, wie stark das Einreichungsverhalten das Bild verzerrt.
 
-1. **Ausgangslage:** Bei 0 % Einreichungslücke siehst du alle 40 Studien. Der metaanalytische Durchschnitt (farbige Linie) liegt nahe am wahren Effekt von 2 Minuten (gestrichelte Linie). Kein Bias.
-2. **Einreichungslücke erhöhen:** Erhöhe den Regler schrittweise. Nicht-signifikante Studien verschwinden aus der Literatur, nicht weil jemand sie versteckt, sondern weil sie nie eingereicht wurden. Beobachte, wie der metaanalytische Durchschnitt nach rechts driftet.
-3. **Maximaler Bias:** Nur noch die signifikantesten Studien sind sichtbar. Die Metaanalyse schätzt den Effekt von SmartRail höher ein als er tatsächlich ist. Niemand hat gelogen, aber das Bild ist verzerrt.
+Die App zeigt die 40 Studien als Balken, sortiert nach dem gemessenen Zeitgewinn. Die gepunktete Linie ist der wahre Effekt von 2 Minuten. Die dicke korallrote Linie ist der Durchschnitt der veröffentlichten Studien. Mit dem Regler stellst du ein, welcher Anteil der nicht signifikanten Studien in der Schublade bleibt.
+
+Die App rechnet bewusst einfach: Sie bildet den Durchschnitt aller veröffentlichten Studien, ohne Gewichtung. Eine echte Metaanalyse gewichtet genaue Studien stärker.
+
+1. **Ausgangslage.** Der Regler steht auf 0 %. Alle 40 Studien sind veröffentlicht. Wie groß ist der Durchschnitt? Gibt es Studien, die eine Verschlechterung gemessen haben?
+2. **Schublade füllen.** Erhöhe den Regler schrittweise auf 50 %. Welche Balken verschwinden aus der Literatur? Was passiert mit dem Durchschnitt?
+3. **Nur noch Signifikantes.** Stelle 100 % ein. Wie viele Studien bleiben übrig? Wie weit liegt der Durchschnitt über dem wahren Effekt?
+4. **Zielwert.** Bei welchem Reglerwert liegt der Durchschnitt zum ersten Mal über 2,20 Minuten?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -35,171 +60,285 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 740
+#| viewerHeight: 590
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
+
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 
 np.random.seed(42)
 N           = 40
-TRUE_EFFECT = 2.0                               # echter, aber kleiner Effekt in Minuten
-se_vals     = np.random.uniform(0.4, 2.0, N)
+TRUE_EFFECT = 2.0                               # wahrer Effekt in Minuten, auf jeder Strecke
+se_vals     = np.random.uniform(0.4, 2.0, N)    # Genauigkeit der 40 Teams
 effects     = np.random.normal(TRUE_EFFECT, se_vals, N)
-is_sig_pos  = (effects / se_vals) > 1.96       # einseitig signifikant positiv
-order       = np.argsort(effects)              # einmal sortieren, stabil
-
-app_ui = ui.page_fluid(
-    ui.card(
-        ui.card_header("SmartRail: Publikationsbias — kein Betrug, nur ein fehlgeleitetes System"),
-        ui.layout_columns(
-            ui.div(
-                ui.h5("Einreichungsverhalten einstellen"),
-                ui.input_slider(
-                    "bias_pct",
-                    "Anteil nicht-signifikanter Studien, die nie eingereicht wurden",
-                    min=0, max=100, value=0, step=10,
-                    post="%"
-                ),
-                ui.hr(),
-                ui.output_ui("bias_panel"),
-            ),
-            ui.output_plot("results_plot"),
-            col_widths=(4, 8)
-        )
-    )
-)
+is_sig_pos  = (effects / se_vals) > 1.96        # signifikant positiv (zweiseitige Grenze 1.96)
+order       = np.argsort(effects)               # einmal sortieren, bleibt stabil
+RANG        = np.empty(N, dtype=int)
+RANG[order] = np.arange(N)                      # Platz jeder Studie auf der Achse
 
 def get_visible(pct):
+    """Welche Studien sind veröffentlicht? Die Schublade wächst mit dem Regler,
+    einmal versteckte Studien bleiben versteckt."""
     nonsig_idx = np.where(~is_sig_pos)[0]
     n_hide     = int(len(nonsig_idx) * pct / 100)
     np.random.seed(7)
     hidden_idx = np.random.choice(nonsig_idx, size=n_hide, replace=False)
     visible    = np.ones(N, dtype=bool)
     visible[hidden_idx] = False
-    return visible, hidden_idx
+    return visible
+
+def vz(x, n=2):
+    """Zahl mit Vorzeichen und Dezimalkomma, echtes Minuszeichen."""
+    return ("+" if x >= 0 else "−") + de(abs(x), n)
+
+app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
+    ui.card(
+        ui.card_header("SmartRail: Publikationsbias ohne Betrug"),
+        ui.layout_columns(
+            ui.div(
+                ui.h5("Einreichen oder Schublade?"),
+                ui.input_slider(
+                    "bias_pct",
+                    "Nicht signifikante Studien in der Schublade",
+                    min=0, max=100, value=0, step=10, post=" %",
+                ),
+            ),
+            ui.output_ui("bias_panel"),
+            col_widths={"sm": (5, 7)},
+        ),
+        ui.output_plot("results_plot", height="360px"),
+    ),
+)
 
 def server(input, output, session):
 
     @render.plot
     def results_plot():
-        pct             = input.bias_pct()
-        visible, _      = get_visible(pct)
-        hidden          = ~visible
-        reported_mean   = np.mean(effects[visible]) if visible.sum() > 0 else TRUE_EFFECT
+        visible = get_visible(input.bias_pct())
+        mittel  = np.mean(effects[visible])
 
-        fig, ax = plt.subplots(figsize=(11, 7))
+        fig, ax = figur()
 
-        for rank, idx in enumerate(order):
-            eff = effects[idx]
-            if hidden[idx]:
-                ax.barh(rank, eff, color='#dfe6e9', alpha=0.55, height=0.7,
-                        edgecolor='#b2bec3', linewidth=0.5)
-            elif is_sig_pos[idx]:
-                ax.barh(rank, eff, color='#3498db', alpha=0.82, height=0.7)
-            else:
-                ax.barh(rank, eff, color='#a8d8ea', alpha=0.75, height=0.7)
+        sig = visible & is_sig_pos
+        ns  = visible & ~is_sig_pos
+        weg = ~visible
+        ax.bar(RANG[sig], effects[sig], width=0.72, color=NAVY)
+        ax.bar(RANG[ns],  effects[ns],  width=0.72, color=TEAL)
+        ax.bar(RANG[weg], effects[weg], width=0.72, facecolor="none",
+               edgecolor=GRAU, linewidth=1.2, linestyle="dashed")
 
-        # Wahrer Effekt
-        ax.axvline(TRUE_EFFECT, color='#2c3e50', linewidth=1.8, linestyle='dotted')
+        ax.axhline(0, color=INK, linewidth=0.8)
+        ax.axhline(mittel, color=CORAL, linewidth=3)
+        ax.axhline(TRUE_EFFECT, color=INK, linewidth=2, linestyle="dotted")
 
-        # Metaanalytischer Durchschnitt
-        ueberschaetz = reported_mean - TRUE_EFFECT
-        line_color   = '#27ae60' if ueberschaetz < 0.5 else '#c0392b'
-        ax.axvline(reported_mean, color=line_color, linewidth=3)
+        # Feste Achsen: alle 40 Studien haben immer denselben Platz.
+        ax.set_xlim(-1, N)
+        ax.set_xticks([])
+        ax.set_ylim(-1, 5)
+        ax.set_yticks([-1, 0, 1, 2, 3, 4, 5])
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:.0f}".replace("-", "−")))
+        ax.set_xlabel("40 Studien, sortiert")
+        ax.set_ylabel("Gemessener Zeitgewinn\n(Minuten)")
+        titel(fig, "Was 40 Studien messen")
 
-        ax.set_xlabel("Gemessener Zeitgewinn in Minuten", fontsize=11, labelpad=8)
-        # Studien nummerieren: jede Studie behält eine feste Nummer (1..N),
-        # platziert an ihrer nach Effektgröße sortierten Position.
-        ax.set_yticks(range(N))
-        ax.set_yticklabels([f"Studie {idx + 1}" for idx in order], fontsize=6.5)
-        ax.set_ylabel("Studie", fontsize=11, labelpad=8)
-        ax.set_xlim(-3, 9)
-        ax.set_ylim(-0.8, N + 0.5)
-
-        title_color = '#27ae60' if pct == 0 else ('#e67e22' if pct < 70 else '#c0392b')
-        ax.set_title(
-            f"40 SmartRail-Studien  |  sichtbar: {visible.sum()}, "
-            f"nie eingereicht: {hidden.sum()}",
-            fontweight='bold', fontsize=11, color=title_color, pad=14
-        )
-
-        patch_sig = mpatches.Patch(color='#3498db', alpha=0.82, label='Publiziert (signifikant)')
-        patch_ns  = mpatches.Patch(color='#a8d8ea', alpha=0.75, label='Publiziert (nicht signifikant)')
-        patch_hid = mpatches.Patch(color='#dfe6e9', alpha=0.7,  label='Nie eingereicht (Schublade)')
-        line_true = Line2D([0], [0], color='#2c3e50', linewidth=1.8, linestyle='dotted',
-                           label=f'Wahrer Effekt ({TRUE_EFFECT:.0f} Min)')
-        line_gut  = Line2D([0], [0], color=line_color, linewidth=3,
-                           label=f'Metaanalytischer Ø: {reported_mean:.2f} Min')
-
-        ax.legend(handles=[patch_sig, patch_ns, patch_hid, line_true, line_gut],
-                  loc='lower right', fontsize=9, framealpha=0.92)
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        fig.subplots_adjust(left=0.06, right=0.97, top=0.88, bottom=0.12)
+        # Legende von Hand: in jeder Stellung dieselben fünf Einträge.
+        fig.legend(handles=[
+            Patch(color=NAVY, label="Veröffentlicht, signifikant"),
+            Patch(color=TEAL, label="Veröffentlicht, nicht signifikant"),
+            Patch(facecolor="none", edgecolor=GRAU, linewidth=1.2, linestyle="dashed",
+                  label="Nie eingereicht (Schublade)"),
+            Line2D([0], [0], color=INK, linewidth=2, linestyle="dotted",
+                   label="Wahrer Effekt: 2,00 Minuten"),
+            Line2D([0], [0], color=CORAL, linewidth=3,
+                   label=f"Durchschnitt veröffentlicht: {de(mittel, 2)}"),
+        ], loc="outside lower center", ncols=1)
         return fig
 
     @render.ui
     def bias_panel():
-        pct           = input.bias_pct()
-        visible, _    = get_visible(pct)
-        reported_mean = np.mean(effects[visible]) if visible.sum() > 0 else TRUE_EFFECT
-        ueberschaetz  = reported_mean - TRUE_EFFECT
-        n_hidden      = N - visible.sum()
+        visible = get_visible(input.bias_pct())
+        mittel  = np.mean(effects[visible])
+        abw     = mittel - TRUE_EFFECT
+        n_weg   = int(N - visible.sum())
+        proz    = round(abs(abw) / TRUE_EFFECT * 100)
 
-        if pct == 0:
-            interpretation = (f"Vollständiges Bild. Der metaanalytische Durchschnitt liegt "
-                              f"nahe am wahren Effekt von {TRUE_EFFECT:.0f} Min.")
-            interp_color   = "#27ae60"
-        elif ueberschaetz < 0.5:
-            interpretation = "Leichte Überschätzung. Der Bias ist noch gering."
-            interp_color   = "#e67e22"
+        if proz == 0:
+            wort = "fast genau getroffen"
         else:
-            interpretation = (
-                f"Starke Überschätzung! Die Literatur suggeriert {reported_mean:.1f} Min, "
-                f"der wahre Effekt beträgt nur {TRUE_EFFECT:.0f} Min. "
-                f"Niemand hat gelogen."
-            )
-            interp_color = "#c0392b"
-
-        warn  = "color:#c0392b; font-weight:bold;" if n_hidden > 0 else "color:#27ae60;"
-        sign  = "+" if ueberschaetz >= 0 else ""
+            wort = f"{proz} % zu " + ("viel" if abw > 0 else "wenig")
 
         return ui.div(
-            ui.tags.p(
-                ui.tags.span("In der Literatur: ", style="font-weight:bold;"),
-                f"{visible.sum()} von {N} Studien",
-            ),
-            ui.tags.p(
-                ui.tags.span("Nie eingereicht: ", style="font-weight:bold;"),
-                ui.tags.span(f"{n_hidden} Studien", style=warn),
-            ),
-            ui.tags.p(
-                ui.tags.span("Metaanalytischer Durchschnitt: ", style="font-weight:bold;"),
-                ui.tags.span(
-                    f"{reported_mean:.2f} Minuten",
-                    style=f"color:{'#c0392b' if ueberschaetz >= 0.5 else '#27ae60'};"
-                          f"font-weight:bold; font-size:14px;"
-                ),
-            ),
-            ui.tags.p(
-                ui.tags.span("Überschätzung: ", style="font-weight:bold;"),
-                f"{sign}{ueberschaetz:.2f} Min gegenüber dem wahren Effekt "
-                f"({TRUE_EFFECT:.0f} Min)",
-            ),
-            ui.tags.hr(style="margin:8px 0;"),
-            ui.tags.p(
-                interpretation,
-                style=f"color:{interp_color}; font-weight:bold; font-size:12px;"
-            ),
-            style="background:#f8f9fa; padding:12px; border-radius:8px;"
-                  "margin-top:8px; font-size:13px;"
+            ui.tags.p("Veröffentlicht: ",
+                      ui.tags.span(f"{int(visible.sum())}", class_="ws-zahl"), f" von {N} Studien"),
+            ui.tags.p("In der Schublade: ",
+                      ui.tags.span(f"{n_weg}", class_="ws-zahl"),
+                      " Studie" if n_weg == 1 else " Studien"),
+            ui.tags.p(ui.tags.strong("Durchschnitt: ",
+                      ui.tags.span(de(mittel, 2), class_="ws-zahl"), " Minuten")),
+            ui.tags.p("Wahrer Effekt: 2,00 Minuten"),
+            ui.tags.p("Abweichung: ", ui.tags.span(vz(abw), class_="ws-zahl"),
+                      f" ({wort})", class_="ws-klein"),
+            class_="ws-info",
         )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+1. Der Durchschnitt aller 40 Studien liegt bei 1,93 Minuten, also nah am wahren Effekt von 2 Minuten. Die kleine Lücke ist Zufall. Ganz links zeigen Balken nach unten: Diese Teams haben sogar eine Verschlechterung gemessen, obwohl SmartRail wirkt.
+2. Es verschwinden nur türkise Balken, also nicht signifikante Studien. Die meisten davon haben kleine Werte gemessen. Bei 50 % sind noch 32 Studien veröffentlicht, 8 liegen in der Schublade. Der Durchschnitt steigt auf 2,14 Minuten.
+3. Es bleiben die 23 signifikanten Studien. Ihr Durchschnitt liegt bei 2,53 Minuten. Das sind 0,53 Minuten oder 26 % mehr als der wahre Effekt.
+4. Bei 60 %. Dann liegt der Durchschnitt bei 2,21 Minuten.
+
+**Keine einzelne Studie ist falsch, und niemand hat gelogen. Verzerrt ist die Auswahl.** Eine echte Metaanalyse würde genaue Studien stärker gewichten. In diesem Beispiel käme sie bei den 23 signifikanten Studien auf 2,15 statt 2,53 Minuten. Die Verzerrung wäre kleiner, aber nicht verschwunden.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Von 40 Studien werden nur die 23 signifikanten veröffentlicht. Ihr Durchschnitt liegt bei 2,53 Minuten, der wahre Effekt bei 2 Minuten. Warum, wenn doch niemand gefälscht hat?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Signifikant wird eine Studie vor allem dann, wenn sie zufällig einen eher hohen Wert gemessen hat. Der Filter „nur Signifikantes“ lässt also bevorzugt die Ausreißer nach oben durch. Die Studien, die zufällig zu wenig gemessen haben, fehlen als Gegengewicht.
+:::
+
+**Frage 2.** Du liest eine Übersicht über 15 veröffentlichte Studien zu einem Lerntraining. Alle 15 sind signifikant. Macht dich das sicherer oder skeptischer?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Skeptischer. Selbst wenn das Training wirkt, verfehlen normalerweise einige Studien die Signifikanz, einfach durch Zufall. Fehlen sie ganz, liegen vermutlich weitere Studien in Schubladen. Der wahre Effekt ist dann wohl kleiner, als die 15 Studien nahelegen.
+:::
+
+**Frage 3.** Was könnte eine Fachzeitschrift ändern, damit weniger Studien in der Schublade landen?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Sie könnte Studien nach der Qualität von Frage und Methode beurteilen und nicht danach, ob das Ergebnis signifikant ist. Dann lohnt sich das Einreichen bei jedem Ergebnis.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Wenn vor allem Signifikantes veröffentlicht wird, überschätzt die Literatur die Effekte. Dafür muss niemand betrügen.
+:::
+
+## Was du statt des p-Werts berichten kannst
+
+Der p-Wert beantwortet nur eine enge Frage. Für gute Entscheidungen brauchst du drei andere Angaben. Alle drei kennst du jetzt:
+
+1. **Wie groß ist der Effekt?** In echten Einheiten (Kapitel 3) und zum Vergleichen als Cohens d (Kapitel 4).
+2. **Wie genau ist die Schätzung?** Ein Konfidenzintervall statt eines Ja oder Nein (Kapitel 2).
+3. **Ist der Effekt groß genug?** Gemessen an einer Schwelle, die du vorher inhaltlich begründest (Kapitel 5).
+
+So sieht das für die Strecke München–Frankfurt aus Kapitel 1 aus:
+
+| Statt | Besser |
+|---|---|
+| „SmartRail wirkt signifikant (p = 0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1 Minuten (95-%-KI von 0,0 bis 4,2 Minuten, d = 0.5). Als relevant hatten wir vorab 2 Minuten festgelegt.“ |
+
+Der zweite Satz sagt, wie viel SmartRail bringt und woran du es misst. Und er ist ehrlich: Das Intervall reicht von fast nichts bis gut 4 Minuten. Mit 30 Fahrten je Gruppe weißt du noch nicht genau, wie groß der Effekt ist.
+
+## Was du jetzt kannst
+
+- Du kannst sagen, was ein p-Wert ist und was er nicht ist (Kapitel 1).
+- Du weißt, dass mit genug Daten auch winzige Effekte signifikant werden (Kapitel 2).
+- Du kannst einen Effekt in echten Einheiten angeben und in den Alltag übersetzen (Kapitel 3).
+- Du kannst Cohens d berechnen und durch Vergleiche einordnen (Kapitel 4).
+- Du unterscheidest „signifikant“ von „relevant“ und setzt dafür eine begründete Schwelle (Kapitel 5).
+- Du kannst erklären, warum veröffentlichte Effekte oft zu groß ausfallen (Kapitel 6).
+
+Alle Fachwörter findest du gesammelt auf der Seite [Begriffe und Formeln](begriffe.qmd).
+
+## Wie es weitergeht
+
+Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop 02 · Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/). Wie du direkt ausrechnest, wie wahrscheinlich ein relevanter Effekt ist, lernst du in [Workshop 03 · Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/). Zum Weiterlesen gibt es die [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5 · Praktische Bedeutsamkeit</span></a>
