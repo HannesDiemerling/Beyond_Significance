@@ -7,24 +7,56 @@ format: html
 [Dauer: 15 min]{.ws-pill}
 :::
 
+## Worum es geht
+
+Du kannst einen Effekt jetzt auf zwei Arten angeben: in echten Einheiten (Kapitel 3) und als Cohens d (Kapitel 4). Offen ist die wichtigste Frage: Ist der Effekt groß genug, um etwas zu bedeuten?
+
+Danach kannst du Signifikanz und praktische Bedeutsamkeit auseinanderhalten. Und du kannst eine eigene, begründete Schwelle für Relevanz setzen.
+
 ## Theorie: Messbar ist nicht gleich wichtig
-Statistische Signifikanz wird oft fälschlicherweise mit praktischer Bedeutsamkeit gleichgesetzt. Die Relevanz einer Maßnahme für die Praxis kann ausschließlich anhand der Effekte oder Effektgrößen beurteilt werden.
 
-Über den echten Nutzen in der realen Welt sagt der p-Wert fast gar nichts aus. Cohen kritisierte diese Verwechslung scharf und betonte, dass eine quantitative Wissenschaft ihr primäres Ziel verfehlt, wenn sie Entscheidungen auf p Werte stützt anstatt auf die Größe von Effekten.
+Statistische Signifikanz wird oft mit praktischer Bedeutsamkeit verwechselt. Dabei sind das zwei verschiedene Fragen. Signifikanz fragt: Ist der Effekt wohl von null verschieden? Praktische Bedeutsamkeit fragt: Ist er groß genug, um etwas zu ändern? **Ob eine Maßnahme praktisch etwas bringt, siehst du am Effekt, nicht am p-Wert.**
 
-Wichtig ist außerdem: Für die Beurteilung der praktischen Bedeutsamkeit zählt oft gerade der **unstandardisierte** Effekt in seiner natürlichen Einheit. Manche Fragestellungen lassen sich überhaupt nur mit unstandardisierten Effekten sinnvoll prüfen, weil erst die Rohgröße die für die Entscheidung relevante Information trägt: gesparte Sekunden pro Fahrt, eingesparte Euro, gewonnene Lebensjahre. Eine standardisierte Effektgröße wie Cohens d macht Studien zwar vergleichbar, sagt aber für sich genommen nichts darüber aus, ob ein Effekt die Kosten rechtfertigt — die hier entscheidende Schwelle ist immer in der konkreten Einheit definiert, nicht in Standardabweichungen.
+::: {.callout-note title="Begriff: Praktische Bedeutsamkeit"}
+Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um im Alltag oder für eine Entscheidung zu zählen.
+
+Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen lässt sich das nachweisen. Geholfen ist damit niemandem.
+:::
+
+**Für die praktische Bedeutsamkeit zählt meist der unstandardisierte Effekt.** Ob sich etwas lohnt, entscheidet sich in echten Einheiten: gesparte Sekunden, eingesparte Euro, gewonnene Lebensjahre. Cohens d macht Studien vergleichbar. Es sagt aber nicht, ob ein Effekt seine Kosten wert ist.
+
+### Die Relevanzschwelle
+
+Zum Entscheiden brauchst du einen Maßstab: Ab welcher Größe zählt ein Effekt? Diese Grenze heißt Relevanzschwelle. Sie kommt nicht aus der Statistik. Du begründest sie inhaltlich: Was kostet die Maßnahme? Ab wann merkt jemand den Unterschied? Am besten legst du sie fest, bevor du die Daten siehst.
+
+::: {.callout-note title="Begriff: Relevanzschwelle"}
+Die Relevanzschwelle ist der kleinste Effekt, der für eine Entscheidung noch zählt. Man legt sie inhaltlich fest, nicht statistisch.
+
+Beispiel: Du wechselst den Handyvertrag erst, wenn du mindestens 5 Euro im Monat sparst. Die 5 Euro sind deine Relevanzschwelle.
+:::
 
 ## Beispiel SmartRail: Das hochsignifikante Nichts
-Die Bahn investiert 180 Millionen Euro in den bundesweiten SmartRail Rollout. Eine gigantische Studie mit 200.000 ICE Fahrten zeigt: SmartRail verbessert die Pünktlichkeit statistisch hochsignifikant, p < 0.001. Das Projektteam präsentiert den winzigen p Wert als Beleg für einen enormen Erfolg.
 
-Du schaust als Pendler auf den unstandardisierten Effekt: SmartRail spart dir im Schnitt 4 Sekunden pro Fahrt. Der Anschlusszug fährt weiter pünktlich ohne dich ab. Die Investition war statistisch gesehen ein Triumph, praktisch gesehen ein teures Nichts. Die Frage ist nicht "Ist der Effekt von null verschieden?" sondern "Ist der Effekt groß genug, um die Kosten zu rechtfertigen?"
+Noch ein Gedankenexperiment, wie in Kapitel 2. Nimm an, SmartRail brächte im Mittel nicht 2 Minuten, sondern nur 4 Sekunden pro Fahrt. Die Bahn hat 180 Millionen Euro bezahlt, um das System bundesweit einzuführen. Eine riesige Studie mit 200.000 ICE-Fahrten zeigt: SmartRail verbessert die Pünktlichkeit, p < 0.001. Das Projektteam präsentiert den winzigen p-Wert als Beleg für einen großen Erfolg.
+
+Du schaust als Fahrgast auf den unstandardisierten Effekt: 4 Sekunden pro Fahrt. Dein Anschlusszug fährt weiter ohne dich ab. Die Frage ist nicht: „Gibt es überhaupt einen Effekt?“ **Die Frage ist: „Ist der Effekt groß genug, um die Kosten zu rechtfertigen?“**
+
+### So rechnet der Investitionsrechner
+
+Die App rechnet aus, was eine gesparte Stunde kostet. Angenommen, SmartRail läuft 10 Jahre lang, bei 500.000 Fahrten pro Jahr. Das sind 5 Millionen Fahrten. Bei 4 Sekunden pro Fahrt kommen alle Züge zusammen 20 Millionen Sekunden früher an. Das sind 5.556 Stunden.
+
+180 Millionen Euro geteilt durch 5.556 Stunden ergibt 32.400 Euro. So viel kostet jede Stunde, die ein Zug früher ankommt.
+
+Ist das viel? Eine Zahl allein sagt das nicht, du brauchst einen Vergleich. Die App liefert ihn: Sie zeigt zusätzlich, was eine Stunde kosten würde, wenn SmartRail genau deine Relevanzschwelle erreichte.
 
 ## Deine Aufgabe
-Die Applikation visualisiert die Lücke zwischen Signifikanz und Bedeutsamkeit. Du legst selbst fest, ab wann ein Zeitgewinn für dich als Pendler praktisch relevant ist. Der Investitionsrechner zeigt, wie viel die Bahn pro eingesparter Stunde ausgibt.
 
-1. **Beobachten:** Bei den Startwerten spart SmartRail 4 Sekunden pro Fahrt. Das Projekt verfehlt deine Relevanzschwelle massiv und kostet die Bahn unverhältnismäßig viel pro eingesparter Stunde.
-2. **Schwellenwert setzen:** Definiere deine persönliche Grenze: Ab wie vielen Sekunden Zeitgewinn ist ein Projekt für dich im Alltag relevant? Setze die Schwelle auf 120 Sekunden (2 Minuten).
-3. **Effekt verändern:** Erhöhe den gemessenen Effekt mit dem oberen Regler. Beobachte, wann der Balken grün wird und wie sich der Investitionsrechner verändert. Um wie viele Sekunden muss SmartRail nach deinen Angaben schneller sein, um sein Geld zu rechtfertigen?
+Die App zeigt zwei Balken auf derselben Achse: den gemessenen Zeitgewinn und deine Relevanzschwelle. Beide stellst du mit den Reglern ein. Das Infofeld meldet, ob der Zeitgewinn deine Schwelle erreicht. Darunter steht der Investitionsrechner.
+
+1. **Ablesen.** Die App startet mit 4 Sekunden Zeitgewinn und einer Schwelle von 120 Sekunden. Vergleiche die beiden Balken. Was kostet eine gesparte Stunde? Was würde sie an der Schwelle kosten?
+2. **Eigene Schwelle.** Überlege zuerst: Ab wie vielen Sekunden würdest du den Zeitgewinn im Alltag merken? Stelle den Regler „Deine Relevanzschwelle“ auf deinen Wert. Womit begründest du ihn?
+3. **Zielwert.** Erhöhe den Regler „Gemessener Zeitgewinn“. Ab wie vielen Sekunden kostet eine gesparte Stunde weniger als 1.000 Euro?
+4. **Nachdenken.** Die Studie hatte 200.000 Fahrten. Stell dir vor, sie hätte doppelt so viele gehabt. Was würde sich am p-Wert ändern? Was an den Balken?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -32,34 +64,128 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 720
+#| viewerHeight: 530
 
 from shiny import App, render, ui
+import textwrap
+import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 
-INVESTITION_MIO = 180     # Millionen Euro
-FAHRTEN_JAHR    = 500_000 # Fahrten pro Jahr
-JAHRE           = 10      # Nutzungsdauer
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
+
+INVESTITION_MIO = 180       # Millionen Euro
+FAHRTEN_JAHR    = 500_000   # Fahrten pro Jahr
+JAHRE           = 10        # Nutzungsdauer
+SEK_MAX         = 300       # Ende beider Regler und der Achse
+
+def stunden_gesamt(sek):
+    """Gesparte Stunden aller Fahrten über die Nutzungsdauer."""
+    return sek * FAHRTEN_JAHR * JAHRE / 3600
+
+def kosten_je_stunde(sek):
+    return INVESTITION_MIO * 1_000_000 / stunden_gesamt(sek)
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
     ui.card(
-        ui.card_header("SmartRail: Signifikanz vs. Praktische Bedeutsamkeit"),
+        ui.card_header("SmartRail: Signifikanz und praktische Bedeutsamkeit"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Studienergebnis"),
-                ui.input_slider("eff_sek", "Gemessener Zeitgewinn (Sekunden/Fahrt)", 1, 600, 4),
-                ui.tags.p("Studie: p < 0.001, statistisch hochsignifikant.",
-                          style="font-size:12px; color:#7f8c8d;"),
-                ui.hr(),
-                ui.h5("Deine Relevanzschwelle"),
-                ui.input_slider("schwelle", "Ab wann ist es dir relevant? (Sekunden)", 10, 600, 120),
-                ui.hr(),
-                ui.output_ui("invest_panel"),
+                ui.h5("Studie und Maßstab"),
+                ui.input_slider("eff_sek", "Gemessener Zeitgewinn (Sekunden pro Fahrt)",
+                                min=1, max=SEK_MAX, value=4, step=1),
+                ui.input_slider("schwelle", "Deine Relevanzschwelle (Sekunden pro Fahrt)",
+                                min=10, max=SEK_MAX, value=120, step=10),
             ),
-            ui.output_plot("relevanz_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.output_ui("invest_panel"),
+            col_widths={"sm": (5, 7)},
+        ),
+        ui.output_plot("relevanz_plot", height="240px"),
+    ),
 )
 
 def server(input, output, session):
@@ -69,78 +195,94 @@ def server(input, output, session):
         eff      = input.eff_sek()
         schwelle = input.schwelle()
 
-        is_relevant = eff >= schwelle
-        bar_color   = '#27ae60' if is_relevant else '#c0392b'
+        fig, ax = figur()
 
-        fig, ax = plt.subplots(figsize=(10, 6))
+        # Zwei Balken auf derselben Achse, beide beginnen bei null.
+        ax.barh([1], [eff], color=CORAL, height=0.42)
+        ax.barh([0], [schwelle], color=NAVY, height=0.42)
+        ax.axvline(schwelle, color=NAVY, linestyle="dotted", linewidth=2)
 
-        ax.barh(["Gemessener\nZeitgewinn"], [eff], color=bar_color, height=0.35, alpha=0.85)
-        ax.axvline(schwelle, color='#2c3e50', linestyle='dotted', linewidth=2.5)
+        # Beschriftung über jedem Balken, immer an derselben Stelle
+        ax.text(0.01, 1.30, f"Gemessen: {eff} Sekunde" + ("" if eff == 1 else "n"), in_layout=False,
+                transform=ax.get_yaxis_transform(), ha="left", va="bottom", fontweight="bold",
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+        ax.text(0.01, 0.30, f"Schwelle: {schwelle} Sekunden", in_layout=False,
+                transform=ax.get_yaxis_transform(), ha="left", va="bottom", fontweight="bold",
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
 
-        ax.text(schwelle + 8, 0, f'Deine Schwelle:\n{schwelle} Sek',
-                va='center', fontweight='bold', fontsize=10, color='#2c3e50')
-
-        ax.set_xlim(0, 720)
-        ax.set_xlabel("Zeitgewinn in Sekunden pro Fahrt")
-
-        status = "Praktisch relevant" if is_relevant else "Praktisch irrelevant"
-        status_color = '#27ae60' if is_relevant else '#c0392b'
-        konj = "und" if is_relevant else "aber"
-        ax.set_title(f"Hochsignifikant, {konj}: {status}",
-                     fontweight='bold', color=status_color, fontsize=13)
-
-        # Annotation: was bedeutet der Effekt in Minuten?
-        eff_min = eff / 60
-        ax.text(eff / 2 if eff > 30 else eff + 5,
-                -0.28, f'{eff_min:.2f} Min = {eff} Sek',
-                ha='center', va='top', fontsize=10, color='#7f8c8d')
-
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-        ax.spines['left'].set_visible(False)
+        ax.set_xlim(0, SEK_MAX)
+        ax.set_xticks([0, 60, 120, 180, 240, 300])
+        ax.set_ylim(-0.4, 1.75)
         ax.set_yticks([])
-
+        ax.spines["left"].set_visible(False)
+        ax.set_xlabel("Zeitgewinn (Sekunden)")
+        titel(fig, "Zeitgewinn und Schwelle")
         return fig
 
     @render.ui
     def invest_panel():
-        eff_sek = input.eff_sek()
-
-        # Gesamteingesparte Zeit über Nutzungsdauer
-        sek_gesamt   = eff_sek * FAHRTEN_JAHR * JAHRE
-        stunden_ges  = sek_gesamt / 3600
-        invest_eur   = INVESTITION_MIO * 1_000_000
-
-        kosten_pro_h = invest_eur / stunden_ges if stunden_ges > 0 else float('inf')
-        kosten_str   = (f"{kosten_pro_h:,.0f} €" if kosten_pro_h < 1_000_000
-                        else f"{kosten_pro_h/1_000_000:.1f} Mio €")
+        eff      = input.eff_sek()
+        schwelle = input.schwelle()
+        erreicht = eff >= schwelle
 
         return ui.div(
-            ui.tags.p("Investitionsrechner",
-                      style="font-weight:bold; font-size:13px; margin-bottom:6px;"),
             ui.tags.p(
-                ui.tags.span(f"{eff_sek} Sek/Fahrt × {FAHRTEN_JAHR:,} Fahrten/Jahr × {JAHRE} Jahre",
-                             style="font-size:11px; color:#7f8c8d;"),
+                ui.tags.strong("Deine Schwelle: "),
+                ui.tags.strong("erreicht" if erreicht else "nicht erreicht",
+                               style=f"color:{CORAL if erreicht else NAVY};"),
             ),
-            ui.tags.p(
-                ui.tags.span(f"= {stunden_ges:,.0f} Stunden ",
-                             style="font-weight:bold; font-size:14px;"),
-                "eingesparte Zeit gesamt",
-            ),
-            ui.tags.p(
-                ui.tags.span(f"{INVESTITION_MIO} Mio € ÷ {stunden_ges:,.0f} h",
-                             style="font-size:11px; color:#7f8c8d;"),
-            ),
-            ui.tags.p(
-                ui.tags.span(f"= {kosten_str} ",
-                             style="font-weight:bold; font-size:15px; color:#c0392b;"),
-                "pro eingesparter Stunde",
-            ),
-            style="background:#f8f9fa; padding:12px; border-radius:8px; margin-top:8px;"
+            ui.tags.p("Gesparte Zeit: ",
+                      ui.tags.span(de_ganz(stunden_gesamt(eff)), class_="ws-zahl"), " Stunden"),
+            ui.tags.p("Kosten je Stunde: ",
+                      ui.tags.span(de_ganz(kosten_je_stunde(eff)), class_="ws-zahl"), " €"),
+            ui.tags.p("An der Schwelle: ",
+                      ui.tags.span(de_ganz(kosten_je_stunde(schwelle)), class_="ws-zahl"),
+                      " €"),
+            ui.tags.p("180 Mio. € · 5 Mio. Fahrten · p < 0.001", class_="ws-klein"),
+            class_="ws-info",
         )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+1. Der Balken für 4 Sekunden ist neben der Schwelle von 120 Sekunden kaum zu sehen. Eine gesparte Stunde kostet 32.400 Euro. An der Schwelle wären es 1.080 Euro. SmartRail ist also 30-mal so teuer wie an der Grenze, die du gerade noch gelten lässt.
+2. Hier gibt es keinen richtigen Wert. Wichtig ist die Begründung. Zum Beispiel: „Meine Umsteigezeit ist oft knapp. Ab 2 Minuten erreiche ich Anschlüsse, die ich sonst verpasse.“ So eine Begründung kommt aus dem Alltag, nicht aus der Statistik.
+3. Ab 130 Sekunden. Dann kostet eine gesparte Stunde 997 Euro.
+4. Der p-Wert würde noch kleiner. An den Balken ändert sich nichts: Der Zeitgewinn bleibt bei 4 Sekunden und weit unter der Schwelle.
+
+**Mehr Daten machen einen Effekt sicherer, aber nicht größer und nicht wichtiger.** Ob er zählt, zeigt erst der Vergleich mit einer Schwelle, die du inhaltlich begründest.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Jemand sagt: „p < 0.001, also lohnt sich SmartRail.“ Was antwortest du?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Der p-Wert sagt nur, dass der Effekt wohl nicht null ist. Ob er sich lohnt, hängt an seiner Größe (hier 4 Sekunden) und an einer begründeten Schwelle. Erst der Vergleich von beidem beantwortet die Frage.
+:::
+
+**Frage 2.** Zwei Lern-Apps werden getestet. App A verbessert das Klausurergebnis um 0,5 von 100 Punkten (50.000 Teilnehmende, p < 0.001). App B verbessert es um 6 Punkte (40 Teilnehmende, p = 0.08). Welche App würdest du eher weiter untersuchen?
+
+::: {.callout-note collapse="true" title="Lösung"}
+App B. Ihr gemessener Effekt wäre groß genug, um etwas zu bedeuten. Er ist nur noch unsicher, weil die Stichprobe klein ist. Bei App A weißt du dagegen ziemlich sicher, dass der Effekt winzig ist. Die Signifikanz allein hätte dich zur falschen App geführt.
+:::
+
+**Frage 3.** Warum ist es klug, die Relevanzschwelle festzulegen, bevor du die Daten siehst?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Sonst ist die Versuchung groß, die Schwelle an das Ergebnis anzupassen: ein bisschen tiefer, und schon gilt der Effekt als relevant. Eine vorher begründete Schwelle ist ein ehrlicher Maßstab.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Signifikant heißt nicht relevant. Ob ein Effekt zählt, entscheidet eine Schwelle, die du inhaltlich begründest.
+:::
+
+## Wie es weitergeht
+
+Bisher ging es um eine einzelne Studie. Das letzte Kapitel zeigt, was passiert, wenn viele Studien durch einen Filter laufen: Veröffentlicht wird vor allem, was signifikant ist.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap4.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">4 · Standardisierte Effektgrößen</span></a>
