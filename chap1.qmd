@@ -3,14 +3,16 @@ title: "Fehlinterpretationen und binäres Denken"
 format: html
 ---
 
-## Zeit: 15 min | Schwierigkeit: Einsteiger
+::: {.ws-meta}
+[Dauer: 15 min]{.ws-pill}
+:::
 
-### Theorie: Die Illusion der harten Grenze
+## Theorie: Die Illusion der harten Grenze
 Der p-Wert ist eine der am häufigsten missverstandenen Metriken der Wissenschaft. Er liefert explizit keine Antworten auf die eigentlichen Kernfragen der Forschung. Er sagt dir weder, ob ein Effekt in der Realität vorhanden oder durch Zufall entstanden ist, noch wie wahrscheinlich es ist, dass dein Ergebnis bei einer Wiederholung der Studie identisch ausfällt.
 
 Besonders gefährlich ist die etablierte Praxis, eine starre Signifikanzschwelle (meist 0.05) zu definieren. Die Natur zieht keine magische Grenze zwischen p = 0.049 und p = 0.051. Ein solcher Schwellenwert erzwingt unlogische, rein binäre Entscheidungen. Er überlagert den Blick auf die echten Daten und verführt dazu, messbare Nuancen in ein extremes "Erfolg" oder "Misserfolg" Schema zu pressen. In der Praxis geht es häufig noch weiter: Viele betrachten ausschließlich den p-Wert — ohne die Rohdaten oder den eigentlichen Effekt zu betrachten. Oder sie schauen sich den Effekt nur dann an, wenn p signifikant war.
 
-### Beispiel SmartRail: Zwei Strecken, eine Entscheidung
+## Beispiel SmartRail: Zwei Strecken, eine Entscheidung
 Die Deutsche Bahn testet SmartRail auf zwei Fernverkehrsstrecken. Auf der Strecke München–Frankfurt und auf der Strecke Hamburg–Berlin werden je 30 ICE-Fahrten mit dem neuen System aufgezeichnet und mit dem alten Betrieb verglichen.
 
 Auf der Strecke München–Frankfurt zeigt die Auswertung eine klare Verbesserung: SmartRail spart im Schnitt 2.1 Minuten Verspätung pro Fahrt. Der p-Wert liegt bei 0.047. Das Projektteam meldet einen signifikanten Erfolg.
@@ -19,7 +21,7 @@ Auf der Strecke Hamburg–Berlin sehen die Rohdaten nahezu identisch aus. SmartR
 
 Zwei faktisch gleich starke Effekte. Zwei konträre Entscheidungen. Der einzige Unterschied: zwei Hundertstel im p-Wert.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die Applikation simuliert drei typische Vorgehensweisen im Umgang mit p-Werten — vom reinen p-Wert-Blick bis zur vollständigen Datenanalyse. Oben links wählst du den Ansichtsmodus, unten links die Streuung für Hamburg–Berlin.
 
 1. **Nur p-Werte (Startmodus):** Die Applikation startet so, wie Ergebnisse in der Praxis leider oft bewertet werden: ausschließlich anhand des p-Werts. Beobachte das Infofeld — München gilt als Erfolg, Hamburg als Versagen. Niemand hat die Rohdaten angeschaut.

@@ -3,19 +3,21 @@ title: "Unstandardisierte Effekte"
 format: html
 ---
 
-## Zeit: 15 min | Schwierigkeit: Einsteiger
+::: {.ws-meta}
+[Dauer: 15 min]{.ws-pill}
+:::
 
-### Theorie: Die Rückkehr in die reale Welt
+## Theorie: Die Rückkehr in die reale Welt
 Wissenschaftliche Forschungsfragen zielen in den meisten Fällen auf Effekte ab. Ein Effekt ist, je nach Forschungsfrage, der Unterschied in der Ausprägung der interessierenden Variable zwischen Gruppen oder Bedingungen oder die Stärke des Zusammenhangs zwischen zwei oder mehr Variablen. Er ist oft die einzig relevante Größe für die Theorieentwicklung und für praktische Interventionen.
 
 Unstandardisierte Effekte sind in den Einheiten des verwendeten Messinstruments ausgedrückt. Sie beantworten die Frage nach der Existenz und der exakten Größe eines Effektes direkt und intuitiv und bilden die Basis für praktische Entscheidungen (Baguley, 2009). Ein p Wert enthält diese Information nur indirekt, sodass er keine direkte Aussage über Richtung oder Größe eines gefundenen Effekts liefert.
 
-### Beispiel SmartRail: Was bringt das System wirklich?
+## Beispiel SmartRail: Was bringt das System wirklich?
 Die Bahn hat SmartRail ausgerollt und seine Wirksamkeit untersucht. Jetzt stellt sich die entscheidende Frage: Wie viele Minuten Verspätung spart das System tatsächlich ein?
 
 Dieser rohe Differenzwert in Minuten ist der unstandardisierte Effekt. Er ist sofort greifbar. Spart SmartRail durchschnittlich 0.5 Minuten, ist das für den Pendler kaum spürbar. Spart es 12 Minuten, verändert das den Arbeitsweg täglich deutlich. Der unstandardisierte Effekt in Minuten liefert die entscheidende Information, um die praktische Relevanz des Projekts zu beurteilen. Er ist die Brücke von der Statistik in die Realität.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die Applikation zeigt zwei überlappende Verteilungen: die Verspätungen ohne SmartRail (grau) und mit SmartRail (blau). Der Alltagsrechner unten übersetzt den gemessenen Effekt direkt in deinen Pendleralltag.
 
 1. **Beobachten:** Bei den Startwerten überschneiden sich die Verteilungen stark. Der unstandardisierte Effekt beträgt 5 Minuten. Der Alltagsrechner zeigt, was das für einen Jahrespendler bedeutet.

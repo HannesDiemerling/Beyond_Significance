@@ -3,9 +3,11 @@ title: "Standardisierte Effektgrößen"
 format: html
 ---
 
-## Zeit: 20 min | Schwierigkeit: Einsteiger
+::: {.ws-meta}
+[Dauer: 20 min]{.ws-pill}
+:::
 
-### Theorie: Effekte auf gemeinsamer Skala
+## Theorie: Effekte auf gemeinsamer Skala
 
 Der unstandardisierte Effekt ist direkt interpretierbar und praktisch relevant. Er hat jedoch zwei Grenzen.
 
@@ -21,13 +23,13 @@ Ein d = 0.5 bedeutet: Die Gruppen-Mittelwerte liegen eine halbe Standardabweichu
 
 **Wichtiger Vorbehalt:** Die Richtwerte von Cohen (0.2, 0.5, 0.8) sind grobe Orientierungen, keine inhaltlichen Kriterien. Ein d = 0.3 kann in einem Kontext wichtig und in einem anderen trivial sein. Die Interpretation erfordert immer den sachlichen Kontext.
 
-### Beispiel SmartRail: Zwei Aspekte, eine Formel
+## Beispiel SmartRail: Zwei Aspekte, eine Formel
 
 **Aspekt 1: Entdeckbarkeit.** In Kapitel 2.3 haben wir gesehen, dass derselbe Mittelwertsunterschied bei hoher Streuung kaum spürbar ist. Cohens d quantifiziert genau dieses Signal-Rausch-Verhältnis. Ein kleines d bedeutet, der Effekt geht im Rauschen unter; ein großes d bedeutet, er ist klar erkennbar.
 
 **Aspekt 2: Vergleichbarkeit.** Zwei Forschungsteams messen die Zufriedenheit der Fahrgäste mit SmartRail, nutzen aber unterschiedliche Fragebögen. Team Nord verwendet eine 5-Punkte-Skala, Team Süd eine 100-Punkte-Skala. Die Rohwerte sind nicht direkt vergleichbar. Cohens d schafft eine gemeinsame Skala: Beide Teams können dasselbe d berichten, auch wenn ihre Punktwerte weit auseinanderliegen.
 
-### Deine Aufgabe
+## Deine Aufgabe
 
 1. **Entdeckbarkeit (Aspekt 1):** Belasse den Effekt bei 5 Minuten und variiere die Streuung. Beobachte, wie d sinkt und die Verteilungen immer stärker überlappen. Bei kleinem d geht der Effekt für die einzelne Fahrt praktisch im Rauschen unter.
 2. **Vergleichbarkeit (Aspekt 2):** Wechsle zu Aspekt 2 und verschiebe den d-Regler. Die Rohwerte der beiden Teams laufen auseinander, aber d bleibt identisch. Das ist der Mehrwert der Standardisierung: Vergleichbarkeit trotz unterschiedlicher Skalen.

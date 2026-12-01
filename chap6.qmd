@@ -3,16 +3,18 @@ title: "Publikationsbias"
 format: html
 ---
 
-## Zeit: 15 min | Schwierigkeit: Einsteiger
+::: {.ws-meta}
+[Dauer: 15 min]{.ws-pill}
+:::
 
-### Theorie: Die Schubladen voller Fehlschläge
+## Theorie: Die Schubladen voller Fehlschläge
 Die Wissenschaft hat ein systemisches Problem mit der Veröffentlichung von Ergebnissen. Niemand muss aktiv lügen oder manipulieren, dennoch entsteht ein massiv verzerrtes Bild der Realität.
 
 Der Mechanismus ist einfach: Forscher reichen signifikante Ergebnisse nahezu immer zur Publikation ein, weil sie publizierbar sind. Nicht-signifikante Ergebnisse landen dagegen häufiger in der Schublade. Dies geschieht nicht aus Böswilligkeit, sondern weil Fachzeitschriften sie ohnehin seltener annehmen und Forschende daher oft gar nicht erst die Mühe des Einreichens auf sich nehmen. Das Ergebnis ist eine wissenschaftliche Literatur, die systematisch zu positiv ist.
 
 Wenn Forschende später den Durchschnitt aller publizierten Studien berechnen (z. B. im Rahmen einer Metaanalyse), überschätzen sie den wahren Effekt, weil die zahlreichen Null-Ergebnisse schlicht fehlen. Kein Betrug, kein Vorsatz. Nur ein System, das die falsche Frage belohnt: "Ist es signifikant?" statt "Wie groß ist der Effekt wirklich?"
 
-### Beispiel SmartRail: 40 unabhängige Tests, ein verzerrtes Bild
+## Beispiel SmartRail: 40 unabhängige Tests, ein verzerrtes Bild
 
 Unabhängige Forschungsteams testen SmartRail auf 40 weiteren Strecken. Das System hat dort tatsächlich eine echte, aber kleine Wirkung: Der wahre mittlere Zeitgewinn beträgt 2 Minuten pro Fahrt. Weil die Teams unterschiedlich große Stichproben erheben und auf unterschiedlich störungsanfälligen Strecken messen, variiert die Präzision ihrer Schätzungen stark. Gut ausgestattete Teams messen den Effekt zuverlässig und signifikant. Schlechter ausgestattete Teams erhalten zwar im Durchschnitt ebenfalls rund 2 Minuten, verfehlen aber die Signifikanzschwelle, weil ihre Stichproben zu klein oder ihre Streuung zu groß ist.
 
@@ -20,7 +22,7 @@ Teams mit signifikantem Ergebnis reichen sofort ein. Teams ohne signifikantes Er
 
 Die Folge: In die Literatur und damit in jede spätere Metaanalyse fließen vor allem die präziseren Studien mit den höheren gemessenen Effekten ein. Der metaanalytische Durchschnitt der publizierten Studien liegt damit über dem wahren Effekt von 2 Minuten. Das System wirkt, aber die Literatur zeichnet ein zu positives Bild davon. Niemand hat gelogen.
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die Applikation zeigt alle 40 Testergebnisse als Balkenchart. Du steuerst, wie stark das Einreichungsverhalten das Bild verzerrt.
 
 1. **Ausgangslage:** Bei 0 % Einreichungslücke siehst du alle 40 Studien. Der metaanalytische Durchschnitt (farbige Linie) liegt nahe am wahren Effekt von 2 Minuten (gestrichelte Linie). Kein Bias.

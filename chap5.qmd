@@ -3,21 +3,23 @@ title: "Praktische Bedeutsamkeit"
 format: html
 ---
 
-## Zeit: 15 min | Schwierigkeit: Einsteiger
+::: {.ws-meta}
+[Dauer: 15 min]{.ws-pill}
+:::
 
-### Theorie: Messbar ist nicht gleich wichtig
+## Theorie: Messbar ist nicht gleich wichtig
 Statistische Signifikanz wird oft fälschlicherweise mit praktischer Bedeutsamkeit gleichgesetzt. Die Relevanz einer Maßnahme für die Praxis kann ausschließlich anhand der Effekte oder Effektgrößen beurteilt werden.
 
 Über den echten Nutzen in der realen Welt sagt der p-Wert fast gar nichts aus. Cohen kritisierte diese Verwechslung scharf und betonte, dass eine quantitative Wissenschaft ihr primäres Ziel verfehlt, wenn sie Entscheidungen auf p Werte stützt anstatt auf die Größe von Effekten.
 
 Wichtig ist außerdem: Für die Beurteilung der praktischen Bedeutsamkeit zählt oft gerade der **unstandardisierte** Effekt in seiner natürlichen Einheit. Manche Fragestellungen lassen sich überhaupt nur mit unstandardisierten Effekten sinnvoll prüfen, weil erst die Rohgröße die für die Entscheidung relevante Information trägt: gesparte Sekunden pro Fahrt, eingesparte Euro, gewonnene Lebensjahre. Eine standardisierte Effektgröße wie Cohens d macht Studien zwar vergleichbar, sagt aber für sich genommen nichts darüber aus, ob ein Effekt die Kosten rechtfertigt — die hier entscheidende Schwelle ist immer in der konkreten Einheit definiert, nicht in Standardabweichungen.
 
-### Beispiel SmartRail: Das hochsignifikante Nichts
+## Beispiel SmartRail: Das hochsignifikante Nichts
 Die Bahn investiert 180 Millionen Euro in den bundesweiten SmartRail Rollout. Eine gigantische Studie mit 200.000 ICE Fahrten zeigt: SmartRail verbessert die Pünktlichkeit statistisch hochsignifikant, p < 0.001. Das Projektteam präsentiert den winzigen p Wert als Beleg für einen enormen Erfolg.
 
 Du schaust als Pendler auf den unstandardisierten Effekt: SmartRail spart dir im Schnitt 4 Sekunden pro Fahrt. Der Anschlusszug fährt weiter pünktlich ohne dich ab. Die Investition war statistisch gesehen ein Triumph, praktisch gesehen ein teures Nichts. Die Frage ist nicht "Ist der Effekt von null verschieden?" sondern "Ist der Effekt groß genug, um die Kosten zu rechtfertigen?"
 
-### Deine Aufgabe
+## Deine Aufgabe
 Die Applikation visualisiert die Lücke zwischen Signifikanz und Bedeutsamkeit. Du legst selbst fest, ab wann ein Zeitgewinn für dich als Pendler praktisch relevant ist. Der Investitionsrechner zeigt, wie viel die Bahn pro eingesparter Stunde ausgibt.
 
 1. **Beobachten:** Bei den Startwerten spart SmartRail 4 Sekunden pro Fahrt. Das Projekt verfehlt deine Relevanzschwelle massiv und kostet die Bahn unverhältnismäßig viel pro eingesparter Stunde.
