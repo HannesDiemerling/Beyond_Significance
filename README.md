@@ -11,7 +11,7 @@ browser. No installation is needed.
 | Chapter | Topic |
 |---|---|
 | 1 | Fehlinterpretationen und binäres Denken (misinterpretations and binary thinking) |
-| 2 | p Wert und Stichprobengröße (p value and sample size) |
+| 2 | p-Wert und Stichprobengröße (p value and sample size) |
 | 3 | Unstandardisierte Effekte (unstandardized effects) |
 | 4 | Standardisierte Effektgrößen (standardized effect sizes) |
 | 5 | Praktische Bedeutsamkeit (practical significance) |
@@ -19,11 +19,14 @@ browser. No installation is needed.
 
 ## Structure
 
-- `index.md`: start page
+- `index.qmd`: start page
 - `chap1.qmd` to `chap6.qmd`: one chapter each; the app code sits in the
   `shinylive-python` block of the chapter
 - `_quarto.yml`: site configuration and sidebar
-- `styles.css`: navigation bar between chapters and workshops
+- `bp-workshop.scss`, `styles.css`, `assets/`: shared design of the three workshops
+  (identical in all three repositories except for the accent colour line in
+  `bp-workshop.scss`); `assets/` holds the logo, the Inter font and a small script
+- `begriffe.qmd`: glossary page
 - `.github/workflows/publish.yml`: build and deployment
 
 ## Build locally
@@ -45,7 +48,7 @@ Every push to `main` publishes the site to GitHub Pages.
 
 ## License
 
-Code: MIT (see `LICENSE`). This repository states no separate license for the workshop texts.
+Code: MIT (see `LICENSE`). Texts and figures: CC BY 4.0 (see `LICENSE-TEXTE.md`).
 
 ## Author
 
