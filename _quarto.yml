@@ -1,27 +1,74 @@
 project:
   type: website
+  # Nur .qmd-Dateien werden zu Seiten. README.md, LICENSE-TEXTE.md und
+  # Arbeitsnotizen (claudenavbar.md, claudeplot.md) bleiben draußen.
+  render:
+    - "*.qmd"
+  resources:
+    - assets/fonts/*.woff2
+    - assets/p_icon.png
+
+lang: de
 
 website:
   title: "Beyond Significance"
+  favicon: assets/p_icon.png
+  navbar:
+    logo: assets/p_icon.png
+    logo-alt: "Beyond p-values"
+    logo-href: https://hannesdiemerling.github.io/Frequent-Reformation/
+    title: "Beyond Significance"
+    search: true
+    right:
+      - text: "Begriffe"
+        href: begriffe.qmd
+      - text: "Zur Übersicht"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/workshops/
   sidebar:
     style: "docked"
-    search: true
     contents:
-      - index.md
-      - chap1.qmd
-      - chap2.qmd
-      - chap3.qmd
-      - chap4.qmd
-      - chap5.qmd
-      - chap6.qmd
+      - text: "Start"
+        href: index.qmd
+      - text: "1 · Fehlinterpretationen und binäres Denken"
+        href: chap1.qmd
+      - text: "2 · p-Wert und Stichprobengröße"
+        href: chap2.qmd
+      - text: "3 · Unstandardisierte Effekte"
+        href: chap3.qmd
+      - text: "4 · Standardisierte Effektgrößen"
+        href: chap4.qmd
+      - text: "5 · Praktische Bedeutsamkeit"
+        href: chap5.qmd
+      - text: "6 · Publikationsbias"
+        href: chap6.qmd
+      - text: "Begriffe und Formeln"
+        href: begriffe.qmd
+  page-footer:
+    center: |
+      Beyond p-values · in Trägerschaft der HMU Health and Medical University Erfurt · gefördert durch die VolkswagenStiftung<br>
+      [Impressum](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/) · [Datenschutz](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/datenschutz/) · Texte [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Code MIT
 
 execute:
   enabled: false
 
 format:
   html:
-    theme: cosmo
+    # Das Theme ist in allen drei Workshops gleich, siehe bp-workshop.scss und styles.css.
+    theme: [cosmo, bp-workshop.scss]
     css: styles.css
+    # Die Abschnitte der Seite stehen links unter der Kapitelliste, nicht rechts.
+    # So bekommt die App die volle Breite, auch auf dem Tablet.
     toc: true
+    toc-location: left
+    toc-depth: 2
+    toc-title: "Auf dieser Seite"
+    anchor-sections: false
+    callout-icon: false
+    include-after-body: assets/ws.html
+    grid:
+      sidebar-width: 290px
+      body-width: 980px
+      margin-width: 40px
+      gutter-width: 2rem
     filters:
       - shinylive
