@@ -7,22 +7,72 @@ format: html
 [Dauer: 15 min]{.ws-pill}
 :::
 
-## Theorie: Wahre Größe oder reine Datenmasse
-Der p Wert ist eine rein inferenzstatistische Größe. Er hängt stark von der Stichprobengröße ab. Er liefert keine direkte Aussage zur wahren Größe oder zur praktischen Relevanz des gefundenen Effektes.
+## Worum es geht
 
-Das mathematische Prinzip lautet wie folgt. Der Standardfehler schrumpft automatisch, wenn du die Stichprobengröße erhöhst. Bei einer sehr großen Datenmenge wird der Standardfehler extrem klein. In der Folge wird fast jeder noch so triviale und praktisch irrelevante Unterschied statistisch signifikant. Die Signifikanz testet primär deine Stichprobengröße, nicht die Größe oder Wichtigkeit des gefundenen Effektes.
+In Kapitel 1 hast du gesehen: Die Grenze 0.05 macht aus fast gleichen Daten gegensätzliche Urteile, und der p-Wert reagiert auf die Streuung. Jetzt kommt eine zweite Stellschraube dazu: die Menge der Daten.
+
+Danach kannst du erklären, warum mit genug Daten auch ein winziger Effekt signifikant wird. Und du kannst ein Konfidenzintervall lesen.
+
+## Theorie: Wahre Größe oder reine Datenmasse
+
+### Von der Stichprobe auf alle schließen
+
+Der p-Wert beschreibt nicht deine Daten selbst. Er gehört zur schließenden Statistik: Er soll helfen, von wenigen gemessenen Fahrten auf alle Fahrten zu schließen.
+
+::: {.callout-note title="Begriff: Inferenzstatistik (schließende Statistik)"}
+Die Inferenzstatistik ist der Teil der Statistik, der von einer Stichprobe auf alle schließt. Ihr Gegenstück ist die beschreibende Statistik: Sie fasst nur zusammen, was gemessen wurde, zum Beispiel als Mittelwert.
+
+Beispiel: Du probierst einen Löffel Suppe und schließt daraus, wie der ganze Topf schmeckt.
+:::
+
+::: {.callout-note title="Begriff: Stichprobe und Stichprobengröße"}
+Die Stichprobe sind die Fälle, die du wirklich untersuchst. Die Stichprobengröße (kurz n) ist ihre Anzahl.
+
+Beispiel: Die Bahn fährt jedes Jahr Hunderttausende ICE-Fahrten. Misst du 50 davon, ist n = 50.
+:::
+
+### Mehr Daten, kleinerer Standardfehler
+
+Wie sicher der Schluss auf alle Fahrten ist, hängt davon ab, wie genau du den Mittelwert kennst. Das misst der Standardfehler. Er wird kleiner, wenn die Stichprobe wächst.
+
+::: {.callout-note title="Begriff: Standardabweichung und Standardfehler"}
+**Standardabweichung (SD):** Wie stark schwanken die einzelnen Fahrten um den Mittelwert? Sie beschreibt die Daten. Mehr Fahrten machen sie nicht kleiner.
+
+**Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \frac{SD}{\sqrt{n}}$. Viermal so viele Fahrten halbieren den Standardfehler.
+
+Beispiel: Die Verspätungen schwanken um SD = 3 Minuten. Bei 9 Fahrten ist SE = 1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
+:::
+
+Der p-Wert vergleicht den Effekt mit dem Standardfehler. Wird der Standardfehler winzig, reicht auch ein winziger Effekt für einen kleinen p-Wert. **Bei einem festen Effekt entscheidet allein die Stichprobengröße, ob das Ergebnis signifikant wird.** Signifikanz sagt deshalb nichts darüber, ob ein Effekt groß oder wichtig ist.
+
+### Das Konfidenzintervall
+
+Eine Studie misst nie den exakten wahren Effekt. Deshalb gibt man zum gemessenen Effekt einen Bereich an: das Konfidenzintervall. Es zeigt, welche Werte für den Effekt mit den Daten gut vereinbar sind. Ein breites Intervall heißt: Die Daten lassen viel offen. Ein schmales heißt: Du kennst den Effekt recht genau.
+
+::: {.callout-note title="Begriff: Konfidenzintervall"}
+Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Er wird so berechnet, dass er in 95 von 100 Studien den wahren Wert enthält. Je mehr Daten, desto schmaler ist er.
+
+Beispiel: „Zeitgewinn 12 Sekunden, 95-%-KI von 5 bis 19 Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 5 und 19 Sekunden.
+:::
+
+Zwei Dinge liest du am Intervall ab. Erstens: Enthält es die Null, ist auch „kein Unterschied“ mit den Daten vereinbar. Das Ergebnis ist dann nicht signifikant. Zweitens: **Ein schmales Intervall um einen winzigen Wert bedeutet: Du weißt sehr genau, dass der Effekt winzig ist.**
 
 ## Beispiel SmartRail: Der irrelevante Rekord
-Die Deutsche Bahn wertet die SmartRail Daten aus. Das System verbessert die Pünktlichkeit der ICE Züge um 12 Sekunden im Durchschnitt. Für dich als Pendler ist dieser Unterschied im Alltag unsichtbar und vollkommen irrelevant. Du verpasst deinen Anschlusszug genauso wie vorher.
 
-Misst du nun die Verspätung von 20 ICE Zügen, liefert der statistische Test ein nicht signifikantes Ergebnis. Sammelst du jedoch systematisch die Daten von 5000 Fahrten, schrumpft der Standardfehler massiv. Der p Wert fällt unter die magische Schwelle. Die Statistik meldet plötzlich einen hochsignifikanten Unterschied. Die Versuchung ist groß, dies als technischen Durchbruch zu feiern. In der Realität verpasst du deinen Anschlusszug weiterhin genauso oft. Die statistische Signifikanz verdeckt die praktische Irrelevanz.
+Dieses Kapitel ist ein Gedankenexperiment. In Kapitel 1 sparte SmartRail rund 2 Minuten pro Fahrt. Nimm jetzt an, das System brächte viel weniger: nur 12 Sekunden. Für dich als Fahrgast ist dieser Unterschied unsichtbar. Du verpasst deinen Anschlusszug genauso wie vorher.
+
+Misst die Bahn 20 Fahrten mit und 20 Fahrten ohne SmartRail, ist das Ergebnis nicht signifikant. Sammelt sie 5.000 Fahrten je Gruppe, schrumpft der Standardfehler. Der p-Wert fällt weit unter 0.05. Solche sehr kleinen p-Werte heißen oft „hochsignifikant“.
+
+Die Versuchung ist groß, das als technischen Durchbruch zu feiern. Dabei hat sich am Effekt nichts geändert. **Die statistische Signifikanz verdeckt, dass der Effekt praktisch nichts bedeutet.**
 
 ## Deine Aufgabe
-Die Applikation zeigt dir links die Veränderung des p Wertes mit steigender Datenmenge. Rechts siehst du die gemessenen Mittelwerte beider Gruppen mit ihren Konfidenzintervallen.
 
-1. **Beobachten:** Belasse den Regler bei wenigen ICE Zügen. Der p Wert ist groß, das Ergebnis nicht signifikant. Die Konfidenzintervalle überlappen stark.
-2. **Datenflut simulieren:** Erhöhe die Anzahl der gemessenen Züge kontinuierlich. Beobachte: Der p Wert sinkt, die Konfidenzintervalle werden schmaler.
-3. **Das Entscheidende erkennen:** Die Balken selbst bewegen sich nicht. Der Effekt bleibt konstant bei 12 Sekunden. Nur unsere Stichprobengröße steigt. Signifikanz bedeutet hier ausschließlich: "Wir haben genug Daten gesammelt, um auch zu einer winzigen Differenz etwas statistisch Verlässliches sagen zu können."
+Die App zeigt zwei Plots. Der Plot mit der Kurve zeigt, wie sich der p-Wert mit der Zahl der Fahrten verändert. Der Plot mit dem Balken zeigt den gemessenen Zeitgewinn und sein 95-%-Konfidenzintervall. Mit dem Regler stellst du ein, wie viele ICE-Fahrten je Gruppe gemessen werden.
+
+1. **Wenig Daten.** Die App startet mit 20 Fahrten je Gruppe. Lies den p-Wert und das Konfidenzintervall ab. Enthält das Intervall die Null?
+2. **Mehr Daten.** Stelle erst 500, dann 1.000 Fahrten ein. Was passiert mit dem p-Wert? Was passiert mit der Breite des Intervalls? Und was passiert mit dem gemessenen Zeitgewinn?
+3. **Die Schwelle suchen.** Ab wie vielen Fahrten je Gruppe wechselt der Status auf „signifikant“? Wo liegt in diesem Moment das untere Ende des Intervalls?
+4. **Datenflut.** Stelle 5.000 Fahrten ein. Wie groß ist der Effekt jetzt? Beschreibe das Intervall in einem Satz.
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -38,7 +88,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 from matplotlib.layout_engine import ConstrainedLayoutEngine
-from scipy.stats import t as t_dist
 
 # ---------------------------------------------------------------
 # Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
@@ -123,18 +172,29 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 :focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
 """
 # ---------------------------------------------------------------
+from scipy.stats import t as t_dist
 
 # Konstanten
 DIFF = 0.2   # 12 Sekunden in Minuten
-SD   = 3.0
-MEAN_OLD = 12.5
-MEAN_NEW = MEAN_OLD - DIFF
+SD   = 3.0   # Streuung der einzelnen Fahrten in Minuten
+N_MIN, N_MAX = 20, 5000
 
 def compute_p(n):
     se = SD * np.sqrt(2.0 / n)
     t_stat = DIFF / se
     df = 2 * n - 2
     return t_dist.sf(np.abs(t_stat), df) * 2
+
+def ki_halb(n):
+    """Halbe Breite des 95-%-Konfidenzintervalls für den Unterschied, in Sekunden.
+    Mit dem t-Wert gerechnet: Das Intervall verlässt die Null genau dann,
+    wenn der p-Wert unter 0.05 fällt."""
+    se = SD * np.sqrt(2.0 / n)
+    return t_dist.ppf(0.975, 2 * n - 2) * se * 60
+
+def minus(text):
+    """Echtes Minuszeichen statt Bindestrich."""
+    return text.replace("-", "−")
 
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
@@ -146,15 +206,15 @@ app_ui = ui.page_fluid(
         ui.layout_columns(
             ui.div(
                 ui.h5("Datenerhebung steuern"),
-                ui.input_slider("n_trains", "Anzahl gemessener ICE pro Gruppe",
-                                10, 5000, 50, step=50, sep="."),
+                ui.input_slider("n_trains", "Gemessene ICE-Fahrten je Gruppe",
+                                N_MIN, N_MAX, N_MIN, step=20, sep="."),
             ),
             ui.output_ui("stats_panel"),
             col_widths={"sm": (6, 6)},
         ),
         ui.layout_columns(
             ui.output_plot("p_plot", height=PLOT_H),
-            ui.output_plot("mean_plot", height=PLOT_H),
+            ui.output_plot("ki_plot", height=PLOT_H),
             col_widths={"sm": (6, 6)},
         ),
     ),
@@ -169,7 +229,7 @@ def server(input, output, session):
 
         fig, ax = figur()
 
-        n_vals = np.linspace(10, 5000, 400)
+        n_vals = np.linspace(N_MIN, N_MAX, 400)
         se_vals = SD * np.sqrt(2.0 / n_vals)
         t_vals  = DIFF / se_vals
         p_vals  = t_dist.sf(np.abs(t_vals), 2 * n_vals - 2) * 2
@@ -180,37 +240,41 @@ def server(input, output, session):
         ax.scatter([n], [p_val], color=CORAL, edgecolor=INK, s=110, zorder=5, clip_on=False,
                    label=f"Aktuell: p = {p_val:.4f}")
 
-        ax.set_xlim(0, 5000)
+        ax.set_xlim(0, N_MAX)
         ax.set_ylim(-0.02, 1.0)
         ax.set_xticks([0, 2500, 5000])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: de_ganz(x)))
-        ax.set_xlabel("Gemessene ICE pro Gruppe")
+        ax.set_xlabel("ICE-Fahrten je Gruppe")
         ax.set_ylabel("p-Wert")
-        titel(fig, "Der p-Wert schrumpft mit der Stichprobengröße")
+        titel(fig, "Der p-Wert schrumpft mit\nder Stichprobengröße")
         legende_unten(fig, ax)
         return fig
 
     @render.plot
-    def mean_plot():
+    def ki_plot():
         n = input.n_trains()
-        ci = 1.96 * SD / np.sqrt(n)
+        halb = ki_halb(n)
+        eff = DIFF * 60
 
         fig, ax = figur()
 
-        means  = [MEAN_OLD, MEAN_NEW]
-        x_pos  = [1, 2]
-        ax.bar(x_pos, means, color=[GRAU, NAVY], width=0.45)
-        ax.errorbar(x_pos, means, yerr=[ci, ci],
-                    color=INK, linewidth=2.5, capsize=10, fmt="none")
+        ax.axvline(0, color=GRAU, linewidth=2, linestyle="dashed",
+                   label="Kein Unterschied (0 Sekunden)")
+        ax.barh([0], [2 * halb], left=eff - halb, height=0.7, color=NAVY,
+                label="95-%-Konfidenzintervall")
+        ax.plot([eff, eff], [-0.6, 0.6], color=CORAL, linewidth=3.5,
+                label="Zeitgewinn: 12 Sekunden")
 
-        ci_max = 1.96 * SD / np.sqrt(10)
-        ax.set_xlim(0.5, 2.5)
-        ax.set_ylim(max(0, MEAN_NEW - ci_max - 0.5), MEAN_OLD + ci_max + 0.5)
-        ax.set_xticks(x_pos)
-        ax.set_xticklabels(["Altes System", "SmartRail"])
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: de(y, 0)))
-        ax.set_ylabel("Mittlere Verspätung\n(Minuten)")
-        titel(fig, f"Effekt: {DIFF*60:.0f} Sekunden\n95-%-KI: ± {de(ci*60)} Sekunden")
+        # Feste Achse: reicht für das breiteste Intervall (20 Fahrten je Gruppe).
+        ax.set_xlim(-130, 150)
+        ax.set_xticks([-120, -60, 0, 60, 120])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: minus(f"{x:.0f}")))
+        ax.set_ylim(-1, 1)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.set_xlabel("Zeitgewinn (Sekunden)")
+        titel(fig, "Gleicher Zeitgewinn,\nschmaleres Intervall")
+        legende_unten(fig, ax)
         return fig
 
     @render.ui
@@ -221,7 +285,9 @@ def server(input, output, session):
         status_text  = "SIGNIFIKANT" if is_sig else "NICHT SIGNIFIKANT"
         status_color = CORAL if is_sig else NAVY
 
-        ci = 1.96 * SD / np.sqrt(n)
+        halb = ki_halb(n)
+        unten = minus(str(round(DIFF*60 - halb) + 0))
+        oben  = minus(str(round(DIFF*60 + halb) + 0))
 
         return ui.div(
             ui.tags.p(
@@ -229,13 +295,52 @@ def server(input, output, session):
                 ui.tags.strong(status_text, style=f"color:{status_color};"),
             ),
             ui.tags.p(ui.tags.strong("p = ", ui.tags.span(f"{p_val:.4f}", class_="ws-zahl"))),
-            ui.tags.p("95-%-KI: ± ", ui.tags.span(f"{ci*60:.0f}", class_="ws-zahl"), " Sekunden"),
-            ui.tags.p("Wahrer Effekt: konstant 12 Sekunden.", class_="ws-klein"),
+            ui.tags.p("95-%-KI: ", ui.tags.span(f"{unten} bis {oben}", class_="ws-zahl"), " Sekunden"),
+            ui.tags.p("Zeitgewinn: immer 12 Sekunden.", class_="ws-klein"),
             class_="ws-info",
         )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+1. Bei 20 Fahrten je Gruppe ist p = 0.8342. Das Intervall reicht von −103 bis 127 Sekunden und enthält die Null. Die Daten passen zu „SmartRail ist fast 2 Minuten langsamer“ genauso wie zu „SmartRail ist 2 Minuten schneller“.
+2. Bei 500 Fahrten ist p = 0.2921 (Intervall −10 bis 34 Sekunden), bei 1.000 Fahrten p = 0.1362 (−4 bis 28 Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12 Sekunden.
+3. Ab 1.740 Fahrten je Gruppe ist das Ergebnis signifikant (p = 0.0493). Genau dort erreicht das untere Ende des Intervalls die Null. Beides ist dieselbe Aussage in zwei Formen.
+4. Bei 5.000 Fahrten ist p = 0.0009. Der Effekt beträgt weiter 12 Sekunden, das Intervall reicht von 5 bis 19 Sekunden. In einem Satz: Du weißt jetzt sehr genau, dass SmartRail fast nichts bringt.
+
+**Am Effekt hat sich nichts geändert, nur an der Menge der Daten.** „Signifikant“ heißt hier bloß: Es wurden genug Fahrten gemessen, um auch einen winzigen Unterschied sicher von null zu trennen.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Studie A: 40 Fahrten, 3 Minuten Unterschied, p = 0.20. Studie B: 40.000 Fahrten, 5 Sekunden Unterschied, p < 0.001. Welche Studie zeigt den größeren Effekt?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Studie A. Der Effekt ist der Unterschied selbst: 3 Minuten gegen 5 Sekunden. Der p-Wert von B ist nur deshalb kleiner, weil die Stichprobe riesig ist.
+:::
+
+**Frage 2.** Eine Studie mit sehr vielen Fahrten berichtet: „Zeitgewinn 12 Sekunden, 95-%-KI von 5 bis 19 Sekunden.“ Was sagt dir das Intervall, was der p-Wert allein nicht sagt?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Es sagt dir die Größe: Mit den Daten vereinbar sind nur Zeitgewinne zwischen 5 und 19 Sekunden. Der Effekt ist also sicher klein. Der p-Wert hätte nur gemeldet, dass der Effekt wohl nicht null ist.
+:::
+
+**Frage 3.** Die Standardabweichung der Verspätungen beträgt 3 Minuten. Wie groß ist der Standardfehler des Mittelwerts bei 36 Fahrten? Und bei 3.600 Fahrten?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Bei 36 Fahrten: 3 geteilt durch 6, also 0,5 Minuten. Bei 3.600 Fahrten: 3 geteilt durch 60, also 0,05 Minuten (3 Sekunden). Hundertmal so viele Daten machen den Standardfehler zehnmal kleiner. Die Standardabweichung bleibt bei 3 Minuten.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Mit genug Daten wird jeder noch so kleine Effekt signifikant. Signifikanz sagt, dass genug gemessen wurde. Wie groß ein Effekt ist, sagt sie nicht.
+:::
+
+## Wie es weitergeht
+
+Wenn der p-Wert die Größe nicht verrät, musst du sie direkt angeben. Im nächsten Kapitel geht es um den Effekt in echten Einheiten: in Minuten.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap1.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">1 · Fehlinterpretationen und binäres Denken</span></a>
