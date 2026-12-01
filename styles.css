@@ -732,6 +732,22 @@ main.content .ws-more li a {
   to { transform: rotate(360deg); }
 }
 
+/* Bevor Shinylive startet, steht der Programmcode der App als Text in der Seite.
+   Er bleibt unsichtbar und hält nur den Platz frei. */
+main.content pre.shinylive-python {
+  height: 20rem;
+  margin: 0.75rem 0 2rem 0;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-md);
+  background: var(--bp-cream);
+  color: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+main.content pre.shinylive-python code {
+  visibility: hidden;
+}
+
 main.content div.shinylive-wrapper {
   margin: 0.75rem 0 2rem 0;
   border: 1px solid var(--ws-border);

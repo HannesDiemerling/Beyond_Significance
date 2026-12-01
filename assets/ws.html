@@ -57,6 +57,9 @@
 
       var h = Math.max(200, Math.ceil(doc.body.scrollHeight) + 2);
       if (Math.abs(box.offsetHeight - h) > 2) { box.style.height = h + "px"; }
+      /* Der Rahmen passt jetzt genau. Die App selbst braucht keine Scrollleiste,
+         und eine kurz aufblitzende Leiste würde die Plots neu zeichnen lassen. */
+      if (doc.documentElement.style.overflow !== "hidden") { doc.documentElement.style.overflow = "hidden"; }
 
       if (doc.querySelector(".shiny-plot-output img, .shiny-html-output > *, .shiny-text-output:not(:empty)")) {
         finish(hint);
