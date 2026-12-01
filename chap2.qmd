@@ -38,7 +38,7 @@ Wie sicher der Schluss auf alle Fahrten ist, hängt davon ab, wie genau du den M
 ::: {.callout-note title="Begriff: Standardabweichung und Standardfehler"}
 **Standardabweichung (SD):** Wie stark schwanken die einzelnen Fahrten um den Mittelwert? Sie beschreibt die Daten. Mehr Fahrten machen sie nicht kleiner.
 
-**Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \frac{SD}{\sqrt{n}}$. Viermal so viele Fahrten halbieren den Standardfehler.
+**Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$. Viermal so viele Fahrten halbieren den Standardfehler.
 
 Beispiel: Die Verspätungen schwanken um SD = 3 Minuten. Bei 9 Fahrten ist SE = 1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
 :::

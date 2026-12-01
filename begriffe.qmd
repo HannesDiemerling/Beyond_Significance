@@ -97,7 +97,7 @@ Eingeführt in [Kapitel 1](chap1.qmd).
 ::: {.callout-note title="Standardabweichung und Standardfehler"}
 **Standardabweichung (SD):** Wie stark schwanken die einzelnen Fahrten um den Mittelwert? Sie beschreibt die Daten. Mehr Fahrten machen sie nicht kleiner.
 
-**Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \frac{SD}{\sqrt{n}}$. Viermal so viele Fahrten halbieren den Standardfehler.
+**Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$. Viermal so viele Fahrten halbieren den Standardfehler.
 
 Beispiel: Die Verspätungen schwanken um SD = 3 Minuten. Bei 9 Fahrten ist SE = 1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
 
@@ -153,7 +153,7 @@ Eingeführt in [Kapitel 3](chap3.qmd).
 | $n$ | Stichprobengröße | Anzahl der untersuchten Fälle, zum Beispiel der gemessenen Fahrten. | Kapitel 2 |
 | $M$ | Mittelwert | Durchschnitt einer Gruppe. $M_1$ und $M_2$ sind die Mittelwerte zweier Gruppen. | Kapitel 4 |
 | $SD$ | Standardabweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | Kapitel 2 und 4 |
-| $SE = \dfrac{SD}{\sqrt{n}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | Kapitel 2 |
+| $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | Kapitel 2 |
 | 95-%-KI | Konfidenzintervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | Kapitel 2 und 6 |
 | $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | Kapitel 4 |
 
