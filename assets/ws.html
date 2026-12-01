@@ -55,6 +55,8 @@
       if (!frame.title) { frame.title = "Interaktive App"; }
       if (!doc.querySelector(".shiny-bound-output, .shiny-bound-input")) { return; }
 
+      /* flow-root: Außenabstände der App zählen zur Höhe, unten wird nichts abgeschnitten. */
+      if (doc.body.style.display !== "flow-root") { doc.body.style.display = "flow-root"; }
       var h = Math.max(200, Math.ceil(doc.body.scrollHeight) + 2);
       if (Math.abs(box.offsetHeight - h) > 2) { box.style.height = h + "px"; }
       /* Der Rahmen passt jetzt genau. Die App selbst braucht keine Scrollleiste,
