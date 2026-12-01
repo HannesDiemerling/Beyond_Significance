@@ -33,7 +33,7 @@ Eingeführt in [Kapitel 2](chap2.qmd).
 ::: {.callout-note title="Konfidenzintervall"}
 Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Er wird so berechnet, dass er in 95 von 100 Studien den wahren Wert enthält. Je mehr Daten, desto schmaler ist er.
 
-Beispiel: „Zeitgewinn 12 Sekunden, 95-%-KI von 5 bis 19 Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 5 und 19 Sekunden.
+Beispiel: „Zeitgewinn 30 Sekunden, 95-%-KI von 10 bis 50 Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 10 und 50 Sekunden.
 
 Eingeführt in [Kapitel 2](chap2.qmd).
 :::
@@ -57,7 +57,7 @@ Vorwissen für alle Kapitel.
 ::: {.callout-note title="p-Wert"}
 Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so großen Unterschied wie den beobachteten zu finden, wenn es in Wahrheit keinen Unterschied gibt.
 
-Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande.
+Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande. Das gilt nur, wenn auch die übrigen Annahmen des Tests stimmen, zum Beispiel, dass die untersuchten Fälle zufällig ausgewählt wurden.
 
 Eingeführt in [Kapitel 1](chap1.qmd).
 :::
@@ -65,7 +65,7 @@ Eingeführt in [Kapitel 1](chap1.qmd).
 ::: {.callout-note title="Praktische Bedeutsamkeit"}
 Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um im Alltag oder für eine Entscheidung zu zählen.
 
-Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen lässt sich das nachweisen. Geholfen ist damit niemandem.
+Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen wird das signifikant. Geholfen ist damit niemandem.
 
 Eingeführt in [Kapitel 5](chap5.qmd).
 :::
@@ -153,9 +153,9 @@ Eingeführt in [Kapitel 3](chap3.qmd).
 | $n$ | Stichprobengröße | Anzahl der untersuchten Fälle, zum Beispiel der gemessenen Fahrten. | Kapitel 2 |
 | $M$ | Mittelwert | Durchschnitt einer Gruppe. $M_1$ und $M_2$ sind die Mittelwerte zweier Gruppen. | Kapitel 4 |
 | $SD$ | Standardabweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | Kapitel 2 und 4 |
-| $SE = \frac{SD}{\sqrt{n}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | Kapitel 2 |
+| $SE = \dfrac{SD}{\sqrt{n}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | Kapitel 2 |
 | 95-%-KI | Konfidenzintervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | Kapitel 2 und 6 |
-| $d = \frac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | Kapitel 4 |
+| $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | Kapitel 4 |
 
 Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1 Minuten). Statistische Kennwerte stehen nach der Konvention des Fachs mit Punkt (p = 0.047, d = 0.50).
 

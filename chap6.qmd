@@ -60,7 +60,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 590
+#| viewerHeight: 530
 
 from shiny import App, render, ui
 import textwrap
@@ -196,7 +196,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("bias_panel"),
             col_widths={"sm": (5, 7)},
         ),
-        ui.output_plot("results_plot", height="360px"),
+        ui.output_plot("results_plot", height="300px"),
     ),
 )
 
@@ -276,7 +276,7 @@ app = App(app_ui, server)
 
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Der Durchschnitt aller 40 Studien liegt bei 1,93 Minuten, also nah am wahren Effekt von 2 Minuten. Die kleine Lücke ist Zufall. Ganz links zeigen Balken nach unten: Diese Teams haben sogar eine Verschlechterung gemessen, obwohl SmartRail wirkt.
-2. Es verschwinden nur türkise Balken, also nicht signifikante Studien. Die meisten davon haben kleine Werte gemessen. Bei 50 % sind noch 32 Studien veröffentlicht, 8 liegen in der Schublade. Der Durchschnitt steigt auf 2,14 Minuten.
+2. Es verschwinden nur türkise Balken, also nicht signifikante Studien. Die meisten davon haben kleine Werte gemessen. Bei 50 % sind noch 32 Studien veröffentlicht, 8 liegen in der Schublade. Der Durchschnitt steigt, mit kleinen Schwankungen, auf 2,14 Minuten.
 3. Es bleiben die 23 signifikanten Studien. Ihr Durchschnitt liegt bei 2,53 Minuten. Das sind 0,53 Minuten oder 26 % mehr als der wahre Effekt.
 4. Bei 60 %. Dann liegt der Durchschnitt bei 2,21 Minuten.
 
@@ -321,7 +321,7 @@ So sieht das für die Strecke München–Frankfurt aus Kapitel 1 aus:
 
 | Statt | Besser |
 |---|---|
-| „SmartRail wirkt signifikant (p = 0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1 Minuten (95-%-KI von 0,0 bis 4,2 Minuten, d = 0.5). Als relevant hatten wir vorab 2 Minuten festgelegt.“ |
+| „SmartRail wirkt signifikant (p = 0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1 Minuten (95-%-KI von 0,0 bis 4,2 Minuten, d = 0.53). Als relevant hatten wir vorab 2 Minuten festgelegt.“ |
 
 Der zweite Satz sagt, wie viel SmartRail bringt und woran du es misst. Und er ist ehrlich: Das Intervall reicht von fast nichts bis gut 4 Minuten. Mit 30 Fahrten je Gruppe weißt du noch nicht genau, wie groß der Effekt ist.
 
