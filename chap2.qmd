@@ -30,7 +30,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 620
+#| viewerHeight: 480
 
 from shiny import App, render, ui
 import textwrap
@@ -51,7 +51,7 @@ TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
 SAND  = "#E8C9A4"   # Flächen, Bereiche
 INK   = "#1B2436"   # Text, Achsen
 
-PLOT_H = "320px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
 
 plt.rcParams.update({
     "font.size": 10.5,
@@ -103,16 +103,23 @@ body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; c
 .container-fluid { padding: 0; }
 .card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
 .card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
-.card-body { padding: 1rem; }
+.card-body { padding: .75rem 1rem; }
 h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .control-label { font-size: .92rem; }
 .irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
 .irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
 .irs--shiny .irs-single { background: #2A3F66; }
 .shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
 .ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
-.ws-info p { margin: 2px 0; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
 :focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
 """
 # ---------------------------------------------------------------
@@ -133,21 +140,22 @@ app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
     ui.card(
         ui.card_header("SmartRail: Signifikanz durch Datenmasse"),
-        # Schmal (unter 768 px): Regler oben, Plots darunter. Breit: Regler links, Plots rechts.
+        # Zeile 1: Regler und Infofeld. Zeile 2: die Plots, ein Plot je Achse.
+        # Ab 576 px App-Breite (jeder Laptop, Tablet) stehen sie nebeneinander,
+        # darunter (Handy) untereinander. Die Reihenfolge bleibt immer gleich.
         ui.layout_columns(
             ui.div(
                 ui.h5("Datenerhebung steuern"),
                 ui.input_slider("n_trains", "Anzahl gemessener ICE pro Gruppe",
                                 10, 5000, 50, step=50, sep="."),
-                ui.output_ui("stats_panel"),
             ),
-            # Ein Plot je Achse. Nebeneinander nur, wenn wirklich Platz ist (ab 992 px).
-            ui.layout_columns(
-                ui.output_plot("p_plot", height=PLOT_H),
-                ui.output_plot("mean_plot", height=PLOT_H),
-                col_widths={"sm": 12, "lg": (6, 6)},
-            ),
-            col_widths={"sm": 12, "md": (4, 8)},
+            ui.output_ui("stats_panel"),
+            col_widths={"sm": (6, 6)},
+        ),
+        ui.layout_columns(
+            ui.output_plot("p_plot", height=PLOT_H),
+            ui.output_plot("mean_plot", height=PLOT_H),
+            col_widths={"sm": (6, 6)},
         ),
     ),
 )
@@ -169,7 +177,7 @@ def server(input, output, session):
         ax.plot(n_vals, p_vals, color=NAVY, linewidth=2, label="Verlauf des p-Werts")
         ax.axhline(0.05, color=CORAL, linestyle="dotted", linewidth=2,
                    label="Signifikanzschwelle (0.05)")
-        ax.scatter([n], [p_val], color=CORAL, edgecolor=INK, s=110, zorder=5,
+        ax.scatter([n], [p_val], color=CORAL, edgecolor=INK, s=110, zorder=5, clip_on=False,
                    label=f"Aktuell: p = {p_val:.4f}")
 
         ax.set_xlim(0, 5000)
@@ -201,7 +209,7 @@ def server(input, output, session):
         ax.set_xticks(x_pos)
         ax.set_xticklabels(["Altes System", "SmartRail"])
         ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: de(y, 0)))
-        ax.set_ylabel("Durchschnittliche Verspätung\n(Minuten)")
+        ax.set_ylabel("Mittlere Verspätung\n(Minuten)")
         titel(fig, f"Effekt: {DIFF*60:.0f} Sekunden\n95-%-KI: ± {de(ci*60)} Sekunden")
         return fig
 
@@ -220,8 +228,8 @@ def server(input, output, session):
                 ui.tags.strong("Status: "),
                 ui.tags.strong(status_text, style=f"color:{status_color};"),
             ),
-            ui.tags.p(ui.tags.strong(f"p = {p_val:.4f}")),
-            ui.tags.p(f"95-%-KI: ± {ci*60:.0f} Sekunden"),
+            ui.tags.p(ui.tags.strong("p = ", ui.tags.span(f"{p_val:.4f}", class_="ws-zahl"))),
+            ui.tags.p("95-%-KI: ± ", ui.tags.span(f"{ci*60:.0f}", class_="ws-zahl"), " Sekunden"),
             ui.tags.p("Wahrer Effekt: konstant 12 Sekunden.", class_="ws-klein"),
             class_="ws-info",
         )
