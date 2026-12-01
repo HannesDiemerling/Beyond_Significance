@@ -269,13 +269,13 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Jemand sagt: „p < 0.001, also lohnt sich SmartRail.“ Was antwortest du?
+**Frage 1.** Jemand sagt: „p&nbsp;<&nbsp;0.001, also lohnt sich SmartRail.“ Was antwortest du?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob er sich lohnt, hängt an seiner Größe (hier 4 Sekunden) und an einer begründeten Schwelle. Erst der Vergleich von beidem beantwortet die Frage.
 :::
 
-**Frage 2.** Zwei Lern-Apps werden getestet. App A verbessert das Klausurergebnis um 0,5 von 100 Punkten (50.000 Teilnehmende, p < 0.001). App B verbessert es um 6 Punkte (40 Teilnehmende, p = 0.08). Welche App würdest du eher weiter untersuchen?
+**Frage 2.** Zwei Lern-Apps werden getestet. App A verbessert das Klausurergebnis um 0,5 von 100 Punkten (50.000 Teilnehmende, p&nbsp;<&nbsp;0.001). App B verbessert es um 6 Punkte (40 Teilnehmende, p&nbsp;=&nbsp;0.08). Welche App würdest du eher weiter untersuchen?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 App B. Ihr gemessener Effekt wäre groß genug, um etwas zu bedeuten. Er ist nur noch unsicher, weil die Stichprobe klein ist. Bei App A weißt du dagegen ziemlich sicher, dass der Effekt winzig ist. Die Signifikanz allein hätte dich zur falschen App geführt.

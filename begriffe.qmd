@@ -9,7 +9,7 @@ Hier findest du die Fachbegriffe und Formeln dieses Workshops zum Nachschlagen. 
 ::: {.callout-note title="Cohens d"}
 Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mittelwerte geteilt durch die Streuung.
 
-Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d = 2 ÷ 4 = 0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
+Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d&nbsp;=&nbsp;2&nbsp;÷&nbsp;4&nbsp;=&nbsp;0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
 
 Eingeführt in [Kapitel 4](chap4.qmd).
 :::
@@ -57,7 +57,7 @@ Vorwissen für alle Kapitel.
 ::: {.callout-note title="p-Wert"}
 Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so großen Unterschied wie den beobachteten zu finden, wenn es in Wahrheit keinen Unterschied gibt.
 
-Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande. Das gilt nur, wenn auch die übrigen Annahmen des Tests stimmen, zum Beispiel, dass die untersuchten Fälle zufällig ausgewählt wurden.
+Beispiel: p&nbsp;=&nbsp;0.03 heißt: Gäbe es keinen echten Unterschied, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande. Das gilt nur, wenn auch die übrigen Annahmen des Tests stimmen, zum Beispiel, dass die untersuchten Fälle zufällig ausgewählt wurden.
 
 Eingeführt in [Kapitel 1](chap1.qmd).
 :::
@@ -99,7 +99,7 @@ Eingeführt in [Kapitel 1](chap1.qmd).
 
 **Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$. Viermal so viele Fahrten halbieren den Standardfehler.
 
-Beispiel: Die Verspätungen schwanken um SD = 3 Minuten. Bei 9 Fahrten ist SE = 1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
+Beispiel: Die Verspätungen schwanken um SD&nbsp;=&nbsp;3 Minuten. Bei 9 Fahrten ist SE&nbsp;=&nbsp;1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
 
 Eingeführt in [Kapitel 2](chap2.qmd).
 :::
@@ -115,7 +115,7 @@ Eingeführt in [Kapitel 4](chap4.qmd).
 ::: {.callout-note title="Stichprobe und Stichprobengröße"}
 Die Stichprobe sind die Fälle, die du wirklich untersuchst. Die Stichprobengröße (kurz n) ist ihre Anzahl.
 
-Beispiel: Die Bahn fährt jedes Jahr Hunderttausende ICE-Fahrten. Misst du 50 davon, ist n = 50.
+Beispiel: Die Bahn fährt jedes Jahr Hunderttausende ICE-Fahrten. Misst du 50 davon, ist n&nbsp;=&nbsp;50.
 
 Eingeführt in [Kapitel 2](chap2.qmd).
 :::
@@ -157,7 +157,7 @@ Eingeführt in [Kapitel 3](chap3.qmd).
 | 95-%-KI | Konfidenzintervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | 2, 6 |
 | $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | 4 |
 
-Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1 Minuten). Statistische Kennwerte stehen nach der Konvention des Fachs mit Punkt (p = 0.047, d = 0.50).
+Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1 Minuten). Statistische Kennwerte stehen nach der Konvention des Fachs mit Punkt (p&nbsp;=&nbsp;0.047, d&nbsp;=&nbsp;0.50).
 
 ## Mehr Begriffe
 

@@ -18,7 +18,7 @@ Lerne, den p-Wert kritisch zu lesen und zu beurteilen, welche praktische Bedeutu
 
 „Signifikant“ heißt nicht „wichtig“. In sechs kurzen Kapiteln lernst du, was der p-Wert aussagt, was er nicht aussagt und worauf du stattdessen schaust: wie groß ein Effekt ist und ob er in der Praxis etwas bedeutet.
 
-Die Kritik am p-Wert als alleinigem Maßstab ist nicht neu (Cohen, 1994, „The Earth Is Round (p < .05)“). Die Angaben dazu stehen auf der [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
+Die Kritik am p-Wert als alleinigem Maßstab ist nicht neu (Cohen, 1994, „The Earth Is Round (p&nbsp;<&nbsp;.05)“). Die Angaben dazu stehen auf der [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
 
 Nach dem Workshop kannst du
 

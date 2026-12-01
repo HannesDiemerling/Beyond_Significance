@@ -25,7 +25,7 @@ Ein unstandardisierter Effekt ist ein Unterschied in der Einheit der Messung.
 Beispiel: Ein Schlaftraining verlängert den Schlaf im Schnitt um 25 Minuten. Der unstandardisierte Effekt ist 25 Minuten.
 :::
 
-Unstandardisierte Effekte sagen direkt, in welche Richtung ein Unterschied geht und wie groß er ist. Darauf lassen sich praktische Entscheidungen stützen (Baguley, 2009). Ein p-Wert enthält diese Information nur versteckt. Aus „p = 0.01“ kannst du weder die Richtung noch die Größe ablesen.
+Unstandardisierte Effekte sagen direkt, in welche Richtung ein Unterschied geht und wie groß er ist. Darauf lassen sich praktische Entscheidungen stützen (Baguley, 2009). Ein p-Wert enthält diese Information nur versteckt. Aus „p&nbsp;=&nbsp;0.01“ kannst du weder die Richtung noch die Größe ablesen.
 
 ## Beispiel SmartRail: Was bringt das System wirklich?
 
@@ -295,7 +295,7 @@ app = App(app_ui, server)
 Der Effekt beträgt 3 Minuten. Er verrät nicht, wie stark die einzelnen Fahrten schwanken. Er sagt also nicht, ob fast jede Fahrt profitiert oder nur der Durchschnitt.
 :::
 
-**Frage 2.** Ein Bericht sagt nur: „Die Wirkung von SmartRail ist signifikant, p = 0.01.“ Welche Angaben fehlen dir, um zu beurteilen, ob das System etwas bringt?
+**Frage 2.** Ein Bericht sagt nur: „Die Wirkung von SmartRail ist signifikant, p&nbsp;=&nbsp;0.01.“ Welche Angaben fehlen dir, um zu beurteilen, ob das System etwas bringt?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Es fehlen Richtung und Größe des Effekts in Minuten. Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob die Züge 5 Sekunden oder 5 Minuten früher ankommen, steht dort nicht.

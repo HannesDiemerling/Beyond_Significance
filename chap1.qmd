@@ -22,7 +22,7 @@ Eine Studie vergleicht zwei Gruppen und findet einen Unterschied. Der kann echt 
 ::: {.callout-note title="Begriff: p-Wert"}
 Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so großen Unterschied wie den beobachteten zu finden, wenn es in Wahrheit keinen Unterschied gibt.
 
-Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande. Das gilt nur, wenn auch die übrigen Annahmen des Tests stimmen, zum Beispiel, dass die untersuchten Fälle zufällig ausgewählt wurden.
+Beispiel: p&nbsp;=&nbsp;0.03 heißt: Gäbe es keinen echten Unterschied, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande. Das gilt nur, wenn auch die übrigen Annahmen des Tests stimmen, zum Beispiel, dass die untersuchten Fälle zufällig ausgewählt wurden.
 :::
 
 Ein kleiner p-Wert bedeutet also: Solche Daten wären ohne echten Unterschied selten. In der Praxis gilt meist eine feste Regel. **Liegt p unter 0.05, nennt man das Ergebnis „statistisch signifikant“.**
@@ -43,7 +43,7 @@ Viele lesen mehr in den p-Wert hinein, als er hergibt. Drei Dinge sagt er dir ni
 
 ### Die harte Grenze
 
-Besonders heikel ist die feste Grenze bei 0.05. Zwischen p = 0.049 und p = 0.051 liegt in den Daten kein Sprung. **Die Grenze macht aus einem fließenden Maß ein Ja oder Nein.**
+Besonders heikel ist die feste Grenze bei 0.05. Zwischen p&nbsp;=&nbsp;0.049 und p&nbsp;=&nbsp;0.051 liegt in den Daten kein Sprung. **Die Grenze macht aus einem fließenden Maß ein Ja oder Nein.**
 
 In der Praxis geht es oft noch weiter. Manche schauen nur auf den p-Wert und gar nicht auf die Daten. Andere sehen sich den Effekt erst an, wenn p unter 0.05 liegt.
 
@@ -360,7 +360,7 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-1. München–Frankfurt: p = 0.047, signifikant. Hamburg–Berlin: p = 0.052, nicht signifikant. Wer nur auf den p-Wert schaut, meldet München als Erfolg und Hamburg als Misserfolg.
+1. München–Frankfurt: p&nbsp;=&nbsp;0.047, signifikant. Hamburg–Berlin: p&nbsp;=&nbsp;0.052, nicht signifikant. Wer nur auf den p-Wert schaut, meldet München als Erfolg und Hamburg als Misserfolg.
 2. Du siehst nur die Daten von München–Frankfurt. Bei Streuung 4,0 fällt der p-Wert für Hamburg–Berlin auf 0.047. Jetzt gilt auch diese Strecke als signifikant, und ihre Daten erscheinen. Ein Zehntel Minute mehr oder weniger Streuung kippt das Urteil.
 3. Auf beiden Strecken spart SmartRail 2,1 Minuten. Die Punktwolken sehen fast gleich aus.
 4. Bei Streuung 2,0 ist p kleiner als 0.001, bei 5,0 liegt p bei 0.109. Der Effekt bleibt in jeder Stellung bei 2,1 Minuten.
@@ -371,7 +371,7 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Eine Studie berichtet p = 0.03. Welche Aussage stimmt?
+**Frage 1.** Eine Studie berichtet p&nbsp;=&nbsp;0.03. Welche Aussage stimmt?
 
 a) Mit 97 % Wahrscheinlichkeit gibt es den Effekt wirklich.
 b) Gäbe es in Wahrheit keinen Effekt, käme ein mindestens so großer Unterschied in etwa 3 von 100 Studien zufällig zustande.
@@ -382,7 +382,7 @@ d) Eine Wiederholung liefert mit 97 % Wahrscheinlichkeit dasselbe Ergebnis.
 Richtig ist b. Der p-Wert geht von der Annahme „kein Effekt“ aus und sagt, wie selten solche Daten dann wären. Die Aussagen a, c und d sind die häufigsten Fehldeutungen.
 :::
 
-**Frage 2.** Studie A findet p = 0.049, Studie B findet p = 0.051. Jemand sagt: „A hat einen Effekt gefunden, B nicht.“ Was antwortest du?
+**Frage 2.** Studie A findet p&nbsp;=&nbsp;0.049, Studie B findet p&nbsp;=&nbsp;0.051. Jemand sagt: „A hat einen Effekt gefunden, B nicht.“ Was antwortest du?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Die beiden p-Werte sind praktisch gleich. Der Satz macht aus einem winzigen Unterschied ein Ja und ein Nein. Ob die Studien Ähnliches gefunden haben, zeigt erst der Blick auf die Effekte und die Daten.

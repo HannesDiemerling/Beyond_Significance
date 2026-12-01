@@ -28,7 +28,7 @@ Beispiel: Du probierst einen Löffel Suppe und schließt daraus, wie der ganze T
 ::: {.callout-note title="Begriff: Stichprobe und Stichprobengröße"}
 Die Stichprobe sind die Fälle, die du wirklich untersuchst. Die Stichprobengröße (kurz n) ist ihre Anzahl.
 
-Beispiel: Die Bahn fährt jedes Jahr Hunderttausende ICE-Fahrten. Misst du 50 davon, ist n = 50.
+Beispiel: Die Bahn fährt jedes Jahr Hunderttausende ICE-Fahrten. Misst du 50 davon, ist n&nbsp;=&nbsp;50.
 :::
 
 ### Mehr Daten, kleinerer Standardfehler
@@ -40,7 +40,7 @@ Wie sicher der Schluss auf alle Fahrten ist, hängt davon ab, wie genau du den M
 
 **Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$. Viermal so viele Fahrten halbieren den Standardfehler.
 
-Beispiel: Die Verspätungen schwanken um SD = 3 Minuten. Bei 9 Fahrten ist SE = 1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
+Beispiel: Die Verspätungen schwanken um SD&nbsp;=&nbsp;3 Minuten. Bei 9 Fahrten ist SE&nbsp;=&nbsp;1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
 :::
 
 Der p-Wert vergleicht den Effekt mit dem Standardfehler. Wird der Standardfehler winzig, reicht auch ein winziger Effekt für einen kleinen p-Wert. **Bei festem Effekt und fester Streuung entscheidet allein die Stichprobengröße, ob das Ergebnis signifikant wird.** Signifikanz sagt deshalb nichts darüber, ob ein Effekt groß oder wichtig ist.
@@ -305,10 +305,10 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-1. Bei 20 Fahrten je Gruppe ist p = 0.8342. Das Intervall reicht von −103,2 bis 127,2 Sekunden und enthält die Null. Die Daten passen zu „SmartRail ist fast 2 Minuten langsamer“ genauso wie zu „SmartRail ist 2 Minuten schneller“.
-2. Bei 500 Fahrten ist p = 0.2921 (Intervall −10,3 bis 34,3 Sekunden), bei 1.000 Fahrten p = 0.1362 (−3,8 bis 27,8 Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12 Sekunden.
-3. Der Wechsel liegt zwischen 1.700 und 1.800 Fahrten je Gruppe, genau bei 1.740 (p = 0.0493). Dort erreicht das untere Ende des Intervalls die Null (0,0 Sekunden). Bei 1.720 Fahrten liegt es noch knapp darunter, und das Ergebnis ist nicht signifikant. Ein Intervall ohne die Null und ein p-Wert unter 0.05 sind dieselbe Aussage in zwei Formen.
-4. Bei 5.000 Fahrten ist p = 0.0009. Der Effekt beträgt weiter 12 Sekunden, das Intervall reicht von 4,9 bis 19,1 Sekunden. In einem Satz: Du weißt jetzt sehr genau, dass SmartRail fast nichts bringt.
+1. Bei 20 Fahrten je Gruppe ist p&nbsp;=&nbsp;0.8342. Das Intervall reicht von −103,2 bis 127,2 Sekunden und enthält die Null. Die Daten passen zu „SmartRail ist fast 2 Minuten langsamer“ genauso wie zu „SmartRail ist 2 Minuten schneller“.
+2. Bei 500 Fahrten ist p&nbsp;=&nbsp;0.2921 (Intervall −10,3 bis 34,3 Sekunden), bei 1.000 Fahrten p&nbsp;=&nbsp;0.1362 (−3,8 bis 27,8 Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12 Sekunden.
+3. Der Wechsel liegt zwischen 1.700 und 1.800 Fahrten je Gruppe, genau bei 1.740 (p&nbsp;=&nbsp;0.0493). Dort erreicht das untere Ende des Intervalls die Null (0,0 Sekunden). Bei 1.720 Fahrten liegt es noch knapp darunter, und das Ergebnis ist nicht signifikant. Ein Intervall ohne die Null und ein p-Wert unter 0.05 sind dieselbe Aussage in zwei Formen.
+4. Bei 5.000 Fahrten ist p&nbsp;=&nbsp;0.0009. Der Effekt beträgt weiter 12 Sekunden, das Intervall reicht von 4,9 bis 19,1 Sekunden. In einem Satz: Du weißt jetzt sehr genau, dass SmartRail fast nichts bringt.
 
 **Am Effekt hat sich nichts geändert, nur an der Menge der Daten.** „Signifikant“ heißt hier bloß: Es wurden so viele Fahrten gemessen, dass auch ein winziger Unterschied unter die Grenze 0.05 fällt.
 :::
@@ -316,7 +316,7 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Studie A: 40 Fahrten, 1 Minute Unterschied, p = 0.30. Studie B: 40.000 Fahrten, 6 Sekunden Unterschied, p < 0.001. Welche Studie zeigt den größeren Effekt?
+**Frage 1.** Studie A: 40 Fahrten, 1 Minute Unterschied, p&nbsp;=&nbsp;0.30. Studie B: 40.000 Fahrten, 6 Sekunden Unterschied, p&nbsp;<&nbsp;0.001. Welche Studie zeigt den größeren Effekt?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Studie A. Der Effekt ist der Unterschied selbst: 1 Minute gegen 6 Sekunden. Der p-Wert von B ist nur deshalb kleiner, weil die Stichprobe riesig ist.
