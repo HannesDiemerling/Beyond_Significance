@@ -30,17 +30,92 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 700
+#| viewerHeight: 620
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mticker
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
 from scipy.stats import t as t_dist
 
-# Etwas größere Grundschrift, damit der Text auch auf kleineren
-# Bildschirmen (skaliertes Plot-Bild) lesbar bleibt.
-plt.rcParams.update({"font.size": 12})
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "320px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-info p { margin: 2px 0; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
 
 # Konstanten
 DIFF = 0.2   # 12 Sekunden in Minuten
@@ -55,81 +130,79 @@ def compute_p(n):
     return t_dist.sf(np.abs(t_stat), df) * 2
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
     ui.card(
         ui.card_header("SmartRail: Signifikanz durch Datenmasse"),
+        # Schmal (unter 768 px): Regler oben, Plots darunter. Breit: Regler links, Plots rechts.
         ui.layout_columns(
             ui.div(
                 ui.h5("Datenerhebung steuern"),
-                ui.input_slider("n_trains", "Anzahl gemessener ICE pro Gruppe", 10, 5000, 50, step=50),
-                ui.hr(),
+                ui.input_slider("n_trains", "Anzahl gemessener ICE pro Gruppe",
+                                10, 5000, 50, step=50, sep="."),
                 ui.output_ui("stats_panel"),
             ),
-            ui.output_plot("dual_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            # Ein Plot je Achse. Nebeneinander nur, wenn wirklich Platz ist (ab 992 px).
+            ui.layout_columns(
+                ui.output_plot("p_plot", height=PLOT_H),
+                ui.output_plot("mean_plot", height=PLOT_H),
+                col_widths={"sm": 12, "lg": (6, 6)},
+            ),
+            col_widths={"sm": 12, "md": (4, 8)},
+        ),
+    ),
 )
 
 def server(input, output, session):
 
     @render.plot
-    def dual_plot():
+    def p_plot():
         n = input.n_trains()
         p_val = compute_p(n)
 
-        # Größere Figure-Width (14 statt 12) zur Vermeidung von Quetschungen.
-        # constrained_layout verhindert das Überlappen von Titeln, Achsen-
-        # beschriftungen und Legende automatisch.
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6), constrained_layout=True)
+        fig, ax = figur()
 
-        # Linkes Panel: p-Wert-Kurve
         n_vals = np.linspace(10, 5000, 400)
         se_vals = SD * np.sqrt(2.0 / n_vals)
         t_vals  = DIFF / se_vals
         p_vals  = t_dist.sf(np.abs(t_vals), 2 * n_vals - 2) * 2
 
-        ax1.plot(n_vals, p_vals, color='#34495e', linewidth=2, label='Verlauf des p Wertes')
-        pt_color = '#e74c3c' if p_val < 0.05 else '#2980b9'
-        ax1.scatter([n], [p_val], color=pt_color, s=150, zorder=5,
-                    label=f'Aktuell: p = {p_val:.4f}')
-        ax1.axhline(0.05, color='#e74c3c', linestyle='dotted', linewidth=2,
-                    label='Signifikanzschwelle (0.05)')
-        
-        # Deutsche Zahlenformatierung (Kein Tausender-Komma)
-        ax1.xaxis.set_major_formatter(mticker.StrMethodFormatter('{x:.0f}'))
-        
-        ax1.set_xlabel("Anzahl gemessener ICE pro Gruppe")
-        ax1.set_ylabel("p Wert")
-        ax1.set_title("p Wert schrumpft mit der Stichprobengröße", fontsize=10)
-        ax1.set_ylim(-0.02, 1.0)
-        ax1.set_xlim(0, 5000)
-        ax1.legend(loc='upper right', fontsize=9)
-        ax1.spines['top'].set_visible(False)
-        ax1.spines['right'].set_visible(False)
+        ax.plot(n_vals, p_vals, color=NAVY, linewidth=2, label="Verlauf des p-Werts")
+        ax.axhline(0.05, color=CORAL, linestyle="dotted", linewidth=2,
+                   label="Signifikanzschwelle (0.05)")
+        ax.scatter([n], [p_val], color=CORAL, edgecolor=INK, s=110, zorder=5,
+                   label=f"Aktuell: p = {p_val:.4f}")
 
-        # Rechtes Panel: Mittelwerte mit Konfidenzintervall
+        ax.set_xlim(0, 5000)
+        ax.set_ylim(-0.02, 1.0)
+        ax.set_xticks([0, 2500, 5000])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: de_ganz(x)))
+        ax.set_xlabel("Gemessene ICE pro Gruppe")
+        ax.set_ylabel("p-Wert")
+        titel(fig, "Der p-Wert schrumpft mit der Stichprobengröße")
+        legende_unten(fig, ax)
+        return fig
+
+    @render.plot
+    def mean_plot():
+        n = input.n_trains()
         ci = 1.96 * SD / np.sqrt(n)
-        means  = [MEAN_OLD, MEAN_NEW]
-        labels = ['Altes System', 'SmartRail']
-        colors = ['#95a5a6', '#3498db']
-        x_pos  = [1, 2]
 
-        ax2.bar(x_pos, means, color=colors, alpha=0.75, width=0.4)
-        ax2.errorbar(x_pos, means, yerr=[ci, ci],
-                      color='#2c3e50', linewidth=2.5, capsize=10, fmt='none')
+        fig, ax = figur()
+
+        means  = [MEAN_OLD, MEAN_NEW]
+        x_pos  = [1, 2]
+        ax.bar(x_pos, means, color=[GRAU, NAVY], width=0.45)
+        ax.errorbar(x_pos, means, yerr=[ci, ci],
+                    color=INK, linewidth=2.5, capsize=10, fmt="none")
 
         ci_max = 1.96 * SD / np.sqrt(10)
-        ax2.set_ylim(max(0, MEAN_NEW - ci_max - 0.5), MEAN_OLD + ci_max + 0.5)
-        ax2.set_xticks(x_pos)
-        ax2.set_xticklabels(labels, fontsize=11)
-        ax2.set_ylabel("Durchschnittliche Verspätung (Minuten)")
-        ax2.set_title(
-            f"Effekt: {DIFF*60:.0f} Sek | 95% KI: ±{ci*60:.1f} Sek",
-            fontsize=10
-        )
-        ax2.spines['top'].set_visible(False)
-        ax2.spines['right'].set_visible(False)
-
+        ax.set_xlim(0.5, 2.5)
+        ax.set_ylim(max(0, MEAN_NEW - ci_max - 0.5), MEAN_OLD + ci_max + 0.5)
+        ax.set_xticks(x_pos)
+        ax.set_xticklabels(["Altes System", "SmartRail"])
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: de(y, 0)))
+        ax.set_ylabel("Durchschnittliche Verspätung\n(Minuten)")
+        titel(fig, f"Effekt: {DIFF*60:.0f} Sekunden\n95-%-KI: ± {de(ci*60)} Sekunden")
         return fig
 
     @render.ui
@@ -137,24 +210,20 @@ def server(input, output, session):
         n = input.n_trains()
         p_val = compute_p(n)
         is_sig = p_val < 0.05
-        status_color = "#27ae60" if is_sig else "#2980b9"
         status_text  = "SIGNIFIKANT" if is_sig else "NICHT SIGNIFIKANT"
+        status_color = CORAL if is_sig else NAVY
 
         ci = 1.96 * SD / np.sqrt(n)
 
         return ui.div(
             ui.tags.p(
-                ui.tags.span("Status: ", style="font-weight:bold;"),
-                ui.tags.span(status_text, style=f"color:{status_color}; font-weight:bold;"),
+                ui.tags.strong("Status: "),
+                ui.tags.strong(status_text, style=f"color:{status_color};"),
             ),
-            ui.tags.p(f"p = {p_val:.4f}", style="font-weight:bold; margin:2px 0;"),
-            ui.tags.p(f"95% KI: ±{ci*60:.0f} Sekunden", style="margin:2px 0;"),
-            ui.tags.hr(style="margin:8px 0;"),
-            ui.tags.p(
-                "Wahrer Effekt: konstant 12 Sekunden.",
-                style="font-size:12px; color:#7f8c8d;"
-            ),
-            style="background:#f8f9fa; padding:12px; border-radius:8px; margin-top:8px;"
+            ui.tags.p(ui.tags.strong(f"p = {p_val:.4f}")),
+            ui.tags.p(f"95-%-KI: ± {ci*60:.0f} Sekunden"),
+            ui.tags.p("Wahrer Effekt: konstant 12 Sekunden.", class_="ws-klein"),
+            class_="ws-info",
         )
 
 app = App(app_ui, server)
