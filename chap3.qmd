@@ -58,7 +58,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 600
+#| viewerHeight: 550
 
 from shiny import App, render, ui
 import textwrap
@@ -167,8 +167,16 @@ BINS  = np.arange(-15, 41, 1)                 # Klassen von je 1 Minute
 ANTEIL = np.full(N_SIM, 100.0 / N_SIM)        # jede Fahrt zählt 1/2000, in Prozent
 
 # Die Regler zeigen Dezimalkomma statt Dezimalpunkt.
+# Bis das Komma gesetzt ist, bleiben die Zahlen am Regler unsichtbar.
+# So steht dort nie kurz ein Dezimalpunkt.
+KOMMA_CSS = """
+body:not(.komma) .irs--shiny .irs-single, body:not(.komma) .irs--shiny .irs-min,
+body:not(.komma) .irs--shiny .irs-max { visibility: hidden; }
+"""
 KOMMA_JS = """
+setTimeout(function () { document.body.classList.add("komma"); }, 6000);
 $(document).on("shiny:sessioninitialized", function () {
+  setTimeout(function () { document.body.classList.add("komma"); }, 0);
   ["new_mean", "new_sd"].forEach(function (id) {
     var s = $("#" + id).data("ionRangeSlider");
     if (s) {
@@ -194,8 +202,9 @@ app_ui = ui.page_fluid(
             ui.output_ui("info_panel"),
             col_widths={"sm": (5, 7)},
         ),
-        ui.output_plot("hist_plot", height="310px"),
+        ui.output_plot("hist_plot", height="260px"),
     ),
+    ui.tags.style(KOMMA_CSS),
     ui.tags.script(KOMMA_JS),
 )
 
@@ -289,7 +298,7 @@ Der Effekt beträgt 3 Minuten. Er verrät nicht, wie stark die einzelnen Fahrten
 **Frage 2.** Ein Bericht sagt nur: „Die Wirkung von SmartRail ist signifikant, p = 0.01.“ Welche Angaben fehlen dir, um zu beurteilen, ob das System etwas bringt?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Es fehlen Richtung und Größe des Effekts in Minuten. Der p-Wert sagt nur, dass der Effekt wohl nicht null ist. Ob die Züge 5 Sekunden oder 5 Minuten früher ankommen, steht dort nicht.
+Es fehlen Richtung und Größe des Effekts in Minuten. Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob die Züge 5 Sekunden oder 5 Minuten früher ankommen, steht dort nicht.
 :::
 
 **Frage 3.** Rechne selbst: Eine neue Ampelschaltung spart dir auf dem Weg zur Uni 1,5 Minuten pro Fahrt. Du fährst an 200 Tagen im Jahr hin und zurück. Wie viele Stunden sparst du im Jahr?
