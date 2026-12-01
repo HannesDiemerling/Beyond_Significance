@@ -7,22 +7,50 @@ format: html
 [Dauer: 15 min]{.ws-pill}
 :::
 
-## Theorie: Die Rückkehr in die reale Welt
-Wissenschaftliche Forschungsfragen zielen in den meisten Fällen auf Effekte ab. Ein Effekt ist, je nach Forschungsfrage, der Unterschied in der Ausprägung der interessierenden Variable zwischen Gruppen oder Bedingungen oder die Stärke des Zusammenhangs zwischen zwei oder mehr Variablen. Er ist oft die einzig relevante Größe für die Theorieentwicklung und für praktische Interventionen.
+## Worum es geht
 
-Unstandardisierte Effekte sind in den Einheiten des verwendeten Messinstruments ausgedrückt. Sie beantworten die Frage nach der Existenz und der exakten Größe eines Effektes direkt und intuitiv und bilden die Basis für praktische Entscheidungen (Baguley, 2009). Ein p Wert enthält diese Information nur indirekt, sodass er keine direkte Aussage über Richtung oder Größe eines gefundenen Effekts liefert.
+Kapitel 1 und 2 haben gezeigt, was der p-Wert nicht verrät: wie groß ein Effekt ist. In diesem Kapitel gibst du die Größe direkt an, und zwar in der Einheit, in der gemessen wurde.
+
+Danach kannst du einen unstandardisierten Effekt ablesen und in den Alltag übersetzen. Und du kannst sagen, was diese eine Zahl noch nicht verrät.
+
+## Theorie: Die Rückkehr in die reale Welt
+
+Die meisten Forschungsfragen fragen nach einem Effekt. Du kennst das Wort aus Kapitel 1: Wie groß ist der Unterschied zwischen zwei Gruppen? Manchmal lautet die Frage auch: Wie eng hängen zwei Merkmale zusammen? **Der Effekt ist oft die wichtigste Zahl einer Studie.** Auf ihm bauen Theorien und praktische Entscheidungen auf.
+
+Am einfachsten gibst du einen Effekt in der Einheit an, in der gemessen wurde: in Minuten, Euro, Punkten oder Kilogramm. Das nennt man einen unstandardisierten Effekt.
+
+::: {.callout-note title="Begriff: Unstandardisierter Effekt"}
+Ein unstandardisierter Effekt ist ein Unterschied in der Einheit der Messung.
+
+Beispiel: Ein Schlaftraining verlängert den Schlaf im Schnitt um 25 Minuten. Der unstandardisierte Effekt ist 25 Minuten.
+:::
+
+Unstandardisierte Effekte sagen direkt, in welche Richtung ein Unterschied geht und wie groß er ist. Darauf lassen sich praktische Entscheidungen stützen (Baguley, 2009). Ein p-Wert enthält diese Information nur versteckt. Aus „p = 0.01“ kannst du weder die Richtung noch die Größe ablesen.
 
 ## Beispiel SmartRail: Was bringt das System wirklich?
-Die Bahn hat SmartRail ausgerollt und seine Wirksamkeit untersucht. Jetzt stellt sich die entscheidende Frage: Wie viele Minuten Verspätung spart das System tatsächlich ein?
 
-Dieser rohe Differenzwert in Minuten ist der unstandardisierte Effekt. Er ist sofort greifbar. Spart SmartRail durchschnittlich 0.5 Minuten, ist das für den Pendler kaum spürbar. Spart es 12 Minuten, verändert das den Arbeitsweg täglich deutlich. Der unstandardisierte Effekt in Minuten liefert die entscheidende Information, um die praktische Relevanz des Projekts zu beurteilen. Er ist die Brücke von der Statistik in die Realität.
+Nach den beiden Teststrecken aus Kapitel 1 führt die Bahn SmartRail auf vielen Strecken ein und wertet alle Fahrten aus. Das Ergebnis: Ohne SmartRail haben die Züge im Schnitt 12,5 Minuten Verspätung, mit SmartRail 10,5 Minuten. **Der unstandardisierte Effekt ist 2 Minuten pro Fahrt.** Mit diesem Wert rechnen auch die nächsten Kapitel, wenn nichts anderes dasteht.
+
+Diese Zahl ist sofort greifbar. Du kannst sie mit deinem Alltag vergleichen. 2 Minuten entscheiden manchmal darüber, ob du den Anschlusszug erreichst. Die 12 Sekunden aus dem Gedankenexperiment in Kapitel 2 tun das nie. Wären es 10 Minuten, würde sich dein Arbeitsweg jeden Tag spürbar ändern.
+
+**Der Effekt in Minuten ist die Brücke von der Statistik in den Alltag.**
+
+::: {.callout-note title="Begriff: Verteilung"}
+Eine Verteilung zeigt, welche Werte wie häufig vorkommen. Als Bild ergibt das oft einen Hügel: In der Mitte liegen die häufigen Werte, an den Rändern die seltenen.
+
+Beispiel: Die meisten Züge haben um die 12 Minuten Verspätung. Wenige sind fast pünktlich, wenige kommen sehr spät.
+:::
 
 ## Deine Aufgabe
-Die Applikation zeigt zwei überlappende Verteilungen: die Verspätungen ohne SmartRail (grau) und mit SmartRail (blau). Der Alltagsrechner unten übersetzt den gemessenen Effekt direkt in deinen Pendleralltag.
 
-1. **Beobachten:** Bei den Startwerten überschneiden sich die Verteilungen stark. Der unstandardisierte Effekt beträgt 5 Minuten. Der Alltagsrechner zeigt, was das für einen Jahrespendler bedeutet.
-2. **Effekt vergrößern:** Verschiebe den Durchschnitt von SmartRail auf 2 Minuten. Die blaue Verteilung wandert nach links. Der unstandardisierte Effekt wächst auf 13 Minuten. Beobachte, wie sich der Alltagsrechner verändert.
-3. **Streuung begreifen:** Erhöhe die Schwankung der Verspätung. Die Verteilung wird breiter und flacher. Der Unterschied bleibt gleich, aber das System wird für den einzelnen Fahrgast unzuverlässig. Der unstandardisierte Mittelwertsunterschied allein ist also schon das entscheidende Maß, erzählt aber noch nicht die ganze Geschichte.
+Die App zeigt zwei Verteilungen: die Verspätungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Werte unter null bedeuten: Der Zug war früher da als geplant. Mit den Reglern stellst du ein, wie groß die mittlere Verspätung mit SmartRail ist und wie stark sie streut.
+
+Das Infofeld rechnet den Effekt auf ein Jahr hoch (230 Arbeitstage, eine Fahrt pro Tag). Außerdem vergleicht es zwei zufällig gezogene Fahrten: eine mit, eine ohne SmartRail. Es zeigt, in wie vielen von 100 solchen Vergleichen die Fahrt mit SmartRail pünktlicher ist.
+
+1. **Ablesen.** Die App startet mit dem Ergebnis der Bahn. Wie groß ist der Effekt pro Fahrt? Wie viele Stunden sparst du damit im Jahr?
+2. **Effekt vergrößern.** Stelle die mittlere Verspätung mit SmartRail auf 6,5 Minuten. Wie groß ist der Effekt jetzt, pro Fahrt und pro Jahr?
+3. **Kein Effekt.** Stelle die mittlere Verspätung auf 12,5 Minuten. Welche Zahl zeigt der Direktvergleich zweier Fahrten? Warum gerade diese?
+4. **Streuung verändern.** Stelle die mittlere Verspätung zurück auf 10,5 Minuten. Schiebe die Streuung erst auf 8,0, dann auf 2,0. Was ändert sich am Effekt? Was ändert sich am Direktvergleich?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -30,32 +58,145 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 750
+#| viewerHeight: 600
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
+
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
 from scipy.stats import norm
 
-MEAN_OLD = 15.0
-SD_OLD   = 5.0
+MEAN_OLD = 12.5      # mittlere Verspätung ohne SmartRail (Minuten)
+SD_OLD   = 4.0       # Streuung ohne SmartRail (Minuten)
+FAHRTEN  = 230       # Arbeitstage pro Jahr, eine Fahrt pro Tag
+N_SIM    = 2000      # gezeigte Fahrten je Gruppe
+
+# Einmal ziehen: Beim Verstellen bleiben es dieselben Fahrten,
+# sie werden nur verschoben und gestreckt.
+RNG   = np.random.default_rng(42)
+Z_OLD = RNG.standard_normal(N_SIM)
+Z_NEW = RNG.standard_normal(N_SIM)
+DATA_OLD = MEAN_OLD + SD_OLD * Z_OLD
+BINS  = np.arange(-15, 41, 1)                 # Klassen von je 1 Minute
+ANTEIL = np.full(N_SIM, 100.0 / N_SIM)        # jede Fahrt zählt 1/2000, in Prozent
+
+# Die Regler zeigen Dezimalkomma statt Dezimalpunkt.
+KOMMA_JS = """
+$(document).on("shiny:sessioninitialized", function () {
+  ["new_mean", "new_sd"].forEach(function (id) {
+    var s = $("#" + id).data("ionRangeSlider");
+    if (s) {
+      s.update({ prettify_enabled: true,
+                 prettify: function (n) { return Number(n).toFixed(1).replace(".", ","); } });
+    }
+  });
+});
+"""
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
     ui.card(
-        ui.card_header("SmartRail: Unstandardisierter Effekt in Minuten"),
+        ui.card_header("SmartRail: Der Effekt in Minuten"),
         ui.layout_columns(
             ui.div(
-                ui.h5("SmartRail einstellen"),
-                ui.input_slider("new_mean", "Durchschnittliche Verspätung mit SmartRail (Min)", 0, 30, 10),
-                ui.input_slider("new_sd",   "Schwankung der Verspätung mit SmartRail (Min)", 1, 15, 4),
-                ui.hr(),
-                ui.output_ui("alltagsrechner"),
-                ui.output_ui("einzelfahrt_panel"),
+                ui.h5("Fahrten mit SmartRail"),
+                ui.input_slider("new_mean", "Mittlere Verspätung (Minuten)",
+                                min=5.0, max=15.0, value=10.5, step=0.5),
+                ui.input_slider("new_sd", "Streuung der Verspätung (Minuten)",
+                                min=2.0, max=8.0, value=4.0, step=0.5),
             ),
-            ui.output_plot("hist_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.output_ui("info_panel"),
+            col_widths={"sm": (5, 7)},
+        ),
+        ui.output_plot("hist_plot", height="310px"),
+    ),
+    ui.tags.script(KOMMA_JS),
 )
 
 def server(input, output, session):
@@ -65,130 +206,106 @@ def server(input, output, session):
         mean_new = input.new_mean()
         sd_new   = input.new_sd()
         effect   = MEAN_OLD - mean_new
+        data_new = mean_new + sd_new * Z_NEW
 
-        np.random.seed(42)
-        data_old = np.random.normal(MEAN_OLD, SD_OLD,   2000)
-        data_new = np.random.normal(mean_new, sd_new, 2000)
+        fig, ax = figur()
 
-        fig, ax = plt.subplots(figsize=(10, 6))
-        bins = np.linspace(-10, 40, 60)
+        ax.hist(DATA_OLD, bins=BINS, weights=ANTEIL, alpha=0.6, color=GRAU,
+                label=f"Ohne SmartRail (Mittel {de(MEAN_OLD)} Minuten)")
+        ax.hist(data_new, bins=BINS, weights=ANTEIL, alpha=0.6, color=NAVY,
+                label=f"Mit SmartRail (Mittel {de(mean_new)} Minuten)")
+        ax.axvline(MEAN_OLD, color=GRAU, linestyle="dotted", linewidth=2)
+        ax.axvline(mean_new, color=NAVY, linestyle="dotted", linewidth=2)
 
-        ax.hist(data_old, bins=bins, alpha=0.5, color='#95a5a6',
-                label=f'Ohne SmartRail  (Ø {MEAN_OLD:.0f} Min)', density=True)
-        ax.hist(data_new, bins=bins, alpha=0.6, color='#3498db',
-                label=f'Mit SmartRail  (Ø {mean_new:.0f} Min)', density=True)
+        # Strecke zwischen den Mittelwerten, immer auf derselben Höhe
+        ax.plot([mean_new, MEAN_OLD], [25.5, 25.5], color=CORAL, linewidth=3, marker="|",
+                markersize=9, markeredgewidth=3, solid_capstyle="butt",
+                label="Effekt: Abstand der Mittelwerte")
 
-        ax.axvline(MEAN_OLD, color='#7f8c8d', linestyle='dotted', linewidth=2)
-        ax.axvline(mean_new, color='#2980b9',  linestyle='dotted', linewidth=2)
-
-        # Doppelpfeil für den Effekt
-        y_arrow = ax.get_ylim()[1] * 0.85
-        if abs(effect) > 0.5:
-            ax.annotate(
-                "", xy=(mean_new, y_arrow), xytext=(MEAN_OLD, y_arrow),
-                arrowprops=dict(arrowstyle="<->", color='#2c3e50', lw=2)
-            )
-            ax.text((MEAN_OLD + mean_new) / 2, y_arrow * 1.02,
-                    f'{abs(effect):.1f} Min', ha='center', va='bottom',
-                    fontweight='bold', fontsize=12, color='#2c3e50')
-
-        title_color = '#27ae60' if effect > 0 else '#c0392b'
-        label = "Verbesserung" if effect > 0 else "Verschlechterung"
-        ax.set_title(f"Unstandardisierter Effekt: {abs(effect):.1f} Minuten {label}",
-                     color=title_color, fontweight='bold', fontsize=13)
-        ax.set_xlabel("Verspätung in Minuten (Rohwerte)")
-        ax.set_ylabel("Relative Häufigkeit")
-        ax.set_xlim(-10, 40)
-        ax.legend(loc='upper right')
-        ax.spines['top'].set_visible(False)
-        ax.spines['right'].set_visible(False)
-
+        # Feste Achsen für den ganzen Reglerbereich
+        ax.set_xlim(-15, 40)
+        ax.set_xticks([-10, 0, 10, 20, 30, 40])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0f}".replace("-", "−")))
+        ax.set_ylim(0, 28)
+        ax.set_yticks([0, 10, 20])
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:.0f} %"))
+        ax.set_xlabel("Verspätung (Minuten)")
+        ax.set_ylabel("Anteil der Fahrten")
+        titel(fig, "Verspätungen im Vergleich")
+        legende_unten(fig, ax)
         return fig
 
     @render.ui
-    def alltagsrechner():
-        mean_new  = input.new_mean()
-        effect    = MEAN_OLD - mean_new          # Minuten gespart pro Fahrt
-        fahrten   = 230                          # Arbeitstage pro Jahr
-        jahreswert = effect * fahrten            # Minuten pro Jahr
-
-        if effect > 0:
-            stunden = abs(jahreswert) / 60
-            farbe   = "#27ae60"
-            pfeil   = "▼"
-            label   = "gespart"
-        else:
-            stunden = abs(jahreswert) / 60
-            farbe   = "#c0392b"
-            pfeil   = "▲"
-            label   = "verloren"
-
-        return ui.div(
-            ui.tags.p("Alltagsrechner (230 Arbeitstage/Jahr)",
-                      style="font-weight:bold; font-size:13px; margin-bottom:6px;"),
-            ui.tags.p(
-                ui.tags.span(f"{pfeil} {abs(effect):.1f} Min ",
-                             style=f"color:{farbe}; font-weight:bold; font-size:16px;"),
-                "pro Fahrt",
-            ),
-            ui.tags.p(
-                ui.tags.span(f"{pfeil} {abs(jahreswert):.0f} Min ",
-                             style=f"color:{farbe}; font-weight:bold; font-size:16px;"),
-                f"{label} pro Jahr",
-            ),
-            ui.tags.p(
-                ui.tags.span(f"= {stunden:.1f} Stunden",
-                             style=f"color:{farbe}; font-weight:bold; font-size:16px;"),
-                " pro Jahr",
-            ),
-            style="background:#f8f9fa; padding:12px; border-radius:8px; margin-top:8px;"
-        )
-
-    @render.ui
-    def einzelfahrt_panel():
+    def info_panel():
         mean_new = input.new_mean()
         sd_new   = input.new_sd()
-        effect   = MEAN_OLD - mean_new
+        effect   = MEAN_OLD - mean_new                 # Minuten pro Fahrt
+        stunden  = abs(effect) * FAHRTEN / 60          # Stunden pro Jahr
 
-        # P(SmartRail-Fahrt < Alt-Fahrt) = Phi(effect / sqrt(SD_OLD² + sd_new²))
-        sigma_diff = np.sqrt(SD_OLD**2 + sd_new**2)
-        prob = norm.cdf(effect / sigma_diff) if sigma_diff > 0 else 0.5
-        pct  = prob * 100
-
-        if effect <= 0:
-            color = "#c0392b"
-            fazit = "SmartRail verschlechtert die Einzelfahrt."
-        elif pct >= 80:
-            color = "#27ae60"
-            fazit = "Effekt ist für die Einzelfahrt klar spürbar."
-        elif pct >= 65:
-            color = "#e67e22"
-            fazit = "Effekt ist für die Einzelfahrt mäßig spürbar."
+        if effect > 0:
+            wort = "gespart"
+        elif effect < 0:
+            wort = "verloren"
         else:
-            color = "#c0392b"
-            fazit = "Effekt geht in der Streuung unter."
+            wort = "(kein Unterschied)"
+
+        # Wahrscheinlichkeit, dass eine zufällige SmartRail-Fahrt weniger Verspätung hat
+        # als eine zufällige Fahrt ohne SmartRail
+        prob = norm.cdf(effect / np.sqrt(SD_OLD**2 + sd_new**2)) * 100
 
         return ui.div(
-            ui.tags.p("Einzelfahrt-Perspektive",
-                      style="font-weight:bold; font-size:13px; margin-bottom:6px; margin-top:10px;"),
-            ui.tags.p(
-                ui.tags.span(f"{pct:.0f}% ",
-                             style=f"color:{color}; font-weight:bold; font-size:16px;"),
-                "der Fahrten pünktlicher",
-            ),
-            ui.tags.p(fazit, style=f"color:{color}; font-size:12px; font-style:italic;"),
-            ui.tags.hr(style="margin:6px 0;"),
-            ui.tags.p(
-                "Der Mittelwertsunterschied allein sagt nicht, wie verlässlich "
-                "der Effekt für die einzelne Fahrt ist — das hängt auch von "
-                "der Streuung ab.",
-                style="font-size:11px; color:#7f8c8d;"
-            ),
-            style="background:#f8f9fa; padding:12px; border-radius:8px; margin-top:8px;"
+            ui.tags.p(ui.tags.strong("Effekt: ",
+                      ui.tags.span(de(abs(effect)), class_="ws-zahl"), f" Minuten {wort}")),
+            ui.tags.p("Pro Jahr: ", ui.tags.span(de(stunden), class_="ws-zahl"),
+                      f" Stunden {wort}"),
+            ui.tags.p("Direktvergleich zweier Fahrten:"),
+            ui.tags.p("SmartRail in ", ui.tags.span(f"{prob:.0f}", class_="ws-zahl"),
+                      " von 100 pünktlicher"),
+            ui.tags.p("Gerechnet mit 230 Fahrten pro Jahr.", class_="ws-klein"),
+            class_="ws-info",
         )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+1. Der Effekt beträgt 2,0 Minuten pro Fahrt. Bei 230 Fahrten im Jahr sind das 460 Minuten, also 7,7 Stunden.
+2. Bei 6,5 Minuten mittlerer Verspätung ist der Effekt 6,0 Minuten pro Fahrt. Im Jahr sind das 23,0 Stunden, fast ein ganzer Tag.
+3. Der Direktvergleich zeigt 50 von 100. Ohne Effekt ist es reiner Zufall, welche der beiden Fahrten pünktlicher ist, wie bei einem Münzwurf. 100 von 100 hieße: Die Fahrt mit SmartRail ist immer pünktlicher.
+4. Der Effekt bleibt bei 2,0 Minuten, egal wie du die Streuung stellst. Der Direktvergleich ändert sich: Beim Start sind es 64 von 100, bei Streuung 8,0 nur 59, bei Streuung 2,0 dagegen 67.
+
+**Der Effekt in Minuten sagt, wie viel SmartRail im Mittel bringt.** Wie verlässlich die einzelne Fahrt davon profitiert, hängt zusätzlich von der Streuung ab. Der Mittelwert allein zeigt das nicht.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Auf einer Strecke sinkt die mittlere Verspätung von 15 auf 12 Minuten. Wie groß ist der unstandardisierte Effekt? Und was verrät er nicht?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Der Effekt beträgt 3 Minuten. Er verrät nicht, wie stark die einzelnen Fahrten schwanken. Er sagt also nicht, ob fast jede Fahrt profitiert oder nur der Durchschnitt.
+:::
+
+**Frage 2.** Ein Bericht sagt nur: „Die Wirkung von SmartRail ist signifikant, p = 0.01.“ Welche Angaben fehlen dir, um zu beurteilen, ob das System etwas bringt?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Es fehlen Richtung und Größe des Effekts in Minuten. Der p-Wert sagt nur, dass der Effekt wohl nicht null ist. Ob die Züge 5 Sekunden oder 5 Minuten früher ankommen, steht dort nicht.
+:::
+
+**Frage 3.** Rechne selbst: Eine neue Ampelschaltung spart dir auf dem Weg zur Uni 1,5 Minuten pro Fahrt. Du fährst an 200 Tagen im Jahr hin und zurück. Wie viele Stunden sparst du im Jahr?
+
+::: {.callout-note collapse="true" title="Lösung"}
+400 Fahrten mal 1,5 Minuten sind 600 Minuten, also 10 Stunden im Jahr. So eine Umrechnung geht nur mit einem Effekt in echten Einheiten.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Der Effekt in echten Einheiten beantwortet die Frage „Wie viel bringt es?“. Jede Studie sollte ihn nennen.
+:::
+
+## Wie es weitergeht
+
+Der Effekt in Minuten sagt noch nichts über die Streuung. Das nächste Kapitel verbindet beides in einer Zahl: Cohens d.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap2.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">2 · p-Wert und Stichprobengröße</span></a>
