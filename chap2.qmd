@@ -43,7 +43,7 @@ Wie sicher der Schluss auf alle Fahrten ist, hängt davon ab, wie genau du den M
 Beispiel: Die Verspätungen schwanken um SD = 3 Minuten. Bei 9 Fahrten ist SE = 1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
 :::
 
-Der p-Wert vergleicht den Effekt mit dem Standardfehler. Wird der Standardfehler winzig, reicht auch ein winziger Effekt für einen kleinen p-Wert. **Bei einem festen Effekt entscheidet allein die Stichprobengröße, ob das Ergebnis signifikant wird.** Signifikanz sagt deshalb nichts darüber, ob ein Effekt groß oder wichtig ist.
+Der p-Wert vergleicht den Effekt mit dem Standardfehler. Wird der Standardfehler winzig, reicht auch ein winziger Effekt für einen kleinen p-Wert. **Bei festem Effekt und fester Streuung entscheidet allein die Stichprobengröße, ob das Ergebnis signifikant wird.** Signifikanz sagt deshalb nichts darüber, ob ein Effekt groß oder wichtig ist.
 
 ### Das Konfidenzintervall
 
@@ -52,7 +52,7 @@ Eine Studie misst nie den exakten wahren Effekt. Deshalb gibt man zum gemessenen
 ::: {.callout-note title="Begriff: Konfidenzintervall"}
 Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Er wird so berechnet, dass er in 95 von 100 Studien den wahren Wert enthält. Je mehr Daten, desto schmaler ist er.
 
-Beispiel: „Zeitgewinn 12 Sekunden, 95-%-KI von 5 bis 19 Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 5 und 19 Sekunden.
+Beispiel: „Zeitgewinn 30 Sekunden, 95-%-KI von 10 bis 50 Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 10 und 50 Sekunden.
 :::
 
 Zwei Dinge liest du am Intervall ab. Erstens: Enthält es die Null, ist auch „kein Unterschied“ mit den Daten vereinbar. Das Ergebnis ist dann nicht signifikant. Zweitens: **Ein schmales Intervall um einen winzigen Wert bedeutet: Du weißt sehr genau, dass der Effekt winzig ist.**
@@ -71,7 +71,7 @@ Die App zeigt zwei Plots. Der Plot mit der Kurve zeigt, wie sich der p-Wert mit 
 
 1. **Wenig Daten.** Die App startet mit 20 Fahrten je Gruppe. Lies den p-Wert und das Konfidenzintervall ab. Enthält das Intervall die Null?
 2. **Mehr Daten.** Stelle erst 500, dann 1.000 Fahrten ein. Was passiert mit dem p-Wert? Was passiert mit der Breite des Intervalls? Und was passiert mit dem gemessenen Zeitgewinn?
-3. **Die Schwelle suchen.** Ab wie vielen Fahrten je Gruppe wechselt der Status auf „signifikant“? Wo liegt in diesem Moment das untere Ende des Intervalls?
+3. **Die Schwelle suchen.** Ab ungefähr wie vielen Fahrten je Gruppe wechselt der Status auf „signifikant“? Wo liegt in diesem Moment das untere Ende des Intervalls? Tipp: Klicke den Regler an und stelle ihn mit den Pfeiltasten fein ein. Ein Tastendruck sind 20 Fahrten.
 4. **Datenflut.** Stelle 5.000 Fahrten ein. Wie groß ist der Effekt jetzt? Beschreibe das Intervall in einem Satz.
 
 ::: {.ws-loading}
@@ -286,8 +286,9 @@ def server(input, output, session):
         status_color = CORAL if is_sig else NAVY
 
         halb = ki_halb(n)
-        unten = minus(str(round(DIFF*60 - halb) + 0))
-        oben  = minus(str(round(DIFF*60 + halb) + 0))
+        # Eine Nachkommastelle: So sieht man, wann das untere Ende die Null erreicht.
+        unten = minus(de(DIFF*60 - halb))
+        oben  = minus(de(DIFF*60 + halb))
 
         return ui.div(
             ui.tags.p(
@@ -304,27 +305,27 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-1. Bei 20 Fahrten je Gruppe ist p = 0.8342. Das Intervall reicht von −103 bis 127 Sekunden und enthält die Null. Die Daten passen zu „SmartRail ist fast 2 Minuten langsamer“ genauso wie zu „SmartRail ist 2 Minuten schneller“.
-2. Bei 500 Fahrten ist p = 0.2921 (Intervall −10 bis 34 Sekunden), bei 1.000 Fahrten p = 0.1362 (−4 bis 28 Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12 Sekunden.
-3. Ab 1.740 Fahrten je Gruppe ist das Ergebnis signifikant (p = 0.0493). Genau dort erreicht das untere Ende des Intervalls die Null. Beides ist dieselbe Aussage in zwei Formen.
-4. Bei 5.000 Fahrten ist p = 0.0009. Der Effekt beträgt weiter 12 Sekunden, das Intervall reicht von 5 bis 19 Sekunden. In einem Satz: Du weißt jetzt sehr genau, dass SmartRail fast nichts bringt.
+1. Bei 20 Fahrten je Gruppe ist p = 0.8342. Das Intervall reicht von −103,2 bis 127,2 Sekunden und enthält die Null. Die Daten passen zu „SmartRail ist fast 2 Minuten langsamer“ genauso wie zu „SmartRail ist 2 Minuten schneller“.
+2. Bei 500 Fahrten ist p = 0.2921 (Intervall −10,3 bis 34,3 Sekunden), bei 1.000 Fahrten p = 0.1362 (−3,8 bis 27,8 Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12 Sekunden.
+3. Der Wechsel liegt zwischen 1.700 und 1.800 Fahrten je Gruppe, genau bei 1.740 (p = 0.0493). Dort erreicht das untere Ende des Intervalls die Null (0,0 Sekunden). Bei 1.720 Fahrten liegt es noch knapp darunter, und das Ergebnis ist nicht signifikant. Beides ist dieselbe Aussage in zwei Formen.
+4. Bei 5.000 Fahrten ist p = 0.0009. Der Effekt beträgt weiter 12 Sekunden, das Intervall reicht von 4,9 bis 19,1 Sekunden. In einem Satz: Du weißt jetzt sehr genau, dass SmartRail fast nichts bringt.
 
-**Am Effekt hat sich nichts geändert, nur an der Menge der Daten.** „Signifikant“ heißt hier bloß: Es wurden genug Fahrten gemessen, um auch einen winzigen Unterschied sicher von null zu trennen.
+**Am Effekt hat sich nichts geändert, nur an der Menge der Daten.** „Signifikant“ heißt hier bloß: Es wurden so viele Fahrten gemessen, dass auch ein winziger Unterschied unter die Grenze 0.05 fällt.
 :::
 
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Studie A: 40 Fahrten, 3 Minuten Unterschied, p = 0.20. Studie B: 40.000 Fahrten, 5 Sekunden Unterschied, p < 0.001. Welche Studie zeigt den größeren Effekt?
+**Frage 1.** Studie A: 40 Fahrten, 1 Minute Unterschied, p = 0.30. Studie B: 40.000 Fahrten, 6 Sekunden Unterschied, p < 0.001. Welche Studie zeigt den größeren Effekt?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Studie A. Der Effekt ist der Unterschied selbst: 3 Minuten gegen 5 Sekunden. Der p-Wert von B ist nur deshalb kleiner, weil die Stichprobe riesig ist.
+Studie A. Der Effekt ist der Unterschied selbst: 1 Minute gegen 6 Sekunden. Der p-Wert von B ist nur deshalb kleiner, weil die Stichprobe riesig ist.
 :::
 
 **Frage 2.** Eine Studie mit sehr vielen Fahrten berichtet: „Zeitgewinn 12 Sekunden, 95-%-KI von 5 bis 19 Sekunden.“ Was sagt dir das Intervall, was der p-Wert allein nicht sagt?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Es sagt dir die Größe: Mit den Daten vereinbar sind nur Zeitgewinne zwischen 5 und 19 Sekunden. Der Effekt ist also sicher klein. Der p-Wert hätte nur gemeldet, dass der Effekt wohl nicht null ist.
+Es sagt dir die Größe: Mit den Daten vereinbar sind nur Zeitgewinne zwischen 5 und 19 Sekunden. Der Effekt ist also sicher klein. Der p-Wert hätte nur gemeldet: Solche Daten wären selten, wenn der Effekt null wäre.
 :::
 
 **Frage 3.** Die Standardabweichung der Verspätungen beträgt 3 Minuten. Wie groß ist der Standardfehler des Mittelwerts bei 36 Fahrten? Und bei 3.600 Fahrten?
