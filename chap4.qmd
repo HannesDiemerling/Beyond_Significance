@@ -34,7 +34,7 @@ $M_1$ und $M_2$ sind die Mittelwerte der beiden Gruppen. $SD$ ist die Standardab
 ::: {.callout-note title="Begriff: Cohens d"}
 Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mittelwerte geteilt durch die Streuung.
 
-Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d = 2 ÷ 4 = 0.5. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
+Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d = 2 ÷ 4 = 0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
 :::
 
 **Cohens d misst den Effekt also nicht mehr in Minuten oder Punkten, sondern in Streuungen.** Diese Einheit gibt es in jeder Studie. Deshalb kannst du mit d Studien vergleichen, die ganz verschieden gemessen haben.
@@ -47,7 +47,7 @@ Beispiel: Körpergröße kannst du in Zentimetern oder in Zoll messen. Der Unter
 
 ### Wie du ein d einordnest
 
-Es gibt keine feste Grenze, ab der ein d viel oder wenig ist. Oft werden Richtwerte von Cohen zitiert: 0.2, 0.5 und 0.8 für „klein“, „mittel“ und „groß“. Das sind grobe Orientierungen ohne inhaltliche Begründung. **Ein d von 0.3 kann in einem Feld viel sein und in einem anderen wenig.**
+Es gibt keine feste Grenze, ab der ein d viel oder wenig ist. Oft werden Richtwerte von Cohen zitiert: 0.20, 0.50 und 0.80 für „klein“, „mittel“ und „groß“. Das sind grobe Orientierungen ohne inhaltliche Begründung. **Ein d von 0.30 kann in einem Feld viel sein und in einem anderen wenig.**
 
 Ordne ein d deshalb durch Vergleiche ein: mit anderen Effekten im selben Feld, mit dem Effekt in echten Einheiten und mit dem praktischen Nutzen.
 
@@ -63,14 +63,14 @@ Welches Team hat den größeren Effekt gefunden? An den Punktwerten siehst du es
 
 ## Deine Aufgabe
 
-Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Unter den Hügeln liegen zwei Balken, die am selben Punkt beginnen: Der korallrote zeigt den Unterschied der Mittelwerte, der türkise die Streuung. **Cohens d sagt, wie oft der türkise Balken in den korallroten passt.** Ist der türkise doppelt so lang, passt er nur ein halbes Mal hinein: d = 0.5.
+Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Unter den Hügeln liegen zwei Balken, die am selben Punkt beginnen: Der korallrote zeigt den Unterschied der Mittelwerte, der türkise die Streuung. **Cohens d sagt, wie oft der türkise Balken in den korallroten passt.** Ist der türkise doppelt so lang, passt er nur ein halbes Mal hinein: d = 0.50.
 
 Anders als in Kapitel 3 ändert der Regler hier die Streuung in beiden Gruppen, ohne und mit SmartRail. Deshalb zeigt der Direktvergleich bei gleicher Reglerstellung andere Zahlen als dort.
 
 1. **Entdeckbarkeit.** Die App startet mit 2 Minuten Unterschied und 4,0 Minuten Streuung. Lies d ab. Schiebe die Streuung dann auf 2,0 und auf 8,0 und notiere jeweils d. In welcher Stellung lassen sich die beiden Hügel am besten auseinanderhalten?
 2. **Zielwert.** Bei welcher Streuung ist d = 0.80?
-3. **Vergleichbarkeit.** Wähle die zweite Ansicht. Sie startet mit den Werten aus dem Beispiel: 0,3 und 6 Punkte Verbesserung. Welches d hat Team Nord, welches Team Süd? Stelle den Regler dann auf d = 1. Wie viele Punkte Verbesserung misst jetzt jedes Team?
-4. **Rückfrage.** Ein Team berichtet nur „d = 0.5“. Was weißt du dann nicht?
+3. **Vergleichbarkeit.** Wähle die zweite Ansicht. Sie startet mit den Werten aus dem Beispiel: 0,3 und 6 Punkte Verbesserung. Welches d hat Team Nord, welches Team Süd? Stelle den Regler dann auf d = 1.00. Wie viele Punkte Verbesserung misst jetzt jedes Team?
+4. **Rückfrage.** Ein Team berichtet nur „d = 0.50“. Was weißt du dann nicht?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -366,7 +366,7 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Beim Start ist d = 0.50. Bei Streuung 2,0 ist d = 1.00, bei Streuung 8,0 nur 0.25. Am besten trennen sich die Hügel bei Streuung 2,0. Das zeigt auch der Direktvergleich: 76 von 100 bei Streuung 2,0, aber nur 57 von 100 bei Streuung 8,0. Der Unterschied in Minuten war dabei immer derselbe.
 2. Bei Streuung 2,5 Minuten: 2,0 ÷ 2,5 = 0.80.
-3. Beide Teams haben d = 0.50: 0,30 ÷ 0,6 bei Nord und 6,0 ÷ 12 bei Süd. Sie haben also denselben Effekt gefunden. Bei d = 1 misst Nord 0,60 Punkte und Süd 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
+3. Beide Teams haben d = 0.50: 0,30 ÷ 0,6 bei Nord und 6,0 ÷ 12 bei Süd. Sie haben also denselben Effekt gefunden. Bei d = 1.00 misst Nord 0,60 Punkte und Süd 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
 4. Du weißt nicht, wie viele Minuten oder Punkte der Effekt ausmacht. Und du weißt nicht, ob er sich lohnt. Dafür brauchst du die echten Einheiten.
 
 **Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar.
@@ -378,19 +378,19 @@ app = App(app_ui, server)
 **Frage 1.** Strecke A: 4 Minuten Unterschied bei 8 Minuten Streuung. Strecke B: 4 Minuten Unterschied bei 2 Minuten Streuung. Berechne d für beide. Was sagt dir der Vergleich?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Strecke A: 4 ÷ 8 = 0.5. Strecke B: 4 ÷ 2 = 2.0. Der Zeitgewinn ist auf beiden Strecken gleich. Auf Strecke B hebt er sich aber viel deutlicher von den üblichen Schwankungen ab.
+Strecke A: 4 ÷ 8 = 0.50. Strecke B: 4 ÷ 2 = 2.00. Der Zeitgewinn ist auf beiden Strecken gleich. Auf Strecke B hebt er sich aber viel deutlicher von den üblichen Schwankungen ab.
 :::
 
-**Frage 2.** Erkläre einer Freundin in zwei Sätzen, was „d = 0.5“ bedeutet. Benutze das Wort „Standardabweichung“ nicht.
+**Frage 2.** Erkläre einer Freundin in zwei Sätzen, was „d = 0.50“ bedeutet. Benutze das Wort „Standardabweichung“ nicht.
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Zum Beispiel so: „Die beiden Gruppen unterscheiden sich um halb so viel, wie die einzelnen Werte üblicherweise schwanken. Der Unterschied ist also da, aber die Gruppen überlappen noch stark.“
 :::
 
-**Frage 3.** Jemand sagt: „d = 0.2 gilt als klein, also ist der Effekt unwichtig.“ Was entgegnest du?
+**Frage 3.** Jemand sagt: „d = 0.20 gilt als klein, also ist der Effekt unwichtig.“ Was entgegnest du?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Das Etikett „klein“ ist eine Faustregel ohne inhaltliche Begründung. Ob ein Effekt wichtig ist, zeigt erst der Vergleich: mit anderen Effekten im selben Feld und mit dem Nutzen in echten Einheiten. Ein d von 0.2 kann viel bedeuten, wenn es um etwas Wichtiges geht und viele Menschen betrifft.
+Das Etikett „klein“ ist eine Faustregel ohne inhaltliche Begründung. Ob ein Effekt wichtig ist, zeigt erst der Vergleich: mit anderen Effekten im selben Feld und mit dem Nutzen in echten Einheiten. Ein d von 0.20 kann viel bedeuten, wenn es um etwas Wichtiges geht und viele Menschen betrifft.
 :::
 :::
 

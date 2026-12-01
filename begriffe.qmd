@@ -9,7 +9,7 @@ Hier findest du die Fachbegriffe und Formeln dieses Workshops zum Nachschlagen. 
 ::: {.callout-note title="Cohens d"}
 Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mittelwerte geteilt durch die Streuung.
 
-Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d = 2 ÷ 4 = 0.5. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
+Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d = 2 ÷ 4 = 0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
 
 Eingeführt in [Kapitel 4](chap4.qmd).
 :::
