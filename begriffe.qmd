@@ -146,16 +146,16 @@ Eingeführt in [Kapitel 3](chap3.qmd).
 
 ## Formeln und Zeichen
 
-| Zeichen | Name | Bedeutung | Wo es vorkommt |
-|---|---|---|---|
-| $p$ | p-Wert | Wahrscheinlichkeit, einen mindestens so großen Unterschied zu finden, wenn es in Wahrheit keinen gibt. | Kapitel 1 und 2 |
-| $0.05$ | Signifikanzschwelle | Übliche Grenze: Liegt p darunter, heißt das Ergebnis „signifikant“. | Kapitel 1 |
-| $n$ | Stichprobengröße | Anzahl der untersuchten Fälle, zum Beispiel der gemessenen Fahrten. | Kapitel 2 |
-| $M$ | Mittelwert | Durchschnitt einer Gruppe. $M_1$ und $M_2$ sind die Mittelwerte zweier Gruppen. | Kapitel 4 |
-| $SD$ | Standardabweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | Kapitel 2 und 4 |
-| $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | Kapitel 2 |
-| 95-%-KI | Konfidenzintervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | Kapitel 2 und 6 |
-| $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | Kapitel 4 |
+| Zeichen | Name | Bedeutung | Kapitel |
+|----------------|-------------------------|----------------------------------------------|-------------|
+| $p$ | p-Wert | Wahrscheinlichkeit, einen mindestens so großen Unterschied zu finden, wenn es in Wahrheit keinen gibt. | 1, 2 |
+| $0.05$ | Signifikanzschwelle | Übliche Grenze: Liegt p darunter, heißt das Ergebnis „signifikant“. | 1 |
+| $n$ | Stichprobengröße | Anzahl der untersuchten Fälle, zum Beispiel der gemessenen Fahrten. | 2 |
+| $M$ | Mittelwert | Durchschnitt einer Gruppe. $M_1$ und $M_2$ sind die Mittelwerte zweier Gruppen. | 4 |
+| $SD$ | Standardabweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | 2, 4 |
+| $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | 2 |
+| 95-%-KI | Konfidenzintervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | 2, 6 |
+| $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | 4 |
 
 Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1 Minuten). Statistische Kennwerte stehen nach der Konvention des Fachs mit Punkt (p = 0.047, d = 0.50).
 
