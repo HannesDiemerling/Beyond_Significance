@@ -58,7 +58,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 550
+#| viewerHeight: 610
 
 from shiny import App, render, ui
 import textwrap
@@ -138,6 +138,8 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .irs--shiny .irs-single { background: #2A3F66; }
 .shiny-input-container { width: 100% !important; }
 .irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+/* Endmarken der Regler gut lesbar (mindestens 11 px) */
+.irs--shiny .irs-min, .irs--shiny .irs-max { font-size: 11px; }
 .bslib-grid { margin-bottom: 0 !important; }
 .shiny-plot-output { margin-bottom: 0; }
 /* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
@@ -202,7 +204,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("info_panel"),
             col_widths={"sm": (5, 7)},
         ),
-        ui.output_plot("hist_plot", height="260px"),
+        ui.output_plot("hist_plot", height="320px"),
     ),
     ui.tags.style(KOMMA_CSS),
     ui.tags.script(KOMMA_JS),
@@ -226,16 +228,18 @@ def server(input, output, session):
         ax.axvline(MEAN_OLD, color=GRAU, linestyle="dotted", linewidth=2)
         ax.axvline(mean_new, color=NAVY, linestyle="dotted", linewidth=2)
 
-        # Strecke zwischen den Mittelwerten, immer auf derselben Höhe
-        ax.plot([mean_new, MEAN_OLD], [25.5, 25.5], color=CORAL, linewidth=3, marker="|",
-                markersize=9, markeredgewidth=3, solid_capstyle="butt",
+        # Strecke zwischen den Mittelwerten, immer auf derselben Höhe,
+        # knapp über dem höchsten Balken des ganzen Reglerbereichs
+        ax.plot([mean_new, MEAN_OLD], [21.5, 21.5], color=CORAL, linewidth=4, marker="|",
+                markersize=12, markeredgewidth=3, solid_capstyle="butt",
                 label="Effekt: Abstand der Mittelwerte")
 
-        # Feste Achsen für den ganzen Reglerbereich
+        # Feste Achsen für den ganzen Reglerbereich. Der höchste Balken liegt bei
+        # 19,6 % (Mittel 5,0, Streuung 2,0), deshalb reicht die y-Achse bis 23 %.
         ax.set_xlim(-15, 40)
         ax.set_xticks([-10, 0, 10, 20, 30, 40])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0f}".replace("-", "−")))
-        ax.set_ylim(0, 28)
+        ax.set_ylim(0, 23)
         ax.set_yticks([0, 10, 20])
         ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:.0f} %"))
         ax.set_xlabel("Verspätung (Minuten)")
