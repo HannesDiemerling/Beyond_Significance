@@ -22,7 +22,7 @@ Eine Studie vergleicht zwei Gruppen und findet einen Unterschied. Der kann echt 
 ::: {.callout-note title="Begriff: p-Wert"}
 Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so großen Unterschied wie den beobachteten zu finden, wenn es in Wahrheit keinen Unterschied gibt.
 
-Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande.
+Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande. Das gilt nur, wenn auch die übrigen Annahmen des Tests stimmen, zum Beispiel, dass die untersuchten Fälle zufällig ausgewählt wurden.
 :::
 
 Ein kleiner p-Wert bedeutet also: Solche Daten wären ohne echten Unterschied selten. In der Praxis gilt meist eine feste Regel. **Liegt p unter 0.05, nennt man das Ergebnis „statistisch signifikant“.**
@@ -224,8 +224,16 @@ def sichtbar(mode, p):
     return mode == "full" or (mode == "sig_only" and p < 0.05)
 
 # Der Regler zeigt Dezimalkomma statt Dezimalpunkt.
+# Bis das Komma gesetzt ist, bleiben die Zahlen am Regler unsichtbar.
+# So steht dort nie kurz ein Dezimalpunkt.
+KOMMA_CSS = """
+body:not(.komma) .irs--shiny .irs-single, body:not(.komma) .irs--shiny .irs-min,
+body:not(.komma) .irs--shiny .irs-max { visibility: hidden; }
+"""
 KOMMA_JS = """
+setTimeout(function () { document.body.classList.add("komma"); }, 6000);
 $(document).on("shiny:sessioninitialized", function () {
+  setTimeout(function () { document.body.classList.add("komma"); }, 0);
   var s = $("#sd_hb").data("ionRangeSlider");
   if (s) {
     s.update({ prettify_enabled: true,
@@ -238,7 +246,10 @@ app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
     ui.card(
         ui.card_header("SmartRail: Gleicher Effekt, gegensätzliche Urteile"),
+        # Am Laptop drei Spalten. Im schmalen Fenster stehen die beiden Bedienfelder
+        # untereinander und das Infofeld daneben, damit die App flach bleibt.
         ui.layout_columns(
+          ui.layout_columns(
             ui.div(
                 ui.h5("Ansicht"),
                 ui.input_radio_buttons(
@@ -256,8 +267,10 @@ app_ui = ui.page_fluid(
                 ui.input_slider("sd_hb", "Streuung der Verspätung (Minuten)",
                                 min=2.0, max=5.0, value=4.1, step=0.1),
             ),
+            col_widths={"sm": (12, 12), "md": (6, 6)},
+          ),
             ui.output_ui("verdict_panel"),
-            col_widths={"sm": (6, 6, 12), "md": (4, 4, 4)},
+            col_widths={"sm": (5, 7), "md": (8, 4)},
         ),
         ui.layout_columns(
             ui.output_plot("plot_muc", height=PLOT_H),
@@ -265,6 +278,7 @@ app_ui = ui.page_fluid(
             col_widths={"sm": (6, 6)},
         ),
     ),
+    ui.tags.style(KOMMA_CSS),
     ui.tags.script(KOMMA_JS),
 )
 
@@ -360,7 +374,7 @@ app = App(app_ui, server)
 **Frage 1.** Eine Studie berichtet p = 0.03. Welche Aussage stimmt?
 
 a) Mit 97 % Wahrscheinlichkeit gibt es den Effekt wirklich.
-b) Gäbe es in Wahrheit keinen Effekt, käme ein so großer Unterschied in etwa 3 von 100 Studien zufällig zustande.
+b) Gäbe es in Wahrheit keinen Effekt, käme ein mindestens so großer Unterschied in etwa 3 von 100 Studien zufällig zustande.
 c) Der Effekt ist groß.
 d) Eine Wiederholung liefert mit 97 % Wahrscheinlichkeit dasselbe Ergebnis.
 
