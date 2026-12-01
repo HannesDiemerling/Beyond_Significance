@@ -51,7 +51,7 @@ Ist das viel? Eine Zahl allein sagt das nicht, du brauchst einen Vergleich. Die 
 
 ## Deine Aufgabe
 
-Die App zeigt zwei Balken auf derselben Achse: den gemessenen Zeitgewinn und deine Relevanzschwelle. Beide stellst du mit den Reglern ein.
+Die App zeigt zwei Balken auf derselben Achse: den gemessenen Zeitgewinn und deine Relevanzschwelle. Beide stellst du mit den Reglern ein. Der gepunktete Strich markiert deine Schwelle in beiden Zeilen.
 
 Im Infofeld steht oben, ob der Zeitgewinn deine Schwelle erreicht. Darunter steht der Investitionsrechner mit drei Zeilen:
 
@@ -59,7 +59,7 @@ Im Infofeld steht oben, ob der Zeitgewinn deine Schwelle erreicht. Darunter steh
 - **Kosten je Stunde:** 180 Millionen Euro geteilt durch die gesparte Zeit. So viel kostet eine gesparte Stunde beim gemessenen Zeitgewinn.
 - **Kosten an der Schwelle:** So viel würde eine gesparte Stunde kosten, wenn SmartRail genau deine Relevanzschwelle erreichte. Das ist dein Vergleichswert. Sind die Kosten je Stunde höher, ist SmartRail teurer, als du es gerade noch gelten lässt.
 
-Die kleine Zeile darunter nennt, womit gerechnet wird: 180 Millionen Euro und 5 Millionen Fahrten.
+Die kleine Zeile darunter nennt, womit gerechnet wird: 180 Millionen Euro und 5 Millionen Fahrten. Am Ende steht der p-Wert der Studie. Die App rechnet ihn zum eingestellten Zeitgewinn aus, mit 100.000 Fahrten je Gruppe und einer Streuung von 4 Minuten wie in Kapitel 3 und 4.
 
 1. **Ablesen.** Die App startet mit 4 Sekunden Zeitgewinn und einer Schwelle von 120 Sekunden. Vergleiche die beiden Balken. Was kostet eine gesparte Stunde? Wie hoch sind die Kosten an der Schwelle?
 2. **Eigene Schwelle.** Überlege zuerst: Ab wie vielen Sekunden würdest du den Zeitgewinn im Alltag merken? Stelle den Regler „Deine Relevanzschwelle“ auf deinen Wert. Womit begründest du ihn?
@@ -152,6 +152,8 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .irs--shiny .irs-single { background: #2A3F66; }
 .shiny-input-container { width: 100% !important; }
 .irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+/* Endmarken der Regler gut lesbar (mindestens 11 px) */
+.irs--shiny .irs-min, .irs--shiny .irs-max { font-size: 11px; }
 .bslib-grid { margin-bottom: 0 !important; }
 .shiny-plot-output { margin-bottom: 0; }
 /* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
@@ -165,10 +167,27 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 """
 # ---------------------------------------------------------------
 
+import math
+
 INVESTITION_MIO = 180       # Millionen Euro
 FAHRTEN_JAHR    = 500_000   # Fahrten pro Jahr
 JAHRE           = 10        # Nutzungsdauer
 SEK_MAX         = 300       # Ende beider Regler und der Achse
+
+# Die Studie: 200.000 Fahrten, je 100.000 mit und ohne SmartRail.
+# Streuung der einzelnen Fahrten wie in Kapitel 3 und 4: 4 Minuten.
+N_JE_GRUPPE = 100_000
+SD_SEK      = 4 * 60
+
+def p_studie(sek):
+    """Zweiseitiger p-Wert der Studie für den gemessenen Zeitgewinn.
+    Bei 100.000 Fahrten je Gruppe ist der t-Test praktisch ein z-Test."""
+    z = sek / (SD_SEK * math.sqrt(2 / N_JE_GRUPPE))
+    return math.erfc(z / math.sqrt(2))
+
+def p_text(p):
+    """Immer gleich lang: p < 0.001 oder p = 0.xxx"""
+    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
 
 def stunden_gesamt(sek):
     """Gesparte Stunden aller Fahrten über die Nutzungsdauer."""
@@ -192,7 +211,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("invest_panel"),
             col_widths={"sm": (5, 7)},
         ),
-        ui.output_plot("relevanz_plot", height="240px"),
+        ui.output_plot("relevanz_plot", height="265px"),
     ),
 )
 
@@ -212,6 +231,8 @@ def server(input, output, session):
         for y0 in (0, 1):
             ax.plot([schwelle, schwelle], [y0 - 0.22, y0 + 0.22], color=INK,
                     linestyle="dotted", linewidth=2)
+        ax.plot([], [], color=INK, linestyle="dotted", linewidth=2,
+                label="Gepunktet: deine Schwelle, in beiden Zeilen")
 
         # Beschriftung über jedem Balken, immer an derselben Stelle
         ax.text(0.01, 1.30, f"Gemessen: {eff} Sekunde" + ("" if eff == 1 else "n"), in_layout=False,
@@ -228,6 +249,7 @@ def server(input, output, session):
         ax.spines["left"].set_visible(False)
         ax.set_xlabel("Zeitgewinn (Sekunden)")
         titel(fig, "Zeitgewinn und Schwelle")
+        legende_unten(fig, ax)
         return fig
 
     @render.ui
@@ -250,7 +272,8 @@ def server(input, output, session):
             ui.tags.p("Kosten an der Schwelle: ",
                       ui.tags.span(de_ganz(kosten_je_stunde(schwelle)), class_="ws-zahl"),
                       " €"),
-            ui.tags.p("180 Mio. € · 5 Mio. Fahrten · p < 0.001", class_="ws-klein"),
+            ui.tags.p("180 Mio. € · 5 Mio. Fahrten · Studie: ",
+                      ui.tags.span(p_text(p_studie(eff)), class_="ws-zahl"), class_="ws-klein"),
             class_="ws-info",
         )
 
