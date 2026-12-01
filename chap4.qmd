@@ -7,32 +7,68 @@ format: html
 [Dauer: 20 min]{.ws-pill}
 :::
 
+## Worum es geht
+
+In Kapitel 3 hast du den Effekt in Minuten angegeben. Dabei hast du gesehen: Wie verlässlich die einzelne Fahrt profitiert, hängt auch von der Streuung ab. Dieses Kapitel packt beides in eine Zahl: Cohens d.
+
+Danach kannst du Cohens d berechnen und in Worten erklären. Und du kannst sagen, wofür diese Zahl gut ist und wofür nicht.
+
 ## Theorie: Effekte auf gemeinsamer Skala
 
-Der unstandardisierte Effekt ist direkt interpretierbar und praktisch relevant. Er hat jedoch zwei Grenzen.
+### Zwei Grenzen des Effekts in echten Einheiten
 
-Erstens sagt er nichts darüber aus, wie gut der Effekt im Verhältnis zur natürlichen Schwankung der Messung erkennbar ist. Zwei Studien finden denselben mittleren Zeitgewinn von 5 Minuten. Bei der einen beträgt die typische Streuung 2 Minuten, bei der anderen 20 Minuten. Im ersten Fall ist die Verbesserung für fast jeden Fahrgast spürbar, im zweiten geht sie im Rauschen unter. Der rohe Mittelwertsunterschied allein zeigt das nicht.
+Der Effekt in echten Einheiten ist greifbar. Er hat aber zwei Grenzen.
 
-Zweitens lassen sich Effekte nicht direkt vergleichen, wenn dasselbe Konstrukt mit unterschiedlichen Messinstrumenten erfasst wurde. Zwei Forschungsteams messen die Kundenzufriedenheit: Team Nord mit einer 5-Punkte-Skala, Team Süd mit einer 100-Punkte-Skala. Team Nord findet eine Verbesserung von 0.5 Punkten, Team Süd von 10 Punkten. Handelt es sich um denselben Effekt? Anhand der Rohwerte ist das nicht zu beurteilen.
+**Erstens zeigt er nicht, wie gut der Effekt neben der Streuung zu erkennen ist.** Stell dir zwei Strecken vor, beide mit 2 Minuten Zeitgewinn. Auf der einen schwanken die Verspätungen um 2 Minuten, auf der anderen um 8 Minuten. Auf der ersten hebt sich der Gewinn deutlich ab. Auf der zweiten geht er im Auf und Ab der einzelnen Fahrten fast unter.
 
-Cohens d adressiert beide Probleme, indem es den Effekt in Einheiten der Standardabweichung ausdrückt:
+**Zweitens lässt er sich nicht vergleichen, wenn Studien verschieden messen.** Ein Team erfragt die Zufriedenheit auf einer Skala von 1 bis 5, ein anderes auf einer Skala von 0 bis 100. Das eine findet 0,3 Punkte Verbesserung, das andere 6 Punkte. Welcher Effekt ist größer? An den Punktwerten kannst du das nicht ablesen.
 
-$$d = \frac{|\bar{M}_1 - \bar{M}_2|}{SD}$$
+### Cohens d: Unterschied geteilt durch Streuung
 
-Ein d = 0.5 bedeutet: Die Gruppen-Mittelwerte liegen eine halbe Standardabweichung auseinander. Weil der Effekt nun relativ zur natürlichen Variabilität der Messung ausgedrückt ist, lassen sich Studien mit unterschiedlichen Skalen direkt vergleichen.
+Cohens d löst beide Probleme. Es teilt den Unterschied der Mittelwerte durch die Streuung:
 
-**Wichtiger Vorbehalt:** Die Richtwerte von Cohen (0.2, 0.5, 0.8) sind grobe Orientierungen, keine inhaltlichen Kriterien. Ein d = 0.3 kann in einem Kontext wichtig und in einem anderen trivial sein. Die Interpretation erfordert immer den sachlichen Kontext.
+$$d = \frac{\text{Unterschied der Mittelwerte}}{\text{Standardabweichung}} = \frac{M_1 - M_2}{SD}$$
+
+$M_1$ und $M_2$ sind die Mittelwerte der beiden Gruppen. $SD$ ist die Standardabweichung der einzelnen Messwerte, also die Streuung von Fahrt zu Fahrt. Streuen die beiden Gruppen verschieden stark, nimmt man einen gemeinsamen Wert aus beiden.
+
+::: {.callout-note title="Begriff: Cohens d"}
+Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mittelwerte geteilt durch die Streuung.
+
+Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d = 2 ÷ 4 = 0.5. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
+:::
+
+**Cohens d misst den Effekt also nicht mehr in Minuten oder Punkten, sondern in Streuungen.** Diese Einheit gibt es in jeder Studie. Deshalb kannst du mit d Studien vergleichen, die ganz verschieden gemessen haben.
+
+::: {.callout-note title="Begriff: Standardisierte Effektgröße"}
+Eine Effektgröße ist eine Zahl, die sagt, wie groß ein Effekt ist. Standardisiert heißt: Die Einheit der Messung ist herausgerechnet. Cohens d ist die bekannteste standardisierte Effektgröße.
+
+Beispiel: Körpergröße kannst du in Zentimetern oder in Zoll messen. Der Unterschied zwischen zwei Gruppen hat dann verschiedene Zahlen, aber dasselbe d.
+:::
+
+### Wie du ein d einordnest
+
+Es gibt keine feste Grenze, ab der ein d viel oder wenig ist. Oft werden Richtwerte von Cohen zitiert: 0.2, 0.5 und 0.8 für „klein“, „mittel“ und „groß“. Das sind grobe Orientierungen ohne inhaltliche Begründung. **Ein d von 0.3 kann in einem Feld viel sein und in einem anderen wenig.**
+
+Ordne ein d deshalb durch Vergleiche ein: mit anderen Effekten im selben Feld, mit dem Effekt in echten Einheiten und mit dem praktischen Nutzen.
 
 ## Beispiel SmartRail: Zwei Aspekte, eine Formel
 
-**Aspekt 1: Entdeckbarkeit.** In Kapitel 2.3 haben wir gesehen, dass derselbe Mittelwertsunterschied bei hoher Streuung kaum spürbar ist. Cohens d quantifiziert genau dieses Signal-Rausch-Verhältnis. Ein kleines d bedeutet, der Effekt geht im Rauschen unter; ein großes d bedeutet, er ist klar erkennbar.
+**Entdeckbarkeit.** SmartRail spart im Mittel 2 Minuten pro Fahrt, das kennst du aus Kapitel 3. Die Verspätungen streuen um 4 Minuten. Also ist d = 2 ÷ 4 = 0.50.
 
-**Aspekt 2: Vergleichbarkeit.** Zwei Forschungsteams messen die Zufriedenheit der Fahrgäste mit SmartRail, nutzen aber unterschiedliche Fragebögen. Team Nord verwendet eine 5-Punkte-Skala, Team Süd eine 100-Punkte-Skala. Die Rohwerte sind nicht direkt vergleichbar. Cohens d schafft eine gemeinsame Skala: Beide Teams können dasselbe d berichten, auch wenn ihre Punktwerte weit auseinanderliegen.
+Bei 2 Minuten Streuung wären dieselben 2 Minuten ein d von 1.00, bei 8 Minuten Streuung nur ein d von 0.25. Cohens d setzt den Effekt (das Signal) ins Verhältnis zur zufälligen Schwankung (dem Rauschen).
+
+**Vergleichbarkeit.** Zwei Teams messen, wie zufrieden die Fahrgäste mit SmartRail sind. Sie nutzen verschiedene Fragebögen. Team Nord fragt auf einer Skala von 1 bis 5. Die Antworten streuen dort um 0,6 Punkte, die Verbesserung beträgt 0,3 Punkte. Team Süd fragt auf einer Skala von 0 bis 100. Dort streuen die Antworten um 12 Punkte, die Verbesserung beträgt 6 Punkte.
+
+Rechne nach: 0,3 ÷ 0,6 = 0.50 und 6 ÷ 12 = 0.50. **Beide Teams haben denselben Effekt gefunden.** An den Punktwerten war das nicht zu sehen.
 
 ## Deine Aufgabe
 
-1. **Entdeckbarkeit (Aspekt 1):** Belasse den Effekt bei 5 Minuten und variiere die Streuung. Beobachte, wie d sinkt und die Verteilungen immer stärker überlappen. Bei kleinem d geht der Effekt für die einzelne Fahrt praktisch im Rauschen unter.
-2. **Vergleichbarkeit (Aspekt 2):** Wechsle zu Aspekt 2 und verschiebe den d-Regler. Die Rohwerte der beiden Teams laufen auseinander, aber d bleibt identisch. Das ist der Mehrwert der Standardisierung: Vergleichbarkeit trotz unterschiedlicher Skalen.
+Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Über den Hügeln liegen zwei Strecken: Die korallrote zeigt den Unterschied der Mittelwerte, die türkise die Streuung. **Cohens d sagt, wie oft die türkise Strecke in die korallrote passt.**
+
+1. **Entdeckbarkeit.** Die App startet mit 2 Minuten Unterschied und 4,0 Minuten Streuung. Lies d ab. Schiebe die Streuung dann auf 2,0 und auf 8,0 und notiere jeweils d. In welcher Stellung lassen sich die beiden Hügel am besten auseinanderhalten?
+2. **Zielwert.** Bei welcher Streuung ist d = 0.80?
+3. **Vergleichbarkeit.** Wähle die zweite Ansicht. Eingestellt ist d = 0.5. Wie viele Punkte Verbesserung misst Team Nord, wie viele Team Süd? Stelle d auf 1 und lies noch einmal ab.
+4. **Rückfrage.** Ein Team berichtet nur „d = 0.5“. Was weißt du dann nicht?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -40,215 +76,297 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 780
+#| viewerHeight: 530
 
 from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
+
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
 from scipy.stats import norm
 
-EFFECT_MIN = 5.0     # fixer Zeitgewinn (Aspekt 1)
-MEAN_OLD   = 15.0    # Baseline-Verspätung (Aspekt 1)
+# Ansicht 1: fester Unterschied in Minuten, Streuung einstellbar
+MEAN_OLD   = 12.5
+MEAN_NEW   = 10.5
+EFFECT_MIN = MEAN_OLD - MEAN_NEW     # 2 Minuten, wie in Kapitel 3
+SD_MIN, SD_MAX = 2.0, 8.0
 
-SD_NORD   = 1.0      # Aspekt 2: Instrument Team Nord (5-Punkte-Skala)
-SD_SUED   = 20.0     # Aspekt 2: Instrument Team Süd (100-Punkte-Skala)
-BASE_NORD = 3.2      # Baseline-Zufriedenheit Team Nord
-BASE_SUED = 64.0     # Baseline-Zufriedenheit Team Süd
+# Ansicht 2: zwei Fragebögen, d einstellbar
+SD_NORD,   SD_SUED   = 0.6, 12.0     # Streuung in Punkten
+BASE_NORD, BASE_SUED = 2.7, 45.0     # Zufriedenheit ohne SmartRail
+
+def dichte_max(sd):
+    return 1.0 / (sd * np.sqrt(2 * np.pi))
+
+def strecke(ax, x0, x1, y, farbe, label=None):
+    """Waagerechte Strecke mit Endstrichen."""
+    ax.plot([x0, x1], [y, y], color=farbe, linewidth=3, marker="|",
+            markersize=9, markeredgewidth=3, solid_capstyle="butt", label=label)
+
+def huegel(ax, x, m_alt, m_neu, sd, y_max):
+    """Zwei Verteilungen, Unterschied und Streuung als Strecken darüber."""
+    ax.fill_between(x, norm.pdf(x, m_alt, sd), color=GRAU, alpha=0.55, label="Ohne SmartRail")
+    ax.fill_between(x, norm.pdf(x, m_neu, sd), color=NAVY, alpha=0.55, label="Mit SmartRail")
+    ax.axvline(m_alt, color=GRAU, linestyle="dotted", linewidth=2)
+    ax.axvline(m_neu, color=NAVY, linestyle="dotted", linewidth=2)
+    strecke(ax, m_alt, m_neu, 0.93 * y_max, CORAL, "Unterschied der Mittelwerte")
+    strecke(ax, m_alt, m_alt + (sd if m_neu < m_alt else -sd), 0.85 * y_max, TEAL,
+            "Streuung (eine Standardabweichung)")
+    ax.set_ylim(0, y_max)
+    ax.set_yticks([])
+    ax.set_ylabel("Häufigkeit")
+
+# Der Regler für die Streuung zeigt Dezimalkomma statt Dezimalpunkt.
+KOMMA_JS = """
+$(document).on("shiny:sessioninitialized", function () {
+  var s = $("#sd_val").data("ionRangeSlider");
+  if (s) {
+    s.update({ prettify_enabled: true,
+               prettify: function (n) { return Number(n).toFixed(1).replace(".", ","); } });
+  }
+});
+"""
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
     ui.card(
-        ui.card_header("SmartRail: Cohens d in zwei Kontexten"),
+        ui.card_header("SmartRail: Cohens d in zwei Ansichten"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Aspekt"),
+                ui.h5("Ansicht"),
                 ui.input_radio_buttons(
                     "aspekt", None,
                     choices={
-                        "detect":  "1. Entdeckbarkeit",
-                        "compare": "2. Vergleichbarkeit",
+                        "detect":  "1 · Entdeckbarkeit",
+                        "compare": "2 · Vergleichbarkeit",
                     },
-                    selected="detect"
+                    selected="detect",
                 ),
-                ui.hr(),
+            ),
+            ui.div(
+                # Beide Felder sind gleich hoch: Beim Umschalten springt nichts.
                 ui.panel_conditional(
                     "input.aspekt === 'detect'",
                     ui.h5("Streuung einstellen"),
-                    ui.input_slider("sd_val", "Streuung der Verspätung (Min)",
-                                    min=1.0, max=20.0, value=5.0, step=0.5),
+                    ui.input_slider("sd_val", "Streuung der Verspätung (Minuten)",
+                                    min=SD_MIN, max=SD_MAX, value=4.0, step=0.5),
                 ),
                 ui.panel_conditional(
                     "input.aspekt === 'compare'",
                     ui.h5("Effektgröße einstellen"),
-                    ui.input_slider("d_val", "Cohens d",
-                                    min=0.1, max=1.5, value=0.5, step=0.05),
+                    ui.input_slider("d_val", "Cohens d bei beiden Teams",
+                                    min=0.1, max=1.2, value=0.5, step=0.05),
                 ),
-                ui.hr(),
-                ui.output_ui("info_panel"),
             ),
-            ui.output_plot("main_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.output_ui("info_panel"),
+            col_widths={"sm": (6, 6, 12), "md": (3, 4, 5)},
+        ),
+        ui.output_plot("main_plot", height="300px"),
+    ),
+    ui.tags.script(KOMMA_JS),
 )
 
 def server(input, output, session):
 
     @render.plot
     def main_plot():
-        aspekt = input.aspekt()
+        if input.aspekt() == "detect":
+            sd = input.sd_val()
 
-        if aspekt == "detect":
-            sd      = input.sd_val()
-            d       = EFFECT_MIN / sd
-            mean_new = MEAN_OLD - EFFECT_MIN
-
-            span = max(4.0 * sd, EFFECT_MIN + 2.0 * sd)
-            x    = np.linspace(mean_new - span, MEAN_OLD + span, 500)
-
-            y_old = norm.pdf(x, MEAN_OLD,  sd)
-            y_new = norm.pdf(x, mean_new,  sd)
-
-            fig, ax = plt.subplots(figsize=(10, 6))
-            ax.fill_between(x, y_old, alpha=0.45, color='#95a5a6', label='Ohne SmartRail')
-            ax.fill_between(x, y_new, alpha=0.55, color='#3498db', label='Mit SmartRail')
-            ax.axvline(MEAN_OLD,  color='#7f8c8d', linestyle='dotted', lw=1.5)
-            ax.axvline(mean_new,  color='#2980b9', linestyle='dotted', lw=1.5)
-
-            y_top = max(y_old.max(), y_new.max()) * 0.88
-            ax.annotate("", xy=(mean_new, y_top), xytext=(MEAN_OLD, y_top),
-                        arrowprops=dict(arrowstyle="<->", color='#2c3e50', lw=2))
-            ax.text((MEAN_OLD + mean_new) / 2, y_top * 1.05,
-                    f'{EFFECT_MIN:.0f} Min', ha='center',
-                    fontweight='bold', fontsize=11, color='#2c3e50')
-
-            ax.set_title(f"d = {EFFECT_MIN:.0f} Min / {sd:.1f} Min = {d:.2f}",
-                         fontweight='bold', fontsize=13)
-            ax.set_xlabel("Verspätung in Minuten")
-            ax.set_ylabel("Dichte")
-            ax.legend(loc='upper right')
-            ax.spines['top'].set_visible(False)
-            ax.spines['right'].set_visible(False)
-            fig.subplots_adjust(bottom=0.15, left=0.12, right=0.95, top=0.88)
+            fig, ax = figur()
+            x = np.linspace(-15, 40, 600)
+            # Feste Höhe: reicht für die schmalste Verteilung (Streuung 2,0).
+            huegel(ax, x, MEAN_OLD, MEAN_NEW, sd, 1.3 * dichte_max(SD_MIN))
+            ax.set_xlim(-15, 40)
+            ax.set_xticks([-10, 0, 10, 20, 30, 40])
+            ax.xaxis.set_major_formatter(
+                FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "−")))
+            ax.set_xlabel("Verspätung (Minuten)")
+            titel(fig, "Verspätungen ohne und mit\nSmartRail")
+            legende_unten(fig, ax)
             return fig
 
-        else:
-            d = input.d_val()
-            eff_nord = d * SD_NORD
-            eff_sued = d * SD_SUED
+        d = input.d_val()
+        fig, (ax1, ax2) = figur(1, 2)
 
-            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6))
+        x_n = np.linspace(1, 5, 400)
+        huegel(ax1, x_n, BASE_NORD, BASE_NORD + d * SD_NORD, SD_NORD, 1.3 * dichte_max(SD_NORD))
+        ax1.set_xlim(1, 5)
+        ax1.set_xticks([1, 2, 3, 4, 5])
+        ax1.set_xlabel("Punkte")
+        ax1.set_title("Team Nord\nSkala 1 bis 5", fontsize=10.5)
 
-            # Team Nord
-            span_n = 3.5 * SD_NORD
-            x_n    = np.linspace(BASE_NORD - span_n, BASE_NORD + eff_nord + span_n, 400)
-            yn_base = norm.pdf(x_n, BASE_NORD,            SD_NORD)
-            yn_new  = norm.pdf(x_n, BASE_NORD + eff_nord, SD_NORD)
+        x_s = np.linspace(0, 100, 400)
+        huegel(ax2, x_s, BASE_SUED, BASE_SUED + d * SD_SUED, SD_SUED, 1.3 * dichte_max(SD_SUED))
+        ax2.set_xlim(0, 100)
+        ax2.set_xticks([0, 25, 50, 75, 100])
+        ax2.set_xlabel("Punkte")
+        ax2.set_ylabel("")
+        ax2.set_title("Team Süd\nSkala 0 bis 100", fontsize=10.5)
+        fig.get_layout_engine().set(wspace=0.08)   # Abstand zwischen den beiden Achsen
 
-            ax1.fill_between(x_n, yn_base, alpha=0.45, color='#95a5a6', label='Ohne SmartRail')
-            ax1.fill_between(x_n, yn_new,  alpha=0.55, color='#3498db', label='Mit SmartRail')
-            ax1.axvline(BASE_NORD,            color='#7f8c8d', linestyle='dotted', lw=1.5)
-            ax1.axvline(BASE_NORD + eff_nord, color='#2980b9', linestyle='dotted', lw=1.5)
-
-            y_top_n = max(yn_base.max(), yn_new.max()) * 0.88
-            ax1.annotate("", xy=(BASE_NORD + eff_nord, y_top_n), xytext=(BASE_NORD, y_top_n),
-                         arrowprops=dict(arrowstyle="<->", color='#2c3e50', lw=2))
-            ax1.text(BASE_NORD + eff_nord / 2, y_top_n * 1.05,
-                     f'+{eff_nord:.2f} Pkt.', ha='center',
-                     fontweight='bold', fontsize=10, color='#2c3e50')
-
-            ax1.set_title(f"Team Nord (1-5 Skala)\nd = {eff_nord:.2f} / {SD_NORD:.0f} = {d:.2f}",
-                          fontweight='bold', fontsize=11)
-            ax1.set_xlabel("Zufriedenheit (1-5 Punkte)")
-            ax1.set_ylabel("Dichte")
-            ax1.legend(fontsize=8)
-            ax1.spines['top'].set_visible(False)
-            ax1.spines['right'].set_visible(False)
-
-            # Team Süd
-            span_s = 3.5 * SD_SUED
-            x_s    = np.linspace(BASE_SUED - span_s, BASE_SUED + eff_sued + span_s, 400)
-            ys_base = norm.pdf(x_s, BASE_SUED,            SD_SUED)
-            ys_new  = norm.pdf(x_s, BASE_SUED + eff_sued, SD_SUED)
-
-            ax2.fill_between(x_s, ys_base, alpha=0.45, color='#95a5a6', label='Ohne SmartRail')
-            ax2.fill_between(x_s, ys_new,  alpha=0.55, color='#27ae60', label='Mit SmartRail')
-            ax2.axvline(BASE_SUED,            color='#7f8c8d', linestyle='dotted', lw=1.5)
-            ax2.axvline(BASE_SUED + eff_sued, color='#229954', linestyle='dotted', lw=1.5)
-
-            y_top_s = max(ys_base.max(), ys_new.max()) * 0.88
-            ax2.annotate("", xy=(BASE_SUED + eff_sued, y_top_s), xytext=(BASE_SUED, y_top_s),
-                         arrowprops=dict(arrowstyle="<->", color='#2c3e50', lw=2))
-            ax2.text(BASE_SUED + eff_sued / 2, y_top_s * 1.05,
-                     f'+{eff_sued:.1f} Pkt.', ha='center',
-                     fontweight='bold', fontsize=10, color='#2c3e50')
-
-            ax2.set_title(f"Team Süd (0-100 Skala)\nd = {eff_sued:.1f} / {SD_SUED:.0f} = {d:.2f}",
-                          fontweight='bold', fontsize=11)
-            ax2.set_xlabel("Zufriedenheit (0-100 Punkte)")
-            ax2.set_ylabel("Dichte")
-            ax2.legend(fontsize=8)
-            ax2.spines['top'].set_visible(False)
-            ax2.spines['right'].set_visible(False)
-
-            fig.subplots_adjust(wspace=0.35, bottom=0.15, top=0.82, left=0.08, right=0.97)
-            return fig
+        titel(fig, "Zufriedenheit ohne und mit\nSmartRail")
+        legende_unten(fig, ax1)
+        return fig
 
     @render.ui
     def info_panel():
-        aspekt = input.aspekt()
-
-        if aspekt == "detect":
+        if input.aspekt() == "detect":
             sd   = input.sd_val()
             d    = EFFECT_MIN / sd
             prob = norm.cdf(d / np.sqrt(2)) * 100
-
-            if d >= 0.8:
-                farbe = "#27ae60"
-                fazit = "Effekt klar erkennbar."
-            elif d >= 0.4:
-                farbe = "#e67e22"
-                fazit = "Effekt maessig erkennbar."
-            else:
-                farbe = "#c0392b"
-                fazit = "Effekt geht im Rauschen unter."
-
             return ui.div(
-                ui.tags.p(
-                    "d = ",
-                    ui.tags.span(f"{d:.2f}",
-                                 style=f"color:{farbe}; font-weight:bold; font-size:18px;"),
-                ),
-                ui.tags.p(f"{prob:.0f}% der Fahrten sind besser.",
-                          style="margin:2px 0;"),
-                ui.tags.p(fazit,
-                          style=f"color:{farbe}; font-style:italic; font-size:12px;"),
-                style="background:#f8f9fa; padding:12px; border-radius:8px; margin-top:8px;"
+                ui.tags.p(ui.tags.strong("Cohens d = ", ui.tags.span(f"{d:.2f}", class_="ws-zahl"))),
+                ui.tags.p(ui.tags.span(f"{de(EFFECT_MIN)} Minuten ÷ {de(sd)} Minuten = {d:.2f}",
+                                       class_="ws-zahl")),
+                ui.tags.p("Direktvergleich zweier Fahrten:"),
+                ui.tags.p("SmartRail in ", ui.tags.span(f"{prob:.0f}", class_="ws-zahl"),
+                          " von 100 pünktlicher"),
+                ui.tags.p("Unterschied ÷ Streuung, in Minuten.", class_="ws-klein"),
+                class_="ws-info",
             )
 
-        else:
-            d        = input.d_val()
-            eff_nord = d * SD_NORD
-            eff_sued = d * SD_SUED
-
-            return ui.div(
-                ui.tags.p("Team Nord (1-5 Skala):", style="font-weight:bold;"),
-                ui.tags.p(f"Roheffekt: +{eff_nord:.2f} Pkt. | d = {d:.2f}",
-                          style="color:#3498db; margin:2px 0;"),
-                ui.tags.hr(style="margin:6px 0;"),
-                ui.tags.p("Team Süd (0-100 Skala):", style="font-weight:bold;"),
-                ui.tags.p(f"Roheffekt: +{eff_sued:.1f} Pkt. | d = {d:.2f}",
-                          style="color:#27ae60; margin:2px 0;"),
-                ui.tags.hr(style="margin:6px 0;"),
-                ui.tags.p(
-                    "Beide messen denselben Effekt.",
-                    style="font-weight:bold; font-size:12px; color:#2c3e50;"
-                ),
-                style="background:#f8f9fa; padding:12px; border-radius:8px; "
-                      "margin-top:8px; font-size:13px;"
-            )
+        d        = input.d_val()
+        eff_nord = d * SD_NORD
+        eff_sued = d * SD_SUED
+        return ui.div(
+            ui.tags.p(ui.tags.strong("Cohens d = ", ui.tags.span(f"{d:.2f}", class_="ws-zahl"),
+                                     " bei beiden Teams")),
+            ui.tags.p(ui.tags.span(f"Nord: {de(eff_nord, 2)} ÷ {de(SD_NORD)} Punkte = {d:.2f}",
+                                   class_="ws-zahl")),
+            ui.tags.p(ui.tags.span(f"Süd: {de(eff_sued)} ÷ {de(SD_SUED, 0)} Punkte = {d:.2f}",
+                                   class_="ws-zahl")),
+            ui.tags.p("In Punkten misst Süd 20-mal so viel."),
+            ui.tags.p("Unterschied ÷ Streuung, in Punkten.", class_="ws-klein"),
+            class_="ws-info",
+        )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+1. Beim Start ist d = 0.50. Bei Streuung 2,0 ist d = 1.00, bei Streuung 8,0 nur 0.25. Am besten trennen sich die Hügel bei Streuung 2,0. Das zeigt auch der Direktvergleich: 76 von 100 bei Streuung 2,0, aber nur 57 von 100 bei Streuung 8,0. Der Unterschied in Minuten war dabei immer derselbe.
+2. Bei Streuung 2,5 Minuten: 2,0 ÷ 2,5 = 0.80.
+3. Bei d = 0.5 misst Team Nord 0,30 Punkte und Team Süd 6,0 Punkte. Bei d = 1 sind es 0,60 und 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
+4. Du weißt nicht, wie viele Minuten oder Punkte der Effekt ausmacht. Und du weißt nicht, ob er sich lohnt. Dafür brauchst du die echten Einheiten.
+
+**Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Strecke A: 4 Minuten Unterschied bei 8 Minuten Streuung. Strecke B: 4 Minuten Unterschied bei 2 Minuten Streuung. Berechne d für beide. Was sagt dir der Vergleich?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Strecke A: 4 ÷ 8 = 0.5. Strecke B: 4 ÷ 2 = 2.0. Der Zeitgewinn ist auf beiden Strecken gleich. Auf Strecke B hebt er sich aber viel deutlicher von den üblichen Schwankungen ab.
+:::
+
+**Frage 2.** Erkläre einer Freundin in zwei Sätzen, was „d = 0.5“ bedeutet. Benutze das Wort „Standardabweichung“ nicht.
+
+::: {.callout-note collapse="true" title="Lösung"}
+Zum Beispiel so: „Die beiden Gruppen unterscheiden sich um halb so viel, wie die einzelnen Werte üblicherweise schwanken. Der Unterschied ist also da, aber die Gruppen überlappen noch stark.“
+:::
+
+**Frage 3.** Jemand sagt: „d = 0.2 gilt als klein, also ist der Effekt unwichtig.“ Was entgegnest du?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Das Etikett „klein“ ist eine Faustregel ohne inhaltliche Begründung. Ob ein Effekt wichtig ist, zeigt erst der Vergleich: mit anderen Effekten im selben Feld und mit dem Nutzen in echten Einheiten. Ein d von 0.2 kann viel bedeuten, wenn es um etwas Wichtiges geht und viele Menschen betrifft.
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Cohens d ist der Unterschied geteilt durch die Streuung. Es macht Effekte vergleichbar, ersetzt aber nicht den Blick auf die echten Einheiten.
+:::
+
+## Wie es weitergeht
+
+Ob ein Effekt groß genug ist, um im Alltag etwas zu bedeuten, beantwortet auch d nicht. Darum geht es im nächsten Kapitel.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap3.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">3 · Unstandardisierte Effekte</span></a>
