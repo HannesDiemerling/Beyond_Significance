@@ -1,0 +1,83 @@
+<script>
+/* Beyond p-values, gemeinsames Skript der drei Workshops (in allen drei Repos gleich).
+   1. Aufklappbare Infoboxen sind mit der Tastatur bedienbar.
+   2. Der Ladehinweis (.ws-loading) verschwindet, sobald die App darunter etwas anzeigt.
+   3. Der Rahmen jeder App bekommt die Höhe ihres Inhalts. So entsteht in keiner
+      Fensterbreite ein zweiter Scrollbereich und kein Leerraum unter der App.
+      viewerHeight im Kapitel ist nur die Höhe, solange die App lädt. */
+(function () {
+  "use strict";
+
+  function setupCallouts() {
+    var heads = document.querySelectorAll(".callout > .callout-header[data-bs-toggle]");
+    Array.prototype.forEach.call(heads, function (head) {
+      head.parentElement.classList.add("ws-collapsible");
+      head.setAttribute("tabindex", "0");
+      head.setAttribute("role", "button");
+      head.removeAttribute("aria-label");
+      head.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          head.click();
+        }
+      });
+    });
+    /* Das title-Attribut der Box würde als Tooltip über dem ganzen Kasten hängen. */
+    Array.prototype.forEach.call(document.querySelectorAll(".callout[title]"), function (box) {
+      box.removeAttribute("title");
+    });
+  }
+
+  function hintFor(wrapper) {
+    var el = wrapper.previousElementSibling;
+    for (var i = 0; el && i < 4; i++) {
+      if (el.classList.contains("ws-loading")) { return el; }
+      el = el.previousElementSibling;
+    }
+    return null;
+  }
+
+  function finish(hint) {
+    if (!hint || hint.hidden || hint.classList.contains("ws-done")) { return; }
+    hint.classList.add("ws-done");
+    setTimeout(function () { hint.hidden = true; }, 450);
+  }
+
+  function tick() {
+    var boxes = document.querySelectorAll(".shinylive-wrapper .shinylive-container.viewer");
+    Array.prototype.forEach.call(boxes, function (box) {
+      var wrapper = box.closest(".shinylive-wrapper");
+      var hint = hintFor(wrapper);
+      var frame = box.querySelector("iframe.app-frame");
+      var doc = null;
+      try { doc = frame && frame.contentDocument; } catch (e) { doc = null; }
+      if (!doc || !doc.body) { return; }
+      if (!frame.title) { frame.title = "Interaktive App"; }
+      if (!doc.querySelector(".shiny-bound-output, .shiny-bound-input")) { return; }
+
+      var h = Math.max(200, Math.ceil(doc.body.scrollHeight) + 2);
+      if (Math.abs(box.offsetHeight - h) > 2) { box.style.height = h + "px"; }
+
+      if (doc.querySelector(".shiny-plot-output img, .shiny-html-output > *, .shiny-text-output:not(:empty)")) {
+        finish(hint);
+      }
+    });
+  }
+
+  function start() {
+    setupCallouts();
+    if (!document.querySelector(".shinylive-python, .shinylive-wrapper")) { return; }
+    setInterval(tick, 500);
+    /* Sicherheitsnetz: nach drei Minuten verschwindet jeder Ladehinweis. */
+    setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".ws-loading"), finish);
+    }, 180000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
