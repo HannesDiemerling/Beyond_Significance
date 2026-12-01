@@ -2,7 +2,166 @@
 title: "Begriffe und Formeln"
 ---
 
-Hier findest du die wichtigsten Fachbegriffe und Formeln dieses Workshops zum Nachschlagen.
+Hier findest du die Fachbegriffe und Formeln dieses Workshops zum Nachschlagen. Die Erklärungen sind dieselben wie in den Kapiteln. Hinter jedem Begriff steht, in welchem Kapitel er eingeführt wird.
+
+## Begriffe von A bis Z
+
+::: {.callout-note title="Cohens d"}
+Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mittelwerte geteilt durch die Streuung.
+
+Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d = 2 ÷ 4 = 0.5. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
+
+Eingeführt in [Kapitel 4](chap4.qmd).
+:::
+
+::: {.callout-note title="Effekt"}
+Der Effekt ist das, was eine Studie eigentlich wissen will: Wie groß ist der Unterschied zwischen zwei Gruppen?
+
+Beispiel: Eine Klasse schreibt mit Nachhilfe im Schnitt 4 Punkte mehr als ohne. Der Effekt der Nachhilfe ist 4 Punkte.
+
+Eingeführt in [Kapitel 1](chap1.qmd).
+:::
+
+::: {.callout-note title="Inferenzstatistik (schließende Statistik)"}
+Die Inferenzstatistik ist der Teil der Statistik, der von einer Stichprobe auf alle schließt. Ihr Gegenstück ist die beschreibende Statistik: Sie fasst nur zusammen, was gemessen wurde, zum Beispiel als Mittelwert.
+
+Beispiel: Du probierst einen Löffel Suppe und schließt daraus, wie der ganze Topf schmeckt.
+
+Eingeführt in [Kapitel 2](chap2.qmd).
+:::
+
+::: {.callout-note title="Konfidenzintervall"}
+Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Er wird so berechnet, dass er in 95 von 100 Studien den wahren Wert enthält. Je mehr Daten, desto schmaler ist er.
+
+Beispiel: „Zeitgewinn 12 Sekunden, 95-%-KI von 5 bis 19 Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 5 und 19 Sekunden.
+
+Eingeführt in [Kapitel 2](chap2.qmd).
+:::
+
+::: {.callout-note title="Metaanalyse"}
+Eine Metaanalyse fasst die Ergebnisse vieler Studien zur selben Frage zu einem Gesamtwert zusammen. Genaue Studien zählen dabei stärker als ungenaue.
+
+Beispiel: Zehn Studien messen die Wirkung desselben Lerntrainings. Die Metaanalyse berechnet daraus einen gemeinsamen Effekt.
+
+Eingeführt in [Kapitel 6](chap6.qmd).
+:::
+
+::: {.callout-note title="Mittelwert"}
+Der Mittelwert ist der Durchschnitt: alle Werte zusammenzählen und durch ihre Anzahl teilen.
+
+Beispiel: Drei Züge haben 5, 10 und 15 Minuten Verspätung. Der Mittelwert ist 10 Minuten.
+
+Vorwissen für alle Kapitel.
+:::
+
+::: {.callout-note title="p-Wert"}
+Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so großen Unterschied wie den beobachteten zu finden, wenn es in Wahrheit keinen Unterschied gibt.
+
+Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande.
+
+Eingeführt in [Kapitel 1](chap1.qmd).
+:::
+
+::: {.callout-note title="Praktische Bedeutsamkeit"}
+Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um im Alltag oder für eine Entscheidung zu zählen.
+
+Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen lässt sich das nachweisen. Geholfen ist damit niemandem.
+
+Eingeführt in [Kapitel 5](chap5.qmd).
+:::
+
+::: {.callout-note title="Publikationsbias"}
+Publikationsbias ist die Verzerrung der veröffentlichten Forschung, die entsteht, weil signifikante Ergebnisse eher veröffentlicht werden als nicht signifikante. „Bias“ ist das englische Wort für Verzerrung.
+
+Beispiel: Du hörst nur von den Bekannten, die mit einer Diät abgenommen haben. Wer nicht abgenommen hat, erzählt es nicht. Die Diät wirkt dadurch besser, als sie ist.
+
+Eingeführt in [Kapitel 6](chap6.qmd).
+:::
+
+::: {.callout-note title="Relevanzschwelle"}
+Die Relevanzschwelle ist der kleinste Effekt, der für eine Entscheidung noch zählt. Man legt sie inhaltlich fest, nicht statistisch.
+
+Beispiel: Du wechselst den Handyvertrag erst, wenn du mindestens 5 Euro im Monat sparst. Die 5 Euro sind deine Relevanzschwelle.
+
+Eingeführt in [Kapitel 5](chap5.qmd).
+:::
+
+::: {.callout-note title="signifikant und Signifikanzschwelle"}
+Die Signifikanzschwelle ist eine Grenze, die man vor der Studie festlegt, meist 0.05. Liegt der p-Wert darunter, heißt das Ergebnis „signifikant“.
+
+Das Wort klingt nach „wichtig“. Es bedeutet aber nur: Der p-Wert liegt unter der Grenze. Über Größe oder Nutzen sagt es nichts.
+
+Eingeführt in [Kapitel 1](chap1.qmd).
+:::
+
+::: {.callout-note title="Standardabweichung und Standardfehler"}
+**Standardabweichung (SD):** Wie stark schwanken die einzelnen Fahrten um den Mittelwert? Sie beschreibt die Daten. Mehr Fahrten machen sie nicht kleiner.
+
+**Standardfehler (SE):** Wie genau kennst du den Mittelwert? Er beschreibt die Schätzung: $SE = \frac{SD}{\sqrt{n}}$. Viermal so viele Fahrten halbieren den Standardfehler.
+
+Beispiel: Die Verspätungen schwanken um SD = 3 Minuten. Bei 9 Fahrten ist SE = 1 Minute, bei 900 Fahrten nur noch 0,1 Minuten.
+
+Eingeführt in [Kapitel 2](chap2.qmd).
+:::
+
+::: {.callout-note title="Standardisierte Effektgröße"}
+Eine Effektgröße ist eine Zahl, die sagt, wie groß ein Effekt ist. Standardisiert heißt: Die Einheit der Messung ist herausgerechnet. Cohens d ist die bekannteste standardisierte Effektgröße.
+
+Beispiel: Körpergröße kannst du in Zentimetern oder in Zoll messen. Der Unterschied zwischen zwei Gruppen hat dann verschiedene Zahlen, aber dasselbe d.
+
+Eingeführt in [Kapitel 4](chap4.qmd).
+:::
+
+::: {.callout-note title="Stichprobe und Stichprobengröße"}
+Die Stichprobe sind die Fälle, die du wirklich untersuchst. Die Stichprobengröße (kurz n) ist ihre Anzahl.
+
+Beispiel: Die Bahn fährt jedes Jahr Hunderttausende ICE-Fahrten. Misst du 50 davon, ist n = 50.
+
+Eingeführt in [Kapitel 2](chap2.qmd).
+:::
+
+::: {.callout-note title="Streuung"}
+Die Streuung sagt, wie stark einzelne Werte um ihren Mittelwert schwanken. Das Fachwort für das übliche Maß ist Standardabweichung.
+
+Beispiel: Zwei Züge haben beide im Schnitt 10 Minuten Verspätung. Der eine kommt immer 9 bis 11 Minuten zu spät (kleine Streuung). Der andere ist mal pünktlich, mal 20 Minuten zu spät (große Streuung).
+
+Eingeführt in [Kapitel 1](chap1.qmd).
+:::
+
+::: {.callout-note title="Unstandardisierter Effekt"}
+Ein unstandardisierter Effekt ist ein Unterschied in der Einheit der Messung.
+
+Beispiel: Ein Schlaftraining verlängert den Schlaf im Schnitt um 25 Minuten. Der unstandardisierte Effekt ist 25 Minuten.
+
+Eingeführt in [Kapitel 3](chap3.qmd).
+:::
+
+::: {.callout-note title="Verteilung"}
+Eine Verteilung zeigt, welche Werte wie häufig vorkommen. Als Bild ergibt das oft einen Hügel: In der Mitte liegen die häufigen Werte, an den Rändern die seltenen.
+
+Beispiel: Die meisten Züge haben um die 12 Minuten Verspätung. Wenige sind fast pünktlich, wenige kommen sehr spät.
+
+Eingeführt in [Kapitel 3](chap3.qmd).
+:::
+
+## Formeln und Zeichen
+
+| Zeichen | Name | Bedeutung | Wo es vorkommt |
+|---|---|---|---|
+| $p$ | p-Wert | Wahrscheinlichkeit, einen mindestens so großen Unterschied zu finden, wenn es in Wahrheit keinen gibt. | Kapitel 1 und 2 |
+| $0.05$ | Signifikanzschwelle | Übliche Grenze: Liegt p darunter, heißt das Ergebnis „signifikant“. | Kapitel 1 |
+| $n$ | Stichprobengröße | Anzahl der untersuchten Fälle, zum Beispiel der gemessenen Fahrten. | Kapitel 2 |
+| $M$ | Mittelwert | Durchschnitt einer Gruppe. $M_1$ und $M_2$ sind die Mittelwerte zweier Gruppen. | Kapitel 4 |
+| $SD$ | Standardabweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | Kapitel 2 und 4 |
+| $SE = \frac{SD}{\sqrt{n}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | Kapitel 2 |
+| 95-%-KI | Konfidenzintervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | Kapitel 2 und 6 |
+| $d = \frac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | Kapitel 4 |
+
+Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1 Minuten). Statistische Kennwerte stehen nach der Konvention des Fachs mit Punkt (p = 0.047, d = 0.50).
+
+## Mehr Begriffe
+
+Weitere Begriffe aus allen drei Workshops erklärt das [Glossar von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/).
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="index.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Start</span></a>

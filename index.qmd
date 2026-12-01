@@ -16,13 +16,25 @@ Lerne, den p-Wert kritisch zu lesen und zu beurteilen, welche praktische Bedeutu
 
 ## Worum es geht
 
-Dieser Workshop ist dein Einstieg in die Bewertung statistischer Effekte. Der p-Wert führt oft in die Irre (Cohen, 1994, „The Earth Is Round (p < .05)“). Du lernst, ihn kritisch zu hinterfragen. Stattdessen beurteilst du, welche praktische Bedeutung Daten in der realen Welt haben.
+„Signifikant“ heißt nicht „wichtig“. In sechs kurzen Kapiteln lernst du, was der p-Wert aussagt, was er nicht aussagt und worauf du stattdessen schaust: wie groß ein Effekt ist und ob er in der Praxis etwas bedeutet.
 
-Die Kapitel bauen aufeinander auf: von der Kritik am klassischen Signifikanztest über unstandardisierte Effekte bis zum Publikationsbias.
+Die Kritik am p-Wert als alleinigem Maßstab ist nicht neu (Cohen, 1994, „The Earth Is Round (p < .05)“). Die Angaben dazu stehen auf der [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
+
+Nach dem Workshop kannst du
+
+- in eigenen Worten erklären, was ein p-Wert ist,
+- begründen, warum große Stichproben auch winzige Effekte signifikant machen,
+- einen Effekt in echten Einheiten und als Cohens d angeben,
+- Signifikanz und praktische Bedeutsamkeit unterscheiden,
+- erklären, wie Publikationsbias entsteht.
+
+**Das Beispiel.** Durch alle Kapitel begleitet dich SmartRail: eine erfundene Software der Deutschen Bahn, die Verspätungen verringern soll. In jedem Kapitel untersuchst du eine andere Frage dazu. Alle Zahlen sind ausgedacht.
 
 ## Für wen
 
-Der Workshop ist für alle gedacht, die lernen möchten, den p-Wert kritisch zu hinterfragen und Effekte nach ihrer praktischen Bedeutung zu beurteilen. Du kannst ihn allein und im eigenen Tempo durcharbeiten. Besuchst du ihn in einer begleiteten Veranstaltung, stimmt die Kursleitung das Vorgehen mit dir ab.
+Der Workshop ist für alle gedacht, die Studien lesen oder selbst auswerten, zum Beispiel im Psychologie-Studium. Als Vorwissen genügt, dass du weißt, was ein Mittelwert ist. Alle anderen Fachwörter werden im Text erklärt und stehen gesammelt auf der Seite [Begriffe und Formeln](begriffe.qmd).
+
+Du kannst den Workshop allein und im eigenen Tempo durcharbeiten. Besuchst du ihn in einer begleiteten Veranstaltung, stimmt die Kursleitung das Vorgehen mit dir ab.
 
 ## So funktioniert der Workshop
 
@@ -36,23 +48,23 @@ Jedes Kapitel beginnt mit einer kurzen Erklärung und einem Beispiel.
 ::: {}
 **2 · Ausprobieren**
 
-In einer App im Browser wendest du das Gelesene sofort an.
+In einer App im Browser bearbeitest du eine Aufgabe mit klaren Schritten.
 :::
 
 ::: {}
 **3 · Prüfen**
 
-Am Ende vergleichst du deine Beobachtung mit der Auflösung.
+Du vergleichst deine Beobachtung mit der Auflösung und beantwortest drei Fragen.
 :::
 :::
 
-Die Apps laufen mit Python und Shinylive direkt in deinem Browser. Du musst nichts installieren. Alle Daten und Berechnungen bleiben auf deinem Gerät. Beim ersten Aufruf lädt der Browser im Hintergrund eine Python-Umgebung. Das kann einen Moment dauern.
+Die Apps laufen direkt in deinem Browser. Du musst nichts installieren, und alle Berechnungen bleiben auf deinem Gerät. Beim ersten Aufruf lädt der Browser im Hintergrund eine Python-Umgebung. Das kann bis zu einer Minute dauern.
 
-In den Aufgaben wendest du die Konzepte direkt an und erkundest statistische Zusammenhänge an greifbaren Daten.
+Auflösungen und Lösungen sind eingeklappt. Überlege erst selbst und klappe sie dann auf.
 
 ## Die Kapitel
 
-Der ganze Workshop dauert etwa 95 Minuten. Bei jedem Kapitel steht, wie lange es ungefähr dauert. Jedes Kapitel ist in sich abgeschlossen. Am meisten lernst du, wenn du die Reihenfolge einhältst.
+Der ganze Workshop dauert etwa 95 Minuten. Bei jedem Kapitel steht, wie lange es ungefähr dauert. Die Kapitel bauen aufeinander auf. Halte deshalb am besten die Reihenfolge ein.
 
 ::: {.ws-chapters}
 1. [Fehlinterpretationen und binäres Denken](chap1.qmd) [15 min]{.ws-pill}
