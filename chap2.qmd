@@ -160,6 +160,8 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .irs--shiny .irs-single { background: #2A3F66; }
 .shiny-input-container { width: 100% !important; }
 .irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+/* Endmarken der Regler gut lesbar (mindestens 11 px) */
+.irs--shiny .irs-min, .irs--shiny .irs-max { font-size: 11px; }
 .bslib-grid { margin-bottom: 0 !important; }
 .shiny-plot-output { margin-bottom: 0; }
 /* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
@@ -296,8 +298,9 @@ def server(input, output, session):
                 ui.tags.strong(status_text, style=f"color:{status_color};"),
             ),
             ui.tags.p(ui.tags.strong("p = ", ui.tags.span(f"{p_val:.4f}", class_="ws-zahl"))),
-            ui.tags.p("95-%-KI: ", ui.tags.span(f"{unten} bis {oben}", class_="ws-zahl"), " Sekunden"),
-            ui.tags.p("Zeitgewinn: immer 12 Sekunden.", class_="ws-klein"),
+            # Einheit in der kleinen Zeile: So passt die KI-Zeile auch bei 1024 px Fensterbreite.
+            ui.tags.p("95-%-KI: ", ui.tags.span(f"{unten} bis {oben}", class_="ws-zahl")),
+            ui.tags.p("KI in Sekunden. Zeitgewinn: immer 12.", class_="ws-klein"),
             class_="ws-info",
         )
 
