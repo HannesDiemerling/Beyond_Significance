@@ -7,26 +7,78 @@ format: html
 [Dauer: 15 min]{.ws-pill}
 :::
 
-## Theorie: Die Illusion der harten Grenze
-Der p-Wert ist eine der am häufigsten missverstandenen Metriken der Wissenschaft. Er liefert explizit keine Antworten auf die eigentlichen Kernfragen der Forschung. Er sagt dir weder, ob ein Effekt in der Realität vorhanden oder durch Zufall entstanden ist, noch wie wahrscheinlich es ist, dass dein Ergebnis bei einer Wiederholung der Studie identisch ausfällt.
+## Worum es geht
 
-Besonders gefährlich ist die etablierte Praxis, eine starre Signifikanzschwelle (meist 0.05) zu definieren. Die Natur zieht keine magische Grenze zwischen p = 0.049 und p = 0.051. Ein solcher Schwellenwert erzwingt unlogische, rein binäre Entscheidungen. Er überlagert den Blick auf die echten Daten und verführt dazu, messbare Nuancen in ein extremes "Erfolg" oder "Misserfolg" Schema zu pressen. In der Praxis geht es häufig noch weiter: Viele betrachten ausschließlich den p-Wert — ohne die Rohdaten oder den eigentlichen Effekt zu betrachten. Oder sie schauen sich den Effekt nur dann an, wenn p signifikant war.
+Fast jede Studie in der Psychologie berichtet einen p-Wert. In diesem Kapitel erfährst du zuerst, was ein p-Wert ist und wie er benutzt wird. Dann siehst du an einem Beispiel, was passiert, wenn man ihn als harte Grenze zwischen Erfolg und Misserfolg liest.
+
+Danach kannst du in eigenen Worten sagen, was ein p-Wert aussagt. Und du kannst erklären, warum die Grenze 0.05 aus fast gleichen Daten gegensätzliche Urteile macht.
+
+## Theorie: Die Illusion der harten Grenze
+
+### Was der p-Wert ist
+
+Eine Studie vergleicht zwei Gruppen und findet einen Unterschied. Der kann echt sein. Er kann aber auch Zufall sein, denn zwei Gruppen sind nie exakt gleich. Der p-Wert hilft mit einem Gedankenspiel: Man tut so, als gäbe es in Wahrheit keinen Unterschied. Dann fragt man, wie überraschend die eigenen Daten wären.
+
+::: {.callout-note title="Begriff: p-Wert"}
+Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so großen Unterschied wie den beobachteten zu finden, wenn es in Wahrheit keinen Unterschied gibt.
+
+Beispiel: p = 0.03 heißt: Gäbe es keinen echten Unterschied, käme ein so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande.
+:::
+
+Ein kleiner p-Wert bedeutet also: Solche Daten wären ohne echten Unterschied selten. In der Praxis gilt meist eine feste Regel. **Liegt p unter 0.05, nennt man das Ergebnis „statistisch signifikant“.**
+
+::: {.callout-note title="Begriff: signifikant und Signifikanzschwelle"}
+Die Signifikanzschwelle ist eine Grenze, die man vor der Studie festlegt, meist 0.05. Liegt der p-Wert darunter, heißt das Ergebnis „signifikant“.
+
+Das Wort klingt nach „wichtig“. Es bedeutet aber nur: Der p-Wert liegt unter der Grenze. Über Größe oder Nutzen sagt es nichts.
+:::
+
+### Was der p-Wert nicht ist
+
+Viele lesen mehr in den p-Wert hinein, als er hergibt. Drei Dinge sagt er dir nicht:
+
+- wie groß oder wie wichtig ein Unterschied ist,
+- wie wahrscheinlich es ist, dass es den Unterschied wirklich gibt,
+- ob eine Wiederholung der Studie dasselbe Ergebnis liefert.
+
+### Die harte Grenze
+
+Besonders heikel ist die feste Grenze bei 0.05. Zwischen p = 0.049 und p = 0.051 liegt in den Daten kein Sprung. **Die Grenze macht aus einem fließenden Maß ein Ja oder Nein.**
+
+In der Praxis geht es oft noch weiter. Manche schauen nur auf den p-Wert und gar nicht auf die Daten. Andere sehen sich den Effekt erst an, wenn p unter 0.05 liegt.
+
+::: {.callout-note title="Begriff: Effekt"}
+Der Effekt ist das, was eine Studie eigentlich wissen will: Wie groß ist der Unterschied zwischen zwei Gruppen?
+
+Beispiel: Eine Klasse schreibt mit Nachhilfe im Schnitt 4 Punkte mehr als ohne. Der Effekt der Nachhilfe ist 4 Punkte.
+:::
 
 ## Beispiel SmartRail: Zwei Strecken, eine Entscheidung
-Die Deutsche Bahn testet SmartRail auf zwei Fernverkehrsstrecken. Auf der Strecke München–Frankfurt und auf der Strecke Hamburg–Berlin werden je 30 ICE-Fahrten mit dem neuen System aufgezeichnet und mit dem alten Betrieb verglichen.
 
-Auf der Strecke München–Frankfurt zeigt die Auswertung eine klare Verbesserung: SmartRail spart im Schnitt 2.1 Minuten Verspätung pro Fahrt. Der p-Wert liegt bei 0.047. Das Projektteam meldet einen signifikanten Erfolg.
+Durch den ganzen Workshop begleitet dich ein Beispiel: SmartRail. Stell dir vor, die Deutsche Bahn testet eine neue Software. Sie regelt Geschwindigkeit und Abstände der Züge und soll so Verspätungen verringern. Das System und alle Zahlen dazu sind erfunden.
 
-Auf der Strecke Hamburg–Berlin sehen die Rohdaten nahezu identisch aus. SmartRail spart dort ebenfalls rund 2.1 Minuten. Doch wegen leicht größerer Streuung an diesem Tag liegt der p-Wert bei 0.053. Die Software meldet: nicht signifikant. Das dortige Team stuft SmartRail als wirkungslos ein.
+Der erste Test läuft auf zwei Strecken: München–Frankfurt und Hamburg–Berlin. Auf jeder Strecke werden 30 ICE-Fahrten mit SmartRail gemessen und mit 30 Fahrten im alten Betrieb verglichen.
 
-Zwei faktisch gleich starke Effekte. Zwei konträre Entscheidungen. Der einzige Unterschied: zwei Hundertstel im p-Wert.
+Auf der Strecke München–Frankfurt haben die Züge ohne SmartRail im Schnitt 12,5 Minuten Verspätung, mit SmartRail 10,4 Minuten. Das System spart also 2,1 Minuten pro Fahrt. Der p-Wert liegt bei 0.047. Das Projektteam meldet einen signifikanten Erfolg.
+
+Auf der Strecke Hamburg–Berlin spart SmartRail ebenfalls 2,1 Minuten. Dort schwanken die Verspätungen aber etwas stärker von Fahrt zu Fahrt. Deshalb liegt der p-Wert bei 0.052. Das Urteil lautet: nicht signifikant. Das Team dort stuft SmartRail als wirkungslos ein.
+
+::: {.callout-note title="Begriff: Streuung"}
+Die Streuung sagt, wie stark einzelne Werte um ihren Mittelwert schwanken. Das Fachwort für das übliche Maß ist Standardabweichung.
+
+Beispiel: Zwei Züge haben beide im Schnitt 10 Minuten Verspätung. Der eine kommt immer 9 bis 11 Minuten zu spät (kleine Streuung). Der andere ist mal pünktlich, mal 20 Minuten zu spät (große Streuung).
+:::
+
+**Zwei gleich große Effekte, zwei gegensätzliche Urteile.** Der einzige Unterschied: fünf Tausendstel im p-Wert.
 
 ## Deine Aufgabe
-Die Applikation simuliert drei typische Vorgehensweisen im Umgang mit p-Werten — vom reinen p-Wert-Blick bis zur vollständigen Datenanalyse. Oben links wählst du den Ansichtsmodus, unten links die Streuung für Hamburg–Berlin.
 
-1. **Nur p-Werte (Startmodus):** Die Applikation startet so, wie Ergebnisse in der Praxis leider oft bewertet werden: ausschließlich anhand des p-Werts. Beobachte das Infofeld — München gilt als Erfolg, Hamburg als Versagen. Niemand hat die Rohdaten angeschaut.
-2. **Effekt nur bei Signifikanz:** Wechsle zum Modus "Effekt nur bei Signifikanz". Nur bei signifikantem p schaut man überhaupt auf die Daten. Erhöhe die Streuung von Hamburg–Berlin, bis auch dort Signifikanz erreicht wird — und beide Effekte sichtbar werden.
-3. **Vollständige Ansicht:** Schalte auf "Vollständige Ansicht". Jetzt siehst du beide Strecken gleichzeitig — und erkennst das Absurde: Beide Effekte sind faktisch identisch. Allein die Streuung hat entschieden, was als Erfolg gilt und was nicht.
+Die App zeigt beide Strecken nebeneinander. Unter „Ansicht“ wählst du, wie viel du von den Daten siehst. Mit dem Regler „Streuung der Verspätung“ stellst du ein, wie stark die Fahrten auf der Strecke Hamburg–Berlin schwanken. Über jedem Plot stehen der p-Wert und das Urteil.
+
+1. **Nur p-Werte.** So startet die App. Lies für beide Strecken den p-Wert und das Urteil ab. Welche Strecke würde das Projektteam als Erfolg melden?
+2. **Daten nur bei Signifikanz.** Wähle die zweite Ansicht. Für welche Strecke siehst du jetzt Daten, für welche nicht? Schiebe dann den Regler von 4,1 auf 4,0. Was passiert mit dem Urteil für Hamburg–Berlin?
+3. **Alle Daten.** Stelle den Regler zurück auf 4,1 und wähle die dritte Ansicht. Vergleiche die beiden Plots. Wie groß ist der Effekt auf jeder Strecke?
+4. **Streuung ausreizen.** Schiebe den Regler erst auf 2,0, dann auf 5,0. Was passiert mit dem p-Wert? Was passiert mit dem Effekt?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -34,196 +86,308 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 700
+#| viewerHeight: 480
 
-from shiny import App, ui, render
+from shiny import App, render, ui
+import textwrap
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+from matplotlib.layout_engine import ConstrainedLayoutEngine
+
+# ---------------------------------------------------------------
+# Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
+# ---------------------------------------------------------------
+# Farben des Hubs mit festen Rollen
+NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
+GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
+CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
+TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
+SAND  = "#E8C9A4"   # Flächen, Bereiche
+INK   = "#1B2436"   # Text, Achsen
+
+PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
+
+plt.rcParams.update({
+    "font.size": 10.5,
+    "axes.labelsize": 10.5, "xtick.labelsize": 10, "ytick.labelsize": 10,
+    "legend.fontsize": 9.5, "legend.frameon": False,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK,
+})
+
+def de(x, n=1):
+    """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
+    return f"{x:.{n}f}".replace(".", ",")
+
+def de_ganz(x):
+    """Ganze Zahl mit Tausenderpunkt: de_ganz(5000) ergibt 5.000"""
+    return f"{x:,.0f}".replace(",", ".")
+
+def titel(fig, text, breite=26):
+    """Titel über die ganze Figur setzen und nach höchstens 26 Zeichen umbrechen.
+    So passt er auch auf ein Handy (Plot rund 290 px breit).
+    Ein eigener Zeilenumbruch im Text bleibt erhalten."""
+    zeilen = [textwrap.fill(z, breite) for z in text.split("\n")]
+    return fig.suptitle("\n".join(zeilen), fontsize=11, fontweight="bold")
+
+class _Layout(ConstrainedLayoutEngine):
+    # Shiny ersetzt layout="constrained" sonst stillschweigend durch "tight".
+    # Mit diesem Schalter bleibt Constrained Layout aktiv: Titel, Achsentexte
+    # und die Legende unter dem Plot bekommen ihren Platz, nichts wird abgeschnitten.
+    _adjust_compatible = True
+
+def figur(*args, **kw):
+    """Wie plt.subplots, aber mit Constrained Layout, das Shiny nicht überschreibt."""
+    fig, ax = plt.subplots(*args, **kw)
+    fig.set_layout_engine(_Layout())
+    return fig, ax
+
+def legende_unten(fig, ax, **kw):
+    """Legende unter den Plot setzen, außerhalb der Datenfläche.
+    Braucht eine Figur aus figur(), dann macht matplotlib selbst Platz dafür."""
+    griffe, namen = ax.get_legend_handles_labels()
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=1, **kw)
+
+APP_CSS = """
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
+html, body { background: #fff; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2436; }
+.container-fluid { padding: 0; }
+.card { border: 0; border-radius: 0; box-shadow: none; margin: 0 !important; }
+.card-header { background: #2A3F66; color: #fff; font-weight: 700; border-radius: 0 !important; }
+.card-body { padding: .75rem 1rem; }
+h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
+.control-label { font-size: .92rem; }
+.irs--shiny .irs-bar { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-handle { background: #2A3F66; border-color: #2A3F66; }
+.irs--shiny .irs-single { background: #2A3F66; }
+.shiny-input-container { width: 100% !important; }
+.irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+.bslib-grid { margin-bottom: 0 !important; }
+.shiny-plot-output { margin-bottom: 0; }
+/* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
+   So springt beim Verstellen nichts. */
+.ws-info { background: #F7F2EA; border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.ws-zahl { font-variant-numeric: tabular-nums; }
+.ws-info p { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
+.shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
+:focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+"""
+# ---------------------------------------------------------------
 from scipy.stats import ttest_ind
 
-# Größere Grundschrift, damit der Text auch dann lesbar bleibt, wenn das
-# Plot-Bild auf kleineren Bildschirmen herunterskaliert wird.
-plt.rcParams.update({"font.size": 13})
-
-np.random.seed(7)
+# Daten: je Strecke 30 Fahrten alt und 30 Fahrten mit SmartRail.
 N = 30
 MEAN_OLD = 12.5
-MEAN_NEW = 10.4
+MEAN_NEW = 10.4      # Effekt auf beiden Strecken: 2,1 Minuten
+SD_MUC   = 4.0       # München–Frankfurt, fest: ergibt p = 0.047
 
-z_old = np.random.standard_normal(N)
-z_new = np.random.standard_normal(N)
-z_old -= z_old.mean()
-z_new -= z_new.mean()
-old_muc = MEAN_OLD + 3.0 * z_old
-new_muc = MEAN_NEW + 3.0 * z_new
+def unit(z):
+    """Zufallszahlen auf Mittelwert 0 und Streuung genau 1 bringen.
+    Dann hängt der p-Wert nur noch von der eingestellten Streuung ab."""
+    z = z - z.mean()
+    return z / z.std(ddof=1)
+
+# Einmal ziehen: Beim Verstellen bleiben es dieselben Fahrten, nur weiter gestreut.
+np.random.seed(7)
+Z_MUC_OLD = unit(np.random.standard_normal(N))
+Z_MUC_NEW = unit(np.random.standard_normal(N))
+np.random.seed(21)
+Z_HB_OLD = unit(np.random.standard_normal(N))
+Z_HB_NEW = unit(np.random.standard_normal(N))
+np.random.seed(99)
+JIT_MUC = np.random.uniform(-0.09, 0.09, (2, N))
+np.random.seed(88)
+JIT_HB = np.random.uniform(-0.09, 0.09, (2, N))
+
+OLD_MUC = MEAN_OLD + SD_MUC * Z_MUC_OLD
+NEW_MUC = MEAN_NEW + SD_MUC * Z_MUC_NEW
+
+def hamburg(sd):
+    return MEAN_OLD + sd * Z_HB_OLD, MEAN_NEW + sd * Z_HB_NEW
+
+def p_wert(old_d, new_d):
+    return ttest_ind(old_d, new_d)[1]
+
+def p_text(p):
+    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
+
+def urteil(p):
+    return "signifikant" if p < 0.05 else "nicht signifikant"
+
+def sichtbar(mode, p):
+    """Sieht man in dieser Ansicht die Daten der Strecke?"""
+    return mode == "full" or (mode == "sig_only" and p < 0.05)
+
+# Der Regler zeigt Dezimalkomma statt Dezimalpunkt.
+KOMMA_JS = """
+$(document).on("shiny:sessioninitialized", function () {
+  var s = $("#sd_hb").data("ionRangeSlider");
+  if (s) {
+    s.update({ prettify_enabled: true,
+               prettify: function (n) { return Number(n).toFixed(1).replace(".", ","); } });
+  }
+});
+"""
 
 app_ui = ui.page_fluid(
+    ui.tags.style(APP_CSS),
     ui.card(
         ui.card_header("SmartRail: Gleicher Effekt, gegensätzliche Urteile"),
         ui.layout_columns(
             ui.div(
-                ui.h5("Ansichtsmodus"),
+                ui.h5("Ansicht"),
                 ui.input_radio_buttons(
                     "view_mode", None,
                     choices={
                         "ponly":    "Nur p-Werte",
-                        "sig_only": "Effekt nur bei Signifikanz",
-                        "full":     "Vollständige Ansicht",
+                        "sig_only": "Daten nur bei Signifikanz",
+                        "full":     "Alle Daten",
                     },
-                    selected="ponly"
+                    selected="ponly",
                 ),
-                ui.hr(),
-                ui.h5("Strecke Hamburg–Berlin"),
-                ui.input_slider(
-                    "sd_hb",
-                    "Streuung der Verspätung (Minuten)",
-                    min=1.5, max=6.0, value=3.0, step=0.1
-                ),
-                ui.hr(),
-                ui.output_ui("verdict_panel"),
             ),
-            ui.output_plot("dual_plot"),
-            col_widths=(4, 8)
-        )
-    )
+            ui.div(
+                ui.h5("Strecke Hamburg–Berlin"),
+                ui.input_slider("sd_hb", "Streuung der Verspätung (Minuten)",
+                                min=2.0, max=5.0, value=4.1, step=0.1),
+            ),
+            ui.output_ui("verdict_panel"),
+            col_widths={"sm": (6, 6, 12), "md": (4, 4, 4)},
+        ),
+        ui.layout_columns(
+            ui.output_plot("plot_muc", height=PLOT_H),
+            ui.output_plot("plot_hb", height=PLOT_H),
+            col_widths={"sm": (6, 6)},
+        ),
+    ),
+    ui.tags.script(KOMMA_JS),
 )
+
+def strecke(name, old_d, new_d, jit, mode):
+    p = p_wert(old_d, new_d)
+    zeigen = sichtbar(mode, p)
+
+    fig, ax = figur()
+    if zeigen:
+        ax.scatter(1 + jit[0], old_d, color=GRAU, alpha=0.75, s=26,
+                   label="Altes System (30 Fahrten)")
+        ax.scatter(2 + jit[1], new_d, color=NAVY, alpha=0.75, s=26,
+                   label="SmartRail (30 Fahrten)")
+        ax.plot([1, 2], [old_d.mean(), new_d.mean()], color=CORAL, linewidth=2,
+                marker="o", markersize=8, markeredgecolor=INK, zorder=6,
+                label="Mittelwerte")
+    else:
+        # Leere Reihen: Die Legende bleibt in jeder Ansicht gleich.
+        ax.scatter([], [], color=GRAU, alpha=0.75, s=26, label="Altes System (30 Fahrten)")
+        ax.scatter([], [], color=NAVY, alpha=0.75, s=26, label="SmartRail (30 Fahrten)")
+        ax.plot([], [], color=CORAL, linewidth=2, marker="o", markersize=8,
+                markeredgecolor=INK, label="Mittelwerte")
+        ax.text(0.5, 0.5, "Daten nicht angesehen", transform=ax.transAxes,
+                ha="center", va="center", color=GRAU, style="italic")
+
+    ax.set_xlim(0.5, 2.5)
+    ax.set_ylim(-1.5, 24)
+    ax.set_yticks([0, 6, 12, 18, 24])
+    ax.set_xticks([1, 2])
+    ax.set_xticklabels(["Altes System", "SmartRail"])
+    ax.set_ylabel("Verspätung (Minuten)")
+    titel(fig, f"{name}: {p_text(p)}\n{urteil(p)}", breite=30)
+    legende_unten(fig, ax)
+    return fig
 
 def server(input, output, session):
 
-    def get_hamburg_data(sd):
-        np.random.seed(21)
-        z_old = np.random.standard_normal(N)
-        z_new = np.random.standard_normal(N)
-        z_old -= z_old.mean()
-        z_new -= z_new.mean()
-        old_hb = MEAN_OLD + sd * z_old
-        new_hb = MEAN_NEW + sd * z_new
-        return old_hb, new_hb
+    @render.plot
+    def plot_muc():
+        return strecke("München–Frankfurt", OLD_MUC, NEW_MUC, JIT_MUC, input.view_mode())
 
     @render.plot
-    def dual_plot():
-        mode  = input.view_mode()
-        sd_hb = input.sd_hb()
-        old_hb, new_hb = get_hamburg_data(sd_hb)
-
-        _, p_muc = ttest_ind(old_muc, new_muc)
-        _, p_hb  = ttest_ind(old_hb,  new_hb)
-        eff_muc  = np.mean(old_muc) - np.mean(new_muc)
-        eff_hb   = np.mean(old_hb)  - np.mean(new_hb)
-
-        jitter_scale = 0.08
-
-        def draw_route(ax, old_d, new_d, name, p_val, eff, seed):
-            sig     = p_val < 0.05
-            label   = "SIGNIFIKANT" if sig else "NICHT SIG."
-            color_t = '#27ae60' if sig else '#c0392b'
-            np.random.seed(seed)
-            jx_old = np.random.uniform(-jitter_scale, jitter_scale, N)
-            jx_new = np.random.uniform(-jitter_scale, jitter_scale, N)
-            ax.scatter(1 + jx_old, old_d, color='#95a5a6', alpha=0.6, s=50, label='Alt')
-            ax.scatter(2 + jx_new, new_d, color='#3498db', alpha=0.6, s=50, label='SmartRail')
-            ax.plot([1, 2], [np.mean(old_d), np.mean(new_d)],
-                    color='#2c3e50', linewidth=2, linestyle='--')
-            ax.scatter([1, 2], [np.mean(old_d), np.mean(new_d)],
-                       color='#2c3e50', s=100, zorder=6)
-            ax.set_title(f"{name}\n({label})", color=color_t,
-                         fontweight='bold', fontsize=12, pad=15)
-            ax.set_xlabel(f"Effekt: {eff:.1f} Min | p = {p_val:.3f}", fontsize=10, labelpad=10)
-            ax.set_xticks([1, 2])
-            ax.set_xticklabels(['Altes System', 'SmartRail'], fontsize=9)
-            ax.set_ylabel("Verspätung in Minuten")
-            ax.set_ylim(0, 26)
-            ax.spines['top'].set_visible(False)
-            ax.spines['right'].set_visible(False)
-
-        def blank_route(ax, name, p_val):
-            sig     = p_val < 0.05
-            label   = "SIGNIFIKANT" if sig else "NICHT SIG."
-            color_t = '#27ae60' if sig else '#c0392b'
-            ax.set_title(f"{name}\n({label})", color=color_t,
-                         fontweight='bold', fontsize=12, pad=15)
-            ax.text(0.5, 0.45, "Rohdaten nicht\nbetrachtet.",
-                    ha='center', va='center', fontsize=13, color='#95a5a6',
-                    style='italic', transform=ax.transAxes)
-            ax.set_facecolor('#f8f9fa')
-            ax.set_xticks([])
-            ax.set_yticks([])
-            for spine in ax.spines.values():
-                spine.set_visible(False)
-
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 7))
-
-        if mode == "ponly":
-            blank_route(ax1, "München – Frankfurt", p_muc)
-            blank_route(ax2, "Hamburg – Berlin",    p_hb)
-        elif mode == "sig_only":
-            if p_muc < 0.05:
-                draw_route(ax1, old_muc, new_muc, "München – Frankfurt", p_muc, eff_muc, 99)
-            else:
-                blank_route(ax1, "München – Frankfurt", p_muc)
-            if p_hb < 0.05:
-                draw_route(ax2, old_hb, new_hb, "Hamburg – Berlin", p_hb, eff_hb, 88)
-            else:
-                blank_route(ax2, "Hamburg – Berlin", p_hb)
-        else:
-            draw_route(ax1, old_muc, new_muc, "München – Frankfurt", p_muc, eff_muc, 99)
-            draw_route(ax2, old_hb,  new_hb,  "Hamburg – Berlin",    p_hb,  eff_hb,  88)
-
-        fig.subplots_adjust(wspace=0.4, bottom=0.2, top=0.85, left=0.1, right=0.95)
-        return fig
+    def plot_hb():
+        old_hb, new_hb = hamburg(input.sd_hb())
+        return strecke("Hamburg–Berlin", old_hb, new_hb, JIT_HB, input.view_mode())
 
     @render.ui
     def verdict_panel():
         mode  = input.view_mode()
         sd_hb = input.sd_hb()
-        old_hb, new_hb = get_hamburg_data(sd_hb)
+        old_hb, new_hb = hamburg(sd_hb)
+        p_muc = p_wert(OLD_MUC, NEW_MUC)
+        p_hb  = p_wert(old_hb, new_hb)
+        eff_muc = OLD_MUC.mean() - NEW_MUC.mean()
+        eff_hb  = old_hb.mean() - new_hb.mean()
 
-        _, p_muc = ttest_ind(old_muc, new_muc)
-        _, p_hb  = ttest_ind(old_hb,  new_hb)
-        eff_muc  = np.mean(old_muc) - np.mean(new_muc)
-        eff_hb   = np.mean(old_hb)  - np.mean(new_hb)
+        gleich = (p_muc < 0.05) == (p_hb < 0.05)
+        wort   = "gleich" if gleich else "gegensätzlich"
+        farbe  = NAVY if gleich else CORAL
 
-        c_muc = "#27ae60" if p_muc < 0.05 else "#c0392b"
-        c_hb  = "#27ae60" if p_hb  < 0.05 else "#c0392b"
-
-        same = (p_muc < 0.05) == (p_hb < 0.05)
-        if same:
-            msg       = "Beide Strecken kommen zum selben Urteil."
-            msg_color = "#27ae60"
-        else:
-            if mode == "full":
-                msg = (
-                    f"Gegensätzliche Urteile! Beide Effekte sind ~{abs(eff_muc):.1f} Min "
-                    f"und damit faktisch gleich groß. Allein die Streuung entscheidet."
-                )
-            else:
-                msg = "Gegensätzliche Urteile — trotz faktisch gleichem Effekt."
-            msg_color = "#c0392b"
-
-        muc_detail = (f"Effekt {eff_muc:.1f} Min | p = {p_muc:.3f}"
-                      if mode == "full" else f"p = {p_muc:.3f}")
-        hb_detail  = (f"Effekt {eff_hb:.1f} Min | p = {p_hb:.3f}"
-                      if mode == "full" else f"p = {p_hb:.3f}")
+        def effekt(eff, p):
+            if sichtbar(mode, p):
+                return f"{de(eff)} Minuten gespart"
+            return "Effekt nicht angesehen"
 
         return ui.div(
             ui.tags.p(
-                ui.tags.span("München–Frankfurt: ", style="font-weight:bold;"),
-                ui.tags.span(muc_detail, style=f"color:{c_muc}; font-weight:bold;"),
+                ui.tags.strong("Urteile: "),
+                ui.tags.strong(wort, style=f"color:{farbe};"),
             ),
-            ui.tags.p(
-                ui.tags.span("Hamburg–Berlin: ", style="font-weight:bold;"),
-                ui.tags.span(hb_detail, style=f"color:{c_hb}; font-weight:bold;"),
-            ),
-            ui.tags.hr(style="margin:8px 0;"),
-            ui.tags.p(
-                msg,
-                style=f"color:{msg_color}; font-weight:bold; font-size:13px;"
-            ),
-            style="background:#f8f9fa; padding:12px; border-radius:8px; margin-top:8px;"
+            ui.tags.p("München: ", ui.tags.span(effekt(eff_muc, p_muc), class_="ws-zahl")),
+            ui.tags.p("Hamburg: ", ui.tags.span(effekt(eff_hb, p_hb), class_="ws-zahl")),
+            ui.tags.p("Streuung: ", ui.tags.span(f"{de(SD_MUC)} und {de(sd_hb)}", class_="ws-zahl"),
+                      " Minuten", class_="ws-klein"),
+            class_="ws-info",
         )
 
 app = App(app_ui, server)
 ```
+
+::: {.callout-note collapse="true" title="Auflösung"}
+1. München–Frankfurt: p = 0.047, signifikant. Hamburg–Berlin: p = 0.052, nicht signifikant. Wer nur auf den p-Wert schaut, meldet München als Erfolg und Hamburg als Misserfolg.
+2. Du siehst nur die Daten von München–Frankfurt. Bei Streuung 4,0 fällt der p-Wert für Hamburg–Berlin auf 0.047. Jetzt gilt auch diese Strecke als signifikant, und ihre Daten erscheinen. Ein Zehntel Minute mehr oder weniger Streuung kippt das Urteil.
+3. Auf beiden Strecken spart SmartRail 2,1 Minuten. Die Punktwolken sehen fast gleich aus.
+4. Bei Streuung 2,0 ist p kleiner als 0.001, bei 5,0 liegt p bei 0.109. Der Effekt bleibt in jeder Stellung bei 2,1 Minuten.
+
+**Der p-Wert hat sich bewegt, der Effekt nicht.** Das Urteil „signifikant“ oder „nicht signifikant“ hing hier allein an der Streuung, nicht daran, wie viel SmartRail bringt.
+:::
+
+## Prüfe dich
+
+::: {.ws-pruefe}
+**Frage 1.** Eine Studie berichtet p = 0.03. Welche Aussage stimmt?
+
+a) Mit 97 % Wahrscheinlichkeit gibt es den Effekt wirklich.
+b) Gäbe es in Wahrheit keinen Effekt, käme ein so großer Unterschied in etwa 3 von 100 Studien zufällig zustande.
+c) Der Effekt ist groß.
+d) Eine Wiederholung liefert mit 97 % Wahrscheinlichkeit dasselbe Ergebnis.
+
+::: {.callout-note collapse="true" title="Lösung"}
+Richtig ist b. Der p-Wert geht von der Annahme „kein Effekt“ aus und sagt, wie selten solche Daten dann wären. Die Aussagen a, c und d sind die häufigsten Fehldeutungen.
+:::
+
+**Frage 2.** Studie A findet p = 0.049, Studie B findet p = 0.051. Jemand sagt: „A hat einen Effekt gefunden, B nicht.“ Was antwortest du?
+
+::: {.callout-note collapse="true" title="Lösung"}
+Die beiden p-Werte sind praktisch gleich. Der Satz macht aus einem winzigen Unterschied ein Ja und ein Nein. Ob die Studien Ähnliches gefunden haben, zeigt erst der Blick auf die Effekte und die Daten.
+:::
+
+**Frage 3.** Auf zwei Strecken spart SmartRail gleich viel Zeit. Trotzdem ist der p-Wert auf einer Strecke größer. Woran kann das liegen?
+
+::: {.callout-note collapse="true" title="Lösung"}
+An der Streuung. Schwanken die einzelnen Fahrten stärker, wird der p-Wert größer, auch wenn der Effekt derselbe ist. (Im nächsten Kapitel kommt ein zweiter Grund dazu: die Zahl der Fahrten.)
+:::
+:::
+
+::: {.callout-tip title="Merksatz"}
+Der p-Wert ist ein fließendes Maß. Die Grenze 0.05 macht daraus ein Ja oder Nein, das die Daten nicht hergeben.
+:::
+
+## Wie es weitergeht
+
+Die Streuung ist nicht das Einzige, was den p-Wert bewegt. Im nächsten Kapitel siehst du, was die Menge der Daten mit ihm macht.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="index.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Start</span></a>
