@@ -140,6 +140,8 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .irs--shiny .irs-single { background: #2A3F66; }
 .shiny-input-container { width: 100% !important; }
 .irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+/* Endmarken der Regler gut lesbar (mindestens 11 px) */
+.irs--shiny .irs-min, .irs--shiny .irs-max { font-size: 11px; }
 .bslib-grid { margin-bottom: 0 !important; }
 .shiny-plot-output { margin-bottom: 0; }
 /* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
@@ -240,7 +242,7 @@ def server(input, output, session):
             Line2D([0], [0], color=INK, linewidth=2, linestyle="dotted",
                    label="Wahrer Effekt: 2,00 Minuten"),
             Line2D([0], [0], color=CORAL, linewidth=3,
-                   label=f"Durchschnitt veröffentlicht: {de(mittel, 2)}"),
+                   label=f"Durchschnitt veröffentlicht: {de(mittel, 2)} Minuten"),
         ], loc="outside lower center", ncols=1)
         return fig
 
