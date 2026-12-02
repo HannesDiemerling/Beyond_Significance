@@ -989,6 +989,14 @@ main.content .ws-opt__urteil {
   .ws-pruefe__fuss {
     display: none !important;
   }
+  /* Die Musterantwort der offenen Aufgabe steht im Druck offen, wie die Rückmeldungen */
+  main.content .ws-offen .callout .callout-collapse.collapse {
+    display: block !important;
+    height: auto !important;
+  }
+  main.content .ws-offen .callout .callout-toggle {
+    display: none;
+  }
   .ws-opt,
   .ws-opt.ws-opt--passt,
   .ws-opt.ws-opt--nicht {
