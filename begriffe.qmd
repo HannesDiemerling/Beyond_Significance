@@ -1,8 +1,12 @@
 ---
 title: "Begriffe und Formeln"
+# Die Seite erklärt die Begriffe selbst: keine Glossar-Tooltips (assets/glossar.js)
+body-classes: bp-ohne-tips
 ---
 
 Hier findest du die Fachbegriffe und Formeln dieses Workshops zum Nachschlagen. Die Erklärungen sind dieselben wie in den Kapiteln. Hinter jedem Begriff steht, in welchem Kapitel er eingeführt wird.
+
+**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen gepunktet unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
 
 ## Begriffe von A bis Z
 
@@ -12,6 +16,8 @@ Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mitt
 Beispiel: Zwei Gruppen unterscheiden sich um 2&nbsp;Minuten, die Streuung beträgt 4&nbsp;Minuten. Dann ist d&nbsp;=&nbsp;2&nbsp;÷&nbsp;4&nbsp;=&nbsp;0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
 
 Eingeführt in [Kapitel&nbsp;4](chap4.qmd).
+
+Im Glossar: [Cohen's d ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#cohens-d){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Effekt"}
@@ -20,6 +26,8 @@ Der Effekt ist das, was eine Studie eigentlich wissen will: Wie groß ist der Un
 Beispiel: Eine Klasse schreibt mit Nachhilfe im Schnitt 4&nbsp;Punkte mehr als ohne. Der Effekt der Nachhilfe ist 4&nbsp;Punkte.
 
 Eingeführt in [Kapitel&nbsp;1](chap1.qmd).
+
+Im Glossar: [Effekt ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#effekt){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Inferenzstatistik (schließende Statistik)"}
@@ -28,6 +36,8 @@ Die Inferenzstatistik ist der Teil der Statistik, der von einer Stichprobe auf a
 Beispiel: Du probierst einen Löffel Suppe und schließt daraus, wie der ganze Topf schmeckt.
 
 Eingeführt in [Kapitel&nbsp;2](chap2.qmd).
+
+Im Glossar: [Inferenzstatistik ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#inferenzstatistik){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Konfidenzintervall"}
@@ -36,6 +46,8 @@ Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Eff
 Beispiel: „Zeitgewinn 30&nbsp;Sekunden, 95-%-KI von 10 bis 50&nbsp;Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 10 und 50&nbsp;Sekunden.
 
 Eingeführt in [Kapitel&nbsp;2](chap2.qmd).
+
+Im Glossar: [Konfidenzintervall ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#konfidenzintervall){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Metaanalyse"}
@@ -44,6 +56,8 @@ Eine Metaanalyse fasst die Ergebnisse vieler Studien zur selben Frage zu einem G
 Beispiel: Zehn Studien messen die Wirkung desselben Lerntrainings. Die Metaanalyse berechnet daraus einen gemeinsamen Effekt.
 
 Eingeführt in [Kapitel&nbsp;6](chap6.qmd).
+
+Im Glossar: [Meta-Analyse ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#meta-analyse){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Mittelwert"}
@@ -52,6 +66,8 @@ Der Mittelwert ist der Durchschnitt: alle Werte zusammenzählen und durch ihre A
 Beispiel: Drei Züge haben 5, 10 und 15&nbsp;Minuten Verspätung. Der Mittelwert ist 10&nbsp;Minuten.
 
 Vorwissen für alle Kapitel.
+
+Im Glossar: [Mittelwert ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#mittelwert){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="p-Wert"}
@@ -60,6 +76,8 @@ Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so großen Unterschied w
 Beispiel: p&nbsp;=&nbsp;0.03 heißt: Gäbe es keinen echten Unterschied, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien durch Zufall zustande. Das gilt nur, wenn auch die übrigen Annahmen des Tests stimmen, zum Beispiel, dass die untersuchten Fälle zufällig ausgewählt wurden.
 
 Eingeführt in [Kapitel&nbsp;1](chap1.qmd).
+
+Im Glossar: [p-Wert ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#p-wert){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Praktische Bedeutsamkeit"}
@@ -68,6 +86,8 @@ Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um im Alltag oder f
 Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen wird das signifikant. Geholfen ist damit niemandem.
 
 Eingeführt in [Kapitel&nbsp;5](chap5.qmd).
+
+Im Glossar: [praktische Bedeutsamkeit ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#praktische-bedeutsamkeit){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Publikationsbias"}
@@ -76,6 +96,8 @@ Publikationsbias ist die Verzerrung der veröffentlichten Forschung, die entsteh
 Beispiel: Du hörst nur von den Bekannten, die mit einer Diät abgenommen haben. Wer nicht abgenommen hat, erzählt es nicht. Die Diät wirkt dadurch besser, als sie ist.
 
 Eingeführt in [Kapitel&nbsp;6](chap6.qmd).
+
+Im Glossar: [Publikationsbias ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#publikationsbias){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Relevanzschwelle"}
@@ -84,6 +106,8 @@ Die Relevanzschwelle ist der kleinste Effekt, der für eine Entscheidung noch z�
 Beispiel: Du wechselst den Handyvertrag erst, wenn du mindestens 5&nbsp;Euro im Monat sparst. Die 5&nbsp;Euro sind deine Relevanzschwelle.
 
 Eingeführt in [Kapitel&nbsp;5](chap5.qmd).
+
+Im Glossar: [Relevanzschwelle ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#relevanzschwelle){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="signifikant und Signifikanzschwelle"}
@@ -92,6 +116,8 @@ Die Signifikanzschwelle ist eine Grenze, die man vor der Studie festlegt, meist 
 Das Wort klingt nach „wichtig“. Es bedeutet aber nur: Der p-Wert liegt unter der Grenze. Über Größe oder Nutzen sagt es nichts.
 
 Eingeführt in [Kapitel&nbsp;1](chap1.qmd).
+
+Im Glossar: [Signifikanz ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#signifikanz){target="_blank" rel="noopener"}, [Signifikanzschwelle ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#signifikanzschwelle){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Standardabweichung und Standardfehler"}
@@ -102,6 +128,8 @@ Eingeführt in [Kapitel&nbsp;1](chap1.qmd).
 Beispiel: Die Verspätungen schwanken um SD&nbsp;=&nbsp;3&nbsp;Minuten. Bei 9&nbsp;Fahrten ist SE&nbsp;=&nbsp;1&nbsp;Minute, bei 900&nbsp;Fahrten nur noch 0,1&nbsp;Minuten.
 
 Eingeführt in [Kapitel&nbsp;2](chap2.qmd).
+
+Im Glossar: [Standardabweichung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#standardabweichung){target="_blank" rel="noopener"}, [Standardfehler ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#standardfehler){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Standardisierte Effektgröße"}
@@ -110,6 +138,8 @@ Eine Effektgröße ist eine Zahl, die sagt, wie groß ein Effekt ist. Standardis
 Beispiel: Körpergröße kannst du in Zentimetern oder in Zoll messen. Der Unterschied zwischen zwei Gruppen hat dann verschiedene Zahlen, aber dasselbe d.
 
 Eingeführt in [Kapitel&nbsp;4](chap4.qmd).
+
+Im Glossar: [Effektgröße ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#effektgroesse){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Stichprobe und Stichprobengröße"}
@@ -118,6 +148,8 @@ Die Stichprobe sind die Fälle, die du wirklich untersuchst. Die Stichprobengrö
 Beispiel: Die Bahn fährt jedes Jahr Hunderttausende ICE-Fahrten. Misst du 50 davon, ist n&nbsp;=&nbsp;50.
 
 Eingeführt in [Kapitel&nbsp;2](chap2.qmd).
+
+Im Glossar: [Stichprobe ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#stichprobe){target="_blank" rel="noopener"}, [Stichprobengröße ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#stichprobengroesse){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Streuung"}
@@ -126,6 +158,8 @@ Die Streuung sagt, wie stark einzelne Werte um ihren Mittelwert schwanken. Das F
 Beispiel: Zwei Züge haben beide im Schnitt 10&nbsp;Minuten Verspätung. Der eine kommt immer 9 bis 11&nbsp;Minuten zu spät (kleine Streuung). Der andere ist mal pünktlich, mal 20&nbsp;Minuten zu spät (große Streuung).
 
 Eingeführt in [Kapitel&nbsp;1](chap1.qmd).
+
+Im Glossar: [Streuung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#streuung){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Unstandardisierter Effekt"}
@@ -134,6 +168,8 @@ Ein unstandardisierter Effekt ist ein Unterschied in der Einheit der Messung.
 Beispiel: Ein Schlaftraining verlängert den Schlaf im Schnitt um 25&nbsp;Minuten. Der unstandardisierte Effekt ist 25&nbsp;Minuten.
 
 Eingeführt in [Kapitel&nbsp;3](chap3.qmd).
+
+Im Glossar: [unstandardisierter Effekt ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#unstandardisierter-effekt){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Verteilung"}
@@ -142,6 +178,8 @@ Eine Verteilung zeigt, welche Werte wie häufig vorkommen. Als Bild ergibt das o
 Beispiel: Die meisten Züge haben um die 12&nbsp;Minuten Verspätung. Wenige sind fast pünktlich, wenige kommen sehr spät.
 
 Eingeführt in [Kapitel&nbsp;3](chap3.qmd).
+
+Im Glossar: [Verteilung ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#verteilung){target="_blank" rel="noopener"}.
 :::
 
 ## Formeln und Zeichen
