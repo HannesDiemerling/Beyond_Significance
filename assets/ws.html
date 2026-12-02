@@ -226,10 +226,12 @@
     var inView = false;
     if (hasSide) {
       var vh = window.innerHeight || document.documentElement.clientHeight;
-      /* alles, was über die Spalte läuft: Schritt-Leiste, App (auch solange sie lädt) */
+      /* alles, was über die Spalte läuft: Schritt-Leiste, App (auch solange sie lädt).
+         Schon ein schmaler Rest der App am oberen oder unteren Rand zählt, sonst liegt
+         die App über dem Kopf des Inhaltsverzeichnisses. */
       wide.forEach(function (el) {
         var r = el.getBoundingClientRect();
-        if (r.width > 0 && r.right > sideBox.left + 8 && r.top < vh - 20 && r.bottom > 80) { inView = true; }
+        if (r.width > 0 && r.right > sideBox.left + 8 && r.top < vh && r.bottom > 0) { inView = true; }
       });
     }
     document.body.classList.toggle("ws-app-im-bild", inView);

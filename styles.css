@@ -235,6 +235,11 @@ body.nav-fixed {
   .navbar .navbar-brand:not(.navbar-brand-logo) {
     margin-left: 1rem;
   }
+  /* Suche bleibt in der ersten Zeile neben dem Logo, auch wenn das Menü offen ist.
+     Sonst rutscht sie unter die Reiter und das Logo springt an den rechten Rand. */
+  .navbar > .navbar-container > #quarto-search {
+    order: 3;
+  }
 }
 
 /* Zweite Leiste (nur schmal): Knopf, der die Kapitelliste aufklappt */
@@ -966,10 +971,14 @@ main.content .shinylive-container {
   color: var(--ws-accent-text);
 }
 .workshop-nav .wnav-sub {
+  max-width: 100%;
   font-size: 0.95rem;
   font-weight: 600;
   hyphens: auto;
-  overflow-wrap: break-word;
+  /* „anywhere“ statt „break-word“: Nur so darf ein langes Wort wie
+     „Wahrscheinlichkeitsbegriffe“ in der schmalen Spalte (1024 px Fenster)
+     umbrechen, statt aus seinem Feld in das Nachbarfeld zu ragen. */
+  overflow-wrap: anywhere;
 }
 .workshop-nav .wnav-prev { align-items: flex-start; text-align: left; }
 .workshop-nav .wnav-hub  { align-items: center; text-align: center; background: var(--bp-cream); }
@@ -994,7 +1003,10 @@ main.content .shinylive-container {
 .workshop-nav .wnav-spacer {
   visibility: hidden;
 }
-@media (max-width: 640px) {
+/* Untereinander, solange die Textspalte schmal ist (unter 1200 px Fensterbreite,
+   also auch bei 125 % Zoom am Laptop). Nebeneinander wären die Felder dort nur
+   rund 180 px breit, und lange Kapiteltitel ragten aus ihrem Feld. */
+@media (max-width: 1199.98px) {
   .workshop-nav {
     grid-template-columns: 1fr;
   }
@@ -1033,6 +1045,7 @@ main.content .shinylive-container {
   max-width: 76.25rem;
   margin-inline: auto;
   padding: 0 1rem;
+  font-size: 1em;                 /* Quarto verkleinert die Mitte sonst auf 10,6 px; Hub: 12,8 px */
   text-align: left;
 }
 .nav-footer p {
@@ -1083,6 +1096,12 @@ main.content .shinylive-container {
   .nav-footer {
     display: none;
   }
+  /* Kopfzeile mit Menüknopf und Suche und die Leiste mit dem Kapitelknopf
+     sind auf Papier nutzlos (wie im Hub) */
+  #quarto-header,
+  .quarto-secondary-nav {
+    display: none !important;
+  }
 }
 
 /* ---------- Raster wie im Hub ----------
@@ -1120,6 +1139,16 @@ main.content > #title-block-header {
 #quarto-sidebar .sidebar-menu-container > ul {
   margin-top: 0 !important;
 }
+/* Kapitelliste und Inhaltsverzeichnis nur so hoch wie ihr Inhalt. Mit voller
+   Fensterhöhe schiebt das Seitenende sie nach oben, und die ersten Einträge
+   verschwinden über dem Fensterrand. */
+@media (min-width: 992px) {
+  #quarto-sidebar.sidebar,
+  #quarto-margin-sidebar.sidebar {
+    align-self: start;
+    height: auto;
+  }
+}
 /* Schmaler als 992 px (Tablet, Handy): Die Kapitelliste steckt im Knopf der zweiten
    Leiste. Wie im Hub entfällt dann auch das Inhaltsverzeichnis rechts, und der Text
    bekommt die volle Breite statt einer schmalen Spalte daneben. */
@@ -1156,10 +1185,12 @@ main.content > #title-block-header {
   }
 }
 #quarto-margin-sidebar {
-  transition: opacity 0.2s var(--ws-ease);
+  transition: opacity 0.2s var(--ws-ease), visibility 0.2s;
 }
+/* Ausgeblendet heißt auch: per Tastatur nicht erreichbar (kein unsichtbarer Fokus) */
 body.ws-app-im-bild #quarto-margin-sidebar {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 main.content div.shinylive-wrapper,
