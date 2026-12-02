@@ -1,4 +1,4 @@
-# Beyond Significance: praktische Relevanz von Effekten
+# Beyond Significance
 
 Interactive, self-paced workshop on effect sizes and practical relevance, in German.
 Workshop 01 of the [Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/) series.
