@@ -3,7 +3,7 @@ pagetitle: "Start"
 ---
 
 ::: {.ws-hero}
-[Workshop 01 · Grundlagen]{.ws-eyebrow}
+[Workshop&nbsp;01&nbsp;·&nbsp;Grundlagen]{.ws-eyebrow}
 
 # Beyond Significance
 
@@ -40,19 +40,19 @@ Du kannst den Workshop allein und im eigenen Tempo durcharbeiten. Besuchst du ih
 
 ::: {.ws-steps}
 ::: {}
-**1 · Lesen**
+**1&nbsp;·&nbsp;Lesen**
 
 Jedes Kapitel beginnt mit einer kurzen Erklärung und einem Beispiel.
 :::
 
 ::: {}
-**2 · Ausprobieren**
+**2&nbsp;·&nbsp;Ausprobieren**
 
 In einer App im Browser bearbeitest du eine Aufgabe mit klaren Schritten.
 :::
 
 ::: {}
-**3 · Prüfen**
+**3&nbsp;·&nbsp;Prüfen**
 
 Du vergleichst deine Beobachtung mit der Auflösung und beantwortest drei Fragen.
 :::
@@ -82,13 +82,13 @@ Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregun
 ## Die anderen Workshops
 
 ::: {.ws-more}
-- [Workshop 02 · Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
-- [Workshop 03 · Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/) Bayesianische Intuition aufbauen
+- [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
+- [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/) Bayesianische Intuition aufbauen
 - [Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
 :::
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <span class="wnav-prev wnav-spacer"></span>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="chap1.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">1 · Fehlinterpretationen und binäres Denken</span></a>
+  <a class="wnav-next" href="chap1.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">1&nbsp;·&nbsp;Fehlinterpretationen und binäres Denken</span></a>
 </nav>

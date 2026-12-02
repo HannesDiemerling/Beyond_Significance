@@ -320,7 +320,7 @@ Signifikant heißt nicht relevant. Ob ein Effekt zählt, entscheidet eine Schwel
 Bisher ging es um eine einzelne Studie. Das letzte Kapitel zeigt, was passiert, wenn viele Studien durch einen Filter laufen: Veröffentlicht wird vor allem, was signifikant ist.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
-  <a class="wnav-prev" href="chap4.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">4 · Standardisierte Effektgrößen</span></a>
+  <a class="wnav-prev" href="chap4.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">4&nbsp;·&nbsp;Standardisierte Effektgrößen</span></a>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="chap6.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">6 · Publikationsbias</span></a>
+  <a class="wnav-next" href="chap6.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">6&nbsp;·&nbsp;Publikationsbias</span></a>
 </nav>

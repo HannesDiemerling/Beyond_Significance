@@ -340,10 +340,10 @@ Alle Fachwörter findest du gesammelt auf der Seite [Begriffe und Formeln](begri
 
 ## Wie es weitergeht
 
-Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop 02 · Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/). Wie du direkt ausrechnest, wie wahrscheinlich ein relevanter Effekt ist, lernst du in [Workshop 03 · Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/). Zum Weiterlesen gibt es die [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
+Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/). Wie du direkt ausrechnest, wie wahrscheinlich ein relevanter Effekt ist, lernst du in [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/). Zum Weiterlesen gibt es die [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
-  <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5 · Praktische Bedeutsamkeit</span></a>
+  <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5&nbsp;·&nbsp;Praktische Bedeutsamkeit</span></a>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="https://hannesdiemerling.github.io/True_Reliability/"><span class="wnav-dir">Weiter</span><span class="wnav-sub">Workshop 02 · Repräsentativität &amp; Stichprobengröße</span></a>
+  <a class="wnav-next" href="https://hannesdiemerling.github.io/True_Reliability/"><span class="wnav-dir">Weiter</span><span class="wnav-sub">Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität &amp; Stichprobengröße</span></a>
 </nav>

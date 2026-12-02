@@ -409,5 +409,5 @@ Die Streuung ist nicht das Einzige, was den p-Wert bewegt. Im nächsten Kapitel 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="index.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Start</span></a>
   <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
-  <a class="wnav-next" href="chap2.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">2 · p-Wert und Stichprobengröße</span></a>
+  <a class="wnav-next" href="chap2.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">2&nbsp;·&nbsp;p-Wert und Stichprobengröße</span></a>
 </nav>
