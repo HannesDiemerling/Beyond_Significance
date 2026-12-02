@@ -58,7 +58,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 550
+#| viewerHeight: 530
 
 from shiny import App, render, ui
 import textwrap
@@ -189,6 +189,12 @@ $(document).on("shiny:sessioninitialized", function () {
 });
 """
 
+def legende_breit(fig, ax, breite_px):
+    """Legende unter dem Plot: zweispaltig, wenn der Plot breit genug ist, sonst einspaltig."""
+    griffe, namen = ax.get_legend_handles_labels()
+    spalten = 2 if (breite_px or 0) >= 500 else 1
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=spalten)
+
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
     ui.card(
@@ -209,7 +215,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("info_panel"),
             col_widths={"sm": (7, 5)},
         ),
-        ui.output_plot("hist_plot", height="320px"),
+        ui.output_plot("hist_plot", height="300px"),
     ),
     ui.tags.style(KOMMA_CSS),
     ui.tags.script(KOMMA_JS),
@@ -250,7 +256,8 @@ def server(input, output, session):
         ax.set_xlabel("Verspätung (Minuten)")
         ax.set_ylabel("Anteil der Fahrten")
         titel(fig, "Verspätungen im Vergleich")
-        legende_unten(fig, ax)
+        # Am Laptop zweispaltig: eine Zeile weniger, die App bleibt flach genug für 1280 x 720.
+        legende_breit(fig, ax, session.clientdata.output_width("hist_plot"))
         return fig
 
     @render.ui
