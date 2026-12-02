@@ -148,14 +148,14 @@ Eingeführt in [Kapitel&nbsp;3](chap3.qmd).
 
 | Zeichen | Name | Bedeutung | Kapitel |
 |----------------|-------------------------|----------------------------------------------|-------------|
-| $p$ | p-Wert | Wahrscheinlichkeit, einen mindestens so großen Unterschied zu finden, wenn es in Wahrheit keinen gibt. | 1, 2 |
-| $0.05$ | Signifikanzschwelle | Übliche Grenze: Liegt p darunter, heißt das Ergebnis „signifikant“. | 1 |
-| $n$ | Stichprobengröße | Anzahl der untersuchten Fälle, zum Beispiel der gemessenen Fahrten. | 2 |
+| $p$ | p-Wert | Wahrscheinlich&shy;keit, einen mindestens so großen Unterschied zu finden, wenn es in Wahrheit keinen gibt. | 1, 2 |
+| $0.05$ | Signifikanz&shy;schwelle | Übliche Grenze: Liegt p darunter, heißt das Ergebnis „signifikant“. | 1 |
+| $n$ | Stichproben&shy;größe | Anzahl der untersuchten Fälle, zum Beispiel der gemessenen Fahrten. | 2 |
 | $M$ | Mittelwert | Durchschnitt einer Gruppe. $M_1$ und $M_2$ sind die Mittelwerte zweier Gruppen. | 4 |
-| $SD$ | Standardabweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | 2, 4 |
-| $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$ | Standardfehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | 2 |
-| 95-%-KI | Konfidenzintervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | 2, 6 |
-| $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standardabweichungen. | 4 |
+| $SD$ | Standard&shy;abweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | 2, 4 |
+| $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$ | Standard&shy;fehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | 2 |
+| 95-%-KI | Konfidenz&shy;intervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | 2, 6 |
+| $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standard&shy;abweichungen. | 4 |
 
 Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1&nbsp;Minuten). Statistische Kennwerte stehen nach der Konvention des Fachs mit Punkt (p&nbsp;=&nbsp;0.047, d&nbsp;=&nbsp;0.50).
 
