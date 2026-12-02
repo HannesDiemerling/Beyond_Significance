@@ -384,20 +384,20 @@ app = App(app_ui, server)
 - [x] Gäbe es keinen Effekt, käme ein mindestens so großer Unterschied nur in etwa 3 von 100 Studien vor.
   - Genau. Der p-Wert geht von „kein Effekt“ aus und sagt, wie selten so große Unterschiede dann wären. Das gilt, wenn auch die übrigen Annahmen des Tests stimmen.
 - [ ] Eine Wiederholung der Studie fände mit 97&nbsp;% Wahrscheinlichkeit wieder ein signifikantes Ergebnis.
-  - Eine verständliche Hoffnung. Ob eine Wiederholung wieder unter 0.05 landet, sagt der p-Wert nicht. In der App hat schon ein Zehntel Minute mehr Streuung das Urteil gekippt.
+  - Eine verständliche Hoffnung. Ob eine Wiederholung wieder unter 0.05 landet, sagt der p-Wert nicht. Eine neue Stichprobe schwankt anders, und in der App hat schon ein Zehntel Minute mehr Streuung das Urteil gekippt.
 :::
 
 ::: {.ws-frage}
 **Frage 2.** Studie A findet p&nbsp;=&nbsp;0.049, Studie B findet p&nbsp;=&nbsp;0.051. Jemand sagt: „A hat einen Effekt gefunden, B nicht.“ Was antwortest du am besten?
 
-- [ ] „Stimmt. A liegt unter 0.05 und B darüber, genau dafür gibt es die Grenze.“
+- [ ] „Ja. A liegt unter 0.05 und B darüber, genau dafür gibt es die Grenze.“
   - Naheliegend, weil die Grenze 0.05 so üblich ist. Der Haken: Zwischen 0.049 und 0.051 liegt in den Daten kein Sprung. Die Grenze macht aus fast gleichen Ergebnissen ein Ja und ein Nein.
 - [ ] „A hat den Effekt nachgewiesen, und B zeigt, dass es dort keinen Effekt gibt.“
   - Das denken viele. Ein p-Wert über 0.05 heißt aber nicht „kein Effekt“. Auf der Strecke Hamburg–Berlin sparte SmartRail genauso 2,1&nbsp;Minuten wie auf München–Frankfurt.
 - [ ] „A ist die bessere Studie, denn ihr p-Wert ist kleiner als der von B.“
-  - Fast. Ein kleinerer p-Wert sagt nichts darüber, wie gut eine Studie ist oder wie groß ihr Effekt ist. Hier unterscheiden sich die beiden Werte zudem nur um zwei Tausendstel.
+  - Naheliegend, weil ein kleinerer Wert nach „besser“ klingt. Ein kleinerer p-Wert sagt aber nichts darüber, wie gut eine Studie ist oder wie groß ihr Effekt ist. Hier unterscheiden sich die beiden Werte zudem nur um zwei Tausendstel.
 - [x] „Die p-Werte sind fast gleich. Ob die Studien Ähnliches fanden, zeigen erst die Effekte.“
-  - Genau. Der Satz macht aus einem winzigen Unterschied ein Ja und ein Nein. Wie bei den beiden Strecken in der App: gleicher Effekt, gegensätzliche Urteile.
+  - Genau. Die Aussage „A hat einen Effekt, B nicht“ macht aus einem winzigen Unterschied ein Ja und ein Nein. Wie bei den beiden Strecken in der App: gleicher Effekt, gegensätzliche Urteile.
 :::
 
 ::: {.ws-frage}
@@ -406,10 +406,10 @@ app = App(app_ui, server)
 - [ ] SmartRail wirkt auf dieser Strecke in Wahrheit schwächer als auf der anderen.
   - Naheliegend, aber der gemessene Zeitgewinn ist auf beiden Strecken gleich. Ein größerer p-Wert heißt nicht, dass das System schlechter wirkt.
 - [ ] Die Verspätungen sind auf dieser Strecke im Mittel insgesamt höher.
-  - Fast. Ein höheres Grundniveau verschiebt beide Gruppen gleich, der Unterschied bleibt derselbe. Für den p-Wert zählt der Unterschied im Verhältnis zur Schwankung der einzelnen Fahrten.
+  - Naheliegend, aber ein höheres Grundniveau verschiebt beide Gruppen gleich, der Unterschied bleibt derselbe. Für den p-Wert zählt der Unterschied im Verhältnis zur Schwankung der einzelnen Fahrten.
 - [x] Die einzelnen Fahrten schwanken auf dieser Strecke stärker.
   - Genau. Mehr Streuung macht den p-Wert größer, auch wenn der Effekt gleich bleibt. In der App stieg p von unter 0.001 auf 0.109, als du die Streuung von 2,0 auf 5,0 geschoben hast. Im nächsten Kapitel kommt ein zweiter Grund dazu: die Zahl der Fahrten.
-- [ ] Der Effekt ist auf dieser Strecke mit höherer Wahrscheinlichkeit nur Zufall.
+- [ ] Der p-Wert misst die Wahrscheinlichkeit, dass der Effekt nur Zufall ist, und die ist auf dieser Strecke höher.
   - Das denken viele. Der p-Wert ist aber keine Wahrscheinlichkeit dafür, dass ein Effekt Zufall ist. Er rechnet unter der Annahme „kein Effekt“ und reagiert dabei auf die Streuung.
 :::
 :::

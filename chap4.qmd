@@ -412,7 +412,7 @@ app = App(app_ui, server)
 - [ ] A hat d&nbsp;=&nbsp;2.00, B hat d&nbsp;=&nbsp;0.50. Auf A hebt sich der Gewinn deutlicher ab.
   - Fast. Hier wurde die Streuung durch den Unterschied geteilt. Cohens d ist der Unterschied geteilt durch die Streuung.
 - [ ] A hat d&nbsp;=&nbsp;0.50, B hat d&nbsp;=&nbsp;2.00. Auf B bringt SmartRail viermal so viel.
-  - Die Zahlen passen. Der Zeitgewinn ist aber auf beiden Strecken 4&nbsp;Minuten. Das d zeigt nur, wie deutlich er sich von den Schwankungen abhebt.
+  - Fast. Die Zahlen passen. Der Zeitgewinn ist aber auf beiden Strecken 4&nbsp;Minuten. Das d zeigt nur, wie deutlich er sich von den Schwankungen abhebt.
 - [x] A hat d&nbsp;=&nbsp;0.50, B hat d&nbsp;=&nbsp;2.00. Auf B hebt sich der Gewinn deutlicher ab.
   - Genau. 4&nbsp;÷&nbsp;8&nbsp;=&nbsp;0.50 und 4&nbsp;÷&nbsp;2&nbsp;=&nbsp;2.00. Der Zeitgewinn ist auf beiden Strecken gleich, auf Strecke B sticht er aber viel deutlicher aus den üblichen Schwankungen heraus.
 :::
@@ -427,14 +427,14 @@ app = App(app_ui, server)
 - [ ] „Der Effekt ist mittelgroß und damit auf jeden Fall praktisch bedeutsam.“
   - Naheliegend, weil Cohens Richtwerte oft so zitiert werden. Das sind grobe Etiketten ohne inhaltliche Begründung. Ob ein Effekt zählt, zeigen erst Vergleiche und der Nutzen in echten Einheiten.
 - [ ] „Eine Fahrt mit SmartRail ist mit 50&nbsp;% Wahrscheinlichkeit pünktlicher.“
-  - Fast. 50 von 100 hieße: kein Effekt, reiner Münzwurf. Bei d&nbsp;=&nbsp;0.50 ist die Fahrt mit SmartRail in rund 64 von 100 Vergleichen pünktlicher, das zeigte der Direktvergleich in Kapitel&nbsp;3.
+  - Naheliegend, aber 50 von 100 hieße: kein Effekt, reiner Münzwurf. Bei d&nbsp;=&nbsp;0.50 ist die Fahrt mit SmartRail in rund 64 von 100 Vergleichen pünktlicher, das zeigte der Direktvergleich in Kapitel&nbsp;3.
 :::
 
 ::: {.ws-frage}
 **Frage 3.** Jemand sagt: „d&nbsp;=&nbsp;0.20 gilt als klein, also ist der Effekt unwichtig.“ Was entgegnest du am besten?
 
-- [ ] „Stimmt, unterhalb von d&nbsp;=&nbsp;0.50 lohnt sich ein Effekt in der Regel nicht.“
-  - Das denken viele, weil feste Grenzen bequem sind. Es gibt aber keine Grenze, ab der ein d zählt. Das hängt vom Feld und vom Nutzen ab.
+- [ ] „Ja, unterhalb von d&nbsp;=&nbsp;0.50 lohnt sich ein Effekt in der Regel nicht.“
+  - Das denken viele, weil feste Grenzen Halt geben. Es gibt aber keine Grenze, ab der ein d zählt. Das hängt vom Feld und vom Nutzen ab.
 - [ ] „Das hängt am p-Wert. Ist er klein, ist auch d&nbsp;=&nbsp;0.20 wichtig.“
   - Naheliegend, aber der p-Wert sagt nichts über Wichtigkeit. Er hängt vor allem an der Menge der Daten, wie Kapitel&nbsp;2 gezeigt hat.
 - [x] „Ob 0.20 wichtig ist, zeigt erst der Vergleich mit anderen Effekten und dem Nutzen.“

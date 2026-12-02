@@ -328,6 +328,8 @@ app = App(app_ui, server)
   - Genau. Der Effekt ist der Unterschied selbst. Der p-Wert von B ist nur deshalb so klein, weil die Stichprobe riesig ist. Wie genau A ihren Effekt kennt, ist eine zweite Frage: Mit 40&nbsp;Fahrten ist die Schätzung noch sehr unsicher.
 - [ ] Studie B, denn ein nicht signifikanter Unterschied wie in A zählt als null.
   - Naheliegend, aber „nicht signifikant“ heißt nicht „kein Effekt“. Studie A hat 1&nbsp;Minute gemessen. Sie weiß nur noch nicht genau, wie groß der Effekt wirklich ist.
+- [ ] Keine der beiden, denn bei so verschiedenen Stichproben lassen sich die Effekte nicht vergleichen.
+  - Naheliegend, weil 40 und 40.000 weit auseinanderliegen. Beide Effekte sind aber Zeitunterschiede und direkt vergleichbar. Verschieden ist nur, wie genau sie bekannt sind.
 :::
 
 ::: {.ws-frage}
@@ -338,22 +340,22 @@ app = App(app_ui, server)
 - [ ] Dass 95&nbsp;% aller einzelnen Fahrten zwischen 5 und 19&nbsp;Sekunden gewinnen.
   - Naheliegend, aber das Intervall beschreibt den mittleren Zeitgewinn, nicht die einzelnen Fahrten. Einzelne Fahrten schwanken viel stärker, hier um Minuten.
 - [ ] Dass der Effekt wichtig ist, weil die Null nicht im Intervall liegt.
-  - Fast. Dass die Null fehlt, heißt nur: Das Ergebnis ist signifikant. Ob 5 bis 19&nbsp;Sekunden für Fahrgäste etwas bedeuten, ist eine andere Frage.
-- [x] Dass nur Zeitgewinne von 5 bis 19&nbsp;Sekunden gut zu den Daten passen.
-  - Genau. Das Intervall zeigt die Größe und wie genau sie bekannt ist. Du weißt jetzt ziemlich sicher, dass der Effekt klein ist. Der p-Wert hätte nur gemeldet: Solche Daten wären selten, wenn der Effekt null wäre.
+  - Das denken viele. Dass die Null fehlt, heißt nur: Das Ergebnis ist signifikant. Ob 5 bis 19&nbsp;Sekunden für Fahrgäste etwas bedeuten, ist eine andere Frage.
+- [x] Dass Zeitgewinne zwischen etwa 5 und 19&nbsp;Sekunden gut zu den Daten passen.
+  - Genau. Das Intervall zeigt die Größe und wie genau sie bekannt ist. Alle Werte, die gut zu den Daten passen, sind klein. Der p-Wert hätte nur gemeldet: Solche Daten wären selten, wenn der Effekt null wäre.
 :::
 
 ::: {.ws-frage}
 **Frage 3.** Die Standardabweichung der Verspätungen beträgt 3&nbsp;Minuten. Wie groß ist der Standardfehler des Mittelwerts bei 36&nbsp;Fahrten und bei 3.600&nbsp;Fahrten?
 
 - [ ] 0,08 und 0,0008&nbsp;Minuten
-  - Fast. Hier wurde durch die Zahl der Fahrten geteilt. Der Standardfehler teilt die Standardabweichung durch die Wurzel aus n.
+  - Naheliegend, aber hier wurde durch die Zahl der Fahrten geteilt. Der Standardfehler teilt die Standardabweichung durch die Wurzel aus n.
 - [ ] 3 und 3&nbsp;Minuten
-  - Das ist die Standardabweichung, eine häufige Verwechslung. Sie beschreibt die einzelnen Fahrten und bleibt bei mehr Daten gleich. Der Standardfehler beschreibt, wie genau du den Mittelwert kennst, und er schrumpft.
+  - Naheliegend, aber das ist die Standardabweichung, eine häufige Verwechslung. Sie beschreibt die einzelnen Fahrten und bleibt bei mehr Daten gleich. Der Standardfehler beschreibt, wie genau du den Mittelwert kennst, und er schrumpft.
 - [ ] 0,5 und 0,005&nbsp;Minuten
-  - Fast. Bei 36&nbsp;Fahrten passt es. Hundertmal so viele Fahrten machen den Standardfehler aber nicht hundertmal kleiner, sondern nur zehnmal, denn die Wurzel aus 100 ist 10.
+  - Fast. Bei 36&nbsp;Fahrten passt es. Für 3.600&nbsp;Fahrten ist der Standardfehler aber zu stark geschrumpft. Rechne die Wurzel aus 3.600 noch einmal nach.
 - [x] 0,5 und 0,05&nbsp;Minuten
-  - Genau. Die Wurzel aus 36 ist 6, also 3&nbsp;÷&nbsp;6&nbsp;=&nbsp;0,5&nbsp;Minuten. Die Wurzel aus 3.600 ist 60, also 3&nbsp;÷&nbsp;60&nbsp;=&nbsp;0,05&nbsp;Minuten oder 3&nbsp;Sekunden. Hundertmal so viele Daten machen den Standardfehler zehnmal kleiner. Die Standardabweichung bleibt bei 3&nbsp;Minuten.
+  - Genau. Die Wurzel aus 36 ist 6, also 3&nbsp;÷&nbsp;6&nbsp;=&nbsp;0,5&nbsp;Minuten. Die Wurzel aus 3.600 ist 60, also 3&nbsp;÷&nbsp;60&nbsp;=&nbsp;0,05&nbsp;Minuten oder 3&nbsp;Sekunden. Hundertmal so viele Daten machen den Standardfehler also zehnmal kleiner.
 :::
 :::
 

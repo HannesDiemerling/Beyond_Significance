@@ -295,10 +295,10 @@ app = App(app_ui, server)
   - Das denken viele. Der wahre Effekt ist aber überall 2&nbsp;Minuten. Genau messen heißt nah an 2 liegen, nicht darüber.
 - [ ] Auf den Strecken der signifikanten Studien wirkt SmartRail in Wahrheit stärker.
   - Naheliegend, aber im Beispiel ist der wahre Effekt auf allen 40 Strecken derselbe. Die Unterschiede zwischen den Studien sind Zufall.
-- [x] Signifikant werden vor allem Studien, die zufällig einen eher hohen Wert gemessen haben.
+- [x] Der Filter lässt vor allem Studien durch, die zufällig zu hoch gemessen haben.
   - Genau. Der Filter „nur Signifikantes“ lässt bevorzugt die Ausreißer nach oben durch. Die Studien, die zufällig zu wenig gemessen haben, fehlen als Gegengewicht.
 - [ ] 23 Studien sind zu wenige. Mit mehr veröffentlichten Studien läge der Schnitt bei 2.
-  - Fast. Mehr Studien helfen nur, wenn auch die nicht signifikanten erscheinen. Solange der Filter wirkt, bleibt auch der Durchschnitt aus vielen Studien zu hoch.
+  - Naheliegend, aber mehr Studien helfen nur, wenn auch die nicht signifikanten erscheinen. Solange der Filter wirkt, bleibt auch der Durchschnitt aus vielen Studien zu hoch.
 :::
 
 ::: {.ws-frage}
@@ -307,7 +307,7 @@ app = App(app_ui, server)
 - [ ] Sicherer, denn 15 signifikante Studien zeigen, dass das Training stark wirkt.
   - Das denken viele, denn 15 Treffer wirken überzeugend. Gerade dass nicht signifikante Studien ganz fehlen, macht die Übersicht aber verdächtig.
 - [x] Skeptischer, denn auch bei echtem Effekt verfehlen meist einige Studien die Signifikanz.
-  - Genau. Selbst wenn das Training wirkt, verfehlen normalerweise einige Studien die Grenze. In der App waren nur 23 von 40 Studien signifikant, obwohl SmartRail wirkt. Fehlen solche Studien ganz, liegen vermutlich weitere in Schubladen, und der wahre Effekt ist wohl kleiner.
+  - Genau. Selbst wenn das Training wirkt, verfehlen normalerweise einige Studien die Grenze. In der App waren nur 23 von 40 Studien signifikant, obwohl SmartRail wirkt. Fehlen solche Studien ganz, liegen vermutlich weitere in Schubladen, und der wahre Effekt ist wohl kleiner als der Durchschnitt der 15 Studien.
 - [ ] Sicherer, solange niemand Daten gefälscht oder geschönt hat.
   - Naheliegend, aber Publikationsbias braucht keinen Betrug. Es reicht, dass nicht signifikante Ergebnisse in der Schublade bleiben.
 :::

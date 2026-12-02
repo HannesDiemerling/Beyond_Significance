@@ -309,12 +309,12 @@ app = App(app_ui, server)
 **Frage 1.** Auf einer Strecke sinkt die mittlere Verspätung von 15 auf 12&nbsp;Minuten. Welcher Satz beschreibt den unstandardisierten Effekt?
 
 - [ ] 12&nbsp;Minuten pro Fahrt. So viel Verspätung bleibt nach der Änderung übrig.
-  - Fast. Die 12&nbsp;Minuten sind die Verspätung, die bleibt. Der Effekt ist der Unterschied zwischen vorher und nachher.
+  - Naheliegend, weil 12 die neue Zahl ist. Die 12&nbsp;Minuten sind aber die Verspätung, die bleibt. Der Effekt ist der Unterschied zwischen vorher und nachher.
 - [ ] 3&nbsp;Minuten pro Fahrt. In welche Richtung der Unterschied geht, verrät er nicht.
-  - Die Größe passt. Die Richtung verrät ein unstandardisierter Effekt aber sehr wohl: Die Verspätung sinkt. Genau das kann ein p-Wert nicht.
+  - Fast. Die Größe passt. Die Richtung verrät ein unstandardisierter Effekt aber sehr wohl: Die Verspätung sinkt. Genau das kann ein p-Wert nicht.
 - [x] 3&nbsp;Minuten pro Fahrt. Wie stark die einzelnen Fahrten schwanken, verrät er nicht.
   - Genau. 15 minus 12 sind 3&nbsp;Minuten. Ob fast jede Fahrt profitiert oder nur der Durchschnitt, hängt zusätzlich von der Streuung ab. In der App hat die Streuung den Direktvergleich verändert, den Effekt nicht.
-- [ ] 20&nbsp;Prozent. Ein Effekt wird immer relativ zum Ausgangswert angegeben.
+- [ ] 20&nbsp;Prozent, denn ein Effekt ist der Anteil, um den die Verspätung sinkt.
   - Naheliegend, denn 3 von 15&nbsp;Minuten sind 20&nbsp;%. Ein unstandardisierter Effekt steht aber in der Einheit der Messung, hier also in Minuten.
 :::
 
@@ -326,7 +326,7 @@ app = App(app_ui, server)
 - [x] Richtung und Größe des Effekts, also wie viele Minuten es sind.
   - Genau. Aus „p&nbsp;=&nbsp;0.01“ kannst du weder die Richtung noch die Größe ablesen. Ob die Züge 5&nbsp;Sekunden oder 5&nbsp;Minuten früher ankommen, steht dort nicht.
 - [ ] Die Signifikanzschwelle, die das Team verwendet hat.
-  - Fast. Die Schwelle sagt nur, wo das Team die Grenze zieht. Wie viel das System bringt, erfährst du daraus nicht.
+  - Naheliegend, aber die Schwelle sagt nur, wo das Team die Grenze zieht. Wie viel das System bringt, erfährst du daraus nicht.
 - [ ] Nichts mehr, denn „signifikant“ zeigt den Nutzen schon.
   - Das denken viele, weil „signifikant“ nach „wichtig“ klingt. Es heißt aber nur, dass der p-Wert unter der Grenze liegt.
 :::
