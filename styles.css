@@ -63,13 +63,15 @@ body {
   outline-color: #fff;
 }
 
-/* ---------- Kopfzeile wie im Hub ----------
-   Zwei Zeilen auf Navy: Logo und „Beyond p-values“, rechts die Suche, darunter
-   die Reiter des Hubs mit „Workshops“ als aktivem Reiter. Wie im Hub scrollt
-   die Kopfzeile mit der Seite weg (assets/ws.html nimmt Quartos Anheften zurück).
-   Maße im Hub gemessen bei 1440 px: Zeile 60 px, Reiter 52 px (hier 48 px plus
-   4 px Unterkante in der Akzentfarbe), Logo 42 px, Titel 21 px, Raster 1220 px.
-   Alles in rem, damit es ab 1600 px wie im Hub mitwächst. */
+/* ---------- Kopfzeile im Stil des Hubs, ohne seine Reiter ----------
+   Eine Zeile auf Navy, 56 px plus 4 px Unterkante (--ws-accent-bar). Links das Logo,
+   daneben klein „Beyond p-values“ und der Titel des Workshops; beide führen zur
+   Startseite DIESES Workshops. Rechts „Begriffe“ und die Suche, dann mit Abstand
+   genau ein Ausgang: „Alle Workshops“ als ruhiger Umriss-Knopf, der die Übersicht
+   des Hubs in einem neuen Tab öffnet. Keine Reiter des Hubs, damit niemand
+   versehentlich aus dem Workshop fällt. Wie im Hub scrollt die Kopfzeile mit der
+   Seite weg (assets/ws.html nimmt Quartos Anheften zurück). Logo und Titel stehen
+   am Raster (1220 px) wie im Hub. Alles in rem, damit es ab 1600 px mitwächst. */
 #quarto-header {
   position: relative;
   transform: none !important;     /* Quartos Headroom würde sie sonst wegschieben */
@@ -79,24 +81,30 @@ body.nav-fixed {
 }
 .navbar {
   padding: 0;
-  border-bottom: 0.25rem solid var(--ws-accent);
+  border-bottom: 0.25rem solid var(--ws-accent-bar);
   box-shadow: none;
 }
 .navbar > .navbar-container {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 0.5rem;
   max-width: 76.25rem;
-  min-height: 3.75rem;
+  min-height: 3.5rem;
   margin-inline: auto;
-  padding: 0;
+  padding: 0 0.25rem 0 0;
 }
 .navbar .navbar-brand-container {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
-  height: 3.75rem;
+  min-width: 0;
   margin: 0 !important;
 }
 .navbar .navbar-brand {
   margin: 0;
   padding: 0;
+  min-width: 0;
 }
 .navbar .navbar-brand-logo {
   flex: 0 0 auto;
@@ -104,48 +112,110 @@ body.nav-fixed {
 }
 .navbar .navbar-brand-logo img,
 .navbar-brand img {
-  height: 2.625rem;
+  height: 2.5rem;
   max-height: none;
-  width: 2.625rem;
+  width: 2.5rem;
   max-width: none;
   border-radius: 8px;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
 }
 .navbar .navbar-brand:not(.navbar-brand-logo) {
-  margin-left: 2.3125rem;
+  margin-left: 2.3125rem;         /* Titel steht wie im Hub über der Kapitelliste */
 }
+/* Titel des Workshops, darüber klein die Marke */
 .navbar .navbar-title {
+  display: flex;
+  flex-direction: column;
   font-weight: 700;
-  font-size: 1.3125rem;
-  letter-spacing: -0.015em;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   color: #fff;
+  white-space: nowrap;
+}
+.navbar .navbar-title::before {
+  content: "Beyond p-values";
+  margin-bottom: 0.05rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.7);
+}
+/* Rechte Seite: Begriffe · Suche · Abstand · Alle Workshops.
+   Die beiden Links stehen in einer Liste, die Suche dahinter. Damit die Suche
+   zwischen ihnen steht, ordnet das Raster die Listeneinträge einzeln an. */
+.navbar .navbar-container > .navbar-nav {
+  display: contents;
+}
+.navbar .nav-item:not(:has(> a[target="_blank"])) {
+  order: 2;
+  margin-left: auto;
+}
+.navbar > .navbar-container > #quarto-search {
+  order: 3;
+  margin: 0;
+}
+.navbar .nav-item:has(> a[target="_blank"]) {
+  order: 4;
+  margin-left: 1.25rem;           /* bewusster Abstand: der einzige Weg hinaus */
+}
+.navbar .quarto-navbar-tools:empty {
+  display: none;
 }
 .navbar .nav-link {
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
   font-weight: 500;
-  font-size: 1.025rem;
+  font-size: 0.95rem;
   letter-spacing: 0.005em;
-  color: rgba(255, 255, 255, 0.78);
-  transition: color 0.2s ease;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 .navbar .nav-link:hover,
 .navbar .nav-link:focus {
   color: #fff;
 }
-/* Aktiver Reiter: Man ist in einem Workshop. Wie im Hub weiß, halbfett, Teal-Strich. */
-.navbar #navbarCollapse .nav-link[href$="/workshops/"] {
+/* Quarto markiert „Begriffe“ auf jeder Seite als aktiv. assets/ws.html setzt die
+   Markierung nur auf der Seite Begriffe (Klasse ws-hier). */
+.navbar .nav-link.active {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+}
+.navbar .nav-link.ws-hier {
   color: #fff;
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+/* Der Ausgang: ruhiger Umriss-Knopf mit Pfeil nach außen */
+.navbar a.nav-link[target="_blank"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.navbar a.nav-link[target="_blank"]::after {
+  content: "\f1c5";               /* Pfeil nach außen (Bootstrap Icons) */
+  font-family: "bootstrap-icons";
+  font-weight: 400;
+  font-size: 0.85em;
+}
+.navbar a.nav-link[target="_blank"]:hover,
+.navbar a.nav-link[target="_blank"]:focus-visible {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 .navbar #quarto-search .aa-DetachedSearchButton,
 .navbar .aa-DetachedSearchButtonIcon svg {
   color: #fff;
 }
-/* Suche als Feld wie im Hub: 234 px breit, 36 px hoch, rechts am Raster */
-.navbar #quarto-search {
-  margin-left: auto;
-  margin-right: 0.25rem;
-}
+/* Suche als Feld wie im Hub, 36 px hoch */
 .navbar #quarto-search .aa-Form {
   height: 2.25rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -172,60 +242,20 @@ body.nav-fixed {
   color: rgba(255, 255, 255, 0.9);
   fill: currentColor;
 }
-@media (min-width: 1200px) {
-  /* Zweite Zeile: die Reiter des Hubs */
-  .navbar > .navbar-container {
-    flex-wrap: wrap;
-  }
-  .navbar #navbarCollapse {
-    order: 5;
-    flex: 0 0 100%;
-    align-items: flex-start;
-    height: 3rem;
-  }
-  .navbar #navbarCollapse > .navbar-nav {
-    max-height: none;
-    overflow: visible;
-    margin: 0;
-    padding-left: 0.75rem;
-  }
-  .navbar #navbarCollapse .nav-item {
-    padding: 0 0.75rem;
-  }
-  .navbar #navbarCollapse .nav-link {
-    position: relative;
-    padding: 0 0.25rem;
-    line-height: 1.3;
-  }
-  .navbar #navbarCollapse .nav-link[href$="/workshops/"]::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--bp-teal);
-  }
-  .navbar .quarto-navbar-tools {
-    order: 3;
-  }
-  .navbar > .navbar-container > #quarto-search {
-    order: 4;
-  }
+@media (min-width: 992px) {
   .navbar #quarto-search.type-textbox .aa-Autocomplete,
   .navbar #quarto-search.type-textbox .aa-Form {
-    width: 14.625rem;
+    width: 13rem;
   }
 }
 @media (max-width: 1199.98px) {
-  /* Schmaler als 1200 px: eine Zeile, 48 px hoch wie im Hub, Reiter im Menü */
+  /* Schmaler als 1200 px: 48 px hoch, kleineres Logo, Titel näher am Logo */
   .navbar > .navbar-container {
     min-height: 3rem;
     padding: 0 0.5rem;
   }
-  .navbar .navbar-brand-container {
-    height: 3rem;
+  .navbar .navbar-brand-logo {
+    margin-left: 0;
   }
   .navbar .navbar-brand-logo img,
   .navbar-brand img {
@@ -233,12 +263,65 @@ body.nav-fixed {
     width: 2.25rem;
   }
   .navbar .navbar-brand:not(.navbar-brand-logo) {
-    margin-left: 1rem;
+    margin-left: 0.75rem;
   }
-  /* Suche bleibt in der ersten Zeile neben dem Logo, auch wenn das Menü offen ist.
-     Sonst rutscht sie unter die Reiter und das Logo springt an den rechten Rand. */
+  .navbar .navbar-title {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar #quarto-search.type-textbox .aa-Autocomplete,
+  .navbar #quarto-search.type-textbox .aa-Form {
+    width: 10rem;
+  }
+}
+@media (max-width: 991.98px) {
+  /* Die Suche ist hier ein Knopf (Quarto). Der Titel darf in zwei Zeilen umbrechen,
+     die Marke darüber entfällt, das Logo trägt sie. */
+  .navbar .navbar-title {
+    white-space: normal;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    hyphens: manual;
+  }
+  .navbar .navbar-title::before {
+    display: none;
+  }
+  .navbar .nav-item:has(> a[target="_blank"]) {
+    margin-left: 0.75rem;
+  }
+  .navbar #quarto-search .aa-Autocomplete {
+    width: auto;
+  }
+}
+@media (max-width: 600px) {
+  /* Handy: Der Titel bekommt den Platz. „Begriffe“ steht weiter in der Kapitelliste
+     (Knopf der zweiten Leiste), der Ausgang zeigt nur das Symbol, seine Beschriftung
+     bleibt für Vorleseprogramme. */
+  .navbar .navbar-title {
+    font-size: 0.8125rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .navbar .nav-item:not(:has(> a[target="_blank"])) {
+    display: none;
+  }
   .navbar > .navbar-container > #quarto-search {
-    order: 3;
+    margin-left: auto;
+  }
+  .navbar a.nav-link[target="_blank"] {
+    padding: 0.35rem 0.55rem;
+  }
+  .navbar a.nav-link[target="_blank"] .menu-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .navbar .nav-link {
+    padding-inline: 0.4rem;
   }
 }
 

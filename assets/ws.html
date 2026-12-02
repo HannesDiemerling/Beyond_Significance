@@ -1,6 +1,7 @@
 <script>
 /* Beyond p-values, gemeinsames Skript der drei Workshops (in allen drei Repos gleich).
    1. Die Kopfzeile scrollt wie im Hub mit der Seite weg, statt oben angeheftet zu bleiben.
+      Nur der Link zur offenen Seite ist als aktiv markiert, der Ausgang nennt den neuen Tab.
    2. Aufklappbare Infoboxen sind mit der Tastatur bedienbar.
    3. Der Ladehinweis (.ws-loading) verschwindet, sobald die App darunter etwas anzeigt.
    4. Der Rahmen jeder App bekommt die Höhe ihres Inhalts. So entsteht in keiner
@@ -18,6 +19,26 @@
      wie im Hub. Das muss vor Quartos eigenem Start (DOMContentLoaded) passieren. */
   var header = document.getElementById("quarto-header");
   if (header) { header.classList.remove("fixed-top"); }
+
+  /* Quarto markiert in der Kopfzeile „Begriffe“ auf jeder Seite als aktiv. Richtig ist
+     die Markierung nur auf der Seite selbst. Der Ausgang „Alle Workshops“ öffnet einen
+     neuen Tab, das sagt sein Name für Vorleseprogramme. */
+  function setupHeader() {
+    var here = location.pathname.split("/").pop() || "index.html";
+    Array.prototype.forEach.call(document.querySelectorAll("#quarto-header .navbar .nav-link"), function (a) {
+      if (a.target === "_blank") {
+        if (!a.getAttribute("aria-label")) { a.setAttribute("aria-label", a.textContent.trim() + ", öffnet in neuem Tab"); }
+        a.classList.remove("active");
+        a.removeAttribute("aria-current");
+        return;
+      }
+      var target = (a.getAttribute("href") || "").split("#")[0].split("/").pop();
+      var isHere = target === here;
+      a.classList.toggle("ws-hier", isHere);
+      a.classList.toggle("active", isHere);
+      if (isHere) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
+    });
+  }
 
   function setupCallouts() {
     var heads = document.querySelectorAll(".callout > .callout-header[data-bs-toggle]");
@@ -238,6 +259,7 @@
   }
 
   function start() {
+    setupHeader();
     setupCallouts();
     setupAppBox();
     setupSteps();

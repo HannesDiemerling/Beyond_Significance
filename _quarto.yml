@@ -21,31 +21,23 @@ website:
     type: textbox
   navbar:
     logo: assets/p_icon.png
-    logo-alt: "Beyond p-values"
-    logo-href: https://hannesdiemerling.github.io/Frequent-Reformation/
-    # Kopfzeile wie im Hub: Logo und „Beyond p-values“ führen zum Hub, darunter
-    # dieselben Reiter wie im Hub („Workshops“ ist aktiv, siehe assets/ws.html).
-    # Der Name des Workshops steht über der Kapitelliste (erster Eintrag der Seitenleiste).
-    title: "Beyond p-values"
+    logo-alt: "Startseite des Workshops"
+    # Kopfzeile im Stil des Hubs, aber ohne seine Reiter: Wer sich verklickt, soll
+    # nicht aus dem Workshop fallen. Logo und Titel führen zur Startseite DIESES
+    # Workshops (ohne logo-href ist das die index.html der Site). Über dem Titel
+    # steht klein „Beyond p-values“ (styles.css). Rechts „Begriffe“, die Suche und
+    # genau ein Ausgang: „Alle Workshops“ öffnet die Übersicht des Hubs in einem neuen Tab.
+    title: "Workshop 01 · Beyond Significance"
     search: true
-    collapse-below: xl
-    left:
-      - text: "Startseite"
-        href: https://hannesdiemerling.github.io/Frequent-Reformation/
-      - text: "Workshops"
+    collapse: false
+    right:
+      - text: "Begriffe"
+        href: begriffe.qmd
+      - text: "Alle Workshops"
         href: https://hannesdiemerling.github.io/Frequent-Reformation/workshops/
-      - text: "Fragen"
-        href: https://hannesdiemerling.github.io/Frequent-Reformation/fragen/
-      - text: "Methoden"
-        href: https://hannesdiemerling.github.io/Frequent-Reformation/methoden/
-      - text: "Ressourcen"
-        href: https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/
-      - text: "Über"
-        href: https://hannesdiemerling.github.io/Frequent-Reformation/ueber/
-      - text: "Kontakt"
-        href: https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/
-      - text: "Rechtliches"
-        href: https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/
+        target: _blank
+        rel: noopener
+        aria-label: "Alle Workshops, öffnet in neuem Tab"
   sidebar:
     style: "floating"
     # Zwischen Nummer, Punkt und Titel stehen geschützte Leerzeichen (U+00A0),

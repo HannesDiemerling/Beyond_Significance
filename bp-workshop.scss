@@ -5,6 +5,8 @@
 // Diese Datei ist in allen drei Workshop-Repos gleich.
 // Der einzige Unterschied ist die folgende Zeile.
 // Workshop 01: #E27C5C (coral) · 02: #4FA8A0 (teal) · 03: #2A3F66 (navy)
+// Workshop 03 setzt in derselben Zeile $ws-accent-bar (Unterkante der Kopfzeile)
+// auf Sand #E8C9A4, weil eine Navy-Linie auf der Navy-Kopfzeile unsichtbar wäre.
 // =========================================================
 $ws-accent: #E27C5C; // AKZENTFARBE DIESES WORKSHOPS (einzige Zeile, die sich je Repo unterscheidet)
 
@@ -15,6 +17,9 @@ $bp-coral: #E27C5C;
 $bp-sand:  #E8C9A4;
 $bp-cream: #F7F2EA;
 $bp-ink:   #1B2436;
+
+// Unterkante der Kopfzeile: sonst die Akzentfarbe (Workshop 03 setzt sie oben selbst).
+$ws-accent-bar: $ws-accent !default;
 
 // Akzent als Textfarbe: abgedunkelt, damit Links auf Weiß gut lesbar sind.
 $ws-accent-text: mix($bp-ink, $ws-accent, 38%);
@@ -60,6 +65,7 @@ $footer-fg: #d6dbe6;
   --bp-cream: #{$bp-cream};
   --bp-ink:   #{$bp-ink};
   --ws-accent:      #{$ws-accent};
+  --ws-accent-bar:  #{$ws-accent-bar};
   --ws-accent-text: #{$ws-accent-text};
   --ws-accent-soft: #{rgba($ws-accent, 0.10)};
   --ws-accent-line: #{rgba($ws-accent, 0.35)};
