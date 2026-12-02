@@ -4,7 +4,7 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 15 min]{.ws-pill}
+[Dauer: 15&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
@@ -50,23 +50,23 @@ In der Praxis geht es oft noch weiter. Manche schauen nur auf den p-Wert und gar
 ::: {.callout-note title="Begriff: Effekt"}
 Der Effekt ist das, was eine Studie eigentlich wissen will: Wie groß ist der Unterschied zwischen zwei Gruppen?
 
-Beispiel: Eine Klasse schreibt mit Nachhilfe im Schnitt 4 Punkte mehr als ohne. Der Effekt der Nachhilfe ist 4 Punkte.
+Beispiel: Eine Klasse schreibt mit Nachhilfe im Schnitt 4&nbsp;Punkte mehr als ohne. Der Effekt der Nachhilfe ist 4&nbsp;Punkte.
 :::
 
 ## Beispiel SmartRail: Zwei Strecken, eine Entscheidung
 
 Durch den ganzen Workshop begleitet dich ein Beispiel: SmartRail. Stell dir vor, die Deutsche Bahn testet eine neue Software. Sie regelt Geschwindigkeit und Abstände der Züge und soll so Verspätungen verringern. Das System und alle Zahlen dazu sind erfunden.
 
-Der erste Test läuft auf zwei Strecken: München–Frankfurt und Hamburg–Berlin. Auf jeder Strecke werden 30 ICE-Fahrten mit SmartRail gemessen und mit 30 Fahrten im alten Betrieb verglichen.
+Der erste Test läuft auf zwei Strecken: München–Frankfurt und Hamburg–Berlin. Auf jeder Strecke werden 30 ICE-Fahrten mit SmartRail gemessen und mit 30&nbsp;Fahrten im alten Betrieb verglichen.
 
-Auf der Strecke München–Frankfurt haben die Züge ohne SmartRail im Schnitt 12,5 Minuten Verspätung, mit SmartRail 10,4 Minuten. Das System spart also 2,1 Minuten pro Fahrt. Der p-Wert liegt bei 0.047. Das Projektteam meldet einen signifikanten Erfolg.
+Auf der Strecke München–Frankfurt haben die Züge ohne SmartRail im Schnitt 12,5&nbsp;Minuten Verspätung, mit SmartRail 10,4&nbsp;Minuten. Das System spart also 2,1&nbsp;Minuten pro Fahrt. Der p-Wert liegt bei 0.047. Das Projektteam meldet einen signifikanten Erfolg.
 
-Auf der Strecke Hamburg–Berlin spart SmartRail ebenfalls 2,1 Minuten. Dort schwanken die Verspätungen aber etwas stärker von Fahrt zu Fahrt. Deshalb liegt der p-Wert bei 0.052. Das Urteil lautet: nicht signifikant. Das Team dort stuft SmartRail als wirkungslos ein.
+Auf der Strecke Hamburg–Berlin spart SmartRail ebenfalls 2,1&nbsp;Minuten. Dort schwanken die Verspätungen aber etwas stärker von Fahrt zu Fahrt. Deshalb liegt der p-Wert bei 0.052. Das Urteil lautet: nicht signifikant. Das Team dort stuft SmartRail als wirkungslos ein.
 
 ::: {.callout-note title="Begriff: Streuung"}
 Die Streuung sagt, wie stark einzelne Werte um ihren Mittelwert schwanken. Das Fachwort für das übliche Maß ist Standardabweichung.
 
-Beispiel: Zwei Züge haben beide im Schnitt 10 Minuten Verspätung. Der eine kommt immer 9 bis 11 Minuten zu spät (kleine Streuung). Der andere ist mal pünktlich, mal 20 Minuten zu spät (große Streuung).
+Beispiel: Zwei Züge haben beide im Schnitt 10&nbsp;Minuten Verspätung. Der eine kommt immer 9 bis 11&nbsp;Minuten zu spät (kleine Streuung). Der andere ist mal pünktlich, mal 20&nbsp;Minuten zu spät (große Streuung).
 :::
 
 **Zwei gleich große Effekte, zwei gegensätzliche Urteile.** Der einzige Unterschied: fünf Tausendstel im p-Wert.
@@ -365,8 +365,8 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. München–Frankfurt: p&nbsp;=&nbsp;0.047, signifikant. Hamburg–Berlin: p&nbsp;=&nbsp;0.052, nicht signifikant. Wer nur auf den p-Wert schaut, meldet München als Erfolg und Hamburg als Misserfolg.
 2. Du siehst nur die Daten von München–Frankfurt. Bei Streuung 4,0 fällt der p-Wert für Hamburg–Berlin auf 0.047. Jetzt gilt auch diese Strecke als signifikant, und ihre Daten erscheinen. Ein Zehntel Minute mehr oder weniger Streuung kippt das Urteil.
-3. Auf beiden Strecken spart SmartRail 2,1 Minuten. Die Punktwolken sehen fast gleich aus.
-4. Bei Streuung 2,0 ist p kleiner als 0.001, bei 5,0 liegt p bei 0.109. Der Effekt bleibt in jeder Stellung bei 2,1 Minuten.
+3. Auf beiden Strecken spart SmartRail 2,1&nbsp;Minuten. Die Punktwolken sehen fast gleich aus.
+4. Bei Streuung 2,0 ist p kleiner als 0.001, bei 5,0 liegt p bei 0.109. Der Effekt bleibt in jeder Stellung bei 2,1&nbsp;Minuten.
 
 **Der p-Wert hat sich bewegt, der Effekt nicht.** Das Urteil „signifikant“ oder „nicht signifikant“ hing hier allein an der Streuung, nicht daran, wie viel SmartRail bringt.
 :::
@@ -376,10 +376,10 @@ app = App(app_ui, server)
 ::: {.ws-pruefe}
 **Frage 1.** Eine Studie berichtet p&nbsp;=&nbsp;0.03. Welche Aussage stimmt?
 
-a) Mit 97 % Wahrscheinlichkeit gibt es den Effekt wirklich.
+a) Mit 97&nbsp;% Wahrscheinlichkeit gibt es den Effekt wirklich.
 b) Gäbe es in Wahrheit keinen Effekt, käme ein mindestens so großer Unterschied in etwa 3 von 100 Studien zufällig zustande.
 c) Der Effekt ist groß.
-d) Eine Wiederholung liefert mit 97 % Wahrscheinlichkeit dasselbe Ergebnis.
+d) Eine Wiederholung liefert mit 97&nbsp;% Wahrscheinlichkeit dasselbe Ergebnis.
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Richtig ist b. Der p-Wert geht von der Annahme „kein Effekt“ aus und sagt, wie selten solche Daten dann wären. Die Aussagen a, c und d sind die häufigsten Fehldeutungen.

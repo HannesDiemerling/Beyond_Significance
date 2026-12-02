@@ -9,16 +9,16 @@ pagetitle: "Start"
 
 Lerne, den p-Wert kritisch zu lesen und zu beurteilen, welche praktische Bedeutung ein Effekt wirklich hat.
 
-[6 Kapitel]{.ws-pill} [ca. 95 min]{.ws-pill} [im eigenen Tempo]{.ws-pill}
+[6 Kapitel]{.ws-pill} [ca. 95&nbsp;min]{.ws-pill} [im eigenen Tempo]{.ws-pill}
 
-[Kapitel 1 starten](chap1.qmd){.ws-btn}
+[Kapitel&nbsp;1 starten](chap1.qmd){.ws-btn}
 :::
 
 ## Worum es geht
 
 „Signifikant“ heißt nicht „wichtig“. In sechs kurzen Kapiteln lernst du, was der p-Wert aussagt, was er nicht aussagt und worauf du stattdessen schaust: wie groß ein Effekt ist und ob er in der Praxis etwas bedeutet.
 
-Die Kritik am p-Wert als alleinigem Maßstab ist nicht neu (Cohen, 1994, „The Earth Is Round (p&nbsp;<&nbsp;.05)“). Die Angaben dazu stehen auf der [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
+Die Kritik am p-Wert als alleinigem Maßstab ist nicht neu (Cohen, 1994, „The Earth Is Round (p&nbsp;<&nbsp;.05)“). Die Angaben dazu stehen auf der [Literaturseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
 
 Nach dem Workshop kannst du
 
@@ -64,27 +64,27 @@ Auflösungen und Lösungen sind eingeklappt. Überlege erst selbst und klappe si
 
 ## Die Kapitel
 
-Der ganze Workshop dauert etwa 95 Minuten. Bei jedem Kapitel steht, wie lange es ungefähr dauert. Die Kapitel bauen aufeinander auf. Halte deshalb am besten die Reihenfolge ein.
+Der ganze Workshop dauert etwa 95&nbsp;Minuten. Bei jedem Kapitel steht, wie lange es ungefähr dauert. Die Kapitel bauen aufeinander auf. Halte deshalb am besten die Reihenfolge ein.
 
 ::: {.ws-chapters}
-1. [Fehlinterpretationen und binäres Denken](chap1.qmd) [15 min]{.ws-pill}
-2. [p-Wert und Stichprobengröße](chap2.qmd) [15 min]{.ws-pill}
-3. [Unstandardisierte Effekte](chap3.qmd) [15 min]{.ws-pill}
-4. [Standardisierte Effektgrößen](chap4.qmd) [20 min]{.ws-pill}
-5. [Praktische Bedeutsamkeit](chap5.qmd) [15 min]{.ws-pill}
-6. [Publikationsbias](chap6.qmd) [15 min]{.ws-pill}
+1. [Fehlinterpretationen und binäres Denken](chap1.qmd) [15&nbsp;min]{.ws-pill}
+2. [p-Wert und Stichprobengröße](chap2.qmd) [15&nbsp;min]{.ws-pill}
+3. [Unstandardisierte Effekte](chap3.qmd) [15&nbsp;min]{.ws-pill}
+4. [Standardisierte Effektgrößen](chap4.qmd) [20&nbsp;min]{.ws-pill}
+5. [Praktische Bedeutsamkeit](chap5.qmd) [15&nbsp;min]{.ws-pill}
+6. [Publikationsbias](chap6.qmd) [15&nbsp;min]{.ws-pill}
 :::
 
 ## Fragen und Rückmeldungen
 
-Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
+Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
 
 ## Die anderen Workshops
 
 ::: {.ws-more}
 - [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
 - [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/) Bayesianische Intuition aufbauen
-- [Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
+- [[Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
 :::
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">

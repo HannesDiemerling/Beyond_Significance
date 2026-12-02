@@ -4,41 +4,41 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 15 min]{.ws-pill}
+[Dauer: 15&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-Kapitel 1 und 2 haben gezeigt, was der p-Wert nicht verrät: wie groß ein Effekt ist. In diesem Kapitel gibst du die Größe direkt an, und zwar in der Einheit, in der gemessen wurde.
+Kapitel&nbsp;1 und 2 haben gezeigt, was der p-Wert nicht verrät: wie groß ein Effekt ist. In diesem Kapitel gibst du die Größe direkt an, und zwar in der Einheit, in der gemessen wurde.
 
 Danach kannst du einen unstandardisierten Effekt ablesen und in den Alltag übersetzen. Und du kannst sagen, was diese eine Zahl noch nicht verrät.
 
 ## Theorie: Die Rückkehr in die reale Welt
 
-Die meisten Forschungsfragen fragen nach einem Effekt. Du kennst das Wort aus Kapitel 1: Wie groß ist der Unterschied zwischen zwei Gruppen? Manchmal lautet die Frage auch: Wie eng hängen zwei Merkmale zusammen? **Der Effekt ist oft die wichtigste Zahl einer Studie.** Auf ihm bauen Theorien und praktische Entscheidungen auf.
+Die meisten Forschungsfragen fragen nach einem Effekt. Du kennst das Wort aus Kapitel&nbsp;1: Wie groß ist der Unterschied zwischen zwei Gruppen? Manchmal lautet die Frage auch: Wie eng hängen zwei Merkmale zusammen? **Der Effekt ist oft die wichtigste Zahl einer Studie.** Auf ihm bauen Theorien und praktische Entscheidungen auf.
 
 Am einfachsten gibst du einen Effekt in der Einheit an, in der gemessen wurde: in Minuten, Euro, Punkten oder Kilogramm. Das nennt man einen unstandardisierten Effekt.
 
 ::: {.callout-note title="Begriff: Unstandardisierter Effekt"}
 Ein unstandardisierter Effekt ist ein Unterschied in der Einheit der Messung.
 
-Beispiel: Ein Schlaftraining verlängert den Schlaf im Schnitt um 25 Minuten. Der unstandardisierte Effekt ist 25 Minuten.
+Beispiel: Ein Schlaftraining verlängert den Schlaf im Schnitt um 25&nbsp;Minuten. Der unstandardisierte Effekt ist 25&nbsp;Minuten.
 :::
 
 Unstandardisierte Effekte sagen direkt, in welche Richtung ein Unterschied geht und wie groß er ist. Darauf lassen sich praktische Entscheidungen stützen (Baguley, 2009). Ein p-Wert enthält diese Information nur versteckt. Aus „p&nbsp;=&nbsp;0.01“ kannst du weder die Richtung noch die Größe ablesen.
 
 ## Beispiel SmartRail: Was bringt das System wirklich?
 
-Nach den beiden Teststrecken aus Kapitel 1 führt die Bahn SmartRail auf vielen Strecken ein und wertet alle Fahrten aus. Das Ergebnis: Ohne SmartRail haben die Züge im Schnitt 12,5 Minuten Verspätung, mit SmartRail 10,5 Minuten. **Der unstandardisierte Effekt ist 2 Minuten pro Fahrt.** Mit diesem Wert rechnen auch die nächsten Kapitel, wenn nichts anderes dasteht.
+Nach den beiden Teststrecken aus Kapitel&nbsp;1 führt die Bahn SmartRail auf vielen Strecken ein und wertet alle Fahrten aus. Das Ergebnis: Ohne SmartRail haben die Züge im Schnitt 12,5&nbsp;Minuten Verspätung, mit SmartRail 10,5&nbsp;Minuten. **Der unstandardisierte Effekt ist 2&nbsp;Minuten pro Fahrt.** Mit diesem Wert rechnen auch die nächsten Kapitel, wenn nichts anderes dasteht.
 
-Diese Zahl ist sofort greifbar. Du kannst sie mit deinem Alltag vergleichen. 2 Minuten entscheiden manchmal darüber, ob du den Anschlusszug erreichst. Die 12 Sekunden aus dem Gedankenexperiment in Kapitel 2 tun das nie. Wären es 10 Minuten, würde sich dein Arbeitsweg jeden Tag spürbar ändern.
+Diese Zahl ist sofort greifbar. Du kannst sie mit deinem Alltag vergleichen. 2&nbsp;Minuten entscheiden manchmal darüber, ob du den Anschlusszug erreichst. Die 12&nbsp;Sekunden aus dem Gedankenexperiment in Kapitel&nbsp;2 tun das nie. Wären es 10&nbsp;Minuten, würde sich dein Arbeitsweg jeden Tag spürbar ändern.
 
 **Der Effekt in Minuten ist die Brücke von der Statistik in den Alltag.**
 
 ::: {.callout-note title="Begriff: Verteilung"}
 Eine Verteilung zeigt, welche Werte wie häufig vorkommen. Als Bild ergibt das oft einen Hügel: In der Mitte liegen die häufigen Werte, an den Rändern die seltenen.
 
-Beispiel: Die meisten Züge haben um die 12 Minuten Verspätung. Wenige sind fast pünktlich, wenige kommen sehr spät.
+Beispiel: Die meisten Züge haben um die 12&nbsp;Minuten Verspätung. Wenige sind fast pünktlich, wenige kommen sehr spät.
 :::
 
 ## Deine Aufgabe
@@ -48,9 +48,9 @@ Die App zeigt zwei Verteilungen: die Verspätungen ohne SmartRail (grau) und mit
 Das Infofeld rechnet den Effekt auf ein Jahr hoch (230 Arbeitstage, eine Fahrt pro Tag). Außerdem vergleicht es zwei zufällig gezogene Fahrten: eine mit, eine ohne SmartRail. Es zeigt, in wie vielen von 100 solchen Vergleichen die Fahrt mit SmartRail pünktlicher ist.
 
 1. **Ablesen.** Die App startet mit dem Ergebnis der Bahn. Wie groß ist der Effekt pro Fahrt? Wie viele Stunden sparst du damit im Jahr?
-2. **Effekt vergrößern.** Stelle die mittlere Verspätung mit SmartRail auf 6,5 Minuten. Wie groß ist der Effekt jetzt, pro Fahrt und pro Jahr?
-3. **Kein Effekt.** Stelle die mittlere Verspätung auf 12,5 Minuten. Welche Zahl zeigt der Direktvergleich zweier Fahrten? Warum gerade diese?
-4. **Streuung verändern.** Stelle die mittlere Verspätung zurück auf 10,5 Minuten. Schiebe die Streuung erst auf 8,0, dann auf 2,0. Was ändert sich am Effekt? Was ändert sich am Direktvergleich?
+2. **Effekt vergrößern.** Stelle die mittlere Verspätung mit SmartRail auf 6,5&nbsp;Minuten. Wie groß ist der Effekt jetzt, pro Fahrt und pro Jahr?
+3. **Kein Effekt.** Stelle die mittlere Verspätung auf 12,5&nbsp;Minuten. Welche Zahl zeigt der Direktvergleich zweier Fahrten? Warum gerade diese?
+4. **Streuung verändern.** Stelle die mittlere Verspätung zurück auf 10,5&nbsp;Minuten. Schiebe die Streuung erst auf 8,0, dann auf 2,0. Was ändert sich am Effekt? Was ändert sich am Direktvergleich?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -282,10 +282,10 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-1. Der Effekt beträgt 2,0 Minuten pro Fahrt. Bei 230 Fahrten im Jahr sind das 460 Minuten, also 7,7 Stunden.
-2. Bei 6,5 Minuten mittlerer Verspätung ist der Effekt 6,0 Minuten pro Fahrt. Im Jahr sind das 23,0 Stunden, fast ein ganzer Tag.
+1. Der Effekt beträgt 2,0&nbsp;Minuten pro Fahrt. Bei 230&nbsp;Fahrten im Jahr sind das 460&nbsp;Minuten, also 7,7&nbsp;Stunden.
+2. Bei 6,5&nbsp;Minuten mittlerer Verspätung ist der Effekt 6,0&nbsp;Minuten pro Fahrt. Im Jahr sind das 23,0&nbsp;Stunden, fast ein ganzer Tag.
 3. Der Direktvergleich zeigt 50 von 100. Ohne Effekt ist es reiner Zufall, welche der beiden Fahrten pünktlicher ist, wie bei einem Münzwurf. 100 von 100 hieße: Die Fahrt mit SmartRail ist immer pünktlicher.
-4. Der Effekt bleibt bei 2,0 Minuten, egal wie du die Streuung stellst. Der Direktvergleich ändert sich: Beim Start sind es 64 von 100, bei Streuung 8,0 nur 59, bei Streuung 2,0 dagegen 67.
+4. Der Effekt bleibt bei 2,0&nbsp;Minuten, egal wie du die Streuung stellst. Der Direktvergleich ändert sich: Beim Start sind es 64 von 100, bei Streuung 8,0 nur 59, bei Streuung 2,0 dagegen 67.
 
 **Der Effekt in Minuten sagt, wie viel SmartRail im Mittel bringt.** Wie verlässlich die einzelne Fahrt davon profitiert, hängt zusätzlich von der Streuung ab. Der Mittelwert allein zeigt das nicht.
 :::
@@ -293,22 +293,22 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Auf einer Strecke sinkt die mittlere Verspätung von 15 auf 12 Minuten. Wie groß ist der unstandardisierte Effekt? Und was verrät er nicht?
+**Frage 1.** Auf einer Strecke sinkt die mittlere Verspätung von 15 auf 12&nbsp;Minuten. Wie groß ist der unstandardisierte Effekt? Und was verrät er nicht?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Der Effekt beträgt 3 Minuten. Er verrät nicht, wie stark die einzelnen Fahrten schwanken. Er sagt also nicht, ob fast jede Fahrt profitiert oder nur der Durchschnitt.
+Der Effekt beträgt 3&nbsp;Minuten. Er verrät nicht, wie stark die einzelnen Fahrten schwanken. Er sagt also nicht, ob fast jede Fahrt profitiert oder nur der Durchschnitt.
 :::
 
 **Frage 2.** Ein Bericht sagt nur: „Die Wirkung von SmartRail ist signifikant, p&nbsp;=&nbsp;0.01.“ Welche Angaben fehlen dir, um zu beurteilen, ob das System etwas bringt?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Es fehlen Richtung und Größe des Effekts in Minuten. Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob die Züge 5 Sekunden oder 5 Minuten früher ankommen, steht dort nicht.
+Es fehlen Richtung und Größe des Effekts in Minuten. Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob die Züge 5&nbsp;Sekunden oder 5&nbsp;Minuten früher ankommen, steht dort nicht.
 :::
 
-**Frage 3.** Rechne selbst: Eine neue Ampelschaltung spart dir auf dem Weg zur Uni 1,5 Minuten pro Fahrt. Du fährst an 200 Tagen im Jahr hin und zurück. Wie viele Stunden sparst du im Jahr?
+**Frage 3.** Rechne selbst: Eine neue Ampelschaltung spart dir auf dem Weg zur Uni 1,5&nbsp;Minuten pro Fahrt. Du fährst an 200 Tagen im Jahr hin und zurück. Wie viele Stunden sparst du im Jahr?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-400 Fahrten mal 1,5 Minuten sind 600 Minuten, also 10 Stunden im Jahr. So eine Umrechnung geht nur mit einem Effekt in echten Einheiten.
+400&nbsp;Fahrten mal 1,5&nbsp;Minuten sind 600&nbsp;Minuten, also 10&nbsp;Stunden im Jahr. So eine Umrechnung geht nur mit einem Effekt in echten Einheiten.
 :::
 :::
 

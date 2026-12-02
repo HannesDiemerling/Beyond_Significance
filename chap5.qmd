@@ -4,12 +4,12 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 15 min]{.ws-pill}
+[Dauer: 15&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-Du kannst einen Effekt jetzt auf zwei Arten angeben: in echten Einheiten (Kapitel 3) und als Cohens d (Kapitel 4). Offen ist die wichtigste Frage: Ist der Effekt groß genug, um etwas zu bedeuten?
+Du kannst einen Effekt jetzt auf zwei Arten angeben: in echten Einheiten (Kapitel&nbsp;3) und als Cohens d (Kapitel&nbsp;4). Offen ist die wichtigste Frage: Ist der Effekt groß genug, um etwas zu bedeuten?
 
 Danach kannst du Signifikanz und praktische Bedeutsamkeit auseinanderhalten. Und du kannst eine eigene, begründete Schwelle für Relevanz setzen.
 
@@ -32,20 +32,20 @@ Zum Entscheiden brauchst du einen Maßstab: Ab welcher Größe zählt ein Effekt
 ::: {.callout-note title="Begriff: Relevanzschwelle"}
 Die Relevanzschwelle ist der kleinste Effekt, der für eine Entscheidung noch zählt. Man legt sie inhaltlich fest, nicht statistisch.
 
-Beispiel: Du wechselst den Handyvertrag erst, wenn du mindestens 5 Euro im Monat sparst. Die 5 Euro sind deine Relevanzschwelle.
+Beispiel: Du wechselst den Handyvertrag erst, wenn du mindestens 5&nbsp;Euro im Monat sparst. Die 5&nbsp;Euro sind deine Relevanzschwelle.
 :::
 
 ## Beispiel SmartRail: Das hochsignifikante Nichts
 
-Noch ein Gedankenexperiment, wie in Kapitel 2. Nimm an, SmartRail brächte im Mittel nicht 2 Minuten, sondern nur 4 Sekunden pro Fahrt. Die Bahn hat 180 Millionen Euro bezahlt, um das System bundesweit einzuführen. Eine riesige Studie mit 200.000 ICE-Fahrten zeigt: SmartRail verbessert die Pünktlichkeit, p&nbsp;<&nbsp;0.001. Das Projektteam präsentiert den winzigen p-Wert als Beleg für einen großen Erfolg.
+Noch ein Gedankenexperiment, wie in Kapitel&nbsp;2. Nimm an, SmartRail brächte im Mittel nicht 2&nbsp;Minuten, sondern nur 4&nbsp;Sekunden pro Fahrt. Die Bahn hat 180&nbsp;Millionen Euro bezahlt, um das System bundesweit einzuführen. Eine riesige Studie mit 200.000 ICE-Fahrten zeigt: SmartRail verbessert die Pünktlichkeit, p&nbsp;<&nbsp;0.001. Das Projektteam präsentiert den winzigen p-Wert als Beleg für einen großen Erfolg.
 
-Du schaust als Fahrgast auf den unstandardisierten Effekt: 4 Sekunden pro Fahrt. Dein Anschlusszug fährt weiter ohne dich ab. Die Frage ist nicht: „Gibt es überhaupt einen Effekt?“ **Die Frage ist: „Ist der Effekt groß genug, um die Kosten zu rechtfertigen?“**
+Du schaust als Fahrgast auf den unstandardisierten Effekt: 4&nbsp;Sekunden pro Fahrt. Dein Anschlusszug fährt weiter ohne dich ab. Die Frage ist nicht: „Gibt es überhaupt einen Effekt?“ **Die Frage ist: „Ist der Effekt groß genug, um die Kosten zu rechtfertigen?“**
 
 ### So rechnet der Investitionsrechner
 
-Die App rechnet aus, was eine gesparte Stunde kostet. Angenommen, SmartRail läuft 10 Jahre lang, bei 500.000 Fahrten pro Jahr. Das sind 5 Millionen Fahrten. Bei 4 Sekunden pro Fahrt kommen alle Züge zusammen 20 Millionen Sekunden früher an. Das sind 5.556 Stunden.
+Die App rechnet aus, was eine gesparte Stunde kostet. Angenommen, SmartRail läuft 10 Jahre lang, bei 500.000&nbsp;Fahrten pro Jahr. Das sind 5&nbsp;Millionen Fahrten. Bei 4&nbsp;Sekunden pro Fahrt kommen alle Züge zusammen 20&nbsp;Millionen Sekunden früher an. Das sind 5.556&nbsp;Stunden.
 
-180 Millionen Euro geteilt durch 5.556 Stunden ergibt 32.400 Euro. So viel kostet jede Stunde, die ein Zug früher ankommt.
+180&nbsp;Millionen Euro geteilt durch 5.556&nbsp;Stunden ergibt 32.400&nbsp;Euro. So viel kostet jede Stunde, die ein Zug früher ankommt.
 
 Ist das viel? Eine Zahl allein sagt das nicht, du brauchst einen Vergleich. Die App liefert ihn: Sie zeigt zusätzlich, was eine Stunde kosten würde, wenn SmartRail genau deine Relevanzschwelle erreichte.
 
@@ -56,15 +56,15 @@ Die App zeigt zwei Balken auf derselben Achse: den gemessenen Zeitgewinn und dei
 Im Infofeld steht oben, ob der Zeitgewinn deine Schwelle erreicht. Darunter steht der Investitionsrechner mit drei Zeilen:
 
 - **Gesparte Zeit:** So viele Stunden kommen alle Züge zusammen in 10 Jahren früher an.
-- **Kosten je Stunde:** 180 Millionen Euro geteilt durch die gesparte Zeit. So viel kostet eine gesparte Stunde beim gemessenen Zeitgewinn.
+- **Kosten je Stunde:** 180&nbsp;Millionen Euro geteilt durch die gesparte Zeit. So viel kostet eine gesparte Stunde beim gemessenen Zeitgewinn.
 - **Kosten an der Schwelle:** So viel würde eine gesparte Stunde kosten, wenn SmartRail genau deine Relevanzschwelle erreichte. Das ist dein Vergleichswert. Sind die Kosten je Stunde höher, ist SmartRail teurer, als du es gerade noch gelten lässt.
 
-Die kleine Zeile darunter nennt, womit gerechnet wird: 180 Millionen Euro und 5 Millionen Fahrten. Am Ende steht der p-Wert der Studie. Die App rechnet ihn zum eingestellten Zeitgewinn aus, mit 100.000 Fahrten je Gruppe und einer Streuung von 4 Minuten wie in Kapitel 3 und 4.
+Die kleine Zeile darunter nennt, womit gerechnet wird: 180&nbsp;Millionen Euro und 5&nbsp;Millionen Fahrten. Am Ende steht der p-Wert der Studie. Die App rechnet ihn zum eingestellten Zeitgewinn aus, mit 100.000&nbsp;Fahrten je Gruppe und einer Streuung von 4&nbsp;Minuten wie in Kapitel&nbsp;3 und 4.
 
-1. **Ablesen.** Die App startet mit 4 Sekunden Zeitgewinn und einer Schwelle von 120 Sekunden. Vergleiche die beiden Balken. Was kostet eine gesparte Stunde? Wie hoch sind die Kosten an der Schwelle?
+1. **Ablesen.** Die App startet mit 4&nbsp;Sekunden Zeitgewinn und einer Schwelle von 120&nbsp;Sekunden. Vergleiche die beiden Balken. Was kostet eine gesparte Stunde? Wie hoch sind die Kosten an der Schwelle?
 2. **Eigene Schwelle.** Überlege zuerst: Ab wie vielen Sekunden würdest du den Zeitgewinn im Alltag merken? Stelle den Regler „Deine Relevanzschwelle“ auf deinen Wert. Womit begründest du ihn?
-3. **Zielwert.** Erhöhe den Regler „Gemessener Zeitgewinn“. Ab wie vielen Sekunden kostet eine gesparte Stunde weniger als 1.000 Euro?
-4. **Nachdenken.** Die Studie hatte 200.000 Fahrten. Stell dir vor, sie hätte doppelt so viele gehabt. Was würde sich am p-Wert ändern? Was an den Balken?
+3. **Zielwert.** Erhöhe den Regler „Gemessener Zeitgewinn“. Ab wie vielen Sekunden kostet eine gesparte Stunde weniger als 1.000&nbsp;Euro?
+4. **Nachdenken.** Die Studie hatte 200.000&nbsp;Fahrten. Stell dir vor, sie hätte doppelt so viele gehabt. Was würde sich am p-Wert ändern? Was an den Balken?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -281,10 +281,10 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-1. Der Balken für 4 Sekunden ist neben der Schwelle von 120 Sekunden kaum zu sehen. Eine gesparte Stunde kostet 32.400 Euro. An der Schwelle wären es 1.080 Euro. SmartRail ist also 30-mal so teuer wie an der Grenze, die du gerade noch gelten lässt.
-2. Hier gibt es keinen richtigen Wert. Wichtig ist die Begründung. Zum Beispiel: „Meine Umsteigezeit ist oft knapp. Ab 2 Minuten erreiche ich Anschlüsse, die ich sonst verpasse.“ So eine Begründung kommt aus dem Alltag, nicht aus der Statistik.
-3. Ab 130 Sekunden. Dann kostet eine gesparte Stunde 997 Euro.
-4. Der p-Wert würde noch kleiner. An den Balken ändert sich nichts: Der Zeitgewinn bleibt bei 4 Sekunden und weit unter der Schwelle.
+1. Der Balken für 4&nbsp;Sekunden ist neben der Schwelle von 120&nbsp;Sekunden kaum zu sehen. Eine gesparte Stunde kostet 32.400&nbsp;Euro. An der Schwelle wären es 1.080&nbsp;Euro. SmartRail ist also 30-mal so teuer wie an der Grenze, die du gerade noch gelten lässt.
+2. Hier gibt es keinen richtigen Wert. Wichtig ist die Begründung. Zum Beispiel: „Meine Umsteigezeit ist oft knapp. Ab 2&nbsp;Minuten erreiche ich Anschlüsse, die ich sonst verpasse.“ So eine Begründung kommt aus dem Alltag, nicht aus der Statistik.
+3. Ab 130&nbsp;Sekunden. Dann kostet eine gesparte Stunde 997&nbsp;Euro.
+4. Der p-Wert würde noch kleiner. An den Balken ändert sich nichts: Der Zeitgewinn bleibt bei 4&nbsp;Sekunden und weit unter der Schwelle.
 
 **Mehr Daten machen die Schätzung genauer. Sie machen den Effekt aber nicht größer und nicht wichtiger.** Ob er zählt, zeigt erst der Vergleich mit einer Schwelle, die du inhaltlich begründest.
 :::
@@ -295,10 +295,10 @@ app = App(app_ui, server)
 **Frage 1.** Jemand sagt: „p&nbsp;<&nbsp;0.001, also lohnt sich SmartRail.“ Was antwortest du?
 
 ::: {.callout-note collapse="true" title="Lösung"}
-Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob er sich lohnt, hängt an seiner Größe (hier 4 Sekunden) und an einer begründeten Schwelle. Erst der Vergleich von beidem beantwortet die Frage.
+Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob er sich lohnt, hängt an seiner Größe (hier 4&nbsp;Sekunden) und an einer begründeten Schwelle. Erst der Vergleich von beidem beantwortet die Frage.
 :::
 
-**Frage 2.** Zwei Lern-Apps werden getestet. App A verbessert das Klausurergebnis um 0,5 von 100 Punkten (50.000 Teilnehmende, p&nbsp;<&nbsp;0.001). App B verbessert es um 6 Punkte (40 Teilnehmende, p&nbsp;=&nbsp;0.08). Welche App würdest du eher weiter untersuchen?
+**Frage 2.** Zwei Lern-Apps werden getestet. App A verbessert das Klausurergebnis um 0,5 von 100 Punkten (50.000 Teilnehmende, p&nbsp;<&nbsp;0.001). App B verbessert es um 6&nbsp;Punkte (40 Teilnehmende, p&nbsp;=&nbsp;0.08). Welche App würdest du eher weiter untersuchen?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 App B. Ihr gemessener Effekt wäre groß genug, um etwas zu bedeuten. Er ist nur noch unsicher, weil die Stichprobe klein ist. Bei App A weißt du dagegen ziemlich sicher, dass der Effekt winzig ist. Die Signifikanz allein hätte dich zur falschen App geführt.

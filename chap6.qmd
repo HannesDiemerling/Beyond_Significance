@@ -4,7 +4,7 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 15 min]{.ws-pill}
+[Dauer: 15&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
@@ -35,24 +35,24 @@ Beispiel: Zehn Studien messen die Wirkung desselben Lerntrainings. Die Metaanaly
 
 ## Beispiel SmartRail: 40 unabhängige Tests, ein verzerrtes Bild
 
-Unabhängige Teams testen SmartRail auf 40 weiteren Strecken. Der wahre Effekt ist überall derselbe: 2 Minuten pro Fahrt, wie in Kapitel 3. Trotzdem misst jedes Team etwas anderes, denn jede Stichprobe schwankt zufällig.
+Unabhängige Teams testen SmartRail auf 40 weiteren Strecken. Der wahre Effekt ist überall derselbe: 2&nbsp;Minuten pro Fahrt, wie in Kapitel&nbsp;3. Trotzdem misst jedes Team etwas anderes, denn jede Stichprobe schwankt zufällig.
 
 Manche Teams haben viele Fahrten und ruhige Strecken. Sie messen genau und erhalten meist ein signifikantes Ergebnis. Andere haben wenige Fahrten oder störanfällige Strecken. Ihre Messung schwankt stärker, und sie verfehlen oft die Signifikanz, **obwohl der wahre Effekt überall derselbe ist.**
 
 Teams mit signifikantem Ergebnis reichen sofort ein. Die anderen zweifeln: „Haben wir etwas falsch gemacht? Lohnt sich der Aufwand?“ Viele legen ihre Daten in die Schublade.
 
-Was bleibt, ist eine Auswahl. Signifikant wird eine Studie vor allem dann, wenn sie zufällig einen eher hohen Wert gemessen hat. Der Durchschnitt der veröffentlichten Studien liegt deshalb über 2 Minuten. SmartRail wirkt, aber die Literatur zeichnet ein zu gutes Bild.
+Was bleibt, ist eine Auswahl. Signifikant wird eine Studie vor allem dann, wenn sie zufällig einen eher hohen Wert gemessen hat. Der Durchschnitt der veröffentlichten Studien liegt deshalb über 2&nbsp;Minuten. SmartRail wirkt, aber die Literatur zeichnet ein zu gutes Bild.
 
 ## Deine Aufgabe
 
-Die App zeigt die 40 Studien als Balken, sortiert nach dem gemessenen Zeitgewinn. Die gepunktete Linie ist der wahre Effekt von 2 Minuten. Die dicke korallrote Linie ist der Durchschnitt der veröffentlichten Studien. Mit dem Regler stellst du ein, welcher Anteil der nicht signifikanten Studien in der Schublade bleibt.
+Die App zeigt die 40 Studien als Balken, sortiert nach dem gemessenen Zeitgewinn. Die gepunktete Linie ist der wahre Effekt von 2&nbsp;Minuten. Die dicke korallrote Linie ist der Durchschnitt der veröffentlichten Studien. Mit dem Regler stellst du ein, welcher Anteil der nicht signifikanten Studien in der Schublade bleibt.
 
 Die App rechnet bewusst einfach: Sie bildet den Durchschnitt aller veröffentlichten Studien, ohne Gewichtung. Eine echte Metaanalyse gewichtet genaue Studien stärker.
 
-1. **Ausgangslage.** Der Regler steht auf 0 %. Alle 40 Studien sind veröffentlicht. Wie groß ist der Durchschnitt? Gibt es Studien, die eine Verschlechterung gemessen haben?
-2. **Schublade füllen.** Erhöhe den Regler schrittweise auf 50 %. Welche Balken verschwinden aus der Literatur? Was passiert mit dem Durchschnitt?
-3. **Nur noch Signifikantes.** Stelle 100 % ein. Wie viele Studien bleiben übrig? Wie weit liegt der Durchschnitt über dem wahren Effekt?
-4. **Zielwert.** Bei welchem Reglerwert liegt der Durchschnitt zum ersten Mal über 2,20 Minuten?
+1. **Ausgangslage.** Der Regler steht auf 0&nbsp;%. Alle 40 Studien sind veröffentlicht. Wie groß ist der Durchschnitt? Gibt es Studien, die eine Verschlechterung gemessen haben?
+2. **Schublade füllen.** Erhöhe den Regler schrittweise auf 50&nbsp;%. Welche Balken verschwinden aus der Literatur? Was passiert mit dem Durchschnitt?
+3. **Nur noch Signifikantes.** Stelle 100&nbsp;% ein. Wie viele Studien bleiben übrig? Wie weit liegt der Durchschnitt über dem wahren Effekt?
+4. **Zielwert.** Bei welchem Reglerwert liegt der Durchschnitt zum ersten Mal über 2,20&nbsp;Minuten?
 
 ::: {.ws-loading}
 Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
@@ -277,18 +277,18 @@ app = App(app_ui, server)
 ```
 
 ::: {.callout-note collapse="true" title="Auflösung"}
-1. Der Durchschnitt aller 40 Studien liegt bei 1,93 Minuten, also nah am wahren Effekt von 2 Minuten. Die kleine Lücke ist Zufall. Ganz links zeigen Balken nach unten: Diese Teams haben sogar eine Verschlechterung gemessen, obwohl SmartRail wirkt.
-2. Es verschwinden nur türkise Balken, also nicht signifikante Studien. Die meisten davon haben kleine Werte gemessen. Bei 50 % sind noch 32 Studien veröffentlicht, 8 liegen in der Schublade. Der Durchschnitt steigt, mit kleinen Schwankungen, auf 2,14 Minuten.
-3. Es bleiben die 23 signifikanten Studien. Ihr Durchschnitt liegt bei 2,53 Minuten. Das sind 0,53 Minuten oder 26 % mehr als der wahre Effekt.
-4. Bei 60 %. Dann liegt der Durchschnitt bei 2,21 Minuten.
+1. Der Durchschnitt aller 40 Studien liegt bei 1,93&nbsp;Minuten, also nah am wahren Effekt von 2&nbsp;Minuten. Die kleine Lücke ist Zufall. Ganz links zeigen Balken nach unten: Diese Teams haben sogar eine Verschlechterung gemessen, obwohl SmartRail wirkt.
+2. Es verschwinden nur türkise Balken, also nicht signifikante Studien. Die meisten davon haben kleine Werte gemessen. Bei 50&nbsp;% sind noch 32 Studien veröffentlicht, 8 liegen in der Schublade. Der Durchschnitt steigt, mit kleinen Schwankungen, auf 2,14&nbsp;Minuten.
+3. Es bleiben die 23 signifikanten Studien. Ihr Durchschnitt liegt bei 2,53&nbsp;Minuten. Das sind 0,53&nbsp;Minuten oder 26&nbsp;% mehr als der wahre Effekt.
+4. Bei 60&nbsp;%. Dann liegt der Durchschnitt bei 2,21&nbsp;Minuten.
 
-**Keine einzelne Studie ist falsch, und niemand hat gelogen. Verzerrt ist die Auswahl.** Eine echte Metaanalyse würde genaue Studien stärker gewichten. In diesem Beispiel käme sie bei den 23 signifikanten Studien auf 2,15 statt 2,53 Minuten. Die Verzerrung wäre kleiner, aber nicht verschwunden.
+**Keine einzelne Studie ist falsch, und niemand hat gelogen. Verzerrt ist die Auswahl.** Eine echte Metaanalyse würde genaue Studien stärker gewichten. In diesem Beispiel käme sie bei den 23 signifikanten Studien auf 2,15 statt 2,53&nbsp;Minuten. Die Verzerrung wäre kleiner, aber nicht verschwunden.
 :::
 
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Von 40 Studien werden nur die 23 signifikanten veröffentlicht. Ihr Durchschnitt liegt bei 2,53 Minuten, der wahre Effekt bei 2 Minuten. Warum, wenn doch niemand gefälscht hat?
+**Frage 1.** Von 40 Studien werden nur die 23 signifikanten veröffentlicht. Ihr Durchschnitt liegt bei 2,53&nbsp;Minuten, der wahre Effekt bei 2&nbsp;Minuten. Warum, wenn doch niemand gefälscht hat?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Signifikant wird eine Studie vor allem dann, wenn sie zufällig einen eher hohen Wert gemessen hat. Der Filter „nur Signifikantes“ lässt also bevorzugt die Ausreißer nach oben durch. Die Studien, die zufällig zu wenig gemessen haben, fehlen als Gegengewicht.
@@ -315,32 +315,32 @@ Wenn vor allem Signifikantes veröffentlicht wird, überschätzt die Literatur d
 
 Der p-Wert beantwortet nur eine enge Frage. Für gute Entscheidungen brauchst du drei andere Angaben. Alle drei kennst du jetzt:
 
-1. **Wie groß ist der Effekt?** In echten Einheiten (Kapitel 3) und zum Vergleichen als Cohens d (Kapitel 4).
-2. **Wie genau ist die Schätzung?** Ein Konfidenzintervall statt eines Ja oder Nein (Kapitel 2).
-3. **Ist der Effekt groß genug?** Gemessen an einer Schwelle, die du vorher inhaltlich begründest (Kapitel 5).
+1. **Wie groß ist der Effekt?** In echten Einheiten (Kapitel&nbsp;3) und zum Vergleichen als Cohens d (Kapitel&nbsp;4).
+2. **Wie genau ist die Schätzung?** Ein Konfidenzintervall statt eines Ja oder Nein (Kapitel&nbsp;2).
+3. **Ist der Effekt groß genug?** Gemessen an einer Schwelle, die du vorher inhaltlich begründest (Kapitel&nbsp;5).
 
-So sieht das für die Strecke München–Frankfurt aus Kapitel 1 aus:
+So sieht das für die Strecke München–Frankfurt aus Kapitel&nbsp;1 aus:
 
 | Statt | Besser |
 |---|---|
-| „SmartRail wirkt signifikant (p&nbsp;=&nbsp;0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1 Minuten (95-%-KI von 0,0 bis 4,2 Minuten, d&nbsp;=&nbsp;0.53). Als relevant hatten wir vorab 2 Minuten festgelegt.“ |
+| „SmartRail wirkt signifikant (p&nbsp;=&nbsp;0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1&nbsp;Minuten (95-%-KI von 0,0 bis 4,2&nbsp;Minuten, d&nbsp;=&nbsp;0.53). Als relevant hatten wir vorab 2&nbsp;Minuten festgelegt.“ |
 
-Der zweite Satz sagt, wie viel SmartRail bringt und woran du es misst. Und er ist ehrlich: Das Intervall reicht von fast nichts bis gut 4 Minuten. Mit 30 Fahrten je Gruppe weißt du noch nicht genau, wie groß der Effekt ist.
+Der zweite Satz sagt, wie viel SmartRail bringt und woran du es misst. Und er ist ehrlich: Das Intervall reicht von fast nichts bis gut 4&nbsp;Minuten. Mit 30&nbsp;Fahrten je Gruppe weißt du noch nicht genau, wie groß der Effekt ist.
 
 ## Was du jetzt kannst
 
-- Du kannst sagen, was ein p-Wert ist und was er nicht ist (Kapitel 1).
-- Du weißt, dass mit genug Daten auch winzige Effekte signifikant werden (Kapitel 2).
-- Du kannst einen Effekt in echten Einheiten angeben und in den Alltag übersetzen (Kapitel 3).
-- Du kannst Cohens d berechnen und durch Vergleiche einordnen (Kapitel 4).
-- Du unterscheidest „signifikant“ von „relevant“ und setzt dafür eine begründete Schwelle (Kapitel 5).
-- Du kannst erklären, warum veröffentlichte Effekte oft zu groß ausfallen (Kapitel 6).
+- Du kannst sagen, was ein p-Wert ist und was er nicht ist (Kapitel&nbsp;1).
+- Du weißt, dass mit genug Daten auch winzige Effekte signifikant werden (Kapitel&nbsp;2).
+- Du kannst einen Effekt in echten Einheiten angeben und in den Alltag übersetzen (Kapitel&nbsp;3).
+- Du kannst Cohens d berechnen und durch Vergleiche einordnen (Kapitel&nbsp;4).
+- Du unterscheidest „signifikant“ von „relevant“ und setzt dafür eine begründete Schwelle (Kapitel&nbsp;5).
+- Du kannst erklären, warum veröffentlichte Effekte oft zu groß ausfallen (Kapitel&nbsp;6).
 
 Alle Fachwörter findest du gesammelt auf der Seite [Begriffe und Formeln](begriffe.qmd).
 
 ## Wie es weitergeht
 
-Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/). Wie du direkt ausrechnest, wie wahrscheinlich ein relevanter Effekt ist, lernst du in [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/). Zum Weiterlesen gibt es die [Literaturseite von Beyond p-values](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
+Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/). Wie du direkt ausrechnest, wie wahrscheinlich ein relevanter Effekt ist, lernst du in [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/). Zum Weiterlesen gibt es die [Literaturseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/).
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5&nbsp;·&nbsp;Praktische Bedeutsamkeit</span></a>

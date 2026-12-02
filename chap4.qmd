@@ -4,12 +4,12 @@ format: html
 ---
 
 ::: {.ws-meta}
-[Dauer: 20 min]{.ws-pill}
+[Dauer: 20&nbsp;min]{.ws-pill}
 :::
 
 ## Worum es geht
 
-In Kapitel 3 hast du den Effekt in Minuten angegeben. Dabei hast du gesehen: Wie verlässlich die einzelne Fahrt profitiert, hängt auch von der Streuung ab. Dieses Kapitel packt beides in eine Zahl: Cohens d.
+In Kapitel&nbsp;3 hast du den Effekt in Minuten angegeben. Dabei hast du gesehen: Wie verlässlich die einzelne Fahrt profitiert, hängt auch von der Streuung ab. Dieses Kapitel packt beides in eine Zahl: Cohens d.
 
 Danach kannst du Cohens d berechnen und in Worten erklären. Und du kannst sagen, wofür diese Zahl gut ist und wofür nicht.
 
@@ -19,9 +19,9 @@ Danach kannst du Cohens d berechnen und in Worten erklären. Und du kannst sagen
 
 Der Effekt in echten Einheiten ist greifbar. Er hat aber zwei Grenzen.
 
-**Erstens zeigt er nicht, wie gut der Effekt neben der Streuung zu erkennen ist.** Stell dir zwei Strecken vor, beide mit 2 Minuten Zeitgewinn. Auf der einen schwanken die Verspätungen um 2 Minuten, auf der anderen um 8 Minuten. Auf der ersten hebt sich der Gewinn deutlich ab. Auf der zweiten geht er im Auf und Ab der einzelnen Fahrten fast unter.
+**Erstens zeigt er nicht, wie gut der Effekt neben der Streuung zu erkennen ist.** Stell dir zwei Strecken vor, beide mit 2&nbsp;Minuten Zeitgewinn. Auf der einen schwanken die Verspätungen um 2&nbsp;Minuten, auf der anderen um 8&nbsp;Minuten. Auf der ersten hebt sich der Gewinn deutlich ab. Auf der zweiten geht er im Auf und Ab der einzelnen Fahrten fast unter.
 
-**Zweitens lässt er sich nicht vergleichen, wenn Studien verschieden messen.** Ein Team erfragt die Zufriedenheit auf einer Skala von 1 bis 5, ein anderes auf einer Skala von 0 bis 100. Das eine findet 0,3 Punkte Verbesserung, das andere 6 Punkte. Welcher Effekt ist größer? An den Punktwerten kannst du das nicht ablesen.
+**Zweitens lässt er sich nicht vergleichen, wenn Studien verschieden messen.** Ein Team erfragt die Zufriedenheit auf einer Skala von 1 bis 5, ein anderes auf einer Skala von 0 bis 100. Das eine findet 0,3&nbsp;Punkte Verbesserung, das andere 6&nbsp;Punkte. Welcher Effekt ist größer? An den Punktwerten kannst du das nicht ablesen.
 
 ### Cohens d: Unterschied geteilt durch Streuung
 
@@ -34,7 +34,7 @@ $M_1$ und $M_2$ sind die Mittelwerte der beiden Gruppen. $SD$ ist die Standardab
 ::: {.callout-note title="Begriff: Cohens d"}
 Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mittelwerte geteilt durch die Streuung.
 
-Beispiel: Zwei Gruppen unterscheiden sich um 2 Minuten, die Streuung beträgt 4 Minuten. Dann ist d&nbsp;=&nbsp;2&nbsp;÷&nbsp;4&nbsp;=&nbsp;0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
+Beispiel: Zwei Gruppen unterscheiden sich um 2&nbsp;Minuten, die Streuung beträgt 4&nbsp;Minuten. Dann ist d&nbsp;=&nbsp;2&nbsp;÷&nbsp;4&nbsp;=&nbsp;0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
 :::
 
 **Cohens d misst den Effekt also nicht mehr in Minuten oder Punkten, sondern in Streuungen.** Diese Einheit gibt es in jeder Studie. Deshalb kannst du mit d Studien vergleichen, die ganz verschieden gemessen haben.
@@ -53,11 +53,11 @@ Ordne ein d deshalb durch Vergleiche ein: mit anderen Effekten im selben Feld, m
 
 ## Beispiel SmartRail: Zwei Aspekte, eine Formel
 
-**Entdeckbarkeit.** SmartRail spart im Mittel 2 Minuten pro Fahrt, das kennst du aus Kapitel 3. Die Verspätungen streuen um 4 Minuten. Also ist d&nbsp;=&nbsp;2&nbsp;÷&nbsp;4&nbsp;=&nbsp;0.50.
+**Entdeckbarkeit.** SmartRail spart im Mittel 2&nbsp;Minuten pro Fahrt, das kennst du aus Kapitel&nbsp;3. Die Verspätungen streuen um 4&nbsp;Minuten. Also ist d&nbsp;=&nbsp;2&nbsp;÷&nbsp;4&nbsp;=&nbsp;0.50.
 
 Was passiert mit d, wenn die Streuung kleiner oder größer ist? Das probierst du gleich aus. Cohens d setzt den Effekt (das Signal) ins Verhältnis zur zufälligen Schwankung (dem Rauschen).
 
-**Vergleichbarkeit.** Zwei Teams messen, wie zufrieden die Fahrgäste mit SmartRail sind. Sie nutzen verschiedene Fragebögen. Team Nord fragt auf einer Skala von 1 bis 5. Die Antworten streuen dort um 0,6 Punkte, die Verbesserung beträgt 0,3 Punkte. Team Süd fragt auf einer Skala von 0 bis 100. Dort streuen die Antworten um 12 Punkte, die Verbesserung beträgt 6 Punkte.
+**Vergleichbarkeit.** Zwei Teams messen, wie zufrieden die Fahrgäste mit SmartRail sind. Sie nutzen verschiedene Fragebögen. Team Nord fragt auf einer Skala von 1 bis 5. Die Antworten streuen dort um 0,6&nbsp;Punkte, die Verbesserung beträgt 0,3&nbsp;Punkte. Team Süd fragt auf einer Skala von 0 bis 100. Dort streuen die Antworten um 12&nbsp;Punkte, die Verbesserung beträgt 6&nbsp;Punkte.
 
 Welches Team hat den größeren Effekt gefunden? An den Punktwerten siehst du es nicht. Du findest es gleich in der App heraus.
 
@@ -65,11 +65,11 @@ Welches Team hat den größeren Effekt gefunden? An den Punktwerten siehst du es
 
 Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Unter den Hügeln liegen zwei Balken, die am selben Punkt beginnen: Der korallrote zeigt den Unterschied der Mittelwerte, der türkise die Streuung. **Cohens d sagt, wie oft der türkise Balken in den korallroten passt.** Ist der türkise doppelt so lang, passt er nur ein halbes Mal hinein: d&nbsp;=&nbsp;0.50. Die Balken sind vergrößert gezeichnet. Sie haben einen eigenen Maßstab, nicht den der Achse darüber.
 
-Anders als in Kapitel 3 ändert der Regler hier die Streuung in beiden Gruppen, ohne und mit SmartRail. Deshalb zeigt der Direktvergleich bei gleicher Reglerstellung andere Zahlen als dort.
+Anders als in Kapitel&nbsp;3 ändert der Regler hier die Streuung in beiden Gruppen, ohne und mit SmartRail. Deshalb zeigt der Direktvergleich bei gleicher Reglerstellung andere Zahlen als dort.
 
-1. **Entdeckbarkeit.** Die App startet mit 2 Minuten Unterschied und 4,0 Minuten Streuung. Lies d ab. Schiebe die Streuung dann auf 2,0 und auf 8,0 und notiere jeweils d. In welcher Stellung lassen sich die beiden Hügel am besten auseinanderhalten?
+1. **Entdeckbarkeit.** Die App startet mit 2&nbsp;Minuten Unterschied und 4,0&nbsp;Minuten Streuung. Lies d ab. Schiebe die Streuung dann auf 2,0 und auf 8,0 und notiere jeweils d. In welcher Stellung lassen sich die beiden Hügel am besten auseinanderhalten?
 2. **Zielwert.** Bei welcher Streuung ist d&nbsp;=&nbsp;0.80?
-3. **Vergleichbarkeit.** Wähle die zweite Ansicht. Sie startet mit den Werten aus dem Beispiel: 0,3 und 6 Punkte Verbesserung. Welches d hat Team Nord, welches Team Süd? Stelle den Regler dann auf d&nbsp;=&nbsp;1.00. Wie viele Punkte Verbesserung misst jetzt jedes Team?
+3. **Vergleichbarkeit.** Wähle die zweite Ansicht. Sie startet mit den Werten aus dem Beispiel: 0,3 und 6&nbsp;Punkte Verbesserung. Welches d hat Team Nord, welches Team Süd? Stelle den Regler dann auf d&nbsp;=&nbsp;1.00. Wie viele Punkte Verbesserung misst jetzt jedes Team?
 4. **Rückfrage.** Ein Team berichtet nur „d&nbsp;=&nbsp;0.50“. Was weißt du dann nicht?
 
 ::: {.ws-loading}
@@ -378,8 +378,8 @@ app = App(app_ui, server)
 
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Beim Start ist d&nbsp;=&nbsp;0.50. Bei Streuung 2,0 ist d&nbsp;=&nbsp;1.00, bei Streuung 8,0 nur 0.25. Am besten trennen sich die Hügel bei Streuung 2,0. Das zeigt auch der Direktvergleich: 76 von 100 bei Streuung 2,0, aber nur 57 von 100 bei Streuung 8,0. Der Unterschied in Minuten war dabei immer derselbe.
-2. Bei Streuung 2,5 Minuten: 2,0 ÷ 2,5 = 0.80.
-3. Beide Teams haben d&nbsp;=&nbsp;0.50: 0,30&nbsp;÷&nbsp;0,6 bei Nord und 6,0&nbsp;÷&nbsp;12 bei Süd. Sie haben also denselben Effekt gefunden. Deshalb sehen auch die Hügel und Balken beider Teams gleich aus, nur die Zahlen an den Achsen unterscheiden sich. Bei d&nbsp;=&nbsp;1.00 misst Nord 0,60 Punkte und Süd 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
+2. Bei Streuung 2,5&nbsp;Minuten: 2,0 ÷ 2,5 = 0.80.
+3. Beide Teams haben d&nbsp;=&nbsp;0.50: 0,30&nbsp;÷&nbsp;0,6 bei Nord und 6,0&nbsp;÷&nbsp;12 bei Süd. Sie haben also denselben Effekt gefunden. Deshalb sehen auch die Hügel und Balken beider Teams gleich aus, nur die Zahlen an den Achsen unterscheiden sich. Bei d&nbsp;=&nbsp;1.00 misst Nord 0,60&nbsp;Punkte und Süd 12,0&nbsp;Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
 4. Du weißt nicht, wie viele Minuten oder Punkte der Effekt ausmacht. Und du weißt nicht, ob er sich lohnt. Dafür brauchst du die echten Einheiten.
 
 **Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar.
@@ -388,7 +388,7 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Strecke A: 4 Minuten Unterschied bei 8 Minuten Streuung. Strecke B: 4 Minuten Unterschied bei 2 Minuten Streuung. Berechne d für beide. Was sagt dir der Vergleich?
+**Frage 1.** Strecke A: 4&nbsp;Minuten Unterschied bei 8&nbsp;Minuten Streuung. Strecke B: 4&nbsp;Minuten Unterschied bei 2&nbsp;Minuten Streuung. Berechne d für beide. Was sagt dir der Vergleich?
 
 ::: {.callout-note collapse="true" title="Lösung"}
 Strecke A: 4 ÷ 8 = 0.50. Strecke B: 4 ÷ 2 = 2.00. Der Zeitgewinn ist auf beiden Strecken gleich. Auf Strecke B hebt er sich aber viel deutlicher von den üblichen Schwankungen ab.
