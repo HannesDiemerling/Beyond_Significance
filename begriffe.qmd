@@ -31,7 +31,7 @@ Eingeführt in [Kapitel&nbsp;2](chap2.qmd).
 :::
 
 ::: {.callout-note title="Konfidenzintervall"}
-Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Er wird so berechnet, dass er in 95 von 100 Studien den wahren Wert enthält. Je mehr Daten, desto schmaler ist er.
+Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Das Verfahren ist so gebaut, dass in 95 von 100 Studien das berechnete Intervall den wahren Wert enthält. Für ein einzelnes Intervall heißt das nicht, dass der wahre Wert mit 95&nbsp;% Wahrscheinlichkeit darin liegt. Je mehr Daten, desto schmaler wird der Bereich.
 
 Beispiel: „Zeitgewinn 30&nbsp;Sekunden, 95-%-KI von 10 bis 50&nbsp;Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 10 und 50&nbsp;Sekunden.
 
@@ -154,7 +154,7 @@ Eingeführt in [Kapitel&nbsp;3](chap3.qmd).
 | $M$ | Mittelwert | Durchschnitt einer Gruppe. $M_1$ und $M_2$ sind die Mittelwerte zweier Gruppen. | 4 |
 | $SD$ | Standard&shy;abweichung | So stark schwanken die einzelnen Werte um ihren Mittelwert (Streuung). | 2, 4 |
 | $SE = \dfrac{SD}{\sqrt{\,n\phantom{^1}}}$ | Standard&shy;fehler | So genau ist der Mittelwert geschätzt. Er wird kleiner, wenn die Stichprobe wächst. | 2 |
-| 95-%-KI | Konfidenz&shy;intervall | Bereich um den gemessenen Effekt, der in 95 von 100 Studien den wahren Wert enthält. | 2, 6 |
+| 95-%-KI | Konfidenz&shy;intervall | Bereich um den gemessenen Effekt. Das Verfahren trifft in 95 von 100 Studien den wahren Wert. | 2, 6 |
 | $d = \dfrac{M_1 - M_2}{SD}$ | Cohens d | Unterschied der Mittelwerte, gemessen in Standard&shy;abweichungen. | 4 |
 
 Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1&nbsp;Minuten). Statistische Kennwerte stehen nach der Konvention des Fachs mit Punkt (p&nbsp;=&nbsp;0.047, d&nbsp;=&nbsp;0.50).

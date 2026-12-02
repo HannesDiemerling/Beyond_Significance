@@ -50,7 +50,7 @@ Der p-Wert vergleicht den Effekt mit dem Standardfehler. Wird der Standardfehler
 Eine Studie misst nie den exakten wahren Effekt. Deshalb gibt man zum gemessenen Effekt einen Bereich an: das Konfidenzintervall. Es zeigt, welche Werte für den Effekt mit den Daten gut vereinbar sind. Ein breites Intervall heißt: Die Daten lassen viel offen. Ein schmales heißt: Du kennst den Effekt recht genau.
 
 ::: {.callout-note title="Begriff: Konfidenzintervall"}
-Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Er wird so berechnet, dass er in 95 von 100 Studien den wahren Wert enthält. Je mehr Daten, desto schmaler ist er.
+Das 95-%-Konfidenzintervall (kurz 95-%-KI) ist ein Bereich um den gemessenen Effekt. Das Verfahren ist so gebaut, dass in 95 von 100 Studien das berechnete Intervall den wahren Wert enthält. Für ein einzelnes Intervall heißt das nicht, dass der wahre Wert mit 95&nbsp;% Wahrscheinlichkeit darin liegt. Je mehr Daten, desto schmaler wird der Bereich.
 
 Beispiel: „Zeitgewinn 30&nbsp;Sekunden, 95-%-KI von 10 bis 50&nbsp;Sekunden“ heißt: Die Daten passen gut zu einem Zeitgewinn zwischen 10 und 50&nbsp;Sekunden.
 :::
