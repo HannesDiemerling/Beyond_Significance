@@ -13,6 +13,8 @@ project:
     - assets/glossar.js
     # Auswahlfragen „Prüfe dich“ (in allen drei Workshops byte-gleich)
     - assets/quiz.js
+    # Abschlussaufgabe (in allen drei Workshops byte-gleich), geladen nur auf abschluss.qmd
+    - assets/abschluss.js
 
 lang: de
 # Platzhalter im Suchfeld wie im Hub
@@ -65,6 +67,9 @@ website:
         href: chap5.qmd
       - text: "6 · Publikationsbias"
         href: chap6.qmd
+      # Kein Kapitel: keine Nummer, ändert Kapitelzahl und Gesamtdauer nicht
+      - text: "Abschluss: Alles zusammen"
+        href: abschluss.qmd
       - text: "Begriffe und Formeln"
         href: begriffe.qmd
   page-footer:
@@ -80,7 +85,7 @@ format:
   html:
     # Das Theme ist in allen drei Workshops gleich, siehe bp-workshop.scss und styles.css.
     theme: [cosmo, bp-workshop.scss]
-    css: [styles.css, assets/glossar.css]
+    css: [styles.css, assets/glossar.css, assets/abschluss.css]
     # Aufteilung wie im Hub: Kapitel links, Inhalt in der Mitte, Inhaltsverzeichnis rechts.
     # Die App läuft über die rechte Spalte (assets/ws.html), damit sie breit genug bleibt.
     toc: true
