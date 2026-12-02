@@ -78,7 +78,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 570
+#| viewerHeight: 510
 
 from shiny import App, render, ui
 import textwrap
@@ -214,6 +214,12 @@ def balken(ax, unterschied, sd, x_max, text_u, text_s, namen=True):
     # Die Balken haben einen eigenen Maßstab, nicht den der Achse darüber.
     ax.set_xlabel("Balken vergrößert")
 
+def legende_breit(fig, ax, breite_px):
+    """Legende unter dem Plot: zweispaltig, wenn der Plot breit genug ist, sonst einspaltig."""
+    griffe, namen = ax.get_legend_handles_labels()
+    spalten = 2 if (breite_px or 0) >= 500 else 1
+    return fig.legend(griffe, namen, loc="outside lower center", ncols=spalten)
+
 # Der Regler für die Streuung zeigt Dezimalkomma statt Dezimalpunkt.
 # Bis das Komma gesetzt ist, bleiben die Zahlen am Regler unsichtbar.
 # So steht dort nie kurz ein Dezimalpunkt.
@@ -278,7 +284,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("info_panel"),
             col_widths={"sm": (5, 7), "md": (7, 5)},
         ),
-        ui.output_plot("main_plot", height="340px"),
+        ui.output_plot("main_plot", height="278px"),
     ),
     ui.tags.style(KOMMA_CSS),
     ui.tags.script(KOMMA_JS),
@@ -290,6 +296,11 @@ def server(input, output, session):
     def main_plot():
         # Die Balkenzeile braucht Platz für zwei Beschriftungen und „Balken vergrößert“.
         hoehen = {"height_ratios": [2, 1]}
+        # Am Laptop stehen Titel und Legende in je einer Zeile. Das hält die App flach
+        # genug für 1280 x 720, ohne dass die Hügel kleiner werden. Am Handy wie bisher.
+        breite_px = session.clientdata.output_width("main_plot") or 0
+        breit = breite_px >= 500
+        zeichen = 60 if breit else 26
 
         if input.aspekt() == "detect":
             sd = input.sd_val()
@@ -303,11 +314,13 @@ def server(input, output, session):
             ax.xaxis.set_major_formatter(
                 FuncFormatter(lambda v, _: f"{v:.0f}".replace("-", "\u2212")))
             ax.set_xlabel("Verspätung (Minuten)")
-            # Fester Maßstab der Balken: reicht für die größte Streuung (8,0).
-            balken(axb, EFFECT_MIN, sd, 1.9 * SD_MAX,
+            # Fester Maßstab der Balken: reicht für die größte Streuung (8,0) samt
+            # Beschriftung. Am Laptop nutzen die Balken so die Breite des Plots.
+            balken(axb, EFFECT_MIN, sd, (1.25 if breit else 1.9) * SD_MAX,
                    f"{de(EFFECT_MIN)} Minuten", f"{de(sd)} Minuten")
-            titel(fig, "Verspätungen ohne und mit\nSmartRail")
-            legende_unten(fig, ax)
+            titel(fig, "Verspätungen ohne und mit SmartRail" if breit
+                  else "Verspätungen ohne und mit\nSmartRail", breite=zeichen)
+            legende_breit(fig, ax, breite_px)
             return fig
 
         d = input.d_val()
@@ -320,7 +333,8 @@ def server(input, output, session):
         ax1.set_xlim(0.5, 5.5)
         ax1.set_xticks([1, 2, 3, 4, 5])
         ax1.set_xlabel("Punkte")
-        ax1.set_title("Team Nord\nSkala 1 bis 5", fontsize=10.5)
+        trenner = " · " if breit else "\n"
+        ax1.set_title(f"Team Nord{trenner}Skala 1 bis 5", fontsize=10.5)
 
         x_s = np.linspace(0, 100, 400)
         huegel(ax2, x_s, BASE_SUED, BASE_SUED + d * SD_SUED, SD_SUED, 1.15 * dichte_max(SD_SUED))
@@ -328,17 +342,19 @@ def server(input, output, session):
         ax2.set_xticks([0, 25, 50, 75, 100])
         ax2.set_xlabel("Punkte")
         ax2.set_ylabel("")
-        ax2.set_title("Team Süd\nSkala 0 bis 100", fontsize=10.5)
+        ax2.set_title(f"Team Süd{trenner}Skala 0 bis 100", fontsize=10.5)
 
         # Fester Maßstab je Team: reicht für das größte d des Reglers (1.2).
-        balken(b1, d * SD_NORD, SD_NORD, 2.3 * 1.2 * SD_NORD,
+        faktor = 1.7 if breit else 2.3
+        balken(b1, d * SD_NORD, SD_NORD, faktor * 1.2 * SD_NORD,
                f"{de(d * SD_NORD, 2)} Punkte", f"{de(SD_NORD, 2)} Punkte")
-        balken(b2, d * SD_SUED, SD_SUED, 2.3 * 1.2 * SD_SUED,
+        balken(b2, d * SD_SUED, SD_SUED, faktor * 1.2 * SD_SUED,
                f"{de(d * SD_SUED)} Punkte", f"{de(SD_SUED)} Punkte", namen=False)
         fig.get_layout_engine().set(wspace=0.08)   # Abstand zwischen den beiden Spalten
 
-        titel(fig, "Zufriedenheit ohne und mit\nSmartRail")
-        legende_unten(fig, ax1)
+        titel(fig, "Zufriedenheit ohne und mit SmartRail" if breit
+              else "Zufriedenheit ohne und mit\nSmartRail", breite=zeichen)
+        legende_breit(fig, ax1, breite_px)
         return fig
 
     @render.ui
