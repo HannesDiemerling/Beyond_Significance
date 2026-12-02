@@ -1,0 +1,120 @@
+---
+title: "Abschluss: Alles zusammen"
+# Kein nummeriertes Kapitel: Kapitelzahl und Gesamtdauer auf der Startseite und im Hub
+# bleiben unverändert. Inhalte als Markup, das Skript assets/abschluss.js baut daraus
+# den Kartenstapel; ohne JavaScript und im Druck bleibt die Liste stehen.
+# Schreibweise: Hub-Repo, Feedback/Workshop-Geruest.md, Abschnitt „Abschlussaufgabe“.
+toc: false
+---
+
+::: {.ws-meta}
+[Dauer: etwa 5&nbsp;min]{.ws-pill} [Der ganze Workshop noch einmal, mit neuen Beispielen. Ohne Punkte, ohne Zeit.]{.wsa-meta-text}
+:::
+
+:::: {.ws-abschluss data-art="wischen" data-titel="Abschlussaufgabe: Kartenstapel" data-anleitung="Stimmt die Aussage? Ziehe die Karte nach rechts oder links, oder tippe auf eine Seite." data-links="Stimmt so nicht" data-rechts="Stimmt" data-geschafft="Alle Karten liegen" data-weiter="https://hannesdiemerling.github.io/True_Reliability/" data-weiter-text="Weiter zu Workshop 02"}
+
+::: {.wsa-ohne-js}
+Hier steht die Liste aller Aussagen, jeweils mit Einordnung und Erklärung. Mit JavaScript wird daraus ein Kartenstapel.
+:::
+
+::: {.wsa-aussage data-ziel="links" data-kapitel="1" data-bild="pwert" data-thema="p-Wert"}
+Ein Bericht meldet p&nbsp;=&nbsp;0.01. Also ist der Unterschied mit 99&nbsp;% Wahrscheinlichkeit echt.
+
+[Stimmt so nicht.]{.wsa-einordnung} Der p-Wert sagt nur, wie selten solche Daten wären, wenn es keinen Unterschied gäbe. Eine Wahrscheinlichkeit dafür, dass der Unterschied echt ist, steckt nicht in ihm. [Kapitel&nbsp;1]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="links" data-kapitel="1" data-bild="grenze" data-thema="Grenze 0.05"}
+An zwei Mensen spart ein Leitsystem je 3&nbsp;Minuten Wartezeit: einmal p&nbsp;=&nbsp;0.04, einmal p&nbsp;=&nbsp;0.06. Also wirkt es nur in der ersten Mensa.
+
+[Stimmt so nicht.]{.wsa-einordnung} Beide Mensen zeigen denselben Effekt von 3&nbsp;Minuten. Erst die Grenze 0.05 macht aus fast gleichen p-Werten ein Ja und ein Nein. [Kapitel&nbsp;1]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="rechts" data-kapitel="2" data-bild="stichprobe" data-thema="Stichprobengröße"}
+Mit 50.000 Fahrten je Gruppe kann schon ein Zeitgewinn von 5&nbsp;Sekunden signifikant werden.
+
+[Stimmt.]{.wsa-einordnung} Bei einer Streuung von 3&nbsp;Minuten wie in Kapitel&nbsp;2 ist der Standardfehler des Unterschieds dann nur gut 1&nbsp;Sekunde. 5&nbsp;Sekunden sind gut das Vierfache davon und fallen unter die Grenze 0.05, obwohl sie niemand bemerkt. [Kapitel&nbsp;2]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="links" data-kapitel="2" data-bild="intervall" data-thema="Konfidenzintervall"}
+Zeitgewinn 2&nbsp;Minuten, [95-%-Konfidenzintervall]{.text-nowrap} von −1 bis 5&nbsp;Minuten. Das zeigt: SmartRail bringt nichts.
+
+[Stimmt so nicht.]{.wsa-einordnung} Das Intervall enthält die Null, aber auch 5&nbsp;Minuten. Die Daten lassen vieles offen, von einem kleinen Verlust bis zu einem großen Gewinn. [Kapitel&nbsp;2]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="links" data-kapitel="3" data-bild="uhr" data-thema="Effekt in Minuten"}
+SmartRail spart im Mittel 2&nbsp;Minuten. Also kommt jede einzelne Fahrt 2&nbsp;Minuten pünktlicher an.
+
+[Stimmt so nicht.]{.wsa-einordnung} 2&nbsp;Minuten sind ein Mittelwert, einzelne Fahrten schwanken stark. Im Direktvergleich zweier Fahrten war die mit SmartRail nur in 64 von 100 Fällen pünktlicher. [Kapitel&nbsp;3]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="rechts" data-kapitel="3" data-bild="uhr" data-thema="Effekt in Minuten"}
+Mit dem Fahrrad statt dem Bus bist du an jedem Arbeitstag 4&nbsp;Minuten schneller an der Uni. Bei 210&nbsp;Arbeitstagen sind das 14&nbsp;Stunden im Jahr.
+
+[Stimmt.]{.wsa-einordnung} 4 mal 210 ergibt 840&nbsp;Minuten, also 14&nbsp;Stunden. Weil der Effekt in Minuten vorliegt, kannst du ihn direkt auf dein Jahr hochrechnen. [Kapitel&nbsp;3]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="rechts" data-kapitel="4" data-bild="glocken" data-thema="Cohens d"}
+Eine Studie misst Stress mit einem Fragebogen von 0 bis 40&nbsp;Punkten, eine andere auf einer Skala von 1 bis 7. Mit Cohens d lassen sich ihre Effekte vergleichen.
+
+[Stimmt.]{.wsa-einordnung} Cohens d teilt den Unterschied durch die Streuung, die Einheit fällt heraus. Das setzt voraus, dass beide Fragebögen dasselbe messen. [Kapitel&nbsp;4]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="links" data-kapitel="4" data-bild="glocken" data-thema="Cohens d"}
+Ob ein Effekt von d&nbsp;=&nbsp;0.15 viel oder wenig ist, kannst du an der Zahl allein ablesen.
+
+[Stimmt so nicht.]{.wsa-einordnung} Dafür brauchst du Vergleiche: mit anderen Effekten im selben Feld und mit dem Nutzen in echten Einheiten. Bei einer günstigen App für sehr viele Lernende kann 0.15 viel sein. [Kapitel&nbsp;4]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="rechts" data-kapitel="4" data-bild="glocken" data-thema="Cohens d"}
+Ein Training verbessert einen Konzentrationstest im Mittel um 9&nbsp;Punkte. Die Werte streuen um 15&nbsp;Punkte. Das ergibt d&nbsp;=&nbsp;0.60.
+
+[Stimmt.]{.wsa-einordnung} 9 geteilt durch 15 ergibt 0.60: Die Gruppen liegen 0,6 Standardabweichungen auseinander. Ob 9&nbsp;Punkte praktisch etwas bedeuten, sagt d allein nicht. [Kapitel&nbsp;4]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="links" data-kapitel="5" data-bild="ziel" data-thema="Relevanz"}
+Ein Navi-Update verkürzt Fahrten im Mittel um 6&nbsp;Sekunden, p&nbsp;<&nbsp;0.001 bei 2&nbsp;Millionen Fahrten. Der winzige p-Wert zeigt: Für Pendelnde ist das ein großer Gewinn.
+
+[Stimmt so nicht.]{.wsa-einordnung} Den winzigen p-Wert liefern die 2&nbsp;Millionen Fahrten. Über die Größe sagt er nichts, und 6&nbsp;Sekunden bemerkt im Alltag kaum jemand. [Kapitel&nbsp;5]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="rechts" data-kapitel="5" data-bild="ziel" data-thema="Relevanz"}
+Ob 30&nbsp;Sekunden Zeitgewinn zählen, hängt davon ab, wofür die Zeit gebraucht wird, zum Beispiel für einen knappen Anschluss.
+
+[Stimmt.]{.wsa-einordnung} Die Relevanzschwelle kommt aus der Sache: Kosten, Nutzen, ab wann jemand den Unterschied merkt. Am besten legst du sie fest, bevor du die Daten siehst. [Kapitel&nbsp;5]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="rechts" data-kapitel="6" data-bild="schublade" data-thema="Publikationsbias"}
+Zu einer Achtsamkeits-App erscheinen nur die Studien mit signifikantem Ergebnis. Ihr Durchschnitt überschätzt dann vermutlich den wahren Effekt.
+
+[Stimmt.]{.wsa-einordnung} Signifikant wird eine Studie eher, wenn sie zufällig einen hohen Wert gemessen hat. Fehlen die übrigen, rutscht der Durchschnitt nach oben. In Kapitel&nbsp;6 lag er bei 2,53 statt 2&nbsp;Minuten. [Kapitel&nbsp;6]{.wsa-kap}
+:::
+
+::: {.wsa-aussage data-ziel="links" data-kapitel="6" data-bild="schublade" data-thema="Publikationsbias"}
+Eine verzerrte Fachliteratur setzt voraus, dass jemand bewusst täuscht.
+
+[Stimmt so nicht.]{.wsa-einordnung} Es genügt, dass Studien ohne signifikantes Ergebnis seltener eingereicht und gedruckt werden. Dann fehlen die kleinen Effekte, obwohl jede veröffentlichte Studie korrekt ist. [Kapitel&nbsp;6]{.wsa-kap}
+:::
+
+::: {.wsa-mitnehmen}
+**Das nimmst du mit**
+
+- Der p-Wert ist ein fließendes Maß. Die Grenze 0.05 macht daraus ein Ja oder Nein, das die Daten nicht hergeben.
+- Mit genug Daten wird auch ein winziger Effekt signifikant. Wie groß ein Effekt ist, sagt die Signifikanz nicht.
+- Nenne den Effekt in echten Einheiten, mit seinem Intervall. Cohens d macht Studien vergleichbar, und einordnen heißt vergleichen.
+- Ob ein Effekt zählt, entscheidet eine Schwelle, die du vorher inhaltlich begründest.
+- Wenn vor allem Signifikantes erscheint, überschätzt die Literatur die Effekte, auch ohne Betrug.
+:::
+
+::::
+
+<script src="assets/abschluss.js"></script>
+
+## Wie es weitergeht
+
+Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt Workshop&nbsp;02.
+
+<nav class="workshop-nav" aria-label="Kapitelnavigation">
+  <a class="wnav-prev" href="chap6.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">6&nbsp;·&nbsp;Publikationsbias</span></a>
+  <a class="wnav-hub" href="index.html#die-kapitel"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Kapitelübersicht</span></a>
+  <a class="wnav-next" href="https://hannesdiemerling.github.io/True_Reliability/"><span class="wnav-dir">Weiter</span><span class="wnav-sub">Workshop&nbsp;02&nbsp;·&nbsp;Reprä&shy;sen&shy;ta&shy;ti&shy;vi&shy;tät &amp; Stichprobengröße</span></a>
+</nav>
