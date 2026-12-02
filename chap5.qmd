@@ -72,7 +72,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 560
+#| viewerHeight: 530
 
 from shiny import App, render, ui
 import textwrap
@@ -211,7 +211,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("invest_panel"),
             col_widths={"sm": (5, 7)},
         ),
-        ui.output_plot("relevanz_plot", height="265px"),
+        ui.output_plot("relevanz_plot", height="240px"),
     ),
 )
 
