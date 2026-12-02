@@ -696,6 +696,333 @@ main.content .callout .callout-collapse .callout-body {
   margin: 0.5rem 0 1.3rem 0;
 }
 
+/* Prüfe dich: Auswahlfragen (.ws-frage, Skript assets/quiz.js).
+   Antworten als ruhige Karten. Ein Klick zeigt Urteil und Rückmeldung zu genau dieser
+   Antwort: passend in Teal mit Haken und „Stimmt“, nicht passend in Sand mit Kreuz und
+   „Stimmt nicht ganz“. Symbol und Wort tragen das Urteil, die Farbe unterstützt nur.
+   Die Rückmeldung klappt weich auf (Raster 0fr → 1fr), der Inhalt darunter rückt nach.
+   Nichts wird gezählt. Kontraste: weißes Symbol auf #3A7376 5,4:1 und auf #7A5C3A 6,1:1,
+   Urteil #2F6366 auf #EAF5F4 6,1:1 und #6B4F30 auf #F8EEE2 6,6:1. */
+.ws-pruefe__einladung {
+  color: var(--ws-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.ws-pruefe > p.ws-pruefe__einladung {
+  margin-bottom: 1rem;
+}
+.ws-frage {
+  margin: 0 0 1.25rem 0;
+}
+.ws-frage > p {
+  margin-bottom: 0.5rem;
+}
+.ws-optionen {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+main.content .ws-optionen > li.ws-opt {
+  margin: 0;
+  padding: 0;
+}
+.ws-opt {
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-sm);
+  background: #fff;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease),
+    border-color 0.2s ease, background-color 0.25s ease;
+}
+.ws-opt:has(> .ws-opt__knopf:hover) {
+  transform: translateY(-2px);
+  box-shadow: var(--ws-shadow-sm);
+}
+.ws-opt:not(.ws-opt--gewaehlt):has(> .ws-opt__knopf:hover) {
+  border-color: var(--bp-navy);
+}
+.ws-opt__knopf {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.42rem 0.9rem;
+  border: 0;
+  border-radius: var(--ws-r-sm);
+  background: transparent;
+  color: var(--bp-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.42;
+  text-align: left;
+  cursor: pointer;
+}
+/* Fokus als Ring um die ganze Karte (3 px Coral wie überall) */
+@supports selector(:has(*)) {
+  .ws-opt__knopf:focus-visible {
+    outline: none;
+  }
+  .ws-opt:has(> .ws-opt__knopf:focus-visible) {
+    outline: 3px solid var(--bp-coral);
+    outline-offset: 2px;
+  }
+}
+.ws-opt__marke {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ws-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ws-opt__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 0.08rem;
+}
+.ws-opt__text p {
+  margin: 0;
+}
+/* Urteil: passt */
+.ws-opt.ws-opt--passt {
+  border-color: var(--bp-teal);
+  box-shadow: inset 0 0 0 1px var(--bp-teal);
+  background: #EAF5F4;
+}
+.ws-opt--passt .ws-opt__marke {
+  border-color: #3A7376;
+  background: #3A7376;
+  color: #fff;
+  font-size: 0;
+  animation: ws-opt-bestaetigt 0.3s var(--ws-ease);
+}
+.ws-opt--passt .ws-opt__marke::before {
+  content: "\f633";               /* Haken (Bootstrap Icons) */
+  font-family: "bootstrap-icons";
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+/* Urteil: passt nicht (gedämpfter Sandton, Kreuz) */
+.ws-opt.ws-opt--nicht {
+  border-color: #C9A77C;
+  box-shadow: inset 0 0 0 1px #C9A77C;
+  background: #F8EEE2;
+}
+.ws-opt--nicht .ws-opt__marke {
+  border-color: #7A5C3A;
+  background: #7A5C3A;
+  color: #fff;
+  font-size: 0;
+}
+.ws-opt--nicht .ws-opt__marke::before {
+  content: "\f659";               /* Kreuz (Bootstrap Icons) */
+  font-family: "bootstrap-icons";
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.ws-opt.ws-opt--gewaehlt:has(> .ws-opt__knopf:hover) {
+  box-shadow: var(--ws-shadow-sm);
+}
+.ws-opt.ws-opt--passt:has(> .ws-opt__knopf:hover) {
+  box-shadow: inset 0 0 0 1px var(--bp-teal), var(--ws-shadow-sm);
+}
+.ws-opt.ws-opt--nicht:has(> .ws-opt__knopf:hover) {
+  box-shadow: inset 0 0 0 1px #C9A77C, var(--ws-shadow-sm);
+}
+@keyframes ws-opt-bestaetigt {
+  from { transform: scale(0.7); }
+  to   { transform: scale(1); }
+}
+/* Rückmeldung: zu, bis die Antwort gewählt ist. Bootstrap blendet .collapse ohne .show
+   ganz aus; hier bleibt sie im Raster, damit sie weich aufgehen kann. */
+.ws-opt__fb,
+.ws-opt__fb.collapse:not(.show) {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.28s var(--ws-ease), opacity 0.2s ease, visibility 0s linear 0.28s;
+}
+.ws-opt__fb.show {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.28s var(--ws-ease), opacity 0.25s ease 0.05s, visibility 0s;
+}
+.ws-opt__fb-innen {
+  min-height: 0;
+  overflow: hidden;
+}
+.ws-opt__urteil,
+.ws-opt__rueck {
+  padding-left: 3.2rem;           /* bündig mit dem Antworttext neben dem Kreis */
+  padding-right: 0.9rem;
+}
+main.content .ws-opt__urteil {
+  margin: 0;
+  padding-top: 0.1rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.ws-opt--passt .ws-opt__urteil { color: #2F6366; }
+.ws-opt--nicht .ws-opt__urteil { color: #6B4F30; }
+.ws-opt__urteil::before {
+  font-family: "bootstrap-icons";
+  font-weight: 400;
+  margin-right: 0.35em;
+  letter-spacing: 0;
+}
+.ws-opt[data-passt="ja"] .ws-opt__urteil::before { content: "\f633"; }
+.ws-opt[data-passt="nein"] .ws-opt__urteil::before { content: "\f659"; }
+.ws-opt__rueck {
+  padding-bottom: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.ws-opt__rueck p {
+  margin: 0.25rem 0 0 0;
+}
+/* Knopf am Ende: alles zurück auf Anfang (Reihenfolge bleibt) */
+.ws-pruefe__fuss {
+  display: flex;
+  justify-content: flex-end;
+  margin: -0.4rem 0 1rem 0;
+}
+.ws-pruefe__zurueck {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bp-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease), border-color 0.2s ease;
+}
+.ws-pruefe__zurueck::before {
+  content: "\f117";               /* Pfeil zurück (Bootstrap Icons) */
+  font-family: "bootstrap-icons";
+  font-weight: 400;
+}
+.ws-pruefe__zurueck:hover {
+  transform: translateY(-2px);
+  border-color: var(--bp-navy);
+  box-shadow: var(--ws-shadow-sm);
+}
+/* Offene Aufgabe („Sag es weiter“): eigener Teil unter den Auswahlfragen, mit
+   aufklappbarer Musterantwort */
+.ws-offen {
+  margin: 0 0 0.4rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ws-border);
+}
+.ws-offen > p {
+  margin-bottom: 0.5rem;
+}
+.ws-offen > p:first-child > strong:first-child {
+  color: var(--ws-accent-text);
+}
+/* Am Handy etwas weniger Einzug */
+@media (max-width: 600px) {
+  .ws-pruefe { padding-left: 0.85rem; padding-right: 0.85rem; }
+  .ws-opt__knopf { gap: 0.6rem; padding: 0.5rem 0.7rem; }
+  .ws-opt__urteil, .ws-opt__rueck { padding-left: 2.9rem; padding-right: 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-opt:has(> .ws-opt__knopf:hover),
+  .ws-pruefe__zurueck:hover { transform: none; }
+  .ws-opt--passt .ws-opt__marke { animation: none; }
+}
+/* Ohne JavaScript: die Aufgabenliste bleibt lesbar. Die passende Antwort trägt einen
+   Haken und das Wort „stimmt“, jede Rückmeldung steht klein darunter. */
+@media (scripting: none) {
+  .ws-frage ul.task-list {
+    margin: 0.6rem 0 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ws-frage ul.task-list > li {
+    margin: 0 0 0.5rem 0;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--ws-border);
+    border-radius: var(--ws-r-sm);
+  }
+  .ws-frage ul.task-list > li:has(input:checked) {
+    border-color: var(--bp-teal);
+    background: #EAF5F4;
+  }
+  .ws-frage ul.task-list input[type="checkbox"] {
+    display: none;
+  }
+  .ws-frage ul.task-list > li:has(input:checked) label::after {
+    content: " \2713\00a0stimmt";
+    color: #2F6366;
+    font-weight: 700;
+  }
+  .ws-frage ul.task-list > li > ul {
+    margin: 0.25rem 0 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ws-muted);
+    font-size: 0.93rem;
+  }
+}
+/* Druck: Fragen, Antworten und alle Rückmeldungen lesbar, ohne Knopf-Optik */
+@media print {
+  .ws-pruefe__einladung,
+  .ws-pruefe__fuss {
+    display: none !important;
+  }
+  .ws-opt,
+  .ws-opt.ws-opt--passt,
+  .ws-opt.ws-opt--nicht {
+    break-inside: avoid;
+    border: 1px solid #bbb;
+    box-shadow: none;
+    background: #fff;
+    transform: none;
+  }
+  .ws-opt__knopf {
+    padding: 0.35rem 0.6rem;
+  }
+  .ws-opt__marke,
+  .ws-opt--passt .ws-opt__marke,
+  .ws-opt--nicht .ws-opt__marke {
+    border-color: #999;
+    background: #fff;
+    color: var(--bp-ink);
+    font-size: 0.8rem;
+  }
+  .ws-opt--passt .ws-opt__marke::before,
+  .ws-opt--nicht .ws-opt__marke::before {
+    content: none;
+  }
+  .ws-opt__fb,
+  .ws-opt__fb.collapse:not(.show) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+  .ws-opt[data-passt="ja"] .ws-opt__urteil { color: #2F6366; }
+  .ws-opt[data-passt="nein"] .ws-opt__urteil { color: #6B4F30; }
+}
+
 /* ---------- Tabellen ---------- */
 /* Wie im Hub: Kopfzeile Navy mit weißer Schrift, runde Ecken, leichter Schatten */
 main.content table {

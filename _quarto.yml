@@ -11,6 +11,8 @@ project:
     # im Repo Frequent-Reformation), in allen drei Workshops byte-gleich.
     - assets/glossar.json
     - assets/glossar.js
+    # Auswahlfragen „Prüfe dich“ (in allen drei Workshops byte-gleich)
+    - assets/quiz.js
 
 lang: de
 # Platzhalter im Suchfeld wie im Hub
