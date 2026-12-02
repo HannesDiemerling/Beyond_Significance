@@ -63,7 +63,7 @@ Welches Team hat den größeren Effekt gefunden? An den Punktwerten siehst du es
 
 ## Deine Aufgabe
 
-Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Unter den Hügeln liegen zwei Balken, die am selben Punkt beginnen: Der korallrote zeigt den Unterschied der Mittelwerte, der türkise die Streuung. **Cohens d sagt, wie oft der türkise Balken in den korallroten passt.** Ist der türkise doppelt so lang, passt er nur ein halbes Mal hinein: d&nbsp;=&nbsp;0.50.
+Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Unter den Hügeln liegen zwei Balken, die am selben Punkt beginnen: Der korallrote zeigt den Unterschied der Mittelwerte, der türkise die Streuung. **Cohens d sagt, wie oft der türkise Balken in den korallroten passt.** Ist der türkise doppelt so lang, passt er nur ein halbes Mal hinein: d&nbsp;=&nbsp;0.50. Die Balken sind vergrößert gezeichnet. Sie haben einen eigenen Maßstab, nicht den der Achse darüber.
 
 Anders als in Kapitel 3 ändert der Regler hier die Streuung in beiden Gruppen, ohne und mit SmartRail. Deshalb zeigt der Direktvergleich bei gleicher Reglerstellung andere Zahlen als dort.
 
@@ -78,7 +78,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 530
+#| viewerHeight: 570
 
 from shiny import App, render, ui
 import textwrap
@@ -158,6 +158,8 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .irs--shiny .irs-single { background: #2A3F66; }
 .shiny-input-container { width: 100% !important; }
 .irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+/* Endmarken der Regler gut lesbar (mindestens 11 px) */
+.irs--shiny .irs-min, .irs--shiny .irs-max { font-size: 11px; }
 .bslib-grid { margin-bottom: 0 !important; }
 .shiny-plot-output { margin-bottom: 0; }
 /* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
@@ -209,6 +211,8 @@ def balken(ax, unterschied, sd, x_max, text_u, text_s, namen=True):
     ax.set_yticklabels(["Streuung", "Unterschied"] if namen else ["", ""])
     ax.tick_params(axis="y", length=0)
     ax.spines["bottom"].set_visible(False)
+    # Die Balken haben einen eigenen Maßstab, nicht den der Achse darüber.
+    ax.set_xlabel("Balken vergrößert")
 
 # Der Regler für die Streuung zeigt Dezimalkomma statt Dezimalpunkt.
 # Bis das Komma gesetzt ist, bleiben die Zahlen am Regler unsichtbar.
@@ -225,6 +229,12 @@ $(document).on("shiny:sessioninitialized", function () {
   if (s) {
     s.update({ prettify_enabled: true,
                prettify: function (n) { return Number(n).toFixed(1).replace(".", ","); } });
+  }
+  // Cohens d wie im Text mit Punkt und zwei Nachkommastellen (0.50)
+  var e = $("#d_val").data("ionRangeSlider");
+  if (e) {
+    e.update({ prettify_enabled: true,
+               prettify: function (n) { return Number(n).toFixed(2); } });
   }
 });
 """
@@ -268,7 +278,7 @@ app_ui = ui.page_fluid(
             ui.output_ui("info_panel"),
             col_widths={"sm": (5, 7), "md": (7, 5)},
         ),
-        ui.output_plot("main_plot", height="300px"),
+        ui.output_plot("main_plot", height="340px"),
     ),
     ui.tags.style(KOMMA_CSS),
     ui.tags.script(KOMMA_JS),
@@ -278,7 +288,8 @@ def server(input, output, session):
 
     @render.plot
     def main_plot():
-        hoehen = {"height_ratios": [2.3, 1]}
+        # Die Balkenzeile braucht Platz für zwei Beschriftungen und „Balken vergrößert“.
+        hoehen = {"height_ratios": [2, 1]}
 
         if input.aspekt() == "detect":
             sd = input.sd_val()
@@ -302,9 +313,11 @@ def server(input, output, session):
         d = input.d_val()
         fig, ((ax1, ax2), (b1, b2)) = figur(2, 2, gridspec_kw=hoehen)
 
-        x_n = np.linspace(1, 5, 400)
+        # Beide Achsen sind gleich viele Streuungen breit: Nord 5 Punkte (0,5 bis 5,5),
+        # Süd 100 Punkte, je 8,3 Streuungen. So sehen gleiche d auch gleich aus.
+        x_n = np.linspace(0.5, 5.5, 400)
         huegel(ax1, x_n, BASE_NORD, BASE_NORD + d * SD_NORD, SD_NORD, 1.15 * dichte_max(SD_NORD))
-        ax1.set_xlim(1, 5)
+        ax1.set_xlim(0.5, 5.5)
         ax1.set_xticks([1, 2, 3, 4, 5])
         ax1.set_xlabel("Punkte")
         ax1.set_title("Team Nord\nSkala 1 bis 5", fontsize=10.5)
@@ -341,7 +354,7 @@ def server(input, output, session):
                 ui.tags.p("Direktvergleich zweier Fahrten:"),
                 ui.tags.p("SmartRail in ", ui.tags.span(f"{prob:.0f}", class_="ws-zahl"),
                           " von 100 pünktlicher"),
-                ui.tags.p("Unterschied ÷ Streuung, in Minuten.", class_="ws-klein"),
+                ui.tags.p("Beide Werte in Minuten. d hat keine Einheit.", class_="ws-klein"),
                 class_="ws-info",
             )
 
@@ -356,7 +369,7 @@ def server(input, output, session):
             ui.tags.p(ui.tags.span(f"Süd: {de(eff_sued)} ÷ {de(SD_SUED, 0)} Punkte = {d:.2f}",
                                    class_="ws-zahl")),
             ui.tags.p("In Punkten misst Süd 20-mal so viel."),
-            ui.tags.p("Unterschied ÷ Streuung, in Punkten.", class_="ws-klein"),
+            ui.tags.p("Beide Werte in Punkten. d hat keine Einheit.", class_="ws-klein"),
             class_="ws-info",
         )
 
@@ -366,7 +379,7 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Beim Start ist d&nbsp;=&nbsp;0.50. Bei Streuung 2,0 ist d&nbsp;=&nbsp;1.00, bei Streuung 8,0 nur 0.25. Am besten trennen sich die Hügel bei Streuung 2,0. Das zeigt auch der Direktvergleich: 76 von 100 bei Streuung 2,0, aber nur 57 von 100 bei Streuung 8,0. Der Unterschied in Minuten war dabei immer derselbe.
 2. Bei Streuung 2,5 Minuten: 2,0 ÷ 2,5 = 0.80.
-3. Beide Teams haben d&nbsp;=&nbsp;0.50: 0,30&nbsp;÷&nbsp;0,6 bei Nord und 6,0&nbsp;÷&nbsp;12 bei Süd. Sie haben also denselben Effekt gefunden. Bei d&nbsp;=&nbsp;1.00 misst Nord 0,60 Punkte und Süd 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
+3. Beide Teams haben d&nbsp;=&nbsp;0.50: 0,30&nbsp;÷&nbsp;0,6 bei Nord und 6,0&nbsp;÷&nbsp;12 bei Süd. Sie haben also denselben Effekt gefunden. Deshalb sehen auch die Hügel und Balken beider Teams gleich aus, nur die Zahlen an den Achsen unterscheiden sich. Bei d&nbsp;=&nbsp;1.00 misst Nord 0,60 Punkte und Süd 12,0 Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
 4. Du weißt nicht, wie viele Minuten oder Punkte der Effekt ausmacht. Und du weißt nicht, ob er sich lohnt. Dafür brauchst du die echten Einheiten.
 
 **Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar.
