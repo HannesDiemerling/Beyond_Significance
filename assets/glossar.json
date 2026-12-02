@@ -1,0 +1,1362 @@
+{
+ "hinweis": "Erzeugt aus mkdocs.yml (extra.glossary) im Hub-Repo Frequent-Reformation mit tools/glossar_export.py. Nicht von Hand ändern.",
+ "glossar_url": "https://hannesdiemerling.github.io/Frequent-Reformation/glossar/",
+ "namen": [
+  "Denke Bayesianisch",
+  "Beyond Significance",
+  "Repräsentativität & Stichprobengröße"
+ ],
+ "begriffe": [
+  {
+   "id": "alpha-fehler",
+   "term": "Alpha-Fehler",
+   "formen": [
+    "Alpha-Fehler",
+    "Typ-I-Fehler"
+   ],
+   "auch": [
+    "Typ-I-Fehler"
+   ],
+   "text": "Typ-I-Fehler: fälschliche Ablehnung der Nullhypothese, obwohl sie wahr ist. Konventionell auf 5 % begrenzt."
+  },
+  {
+   "id": "alternativhypothese",
+   "term": "Alternativhypothese",
+   "formen": [
+    "Alternativhypothese"
+   ],
+   "auch": [],
+   "text": "Gegenstück zur Nullhypothese, meist „es gibt einen Effekt“. Der Signifikanztest prüft nicht sie, sondern die Nullhypothese."
+  },
+  {
+   "id": "anova",
+   "term": "ANOVA",
+   "formen": [
+    "ANOVA",
+    "Varianzanalyse"
+   ],
+   "auch": [
+    "Varianzanalyse"
+   ],
+   "text": "Varianzanalyse: testet Mittelwerts-Unterschiede zwischen mehreren Gruppen, indem sie die Gesamtvarianz in erklärte und nicht erklärte Anteile zerlegt."
+  },
+  {
+   "id": "asa",
+   "term": "ASA",
+   "formen": [
+    "ASA"
+   ],
+   "auch": [],
+   "text": "American Statistical Association: Berufsverband; veröffentlichte 2016 das einflussreiche Statement zu p-Werten."
+  },
+  {
+   "id": "auswahlverzerrung",
+   "term": "Auswahlverzerrung",
+   "formen": [
+    "Auswahlverzerrung"
+   ],
+   "auch": [],
+   "text": "Verzerrung, die entsteht, wenn die ausgewertete Gruppe anders zusammengesetzt ist als die Population, über die du etwas sagen willst. Sie hat eine Richtung und verschwindet nicht, wenn die Stichprobe größer wird."
+  },
+  {
+   "id": "basp",
+   "term": "BASP",
+   "formen": [
+    "BASP"
+   ],
+   "auch": [],
+   "text": "Basic and Applied Social Psychology: Journal, das seit 2015 keine p-Werte mehr in Artikeln zulässt."
+  },
+  {
+   "id": "bayes-faktor",
+   "term": "Bayes-Faktor",
+   "formen": [
+    "Bayes-Faktor",
+    "Bayes-Faktoren",
+    "Bayes-Faktors",
+    "BF"
+   ],
+   "auch": [
+    "BF"
+   ],
+   "text": "Verhältnis der Wahrscheinlichkeit der Daten unter zwei konkurrierenden Hypothesen. Er ist das bayesianische Maß für die Stärke der Evidenz."
+  },
+  {
+   "id": "bayes-theorem",
+   "term": "Bayes-Theorem",
+   "formen": [
+    "Bayes-Theorem"
+   ],
+   "auch": [],
+   "text": "Mathematische Regel, mit der Vorwissen (Prior) und neue Daten (Likelihood) zur aktualisierten Überzeugung (Posterior) kombiniert werden."
+  },
+  {
+   "id": "bayesianisch",
+   "term": "bayesianisch",
+   "formen": [
+    "bayesianisch",
+    "Bayesianische",
+    "bayesianische",
+    "bayesianischer",
+    "bayesianischen",
+    "Bayesianischen"
+   ],
+   "auch": [],
+   "text": "Bezogen auf den Bayesianismus: Wahrscheinlichkeit als aktualisierbare Überzeugung verstanden."
+  },
+  {
+   "id": "bayesianismus",
+   "term": "Bayesianismus",
+   "formen": [
+    "Bayesianismus"
+   ],
+   "auch": [],
+   "text": "Statistik-Schule, die Wahrscheinlichkeit als Grad der Überzeugung versteht, der durch Daten aktualisiert wird."
+  },
+  {
+   "id": "bedingte-wahrscheinlichkeit",
+   "term": "bedingte Wahrscheinlichkeit",
+   "formen": [
+    "bedingte Wahrscheinlichkeit",
+    "bedingten Wahrscheinlichkeit",
+    "bedingte Wahrscheinlichkeiten",
+    "bedingten Wahrscheinlichkeiten"
+   ],
+   "auch": [],
+   "text": "Wahrscheinlichkeit eines Ereignisses A, wenn feststeht, dass B eingetreten ist, geschrieben P(A | B). Die Reihenfolge zählt: P(A | B) und P(B | A) sind meist verschieden."
+  },
+  {
+   "id": "beschreibende-statistik",
+   "term": "beschreibende Statistik",
+   "formen": [
+    "beschreibende Statistik",
+    "beschreibenden Statistik",
+    "deskriptiven Statistik",
+    "deskriptive Statistik"
+   ],
+   "auch": [
+    "deskriptive Statistik"
+   ],
+   "text": "Teil der Statistik, der die vorliegenden Daten zusammenfasst, etwa mit Mittelwert, Standardabweichung oder Grafiken. Anders als die Inferenzstatistik schließt sie nicht über die Stichprobe hinaus."
+  },
+  {
+   "id": "beta-fehler",
+   "term": "Beta-Fehler",
+   "formen": [
+    "Beta-Fehler",
+    "Typ-II-Fehler"
+   ],
+   "auch": [
+    "Typ-II-Fehler"
+   ],
+   "text": "Typ-II-Fehler: fälschliche Beibehaltung der Nullhypothese, obwohl sie falsch ist."
+  },
+  {
+   "id": "bfda",
+   "term": "BFDA",
+   "formen": [
+    "BFDA"
+   ],
+   "auch": [],
+   "text": "Bayes Factor Design Analysis: Methode zur Stichprobenplanung mit Ziel-Bayes-Faktor und Simulation."
+  },
+  {
+   "id": "brms",
+   "term": "brms",
+   "formen": [
+    "brms"
+   ],
+   "auch": [],
+   "text": "R-Paket für bayesianische Regression auf Stan-Basis: Formel-Syntax wie lme4, deutlich flexibler."
+  },
+  {
+   "id": "codebook",
+   "term": "Codebook",
+   "formen": [
+    "Codebook"
+   ],
+   "auch": [],
+   "text": "Dokument, das alle Variablen eines Datensatzes mit Bedeutung, Wertebereich und Kodierung beschreibt. Ohne Codebook lassen sich Daten kaum nachvollziehen oder neu auswerten."
+  },
+  {
+   "id": "cohens-d",
+   "term": "Cohen's d",
+   "formen": [
+    "Cohen's d",
+    "Cohens d"
+   ],
+   "auch": [
+    "Cohens d"
+   ],
+   "text": "Standardisierte Effektgröße für den Unterschied zweier Mittelwerte: Differenz geteilt durch die gepoolte Standardabweichung. Ob ein Wert viel oder wenig ist, zeigt erst der Vergleich mit ähnlichen Effekten im selben Feld."
+  },
+  {
+   "id": "convenience-sample",
+   "term": "Convenience-Sample",
+   "formen": [
+    "Convenience-Sample",
+    "Convenience-Stichprobe"
+   ],
+   "auch": [
+    "Convenience-Stichprobe"
+   ],
+   "text": "Anfallstichprobe: Teilnehmende werden nach Verfügbarkeit ausgewählt (z. B. Studierende einer Vorlesung). Selten repräsentativ für die Zielpopulation."
+  },
+  {
+   "id": "drop-out",
+   "term": "Drop-out",
+   "formen": [
+    "Drop-out",
+    "Drop-outs",
+    "Dropouts",
+    "Dropout"
+   ],
+   "auch": [],
+   "text": "Teilnehmende scheiden vorzeitig aus einer Studie aus. Geschieht das nicht zufällig, verzerrt es die Stichprobe."
+  },
+  {
+   "id": "dsgvo",
+   "term": "DSGVO",
+   "formen": [
+    "DSGVO"
+   ],
+   "auch": [],
+   "text": "EU-Datenschutz-Grundverordnung: regelt seit 2018 die Verarbeitung personenbezogener Daten in der Europäischen Union."
+  },
+  {
+   "id": "effekt",
+   "term": "Effekt",
+   "formen": [
+    "Effekt",
+    "Effekte",
+    "Effekts",
+    "Effekten"
+   ],
+   "auch": [],
+   "text": "Tatsächlich messbare Veränderung: ein Unterschied zwischen Gruppen oder ein Zusammenhang zwischen Variablen."
+  },
+  {
+   "id": "effektgroesse",
+   "term": "Effektgröße",
+   "formen": [
+    "Effektgröße",
+    "Effektgrößen"
+   ],
+   "auch": [],
+   "text": "Maß dafür, wie groß ein Unterschied oder Zusammenhang tatsächlich ist. Es gibt sie unstandardisiert (in den Einheiten der Messung) und standardisiert (vergleichbar über Studien hinweg)."
+  },
+  {
+   "id": "effektstaerke",
+   "term": "Effektstärke",
+   "formen": [
+    "Effektstärke",
+    "Effektstärken"
+   ],
+   "auch": [],
+   "text": "Anderes Wort für Effektgröße: Maß dafür, wie groß ein Effekt tatsächlich ist."
+  },
+  {
+   "id": "erkennungsrate",
+   "term": "Erkennungsrate",
+   "formen": [
+    "Erkennungsrate"
+   ],
+   "auch": [],
+   "text": "Anteil der echten Fälle, die ein Test oder Alarm richtig erkennt. In der Medizin heißt sie Sensitivität."
+  },
+  {
+   "id": "ess",
+   "term": "ESS",
+   "formen": [
+    "ESS"
+   ],
+   "auch": [],
+   "text": "Effective Sample Size: Sie gibt an, wie vielen unabhängigen Ziehungen eine MCMC-Kette entspricht. Niedrige Werte zeigen, dass die Ziehungen stark voneinander abhängen."
+  },
+  {
+   "id": "eta-quadrat",
+   "term": "η²",
+   "formen": [
+    "η²",
+    "Eta-Quadrat"
+   ],
+   "auch": [
+    "Eta-Quadrat"
+   ],
+   "text": "Eta-Quadrat: Anteil der Gesamtvarianz, der durch einen Faktor in einer ANOVA aufgeklärt wird."
+  },
+  {
+   "id": "evidenz",
+   "term": "Evidenz",
+   "formen": [
+    "Evidenz"
+   ],
+   "auch": [],
+   "text": "Das, was Daten für oder gegen eine Hypothese aussagen. Im Bayes-Theorem heißt außerdem der Nenner P(D) Evidenz: die Wahrscheinlichkeit der Daten über alle betrachteten Hypothesen hinweg."
+  },
+  {
+   "id": "faktenbox",
+   "term": "Faktenbox",
+   "formen": [
+    "Faktenbox",
+    "Faktenboxen"
+   ],
+   "auch": [],
+   "text": "Einheitliches Informationsformat des Harding-Zentrums für Risikokompetenz. Es stellt Nutzen und Schaden medizinischer Maßnahmen in absoluten Zahlen dar."
+  },
+  {
+   "id": "falsch-negativ",
+   "term": "Falsch-negativ",
+   "formen": [
+    "Falsch-negativ",
+    "falsch-negativ"
+   ],
+   "auch": [],
+   "text": "Übersehen eines tatsächlichen Effekts. Auch: Beta-Fehler oder Typ-II-Fehler."
+  },
+  {
+   "id": "falsch-positiv",
+   "term": "Falsch-positiv",
+   "formen": [
+    "Falsch-positiv",
+    "falsch-positiv"
+   ],
+   "auch": [],
+   "text": "Fälschliche Annahme eines Effekts (Ablehnung der Nullhypothese), obwohl in Wahrheit kein Effekt existiert. Auch: Alpha-Fehler oder Typ-I-Fehler."
+  },
+  {
+   "id": "fehlalarmrate",
+   "term": "Fehlalarmrate",
+   "formen": [
+    "Fehlalarmrate"
+   ],
+   "auch": [],
+   "text": "Anteil der Fälle ohne echtes Ereignis, in denen trotzdem Alarm ausgelöst wird. Sie ist die Rate der falsch-positiven Meldungen."
+  },
+  {
+   "id": "frequentismus",
+   "term": "Frequentismus",
+   "formen": [
+    "Frequentismus"
+   ],
+   "auch": [],
+   "text": "Statistik-Schule, die Wahrscheinlichkeit als langfristige relative Häufigkeit über unendlich viele Wiederholungen interpretiert."
+  },
+  {
+   "id": "frequentistisch",
+   "term": "frequentistisch",
+   "formen": [
+    "frequentistisch",
+    "frequentistische",
+    "frequentistischer",
+    "frequentistischen"
+   ],
+   "auch": [],
+   "text": "Bezogen auf den Frequentismus: Wahrscheinlichkeit als langfristige Häufigkeit verstanden."
+  },
+  {
+   "id": "glaubwuerdigkeitsintervall",
+   "term": "Glaubwürdigkeitsintervall",
+   "formen": [
+    "Glaubwürdigkeitsintervall",
+    "Glaubwürdigkeitsintervalle",
+    "Glaubwürdigkeitsintervalls",
+    "Glaubwürdigkeitsintervallen",
+    "Credible Interval"
+   ],
+   "auch": [
+    "Credible Interval"
+   ],
+   "text": "Bayesianisches Gegenstück zum Konfidenzintervall. Hier IST die Aussage „der wahre Wert liegt mit X % Wahrscheinlichkeit im Intervall“ korrekt, gegeben Modell und Prior."
+  },
+  {
+   "id": "harking",
+   "term": "HARKing",
+   "formen": [
+    "HARKing"
+   ],
+   "auch": [],
+   "text": "„Hypothesizing After the Results are Known“: Hypothesen erst nach dem Blick in die Daten aufstellen und so darstellen, als hätten sie vorher festgestanden."
+  },
+  {
+   "id": "hdi",
+   "term": "HDI",
+   "formen": [
+    "HDI"
+   ],
+   "auch": [],
+   "text": "Highest Density Interval: der schmalste Bereich der Posterior-Verteilung, der eine bestimmte Wahrscheinlichkeitsmasse (z. B. 95 %) enthält."
+  },
+  {
+   "id": "hedges-g",
+   "term": "Hedges' g",
+   "formen": [
+    "Hedges' g"
+   ],
+   "auch": [],
+   "text": "Cohen's d mit einer Korrektur für kleine Stichproben. In Meta-Analysen wird es oft bevorzugt."
+  },
+  {
+   "id": "hierarchisches-modell",
+   "term": "Hierarchisches Modell",
+   "formen": [
+    "Hierarchisches Modell",
+    "Hierarchische Modelle",
+    "hierarchisches Modell",
+    "hierarchische Modelle"
+   ],
+   "auch": [],
+   "text": "Statistisches Modell mit mehreren Ebenen (z. B. Lernende in Klassen). Erlaubt partielles Pooling: Schätzungen pro Gruppe profitieren von der Information aller Gruppen."
+  },
+  {
+   "id": "histogramm",
+   "term": "Histogramm",
+   "formen": [
+    "Histogramm"
+   ],
+   "auch": [],
+   "text": "Diagramm, das zeigt, wie oft Werte in bestimmten Bereichen vorkommen. Die Werte werden in gleich breite Klassen sortiert, jeder Balken zählt die Fälle in seiner Klasse."
+  },
+  {
+   "id": "hmc",
+   "term": "HMC",
+   "formen": [
+    "HMC"
+   ],
+   "auch": [],
+   "text": "Hamiltonian Monte Carlo: MCMC-Verfahren, das die Form der Posterior-Verteilung nutzt, um weite und trotzdem passende Schritte zu machen. Stan nutzt eine Variante davon (NUTS)."
+  },
+  {
+   "id": "hypothese",
+   "term": "Hypothese",
+   "formen": [
+    "Hypothese"
+   ],
+   "auch": [],
+   "text": "Überprüfbare Annahme über die Welt, zum Beispiel, dass ein Training die Leistung verbessert. Daten können mehr oder weniger für sie sprechen."
+  },
+  {
+   "id": "inferenz",
+   "term": "Inferenz",
+   "formen": [
+    "Inferenz"
+   ],
+   "auch": [],
+   "text": "Schluss von den Daten einer Stichprobe auf etwas Allgemeineres, etwa auf die Population oder auf eine Hypothese."
+  },
+  {
+   "id": "inferenzstatistik",
+   "term": "Inferenzstatistik",
+   "formen": [
+    "Inferenzstatistik",
+    "inferenzstatistisch",
+    "inferenzstatistische",
+    "inferenzstatistischen",
+    "inferenzstatistischer"
+   ],
+   "auch": [],
+   "text": "Teil der Statistik, der von einer Stichprobe auf die Population schließt und dabei angibt, wie unsicher dieser Schluss ist."
+  },
+  {
+   "id": "jags",
+   "term": "JAGS",
+   "formen": [
+    "JAGS"
+   ],
+   "auch": [],
+   "text": "Just Another Gibbs Sampler: freie Software, die bayesianische Modelle mit MCMC schätzt. Sie ist älter als Stan und wird meist über R angesprochen."
+  },
+  {
+   "id": "jamovi",
+   "term": "jamovi",
+   "formen": [
+    "jamovi",
+    "Jamovi"
+   ],
+   "auch": [],
+   "text": "Quelloffene Statistik-Software auf R-Basis mit grafischer Oberfläche. Module ergänzen bayesianische Tests."
+  },
+  {
+   "id": "jasp",
+   "term": "JASP",
+   "formen": [
+    "JASP"
+   ],
+   "auch": [],
+   "text": "Open-Source-Statistiksoftware (Universität Amsterdam) mit erstklassiger Bayes-Implementierung und klassischer GUI."
+  },
+  {
+   "id": "konfidenzintervall",
+   "term": "Konfidenzintervall",
+   "formen": [
+    "Konfidenzintervall",
+    "Konfidenzintervalle",
+    "Konfidenzintervalls",
+    "Konfidenzintervallen",
+    "95-%-KI"
+   ],
+   "auch": [],
+   "text": "Wertebereich aus einer frequentistischen Schätzung: Würde man die Studie sehr oft wiederholen, enthielten etwa X % der so berechneten Intervalle den wahren Wert. Es bedeutet NICHT, dass der wahre Wert mit X % Wahrscheinlichkeit in diesem einen Intervall liegt."
+  },
+  {
+   "id": "korrelation",
+   "term": "Korrelation",
+   "formen": [
+    "Korrelation"
+   ],
+   "auch": [],
+   "text": "Maß für den Zusammenhang zweier Variablen, meist als Wert zwischen −1 und 1. Ein Zusammenhang allein zeigt noch nicht, was Ursache und was Wirkung ist."
+  },
+  {
+   "id": "likelihood",
+   "term": "Likelihood",
+   "formen": [
+    "Likelihood"
+   ],
+   "auch": [],
+   "text": "Wahrscheinlichkeit, die beobachteten Daten unter einer bestimmten Annahme (Parameterwert) zu sehen. Sie zeigt, wie gut Daten und Annahme zusammenpassen, ist aber keine Wahrscheinlichkeit dafür, dass die Annahme stimmt."
+  },
+  {
+   "id": "markov-kette",
+   "term": "Markov-Kette",
+   "formen": [
+    "Markov-Kette"
+   ],
+   "auch": [],
+   "text": "Folge von Zufallsschritten, bei der jeder Schritt nur vom aktuellen Zustand abhängt, nicht vom Weg dorthin. Sie ist das „Markov Chain“ in MCMC."
+  },
+  {
+   "id": "maximum-likelihood-schaetzer",
+   "term": "Maximum-Likelihood-Schätzer",
+   "formen": [
+    "Maximum-Likelihood-Schätzer"
+   ],
+   "auch": [],
+   "text": "Der Parameterwert, zu dem die beobachteten Daten am besten passen, also der Wert mit der größten Likelihood. Für die Mitte einer Normalverteilung ist das der Mittelwert der Stichprobe."
+  },
+  {
+   "id": "mcmc",
+   "term": "MCMC",
+   "formen": [
+    "MCMC"
+   ],
+   "auch": [],
+   "text": "Markov Chain Monte Carlo: Rechenverfahren, das eine Kette von Zufallsschritten erzeugt, deren Werte zusammen eine Stichprobe aus der Posterior-Verteilung bilden. Es wird genutzt, wenn sich der Posterior nicht direkt ausrechnen lässt."
+  },
+  {
+   "id": "mcmc-konvergenz",
+   "term": "MCMC-Konvergenz",
+   "formen": [
+    "MCMC-Konvergenz",
+    "Konvergenz"
+   ],
+   "auch": [
+    "Konvergenz"
+   ],
+   "text": "Zustand, in dem die MCMC-Ketten die Posterior-Verteilung stabil annähern. Geprüft wird das mit R̂, ESS und Trace-Plots."
+  },
+  {
+   "id": "meta-analyse",
+   "term": "Meta-Analyse",
+   "formen": [
+    "Meta-Analyse",
+    "Meta-Analysen",
+    "Metaanalyse",
+    "Metaanalysen"
+   ],
+   "auch": [],
+   "text": "Statistische Zusammenfassung mehrerer Einzelstudien zu einer gemeinsamen Schätzung des Effekts. Sie bündelt die Evidenz über Studien hinweg."
+  },
+  {
+   "id": "metropolis-algorithmus",
+   "term": "Metropolis-Algorithmus",
+   "formen": [
+    "Metropolis-Algorithmus"
+   ],
+   "auch": [],
+   "text": "Einfaches MCMC-Verfahren: Von der aktuellen Stelle aus wird ein zufälliger Schritt vorgeschlagen. Ist die neue Stelle plausibler, wird er angenommen, sonst nur mit einer Wahrscheinlichkeit, die vom Verhältnis der beiden Plausibilitäten abhängt."
+  },
+  {
+   "id": "missings",
+   "term": "Missings",
+   "formen": [
+    "Missings",
+    "fehlenden Werte",
+    "fehlender Wert",
+    "fehlenden Wert",
+    "fehlende Werte"
+   ],
+   "auch": [
+    "fehlende Werte"
+   ],
+   "text": "Fehlende Werte in einem Datensatz. Je nachdem, warum sie fehlen, können sie das Ergebnis erheblich verzerren."
+  },
+  {
+   "id": "mittelwert",
+   "term": "Mittelwert",
+   "formen": [
+    "Mittelwert"
+   ],
+   "auch": [],
+   "text": "Durchschnitt: alle Werte zusammenzählen und durch ihre Anzahl teilen. Er ist die häufigste Angabe für die Mitte von Daten."
+  },
+  {
+   "id": "normalverteilung",
+   "term": "Normalverteilung",
+   "formen": [
+    "Normalverteilung",
+    "Glockenkurve"
+   ],
+   "auch": [
+    "Glockenkurve"
+   ],
+   "text": "Symmetrische, glockenförmige Verteilung. Zwei Zahlen legen sie fest: die Mitte (Mittelwert) und die Breite (Standardabweichung)."
+  },
+  {
+   "id": "nullhypothese",
+   "term": "Nullhypothese",
+   "formen": [
+    "Nullhypothese"
+   ],
+   "auch": [],
+   "text": "Annahme „kein Effekt“, „kein Unterschied“ oder „kein Zusammenhang“. Sie ist die Hypothese, die der Signifikanztest prüft."
+  },
+  {
+   "id": "odds-ratio",
+   "term": "Odds Ratio",
+   "formen": [
+    "Odds Ratio"
+   ],
+   "auch": [],
+   "text": "Quotenverhältnis: Standard-Effektmaß für 2×2-Tabellen, häufig in Medizin und Epidemiologie."
+  },
+  {
+   "id": "omega-quadrat",
+   "term": "ω²",
+   "formen": [
+    "ω²",
+    "Omega-Quadrat"
+   ],
+   "auch": [
+    "Omega-Quadrat"
+   ],
+   "text": "Omega-Quadrat: wenig verzerrte Variante von η² für ANOVA-Effekte."
+  },
+  {
+   "id": "open-science",
+   "term": "Open Science",
+   "formen": [
+    "Open Science"
+   ],
+   "auch": [],
+   "text": "Bewegung für transparente, nachvollziehbare und offen geteilte Forschungspraxis (Daten, Code, Materialien, Präregistrierung)."
+  },
+  {
+   "id": "osf",
+   "term": "OSF",
+   "formen": [
+    "OSF"
+   ],
+   "auch": [],
+   "text": "Open Science Framework: Plattform für Präregistrierung, Datenarchivierung und offenes Forschungsmanagement."
+  },
+  {
+   "id": "p-hacking",
+   "term": "p-Hacking",
+   "formen": [
+    "p-Hacking"
+   ],
+   "auch": [],
+   "text": "Auswertungsschritte so lange variieren, bis ein p-Wert unter 0.05 herauskommt. Das geschieht oft ohne Betrugsabsicht und treibt die Falsch-positiv-Rate stark nach oben."
+  },
+  {
+   "id": "p-wert",
+   "term": "p-Wert",
+   "formen": [
+    "p-Wert",
+    "p-Werts",
+    "p-Werte",
+    "p-Werten"
+   ],
+   "auch": [],
+   "text": "Wahrscheinlichkeit, ein mindestens so extremes Ergebnis wie das beobachtete zu sehen, wenn die Nullhypothese wahr wäre. Er sagt nichts darüber, wie wahrscheinlich die Hypothese selbst ist."
+  },
+  {
+   "id": "parameter",
+   "term": "Parameter",
+   "formen": [
+    "Parameter"
+   ],
+   "auch": [],
+   "text": "Feste, aber unbekannte Größe in einem statistischen Modell, die aus Daten geschätzt wird, etwa der wahre Mittelwert in der Population."
+  },
+  {
+   "id": "pearsons-r",
+   "term": "Pearson's r",
+   "formen": [
+    "Pearson's r"
+   ],
+   "auch": [],
+   "text": "Korrelationskoeffizient: Stärke und Richtung eines linearen Zusammenhangs zweier Variablen, im Bereich [-1, 1]."
+  },
+  {
+   "id": "pioniervorhaben",
+   "term": "Pioniervorhaben",
+   "formen": [
+    "Pioniervorhaben"
+   ],
+   "auch": [],
+   "text": "Förderlinie der VolkswagenStiftung für Vorhaben mit Pilot-Charakter. Sie richtet sich auf ungelöste Probleme des Wissenschaftssystems."
+  },
+  {
+   "id": "population",
+   "term": "Population",
+   "formen": [
+    "Population",
+    "Populationen",
+    "Grundgesamtheit",
+    "Zielpopulation"
+   ],
+   "auch": [
+    "Grundgesamtheit",
+    "Zielpopulation"
+   ],
+   "text": "Alle Personen oder Einheiten, über die eine Studie etwas aussagen will. Untersucht wird meist nur eine Stichprobe daraus."
+  },
+  {
+   "id": "posterior",
+   "term": "Posterior",
+   "formen": [
+    "Posterior"
+   ],
+   "auch": [],
+   "text": "Aktualisierte Wahrscheinlichkeitsverteilung über einen Parameter NACH Berücksichtigung der beobachteten Daten. Sie ist das Hauptergebnis bayesianischer Analysen."
+  },
+  {
+   "id": "posterior-predictive",
+   "term": "Posterior-Predictive",
+   "formen": [
+    "Posterior-Predictive",
+    "posterior-prädiktiven Verteilung",
+    "posterior-prädiktive Verteilung"
+   ],
+   "auch": [
+    "posterior-prädiktive Verteilung"
+   ],
+   "text": "Bayesianische Vorhersageverteilung für neue, noch nicht beobachtete Daten. Sie berücksichtigt die Unsicherheit über die Parameter und das natürliche Rauschen."
+  },
+  {
+   "id": "power",
+   "term": "Power",
+   "formen": [
+    "Power"
+   ],
+   "auch": [],
+   "text": "Wahrscheinlichkeit, einen tatsächlich vorhandenen Effekt mit dem Test auch zu finden. Hängt von Effektgröße, Stichprobengröße und Alpha ab."
+  },
+  {
+   "id": "power-analyse",
+   "term": "Power-Analyse",
+   "formen": [
+    "Power-Analyse"
+   ],
+   "auch": [],
+   "text": "Berechnung der nötigen Stichprobengröße, um einen angenommenen Effekt mit gewünschter Wahrscheinlichkeit signifikant zu finden."
+  },
+  {
+   "id": "praktische-bedeutsamkeit",
+   "term": "praktische Bedeutsamkeit",
+   "formen": [
+    "praktische Bedeutsamkeit",
+    "praktischen Bedeutsamkeit",
+    "Bedeutsamkeit",
+    "praktisch bedeutsam",
+    "Praxisrelevanz"
+   ],
+   "auch": [
+    "Praxisrelevanz"
+   ],
+   "text": "Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um für eine Entscheidung oder im Alltag zu zählen. Das entscheidet der Inhalt, nicht der p-Wert."
+  },
+  {
+   "id": "praeregistrierung",
+   "term": "Präregistrierung",
+   "formen": [
+    "Präregistrierung",
+    "Präregistrierungen",
+    "Preregistration"
+   ],
+   "auch": [
+    "Preregistration"
+   ],
+   "text": "Analyseplan, der vor der Datenerhebung festgelegt und öffentlich hinterlegt wird. Schützt vor p-Hacking und HARKing."
+  },
+  {
+   "id": "praezision",
+   "term": "Präzision",
+   "formen": [
+    "Präzision",
+    "Schätzgenauigkeit"
+   ],
+   "auch": [
+    "Schätzgenauigkeit"
+   ],
+   "text": "Wie genau eine Schätzung ist. Je schmaler das Intervall um den Schätzwert, desto höher die Präzision."
+  },
+  {
+   "id": "prior",
+   "term": "Prior",
+   "formen": [
+    "Prior",
+    "Priors"
+   ],
+   "auch": [],
+   "text": "Wahrscheinlichkeitsverteilung, die deine Annahmen über einen Parameter VOR der Datenbeobachtung formalisiert."
+  },
+  {
+   "id": "publikationsbias",
+   "term": "Publikationsbias",
+   "formen": [
+    "Publikationsbias",
+    "Publication Bias"
+   ],
+   "auch": [
+    "Publication Bias"
+   ],
+   "text": "Verzerrung der Literatur dadurch, dass signifikante Ergebnisse häufiger publiziert werden als nicht-signifikante. Folge: Effekte werden im Mittel überschätzt."
+  },
+  {
+   "id": "punktschaetzer",
+   "term": "Punktschätzer",
+   "formen": [
+    "Punktschätzer",
+    "Punktschätzers",
+    "Punktschätzern"
+   ],
+   "auch": [],
+   "text": "Ein einzelner Wert als beste Schätzung für eine unbekannte Größe, zum Beispiel der Mittelwert der Stichprobe für den Mittelwert der Population. Allein sagt er nichts über die Unsicherheit."
+  },
+  {
+   "id": "pymc",
+   "term": "PyMC",
+   "formen": [
+    "PyMC"
+   ],
+   "auch": [],
+   "text": "Bibliothek für probabilistisches Programmieren in Python: saubere API mit ArviZ-Visualisierungen."
+  },
+  {
+   "id": "qrp",
+   "term": "QRP",
+   "formen": [
+    "QRP",
+    "QRPs",
+    "fragwürdigen Forschungspraktiken",
+    "fragwürdige Forschungspraktiken"
+   ],
+   "auch": [
+    "fragwürdige Forschungspraktiken"
+   ],
+   "text": "Questionable Research Practices: methodisch fragwürdige Vorgehensweisen wie p-Hacking, HARKing oder selektives Reporting."
+  },
+  {
+   "id": "quarto",
+   "term": "Quarto",
+   "formen": [
+    "Quarto"
+   ],
+   "auch": [],
+   "text": "System für reproduzierbares wissenschaftliches Publizieren: Markdown + R/Python/Julia, Nachfolger von R Markdown."
+  },
+  {
+   "id": "r-hat",
+   "term": "R̂",
+   "formen": [
+    "R̂",
+    "R-Hat"
+   ],
+   "auch": [
+    "R-Hat"
+   ],
+   "text": "R-Hat: Konvergenz-Diagnostik für MCMC-Verfahren. Werte nahe 1.00 zeigen, dass mehrere Sampling-Ketten dieselbe Verteilung erreicht haben."
+  },
+  {
+   "id": "randomisierung",
+   "term": "Randomisierung",
+   "formen": [
+    "Randomisierung",
+    "randomisiert"
+   ],
+   "auch": [],
+   "text": "Zufällige Zuteilung der Teilnehmenden auf die Gruppen einer Studie. So unterscheiden sich die Gruppen vor der Behandlung nur zufällig, nicht systematisch."
+  },
+  {
+   "id": "rct",
+   "term": "RCT",
+   "formen": [
+    "RCT"
+   ],
+   "auch": [],
+   "text": "Randomisierte kontrollierte Studie: Goldstandard für kausale Wirksamkeitsnachweise; Teilnehmende werden zufällig auf Interventions- und Kontrollgruppe verteilt."
+  },
+  {
+   "id": "registered-report",
+   "term": "Registered Report",
+   "formen": [
+    "Registered Report",
+    "Registered Reports"
+   ],
+   "auch": [],
+   "text": "Publikationsformat, bei dem Studiendesign und Hypothesen vor Datenerhebung begutachtet und akzeptiert werden, unabhängig vom Ergebnis."
+  },
+  {
+   "id": "regression",
+   "term": "Regression",
+   "formen": [
+    "Regression"
+   ],
+   "auch": [],
+   "text": "Verfahren, das beschreibt, wie sich eine Zielgröße mit einer oder mehreren anderen Größen verändert, etwa als Gerade durch eine Punktwolke."
+  },
+  {
+   "id": "relevanzschwelle",
+   "term": "Relevanzschwelle",
+   "formen": [
+    "Relevanzschwelle",
+    "Mindestwirkung"
+   ],
+   "auch": [
+    "Mindestwirkung"
+   ],
+   "text": "Kleinster Effekt, der für eine Entscheidung noch zählt. Er wird inhaltlich begründet und vor der Auswertung festgelegt, nicht aus den Daten abgelesen."
+  },
+  {
+   "id": "replikation",
+   "term": "Replikation",
+   "formen": [
+    "Replikation",
+    "Replikationen"
+   ],
+   "auch": [],
+   "text": "Unabhängige Wiederholung einer Studie, um ihre Befunde zu überprüfen. Erst Replikationen zeigen, wie verlässlich ein Ergebnis ist."
+  },
+  {
+   "id": "replikationsstudie",
+   "term": "Replikationsstudie",
+   "formen": [
+    "Replikationsstudie"
+   ],
+   "auch": [],
+   "text": "Studie, die einen früheren Befund unter möglichst gleichen Bedingungen erneut prüft."
+  },
+  {
+   "id": "repraesentativitaet",
+   "term": "Repräsentativität",
+   "formen": [
+    "Repräsentativität",
+    "repräsentativ"
+   ],
+   "auch": [],
+   "text": "Eigenschaft einer Stichprobe, die Zielpopulation in den relevanten Merkmalen unverzerrt abzubilden."
+  },
+  {
+   "id": "reproduzierbarkeit",
+   "term": "Reproduzierbarkeit",
+   "formen": [
+    "Reproduzierbarkeit"
+   ],
+   "auch": [],
+   "text": "Ein Ergebnis ist reproduzierbar, wenn dieselben Daten mit derselben Auswertung wieder dasselbe Ergebnis liefern. Bestätigt sich ein Befund in einer neuen, unabhängigen Studie, spricht man genauer von Replizierbarkeit."
+  },
+  {
+   "id": "reproduzierbarkeitskrise",
+   "term": "Reproduzierbarkeitskrise",
+   "formen": [
+    "Reproduzierbarkeitskrise"
+   ],
+   "auch": [],
+   "text": "Beobachtung, dass sich viele veröffentlichte Befunde in Replikationsstudien nicht bestätigen. Genauer wäre das Wort Replikationskrise. Sie ist ein wesentlicher Antrieb der methodischen Reformen."
+  },
+  {
+   "id": "risk-ratio",
+   "term": "Risk Ratio",
+   "formen": [
+    "Risk Ratio"
+   ],
+   "auch": [],
+   "text": "Risikoverhältnis: das Risiko in einer Gruppe geteilt durch das Risiko in der anderen."
+  },
+  {
+   "id": "rope",
+   "term": "ROPE",
+   "formen": [
+    "ROPE"
+   ],
+   "auch": [],
+   "text": "Region of Practical Equivalence: vorab festgelegter Wertebereich um null, innerhalb dessen ein Effekt als praktisch bedeutungslos gilt."
+  },
+  {
+   "id": "schaetzfehler",
+   "term": "Schätzfehler",
+   "formen": [
+    "Schätzfehler"
+   ],
+   "auch": [],
+   "text": "Abstand zwischen einer Schätzung und dem wahren Wert. Weil der wahre Wert unbekannt ist, lässt sich nur angeben, wie groß er mit einer gewählten Sicherheit höchstens wird, etwa in 95 von 100 Studien."
+  },
+  {
+   "id": "self-selection",
+   "term": "Self-Selection",
+   "formen": [
+    "Self-Selection",
+    "Selbstselektion"
+   ],
+   "auch": [
+    "Selbstselektion"
+   ],
+   "text": "Selbstselektion: Personen entscheiden selbst, ob sie an einer Studie teilnehmen. Das kann die Stichprobe verzerren, weil sich Teilnehmende und Nicht-Teilnehmende systematisch unterscheiden können."
+  },
+  {
+   "id": "sensitivitaetsanalyse",
+   "term": "Sensitivitätsanalyse",
+   "formen": [
+    "Sensitivitätsanalyse",
+    "Sensitivitätsanalysen"
+   ],
+   "auch": [],
+   "text": "Wiederholung der Analyse mit veränderten Annahmen, um zu prüfen, wie robust die Schlussfolgerung ist."
+  },
+  {
+   "id": "shinylive",
+   "term": "Shinylive",
+   "formen": [
+    "Shinylive"
+   ],
+   "auch": [],
+   "text": "Technologie, mit der Python-Anwendungen direkt im Browser laufen. Eine Installation ist nicht nötig."
+  },
+  {
+   "id": "signifikanz",
+   "term": "Signifikanz",
+   "formen": [
+    "Signifikanz",
+    "signifikant"
+   ],
+   "auch": [],
+   "text": "Aussage, dass ein Ergebnis unter der Nullhypothese unwahrscheinlich genug ist, um sie zu verwerfen. Sie sagt nichts über Effektgröße oder Bedeutsamkeit."
+  },
+  {
+   "id": "signifikanzschwelle",
+   "term": "Signifikanzschwelle",
+   "formen": [
+    "Signifikanzschwelle",
+    "Signifikanzniveau"
+   ],
+   "auch": [
+    "Signifikanzniveau"
+   ],
+   "text": "Grenze für den p-Wert, die vor der Studie festgelegt wird, meist 0.05. Liegt der p-Wert darunter, heißt das Ergebnis „signifikant“. Über Größe oder Nutzen eines Effekts sagt das nichts."
+  },
+  {
+   "id": "signifikanztest",
+   "term": "Signifikanztest",
+   "formen": [
+    "Signifikanztest",
+    "Signifikanztests"
+   ],
+   "auch": [],
+   "text": "Klassisches Testverfahren, das prüft, ob ein Ergebnis unter Annahme der Nullhypothese „überraschend“ ist. Beantwortet nicht, ob ein Effekt real oder bedeutsam ist."
+  },
+  {
+   "id": "smartrail",
+   "term": "SmartRail",
+   "formen": [
+    "SmartRail"
+   ],
+   "auch": [],
+   "text": "Fiktives Pilot-System der Deutschen Bahn, das in den Workshops als durchgängiges Beispiel dient."
+  },
+  {
+   "id": "stan",
+   "term": "Stan",
+   "formen": [
+    "Stan"
+   ],
+   "auch": [],
+   "text": "Probabilistische Programmiersprache mit modernen MCMC-Samplern (HMC/NUTS): Standard für komplexe bayesianische Modelle."
+  },
+  {
+   "id": "standardabweichung",
+   "term": "Standardabweichung",
+   "formen": [
+    "Standardabweichung",
+    "Standardabweichungen",
+    "SD"
+   ],
+   "auch": [
+    "SD"
+   ],
+   "text": "Maß dafür, wie stark einzelne Werte um ihren Mittelwert streuen. Bei einer Verteilungskurve gibt sie an, wie breit die Kurve ist."
+  },
+  {
+   "id": "standardfehler",
+   "term": "Standardfehler",
+   "formen": [
+    "Standardfehler",
+    "SE"
+   ],
+   "auch": [
+    "SE"
+   ],
+   "text": "Maß dafür, wie stark eine Schätzung (zum Beispiel ein Mittelwert) von Stichprobe zu Stichprobe schwanken würde. Er wird kleiner, wenn die Stichprobe größer wird."
+  },
+  {
+   "id": "stichprobe",
+   "term": "Stichprobe",
+   "formen": [
+    "Stichprobe",
+    "Stichproben"
+   ],
+   "auch": [],
+   "text": "Der Teil einer Population, der in einer Studie tatsächlich untersucht wird."
+  },
+  {
+   "id": "stichprobengroesse",
+   "term": "Stichprobengröße",
+   "formen": [
+    "Stichprobengröße",
+    "Stichprobengrößen"
+   ],
+   "auch": [],
+   "text": "Anzahl der Untersuchungseinheiten in einer Studie. Sie bestimmt, wie genau geschätzt werden kann."
+  },
+  {
+   "id": "stichprobenplanung",
+   "term": "Stichprobenplanung",
+   "formen": [
+    "Stichprobenplanung"
+   ],
+   "auch": [],
+   "text": "Vor der Datenerhebung festlegen, wie viele Fälle eine Studie braucht: etwa über eine Power-Analyse, eine gewünschte Präzision oder eine Simulation mit Bayes-Faktoren (BFDA)."
+  },
+  {
+   "id": "streudiagramm",
+   "term": "Streudiagramm",
+   "formen": [
+    "Streudiagramm"
+   ],
+   "auch": [],
+   "text": "Diagramm, das jeden Fall als Punkt zeigt, gelegt nach zwei Messwerten: einer waagerecht, einer senkrecht. So wird sichtbar, ob und wie zwei Größen zusammenhängen."
+  },
+  {
+   "id": "streuung",
+   "term": "Streuung",
+   "formen": [
+    "Streuung"
+   ],
+   "auch": [],
+   "text": "Wie stark einzelne Werte um ihren Mittelwert schwanken. Das übliche Maß dafür ist die Standardabweichung."
+  },
+  {
+   "id": "t-test",
+   "term": "t-Test",
+   "formen": [
+    "t-Test"
+   ],
+   "auch": [],
+   "text": "Signifikanztest für den Unterschied zweier Mittelwerte. Er setzt die Differenz ins Verhältnis zu ihrem Standardfehler."
+  },
+  {
+   "id": "theta",
+   "term": "θ",
+   "formen": [
+    "θ",
+    "Theta"
+   ],
+   "auch": [
+    "Theta"
+   ],
+   "text": "Griechischer Buchstabe Theta. In Formeln steht er meist für einen unbekannten Parameter, den du schätzen willst."
+  },
+  {
+   "id": "tolerierbarer-fehler",
+   "term": "tolerierbarer Fehler",
+   "formen": [
+    "tolerierbarer Fehler",
+    "tolerierbare Fehler",
+    "tolerierbaren Fehler",
+    "tolerierbaren Fehlers"
+   ],
+   "auch": [],
+   "text": "Größte Abweichung zwischen Schätzung und wahrem Wert, mit der du für deine Frage noch arbeiten kannst. Aus ihm und der Streuung ergibt sich die nötige Stichprobengröße."
+  },
+  {
+   "id": "trace-plot",
+   "term": "Trace-Plot",
+   "formen": [
+    "Trace-Plot",
+    "Trace-Plots"
+   ],
+   "auch": [],
+   "text": "Verlaufsdiagramm einer MCMC-Kette. Es zeigt, ob sich die Ketten gut durchmischen oder hängen bleiben."
+  },
+  {
+   "id": "unstandardisierter-effekt",
+   "term": "unstandardisierter Effekt",
+   "formen": [
+    "unstandardisierter Effekt",
+    "unstandardisierte Effekt",
+    "unstandardisierten Effekt",
+    "unstandardisierte Effekte",
+    "unstandardisierten Effekte",
+    "unstandardisierten Effekts"
+   ],
+   "auch": [],
+   "text": "Effekt in der Einheit der Messung, etwa in Minuten, Punkten oder Euro. Er ist oft am leichtesten zu deuten, lässt sich aber nicht direkt mit Effekten in anderen Einheiten vergleichen."
+  },
+  {
+   "id": "varianz",
+   "term": "Varianz",
+   "formen": [
+    "Varianz"
+   ],
+   "auch": [],
+   "text": "Maß für die Streuung: die mittlere quadrierte Abweichung der Werte von ihrem Mittelwert. Die Wurzel daraus ist die Standardabweichung."
+  },
+  {
+   "id": "variational-inference",
+   "term": "Variational Inference",
+   "formen": [
+    "Variational Inference"
+   ],
+   "auch": [],
+   "text": "Approximative Bayes-Inferenz: ersetzt das Sampling durch Optimierung einer einfacheren Verteilung. Meist schneller als MCMC, aber oft weniger genau."
+  },
+  {
+   "id": "verteilung",
+   "term": "Verteilung",
+   "formen": [
+    "Verteilung"
+   ],
+   "auch": [],
+   "text": "Zeigt, welche Werte wie häufig vorkommen oder wie plausibel sie sind, etwa als Histogramm oder als Kurve."
+  },
+  {
+   "id": "verzerrung",
+   "term": "Verzerrung",
+   "formen": [
+    "Verzerrung",
+    "verzerrt",
+    "Bias"
+   ],
+   "auch": [
+    "Bias"
+   ],
+   "text": "Systematische Abweichung eines Ergebnisses vom wahren Wert, in eine bestimmte Richtung. Anders als der Zufallsfehler verschwindet sie nicht, wenn mehr Daten dazukommen."
+  },
+  {
+   "id": "wahrscheinlichkeit",
+   "term": "Wahrscheinlichkeit",
+   "formen": [
+    "Wahrscheinlichkeit"
+   ],
+   "auch": [],
+   "text": "Zahl zwischen 0 und 1 (oder 0 und 100 %). Frequentistisch ist sie der Anteil, der sich bei sehr vielen Wiederholungen einpendelt, bayesianisch der Grad der Überzeugung, gegeben das vorhandene Wissen."
+  },
+  {
+   "id": "wahrscheinlichkeitsdichte",
+   "term": "Wahrscheinlichkeitsdichte",
+   "formen": [
+    "Wahrscheinlichkeitsdichte",
+    "Dichte"
+   ],
+   "auch": [
+    "Dichte"
+   ],
+   "text": "Höhe einer Verteilungskurve für eine Größe mit unendlich vielen möglichen Werten. Wahrscheinlichkeiten sind Flächen unter der Kurve, die ganze Fläche ist 1."
+  },
+  {
+   "id": "wahrscheinlichkeitsverteilung",
+   "term": "Wahrscheinlichkeitsverteilung",
+   "formen": [
+    "Wahrscheinlichkeitsverteilung"
+   ],
+   "auch": [],
+   "text": "Ordnet jedem möglichen Wert einer Größe zu, wie wahrscheinlich oder plausibel er ist. Als Kurve gezeichnet liegen die plausiblen Werte dort, wo die Kurve hoch ist."
+  },
+  {
+   "id": "weird",
+   "term": "WEIRD",
+   "formen": [
+    "WEIRD"
+   ],
+   "auch": [],
+   "text": "Akronym für Western, Educated, Industrialized, Rich, Democratic: Stichproben, die in der psychologischen Forschung dominieren und nicht repräsentativ für die Weltbevölkerung sind."
+  },
+  {
+   "id": "wissens-unsicherheit",
+   "term": "Wissens-Unsicherheit",
+   "formen": [
+    "Wissens-Unsicherheit",
+    "epistemischen Unsicherheit",
+    "epistemische Unsicherheit"
+   ],
+   "auch": [
+    "epistemische Unsicherheit"
+   ],
+   "text": "Unsicherheit, die aus fehlendem Wissen kommt, etwa darüber, wie groß ein Durchschnitt wirklich ist. Mehr Daten machen sie kleiner."
+  },
+  {
+   "id": "wurzelgesetz",
+   "term": "Wurzelgesetz",
+   "formen": [
+    "Wurzelgesetz"
+   ],
+   "auch": [],
+   "text": "Die Genauigkeit einer Schätzung wächst nur mit der Wurzel der Stichprobengröße. Für die halbe Unsicherheit brauchst du also die vierfache Stichprobe."
+  },
+  {
+   "id": "zpid",
+   "term": "ZPID",
+   "formen": [
+    "ZPID"
+   ],
+   "auch": [],
+   "text": "Leibniz-Institut für Psychologie (Trier): zentrale Open-Science-Infrastruktur für Psychologie im DACH-Raum."
+  },
+  {
+   "id": "zufalls-schwankung",
+   "term": "Zufalls-Schwankung",
+   "formen": [
+    "Zufalls-Schwankung",
+    "aleatorischen Unsicherheit",
+    "aleatorische Unsicherheit"
+   ],
+   "auch": [
+    "aleatorische Unsicherheit"
+   ],
+   "text": "Schwankung einzelner Fälle um ihren Durchschnitt, die auch bei vollständigem Wissen bleibt. Mehr Daten machen sie nicht kleiner."
+  },
+  {
+   "id": "zufallsauswahl",
+   "term": "Zufallsauswahl",
+   "formen": [
+    "Zufallsauswahl",
+    "Zufallsstichprobe"
+   ],
+   "auch": [
+    "Zufallsstichprobe"
+   ],
+   "text": "Auswahl, bei der jeder Fall der Population die gleiche Chance hat, in die Stichprobe zu kommen. Sie ist der beste Schutz vor einer Auswahlverzerrung."
+  },
+  {
+   "id": "zufallsfehler",
+   "term": "Zufallsfehler",
+   "formen": [
+    "Zufallsfehler"
+   ],
+   "auch": [],
+   "text": "Abweichung zwischen dem Ergebnis einer Stichprobe und dem wahren Wert, die allein durch die zufällige Auswahl entsteht. Er hat keine feste Richtung und wird mit größerer Stichprobe kleiner."
+  }
+ ]
+}

@@ -35,6 +35,7 @@
      Systemmodus nicht selbst umfärben. */
   color-scheme: light;
   --ws-measure: 100%;                  /* Text, Kästen und App sind gleich breit */
+  --bp-tip-schrift: 0.975rem;          /* Glossar-Tooltip wie im Hub (15,6 px am Laptop), assets/glossar.css */
   --ws-border: rgba(42, 63, 102, 0.14);
   --ws-muted: #5b6577;
   --ws-r-sm: 10px;

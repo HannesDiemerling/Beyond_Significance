@@ -7,6 +7,10 @@ project:
   resources:
     - assets/fonts/*.woff2
     - assets/p_icon.png
+    # Glossar-Tooltips: Begriffe und Skript kommen aus dem Hub (tools/glossar_export.py
+    # im Repo Frequent-Reformation), in allen drei Workshops byte-gleich.
+    - assets/glossar.json
+    - assets/glossar.js
 
 lang: de
 # Platzhalter im Suchfeld wie im Hub
@@ -74,7 +78,7 @@ format:
   html:
     # Das Theme ist in allen drei Workshops gleich, siehe bp-workshop.scss und styles.css.
     theme: [cosmo, bp-workshop.scss]
-    css: styles.css
+    css: [styles.css, assets/glossar.css]
     # Aufteilung wie im Hub: Kapitel links, Inhalt in der Mitte, Inhaltsverzeichnis rechts.
     # Die App läuft über die rechte Spalte (assets/ws.html), damit sie breit genug bleibt.
     toc: true

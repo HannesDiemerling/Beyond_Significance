@@ -1,0 +1,124 @@
+/* =========================================================
+   Beyond p-values · Glossar-Tooltips (Aussehen)
+   Eine Datei für den Hub und die drei Workshops (dort byte-gleich unter
+   assets/glossar.css, geschrieben von tools/glossar_export.py).
+   Das Verhalten steht in glossar.js.
+
+   Portal-Pattern: Die Box (.bp-tip) hängt am <body> und steht mit
+   position: fixed über allem. So schneidet keine Karte sie ab, und sie
+   liegt nie unter der Kopfzeile oder einer App.
+
+   Schriftgröße: Im Hub ist die Grundschrift 20 px (Material, 125 %),
+   in den Workshops 16 px. Die Workshops setzen deshalb --bp-tip-schrift
+   in styles.css, damit der Tooltip gleich groß aussieht (15,6 px am Laptop).
+   ========================================================= */
+
+:root {
+  --bp-tip-grund: #1B2436;      /* --bp-ink des Hubs */
+  --bp-tip-akzent: #E27C5C;     /* --bp-coral des Hubs */
+}
+
+/* Der markierte Begriff: Textfarbe bleibt, nur eine dünne gepunktete Linie.
+   1 px statt der früheren 1,5 px: In Absätzen mit mehreren Fachbegriffen
+   wirkt der Text so ruhiger. Beim Zeigen wird die Linie kräftiger. */
+abbr.bp-begriff[data-tip] {
+  text-decoration: underline dotted var(--bp-tip-akzent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+  font-weight: inherit;
+  font-style: inherit;
+  color: inherit;
+  border: 0;
+}
+abbr.bp-begriff.bp-nobreak { white-space: nowrap; }
+abbr.bp-begriff[data-tip]:hover,
+abbr.bp-begriff[data-tip][aria-describedby] { text-decoration-thickness: 2px; }
+abbr.bp-begriff[data-tip]:focus-visible {
+  outline: 2px solid var(--bp-tip-akzent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.bp-tip {
+  position: fixed;
+  z-index: 9999;
+  box-sizing: border-box;
+  background: var(--bp-tip-grund);
+  color: #fff;
+  padding: 0.77em 1.09em;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: var(--bp-tip-schrift, 0.78rem);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(15, 22, 40, 0.30), 0 2px 6px rgba(15, 22, 40, 0.16);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  --bp-tip-arrow-x: 50%;
+}
+.bp-tip[data-placement="top"]    { transform: translateY(4px); }
+.bp-tip[data-placement="bottom"] { transform: translateY(-4px); }
+.bp-tip.bp-tip--visible          { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+.bp-tip::after {
+  content: "";
+  position: absolute;
+  left: var(--bp-tip-arrow-x);
+  margin-left: -6px;
+  border: 6px solid transparent;
+}
+.bp-tip[data-placement="top"]::after {
+  top: 100%;
+  border-top-color: var(--bp-tip-grund);
+}
+.bp-tip[data-placement="bottom"]::after {
+  bottom: 100%;
+  border-bottom-color: var(--bp-tip-grund);
+}
+
+/* Weg zum Glossar-Eintrag: eigene Zeile, groß genug zum Antippen */
+.bp-tip a.bp-tip__link,
+.bp-tip a.bp-tip__link:visited {
+  display: block;
+  width: max-content;
+  margin-top: 0.35em;
+  padding: 0.2em 0;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bp-tip-akzent);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.bp-tip a.bp-tip__link:hover { color: #F4B8A4; }
+.bp-tip a.bp-tip__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.bp-tip a.bp-tip__link[hidden] { display: none; }
+
+/* Hub im dunklen Modus: Tooltip leicht aufhellen */
+[data-md-color-scheme="slate"] .bp-tip {
+  --bp-tip-grund: #2a3550;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-tip { transition: none; }
+}
+
+/* Druck: keine Linie unter den Begriffen, keine Box */
+@media print {
+  abbr.bp-begriff[data-tip] { text-decoration: none; }
+  .bp-tip { display: none !important; }
+}
