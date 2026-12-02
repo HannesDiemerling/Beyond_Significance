@@ -332,9 +332,9 @@ def server(input, output, session):
 
         # Fester Maßstab je Team: reicht für das größte d des Reglers (1.2).
         balken(b1, d * SD_NORD, SD_NORD, 2.3 * 1.2 * SD_NORD,
-               f"{de(d * SD_NORD, 2)} Punkte", f"{de(SD_NORD)} Punkte")
+               f"{de(d * SD_NORD, 2)} Punkte", f"{de(SD_NORD, 2)} Punkte")
         balken(b2, d * SD_SUED, SD_SUED, 2.3 * 1.2 * SD_SUED,
-               f"{de(d * SD_SUED)} Punkte", f"{de(SD_SUED, 0)} Punkte", namen=False)
+               f"{de(d * SD_SUED)} Punkte", f"{de(SD_SUED)} Punkte", namen=False)
         fig.get_layout_engine().set(wspace=0.08)   # Abstand zwischen den beiden Spalten
 
         titel(fig, "Zufriedenheit ohne und mit\nSmartRail")
@@ -364,9 +364,9 @@ def server(input, output, session):
         return ui.div(
             ui.tags.p(ui.tags.strong("Cohens d = ", ui.tags.span(f"{d:.2f}", class_="ws-zahl"),
                                      " bei beiden Teams")),
-            ui.tags.p(ui.tags.span(f"Nord: {de(eff_nord, 2)} ÷ {de(SD_NORD)} Punkte = {d:.2f}",
+            ui.tags.p(ui.tags.span(f"Nord: {de(eff_nord, 2)} ÷ {de(SD_NORD, 2)} Punkte = {d:.2f}",
                                    class_="ws-zahl")),
-            ui.tags.p(ui.tags.span(f"Süd: {de(eff_sued)} ÷ {de(SD_SUED, 0)} Punkte = {d:.2f}",
+            ui.tags.p(ui.tags.span(f"Süd: {de(eff_sued)} ÷ {de(SD_SUED)} Punkte = {d:.2f}",
                                    class_="ws-zahl")),
             ui.tags.p("In Punkten misst Süd 20-mal so viel."),
             ui.tags.p("Beide Werte in Punkten. d hat keine Einheit.", class_="ws-klein"),
@@ -379,7 +379,7 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Beim Start ist d&nbsp;=&nbsp;0.50. Bei Streuung 2,0 ist d&nbsp;=&nbsp;1.00, bei Streuung 8,0 nur 0.25. Am besten trennen sich die Hügel bei Streuung 2,0. Das zeigt auch der Direktvergleich: 76 von 100 bei Streuung 2,0, aber nur 57 von 100 bei Streuung 8,0. Der Unterschied in Minuten war dabei immer derselbe.
 2. Bei Streuung 2,5&nbsp;Minuten: 2,0 ÷ 2,5 = 0.80.
-3. Beide Teams haben d&nbsp;=&nbsp;0.50: 0,30&nbsp;÷&nbsp;0,6 bei Nord und 6,0&nbsp;÷&nbsp;12 bei Süd. Sie haben also denselben Effekt gefunden. Deshalb sehen auch die Hügel und Balken beider Teams gleich aus, nur die Zahlen an den Achsen unterscheiden sich. Bei d&nbsp;=&nbsp;1.00 misst Nord 0,60&nbsp;Punkte und Süd 12,0&nbsp;Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
+3. Beide Teams haben d&nbsp;=&nbsp;0.50: 0,30&nbsp;÷&nbsp;0,60 bei Nord und 6,0&nbsp;÷&nbsp;12,0 bei Süd. Sie haben also denselben Effekt gefunden. Deshalb sehen auch die Hügel und Balken beider Teams gleich aus, nur die Zahlen an den Achsen unterscheiden sich. Bei d&nbsp;=&nbsp;1.00 misst Nord 0,60&nbsp;Punkte und Süd 12,0&nbsp;Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
 4. Du weißt nicht, wie viele Minuten oder Punkte der Effekt ausmacht. Und du weißt nicht, ob er sich lohnt. Dafür brauchst du die echten Einheiten.
 
 **Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar.
