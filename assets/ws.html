@@ -1,12 +1,23 @@
 <script>
 /* Beyond p-values, gemeinsames Skript der drei Workshops (in allen drei Repos gleich).
-   1. Aufklappbare Infoboxen sind mit der Tastatur bedienbar.
-   2. Der Ladehinweis (.ws-loading) verschwindet, sobald die App darunter etwas anzeigt.
-   3. Der Rahmen jeder App bekommt die Höhe ihres Inhalts. So entsteht in keiner
+   1. Die Kopfzeile scrollt wie im Hub mit der Seite weg, statt oben angeheftet zu bleiben.
+   2. Aufklappbare Infoboxen sind mit der Tastatur bedienbar.
+   3. Der Ladehinweis (.ws-loading) verschwindet, sobald die App darunter etwas anzeigt.
+   4. Der Rahmen jeder App bekommt die Höhe ihres Inhalts. So entsteht in keiner
       Fensterbreite ein zweiter Scrollbereich und kein Leerraum unter der App.
-      viewerHeight im Kapitel ist nur die Höhe, solange die App lädt. */
+      viewerHeight im Kapitel ist nur die Höhe, solange die App lädt.
+   5. Die Schritte der Aufgabe stehen einzeln direkt über der App (Schritt-Leiste).
+   6. Aufteilung wie im Hub: Inhalt in der Mitte, Inhaltsverzeichnis rechts. Die App
+      läuft bis an den rechten Rand des Rasters, damit sie breit genug bleibt. Solange
+      eine App im Bild ist, tritt das Inhaltsverzeichnis zurück. */
 (function () {
   "use strict";
+
+  /* 1. Quarto heftet die Kopfzeile oben an und rechnet den Abstand darunter aus der
+     Klasse fixed-top. Ohne sie bleibt der Abstand 0 und die Kopfzeile scrollt mit,
+     wie im Hub. Das muss vor Quartos eigenem Start (DOMContentLoaded) passieren. */
+  var header = document.getElementById("quarto-header");
+  if (header) { header.classList.remove("fixed-top"); }
 
   function setupCallouts() {
     var heads = document.querySelectorAll(".callout > .callout-header[data-bs-toggle]");
@@ -69,10 +80,171 @@
     });
   }
 
+  /* Schritt-Leiste: Die Schritte der Aufgabe stehen einzeln direkt über der App,
+     damit Schritt und App zusammen in ein Fenster passen und niemand zwischen
+     Liste und App hin- und herscrollen muss. Ohne Skript bleibt die Liste stehen. */
+  function setupSteps() {
+    var sec = document.getElementById("deine-aufgabe");
+    if (!sec) { return; }
+    var ol = sec.querySelector("ol");
+    var hint = sec.querySelector(".ws-loading");
+    if (!ol || !hint || sec.querySelector(".ws-schritte")) { return; }
+    var items = Array.prototype.filter.call(ol.children, function (li) { return li.tagName === "LI"; });
+    if (items.length < 2) { return; }
+    var now = 0;
+
+    var box = document.createElement("div");
+    box.className = "ws-schritte";
+    box.innerHTML =
+      '<div class="ws-schritte__kopf">' +
+        '<span class="ws-schritte__zahl"></span>' +
+        '<span class="ws-schritte__knoepfe">' +
+          '<button type="button" class="ws-schritte__zurueck" aria-label="Vorheriger Schritt">← Zurück</button>' +
+          '<button type="button" class="ws-schritte__weiter" aria-label="Nächster Schritt">Weiter →</button>' +
+          '<button type="button" class="ws-schritte__alle" aria-expanded="false">Alle Schritte</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="ws-schritte__text" aria-live="polite"></div>';
+    var host = hint.closest(".ws-appbox");
+    if (host) { host.parentNode.insertBefore(box, host); } else { hint.parentNode.insertBefore(box, hint.nextSibling); }
+
+    var zahl = box.querySelector(".ws-schritte__zahl");
+    var text = box.querySelector(".ws-schritte__text");
+    var back = box.querySelector(".ws-schritte__zurueck");
+    var next = box.querySelector(".ws-schritte__weiter");
+    var all = box.querySelector(".ws-schritte__alle");
+
+    function show() {
+      zahl.textContent = "Schritt " + (now + 1) + " von " + items.length;
+      text.innerHTML = items[now].innerHTML;
+      var had = document.activeElement;
+      back.disabled = now === 0;
+      next.disabled = now === items.length - 1;
+      /* Ein Knopf, der gerade bedient wurde und jetzt gesperrt ist, verliert sonst den
+         Tastaturfokus. Der Fokus springt dann auf den anderen Knopf. */
+      if (had === next && next.disabled) { back.focus(); }
+      if (had === back && back.disabled) { next.focus(); }
+    }
+    back.addEventListener("click", function () { if (now > 0) { now--; show(); } });
+    next.addEventListener("click", function () { if (now < items.length - 1) { now++; show(); } });
+    all.addEventListener("click", function () {
+      var open = sec.classList.toggle("ws-schritte-alle");
+      all.setAttribute("aria-expanded", open ? "true" : "false");
+      all.textContent = open ? "Nur einen Schritt" : "Alle Schritte";
+    });
+    sec.classList.add("ws-schritte-aktiv");
+    show();
+
+    /* Die Leiste ist so hoch wie ihr längster Schritt in der aktuellen Breite.
+       So springt die App beim Blättern nicht, und kurze Aufgaben lassen keinen Leerraum. */
+    function fit() {
+      if (!text.offsetWidth) { return; }
+      text.style.minHeight = "0px";
+      var most = 0;
+      items.forEach(function (li) {
+        text.innerHTML = li.innerHTML;
+        most = Math.max(most, text.scrollHeight);
+      });
+      text.style.minHeight = Math.ceil(most) + "px";
+      show();
+    }
+    fit();
+    stepFit = fit;
+    var fitTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(fit, 150);
+    });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+    /* Jede Änderung der Breite (Fenster, App-Breite, Spalten klappen ein) misst neu. */
+    if (window.ResizeObserver) {
+      var lastWidth = 0;
+      new ResizeObserver(function () {
+        var w = box.clientWidth;
+        if (Math.abs(w - lastWidth) > 1) { lastWidth = w; fit(); }
+      }).observe(box);
+    }
+  }
+
+  /* Ladehinweis über der App statt darüber: Er liegt im leeren Feld der ladenden App
+     und verschwindet, ohne dass sich der Inhalt darunter verschiebt. Dazu kommen App
+     und Hinweis in einen gemeinsamen Kasten (.ws-appbox). */
+  function setupAppBox() {
+    Array.prototype.forEach.call(document.querySelectorAll("main.content .ws-loading"), function (hint) {
+      var app = hint.nextElementSibling;
+      while (app && app.classList.contains("ws-schritte")) { app = app.nextElementSibling; }
+      if (!app || !(app.matches("pre.shinylive-python, .shinylive-wrapper") || app.querySelector("pre.shinylive-python"))) { return; }
+      if (app.parentElement.classList.contains("ws-appbox")) { return; }
+      var box = document.createElement("div");
+      box.className = "ws-appbox";
+      app.parentNode.insertBefore(box, app);
+      box.appendChild(hint);
+      box.appendChild(app);
+    });
+  }
+
+  /* Sprung von der Meta-Zeile direkt zur Aufgabe mit der App. */
+  function setupJump() {
+    var meta = document.querySelector("main.content .ws-meta");
+    if (!meta || !document.getElementById("deine-aufgabe") || meta.querySelector(".ws-sprung")) { return; }
+    var a = document.createElement("a");
+    a.className = "ws-sprung";
+    a.href = "#deine-aufgabe";
+    a.textContent = "Direkt zur Aufgabe ↓";
+    (meta.querySelector("p") || meta).appendChild(a);
+  }
+
+  /* Die App läuft bis an den rechten Rand des Rasters (bei 1220 px Raster 954 px breit,
+     bündig mit dem Inhaltsverzeichnis). Höchstens 1110 px: so breit wurden die Apps
+     zuletzt geprüft (ab 1536 px Fensterbreite), geprüft sind sie ab 606 px. */
+  var APP_MAX = 1110;
+  var stepFit = null;   /* von setupSteps gesetzt: Höhe der Schritt-Leiste neu bestimmen */
+
+  /* Die App läuft bis an den rechten Rand des Rasters (über die Spalte des
+     Inhaltsverzeichnisses), höchstens APP_MAX breit. Ist eine App im Bild,
+     tritt das Inhaltsverzeichnis zurück, damit nichts übereinander liegt. */
+  function layoutApps() {
+    var side = document.getElementById("quarto-margin-sidebar");
+    var sideBox = side ? side.getBoundingClientRect() : null;
+    var hasSide = !!(sideBox && sideBox.width > 40 && getComputedStyle(side).display !== "none");
+    var wide = Array.prototype.filter.call(
+      document.querySelectorAll("main.content .ws-appbox, main.content .ws-schritte, main.content .shinylive-wrapper, main.content .ws-loading"),
+      function (el) { return el.matches(".ws-appbox, .ws-schritte") || !el.closest(".ws-appbox"); });
+    wide.forEach(function (el) {
+      var w = "";
+      if (hasSide) {
+        var left = el.parentElement.getBoundingClientRect().left;
+        var room = Math.floor(sideBox.right - left);
+        var own = el.parentElement.clientWidth;
+        if (room > own + 40) { w = Math.min(APP_MAX, room) + "px"; }
+      }
+      if (el.style.width !== w) {
+        el.style.width = w; el.style.maxWidth = w ? "none" : "";
+        if (stepFit && el.classList.contains("ws-schritte")) { stepFit(); }
+      }
+    });
+    var inView = false;
+    if (hasSide) {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      /* alles, was über die Spalte läuft: Schritt-Leiste, App (auch solange sie lädt) */
+      wide.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > sideBox.left + 8 && r.top < vh - 20 && r.bottom > 80) { inView = true; }
+      });
+    }
+    document.body.classList.toggle("ws-app-im-bild", inView);
+  }
+
   function start() {
     setupCallouts();
+    setupAppBox();
+    setupSteps();
+    setupJump();
+    layoutApps();
+    window.addEventListener("resize", layoutApps);
+    window.addEventListener("scroll", layoutApps, { passive: true });
     if (!document.querySelector(".shinylive-python, .shinylive-wrapper")) { return; }
-    setInterval(tick, 500);
+    setInterval(function () { tick(); layoutApps(); }, 500);
     /* Sicherheitsnetz: nach drei Minuten verschwindet jeder Ladehinweis. */
     setTimeout(function () {
       Array.prototype.forEach.call(document.querySelectorAll(".ws-loading"), finish);
