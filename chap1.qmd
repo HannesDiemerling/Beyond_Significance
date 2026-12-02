@@ -166,6 +166,8 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .irs--shiny .irs-single { background: #2A3F66; }
 .shiny-input-container { width: 100% !important; }
 .irs--shiny .irs-single, .irs--shiny .irs-min, .irs--shiny .irs-max { font-variant-numeric: tabular-nums; }
+/* Endmarken der Regler gut lesbar (mindestens 11 px) */
+.irs--shiny .irs-min, .irs--shiny .irs-max { font-size: 11px; }
 .bslib-grid { margin-bottom: 0 !important; }
 .shiny-plot-output { margin-bottom: 0; }
 /* Infofeld: feste Zeilenzahl, jede Zeile einzeilig, Ziffern gleicher Breite.
@@ -270,7 +272,8 @@ app_ui = ui.page_fluid(
             col_widths={"sm": (12, 12), "md": (6, 6)},
           ),
             ui.output_ui("verdict_panel"),
-            col_widths={"sm": (5, 7), "md": (8, 4)},
+            # Infofeld 5/12 breit: So passt die Zeile „Streuung: München … · Hamburg …“ ganz hinein.
+            col_widths={"sm": (5, 7), "md": (7, 5)},
         ),
         ui.layout_columns(
             ui.output_plot("plot_muc", height=PLOT_H),
@@ -351,8 +354,8 @@ def server(input, output, session):
             ),
             ui.tags.p("München: ", ui.tags.span(effekt(eff_muc, p_muc), class_="ws-zahl")),
             ui.tags.p("Hamburg: ", ui.tags.span(effekt(eff_hb, p_hb), class_="ws-zahl")),
-            ui.tags.p("Streuung: ", ui.tags.span(f"{de(SD_MUC)} und {de(sd_hb)}", class_="ws-zahl"),
-                      " Minuten", class_="ws-klein"),
+            ui.tags.p("Streuung: München ", ui.tags.span(de(SD_MUC), class_="ws-zahl"),
+                      " · Hamburg ", ui.tags.span(de(sd_hb), class_="ws-zahl"), class_="ws-klein"),
             class_="ws-info",
         )
 
