@@ -7,7 +7,8 @@
    4. Der Rahmen jeder App bekommt die Höhe ihres Inhalts. So entsteht in keiner
       Fensterbreite ein zweiter Scrollbereich und kein Leerraum unter der App.
       viewerHeight im Kapitel ist nur die Höhe, solange die App lädt.
-   5. Die Schritte der Aufgabe stehen einzeln direkt über der App (Schritt-Leiste).
+   5. Die Schritte der Aufgabe stehen einzeln direkt über der App (Schritt-Leiste),
+      Leiste und App wirken wie eine Karte. Die Leiste lässt sich einklappen.
    6. Aufteilung wie im Hub: Inhalt in der Mitte, Inhaltsverzeichnis rechts. Die App
       läuft bis an den rechten Rand des Rasters, damit sie breit genug bleibt. Solange
       eine App im Bild ist, tritt das Inhaltsverzeichnis zurück. */
@@ -103,7 +104,9 @@
 
   /* Schritt-Leiste: Die Schritte der Aufgabe stehen einzeln direkt über der App,
      damit Schritt und App zusammen in ein Fenster passen und niemand zwischen
-     Liste und App hin- und herscrollen muss. Ohne Skript bleibt die Liste stehen. */
+     Liste und App hin- und herscrollen muss. Leiste und App bilden eine Karte.
+     Der Pfeil rechts klappt die Leiste auf die Zeile „Aufgabe · Schritt 1 von 4“
+     zusammen und wieder auf. Ohne Skript bleibt die Liste stehen. */
   function setupSteps() {
     var sec = document.getElementById("deine-aufgabe");
     if (!sec) { return; }
@@ -118,14 +121,17 @@
     box.className = "ws-schritte";
     box.innerHTML =
       '<div class="ws-schritte__kopf">' +
-        '<span class="ws-schritte__zahl"></span>' +
-        '<span class="ws-schritte__knoepfe">' +
-          '<button type="button" class="ws-schritte__zurueck" aria-label="Vorheriger Schritt">← Zurück</button>' +
-          '<button type="button" class="ws-schritte__weiter" aria-label="Nächster Schritt">Weiter →</button>' +
-          '<button type="button" class="ws-schritte__alle" aria-expanded="false">Alle Schritte</button>' +
+        '<span class="ws-schritte__rechts">' +
+          '<span class="ws-schritte__knoepfe">' +
+            '<button type="button" class="ws-schritte__zurueck" aria-label="Vorheriger Schritt">← Zurück</button>' +
+            '<button type="button" class="ws-schritte__weiter" aria-label="Nächster Schritt">Weiter →</button>' +
+            '<button type="button" class="ws-schritte__alle" aria-expanded="false">Alle Schritte</button>' +
+          '</span>' +
+          '<button type="button" class="ws-schritte__klapp" aria-expanded="true" aria-controls="ws-schritte-text" aria-label="Aufgabe einklappen"></button>' +
         '</span>' +
+        '<span class="ws-schritte__zahl"></span>' +
       '</div>' +
-      '<div class="ws-schritte__text" aria-live="polite"></div>';
+      '<div class="ws-schritte__text" id="ws-schritte-text" aria-live="polite"></div>';
     var host = hint.closest(".ws-appbox");
     if (host) { host.parentNode.insertBefore(box, host); } else { hint.parentNode.insertBefore(box, hint.nextSibling); }
 
@@ -134,9 +140,12 @@
     var back = box.querySelector(".ws-schritte__zurueck");
     var next = box.querySelector(".ws-schritte__weiter");
     var all = box.querySelector(".ws-schritte__alle");
+    var klapp = box.querySelector(".ws-schritte__klapp");
 
     function show() {
-      zahl.textContent = "Schritt " + (now + 1) + " von " + items.length;
+      zahl.textContent = sec.classList.contains("ws-schritte-alle")
+        ? "Aufgabe · alle " + items.length + " Schritte"
+        : "Aufgabe · Schritt " + (now + 1) + " von " + items.length;
       text.innerHTML = items[now].innerHTML;
       var had = document.activeElement;
       back.disabled = now === 0;
@@ -152,6 +161,17 @@
       var open = sec.classList.toggle("ws-schritte-alle");
       all.setAttribute("aria-expanded", open ? "true" : "false");
       all.textContent = open ? "Nur einen Schritt" : "Alle Schritte";
+      show();
+    });
+    /* Einklappen: nur die Zeile „Aufgabe · Schritt 1 von 4“ bleibt. Die App rückt nach. */
+    klapp.addEventListener("click", function () {
+      var zu = !box.classList.contains("ws-schritte--zu");
+      if (zu && sec.classList.contains("ws-schritte-alle")) { all.click(); }
+      box.classList.toggle("ws-schritte--zu", zu);
+      klapp.setAttribute("aria-expanded", zu ? "false" : "true");
+      klapp.setAttribute("aria-label", zu ? "Aufgabe aufklappen" : "Aufgabe einklappen");
+      if (!zu) { fit(); }
+      layoutApps();
     });
     sec.classList.add("ws-schritte-aktiv");
     show();
@@ -164,7 +184,9 @@
       var most = 0;
       items.forEach(function (li) {
         text.innerHTML = li.innerHTML;
-        most = Math.max(most, text.scrollHeight);
+        /* scrollHeight ist gerundet. Ein Schritt mit Formel oder Fettdruck kann eine
+           Zeile um Bruchteile eines Pixels höher machen; die genaue Höhe zählt mit. */
+        most = Math.max(most, text.scrollHeight, text.getBoundingClientRect().height);
       });
       text.style.minHeight = Math.ceil(most) + "px";
       show();
