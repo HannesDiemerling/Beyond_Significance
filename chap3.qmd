@@ -58,7 +58,7 @@ Die App wird geladen. Beim ersten Aufruf kann das bis zu einer Minute dauern.
 
 ```{shinylive-python}
 #| standalone: true
-#| viewerHeight: 610
+#| viewerHeight: 550
 
 from shiny import App, render, ui
 import textwrap
@@ -196,13 +196,18 @@ app_ui = ui.page_fluid(
         ui.layout_columns(
             ui.div(
                 ui.h5("Fahrten mit SmartRail"),
-                ui.input_slider("new_mean", "Mittlere Verspätung (Minuten)",
-                                min=5.0, max=15.0, value=10.5, step=0.5),
-                ui.input_slider("new_sd", "Streuung der Verspätung (Minuten)",
-                                min=2.0, max=8.0, value=4.0, step=0.5),
+                # Die beiden Regler stehen nebeneinander. So bleibt die App flach genug,
+                # dass Schritt-Leiste und App bei 1366 x 768 zusammen ins Fenster passen.
+                ui.layout_columns(
+                    ui.input_slider("new_mean", "Mittlere Verspätung (Minuten)",
+                                    min=5.0, max=15.0, value=10.5, step=0.5),
+                    ui.input_slider("new_sd", "Streuung der Verspätung (Minuten)",
+                                    min=2.0, max=8.0, value=4.0, step=0.5),
+                    col_widths={"sm": (6, 6)},
+                ),
             ),
             ui.output_ui("info_panel"),
-            col_widths={"sm": (5, 7)},
+            col_widths={"sm": (7, 5)},
         ),
         ui.output_plot("hist_plot", height="320px"),
     ),
