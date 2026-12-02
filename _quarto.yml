@@ -96,3 +96,5 @@ format:
       gutter-width: 1.5rem
     filters:
       - shinylive
+      # Formel im Satz und folgendes Satzzeichen nicht trennen (Punkt nie am Zeilenanfang)
+      - assets/formel-satzzeichen.lua
