@@ -23,8 +23,8 @@ $ws-accent-text: mix($bp-ink, $ws-accent, 38%);
 $web-font-path: false;
 $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-family-monospace: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
-$font-size-root: 17px;
-$line-height-base: 1.65;
+$font-size-root: 16px;   // wie im Hub (Material: 0,8 rem bei 20 px). Ab 1600 px größer, siehe styles.css
+$line-height-base: 1.6;    // wie im Hub
 $headings-font-weight: 700;
 $headings-color: $bp-ink;
 
@@ -32,8 +32,8 @@ $primary:    $bp-navy;
 $secondary:  $bp-ink;
 $body-color: $bp-ink;
 $body-bg:    #ffffff;
-$link-color: $ws-accent-text;
-$link-hover-color: $bp-ink;
+$link-color: $bp-navy;         // Links wie im Hub: Navy, Hover Coral
+$link-hover-color: $bp-coral;
 
 $enable-rounded: true;
 $border-radius:    10px;
@@ -45,7 +45,7 @@ $navbar-fg: #ffffff;
 $navbar-hl: #ffffff;
 $sidebar-bg: #ffffff;
 $sidebar-fg: $bp-ink;
-$sidebar-hl: $ws-accent-text;
+$sidebar-hl: $bp-navy;
 $footer-bg: $bp-ink;
 $footer-fg: #d6dbe6;
 

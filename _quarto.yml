@@ -9,27 +9,51 @@ project:
     - assets/p_icon.png
 
 lang: de
+# Platzhalter im Suchfeld wie im Hub
+language:
+  search-text-placeholder: "Suche"
 
 website:
   title: "Beyond Significance"
   favicon: assets/p_icon.png
+  search:
+    location: navbar
+    type: textbox
   navbar:
     logo: assets/p_icon.png
     logo-alt: "Beyond p-values"
     logo-href: https://hannesdiemerling.github.io/Frequent-Reformation/
-    title: "Beyond Significance"
+    # Kopfzeile wie im Hub: Logo und „Beyond p-values“ führen zum Hub, darunter
+    # dieselben Reiter wie im Hub („Workshops“ ist aktiv, siehe assets/ws.html).
+    # Der Name des Workshops steht über der Kapitelliste (erster Eintrag der Seitenleiste).
+    title: "Beyond p-values"
     search: true
-    right:
-      - text: "Begriffe"
-        href: begriffe.qmd
-      - text: "Zur Übersicht"
+    collapse-below: xl
+    left:
+      - text: "Startseite"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/
+      - text: "Workshops"
         href: https://hannesdiemerling.github.io/Frequent-Reformation/workshops/
+      - text: "Fragen"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/fragen/
+      - text: "Methoden"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/methoden/
+      - text: "Ressourcen"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/
+      - text: "Über"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/ueber/
+      - text: "Kontakt"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/
+      - text: "Rechtliches"
+        href: https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/
   sidebar:
-    style: "docked"
+    style: "floating"
     # Zwischen Nummer, Punkt und Titel stehen geschützte Leerzeichen (U+00A0),
     # damit die Nummer nie allein am Zeilenende steht.
+    # Der erste Eintrag ist der Name des Workshops und führt zur Startseite. Er steht
+    # halbfett über den Kapiteln wie im Hub der Name der Rubrik (styles.css).
     contents:
-      - text: "Start"
+      - text: "Beyond Significance"
         href: index.qmd
       - text: "1 · Fehlinterpretationen und binäres Denken"
         href: chap1.qmd
@@ -46,12 +70,10 @@ website:
       - text: "Begriffe und Formeln"
         href: begriffe.qmd
   page-footer:
-    # Drei feste Zeilen. Jeder Trennpunkt ist mit &nbsp; an beide Nachbarn gebunden,
-    # so hängt er in keiner Breite allein am Zeilenende oder -anfang.
+    # Eine Zeile wie im Hub (Reihenfolge wie dort), schmal bricht sie um. Jeder Trennpunkt
+    # ist mit &nbsp; an beide Nachbarn gebunden, so hängt er nie allein am Zeilenende.
     center: |
-      [Beyond p-values]{.ws-nobr}&nbsp;·&nbsp;in Trägerschaft der HMU Health and Medical University Erfurt<br>
-      gefördert durch die VolkswagenStiftung<br>
-      [Impressum](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/)&nbsp;·&nbsp;[Datenschutz](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/datenschutz/)&nbsp;·&nbsp;Texte [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Code MIT
+      Gefördert durch die VolkswagenStiftung&nbsp;·&nbsp;in Trägerschaft der HMU Health and Medical University Erfurt&nbsp;·&nbsp;Texte [CC&nbsp;BY&nbsp;4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Code&nbsp;MIT&nbsp;·&nbsp;[Impressum](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/)&nbsp;·&nbsp;[Datenschutz](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/datenschutz/)
 
 execute:
   enabled: false
@@ -61,22 +83,24 @@ format:
     # Das Theme ist in allen drei Workshops gleich, siehe bp-workshop.scss und styles.css.
     theme: [cosmo, bp-workshop.scss]
     css: styles.css
-    # Die Abschnitte der Seite stehen links unter der Kapitelliste, nicht rechts.
-    # So bekommt die App die volle Breite, auch auf dem Tablet.
+    # Aufteilung wie im Hub: Kapitel links, Inhalt in der Mitte, Inhaltsverzeichnis rechts.
+    # Die App läuft über die rechte Spalte (assets/ws.html), damit sie breit genug bleibt.
     toc: true
-    toc-location: left
+    toc-location: right
     toc-depth: 2
-    toc-title: "Auf dieser Seite"
+    toc-title: "Inhaltsverzeichnis"
     anchor-sections: false
     callout-icon: false
     # Formeln als MathML: der Browser setzt sie selbst, es wird kein MathJax
     # von einem fremden Server geladen.
     html-math-method: mathml
     include-after-body: assets/ws.html
+    # Raster wie im Hub (1220 px): 242 · 24 · 688 · 24 · 242. Ab 1600 px wächst es wie
+    # im Hub um 10 Prozent mit (styles.css, Abschnitt „Raster wie im Hub“).
     grid:
-      sidebar-width: 290px
-      body-width: 980px
-      margin-width: 40px
-      gutter-width: 2rem
+      sidebar-width: 242px
+      body-width: 736px
+      margin-width: 242px
+      gutter-width: 1.5rem
     filters:
       - shinylive

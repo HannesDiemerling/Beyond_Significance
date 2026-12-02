@@ -34,7 +34,7 @@
   /* Die Seiten sind hell gestaltet. Der Browser soll sie im dunklen
      Systemmodus nicht selbst umfärben. */
   color-scheme: light;
-  --ws-measure: 38rem;                 /* Textspalte, rund 70 Zeichen */
+  --ws-measure: 100%;                  /* Text, Kästen und App sind gleich breit */
   --ws-border: rgba(42, 63, 102, 0.14);
   --ws-muted: #5b6577;
   --ws-r-sm: 10px;
@@ -63,42 +63,178 @@ body {
   outline-color: #fff;
 }
 
-/* ---------- Kopfzeile: Navy wie im Hub, Unterkante in der Akzentfarbe ---------- */
+/* ---------- Kopfzeile wie im Hub ----------
+   Zwei Zeilen auf Navy: Logo und „Beyond p-values“, rechts die Suche, darunter
+   die Reiter des Hubs mit „Workshops“ als aktivem Reiter. Wie im Hub scrollt
+   die Kopfzeile mit der Seite weg (assets/ws.html nimmt Quartos Anheften zurück).
+   Maße im Hub gemessen bei 1440 px: Zeile 60 px, Reiter 52 px (hier 48 px plus
+   4 px Unterkante in der Akzentfarbe), Logo 42 px, Titel 21 px, Raster 1220 px.
+   Alles in rem, damit es ab 1600 px wie im Hub mitwächst. */
+#quarto-header {
+  position: relative;
+  transform: none !important;     /* Quartos Headroom würde sie sonst wegschieben */
+}
+body.nav-fixed {
+  padding-top: 0;                 /* kein Platz für eine angeheftete Kopfzeile */
+}
 .navbar {
-  border-bottom: 4px solid var(--ws-accent);
+  padding: 0;
+  border-bottom: 0.25rem solid var(--ws-accent);
   box-shadow: none;
+}
+.navbar > .navbar-container {
+  max-width: 76.25rem;
+  min-height: 3.75rem;
+  margin-inline: auto;
+  padding: 0;
+}
+.navbar .navbar-brand-container {
+  display: flex;
+  align-items: center;
+  height: 3.75rem;
+  margin: 0 !important;
+}
+.navbar .navbar-brand {
+  margin: 0;
+  padding: 0;
 }
 .navbar .navbar-brand-logo {
   flex: 0 0 auto;
-  margin-right: 0.6rem;
+  margin-left: 0.8125rem;
 }
 .navbar .navbar-brand-logo img,
 .navbar-brand img {
-  height: 2.1rem;
-  max-height: 2.1rem;
-  width: 2.1rem;
+  height: 2.625rem;
+  max-height: none;
+  width: 2.625rem;
   max-width: none;
   border-radius: 8px;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
 }
+.navbar .navbar-brand:not(.navbar-brand-logo) {
+  margin-left: 2.3125rem;
+}
 .navbar .navbar-title {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.3125rem;
   letter-spacing: -0.015em;
+  line-height: 1.2;
   color: #fff;
 }
 .navbar .nav-link {
   font-weight: 500;
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.025rem;
+  letter-spacing: 0.005em;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s ease;
 }
 .navbar .nav-link:hover,
-.navbar .nav-link.active {
+.navbar .nav-link:focus {
   color: #fff;
+}
+/* Aktiver Reiter: Man ist in einem Workshop. Wie im Hub weiß, halbfett, Teal-Strich. */
+.navbar #navbarCollapse .nav-link[href$="/workshops/"] {
+  color: #fff;
+  font-weight: 600;
 }
 .navbar #quarto-search .aa-DetachedSearchButton,
 .navbar .aa-DetachedSearchButtonIcon svg {
   color: #fff;
+}
+/* Suche als Feld wie im Hub: 234 px breit, 36 px hoch, rechts am Raster */
+.navbar #quarto-search {
+  margin-left: auto;
+  margin-right: 0.25rem;
+}
+.navbar #quarto-search .aa-Form {
+  height: 2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+.navbar #quarto-search .aa-Form:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.navbar #quarto-search .aa-Form:focus-within {
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+.navbar #quarto-search .aa-Input {
+  color: #fff;
+  font-size: 0.9rem;
+}
+.navbar #quarto-search .aa-Input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.navbar #quarto-search .aa-SubmitIcon,
+.navbar #quarto-search .aa-ClearIcon {
+  color: rgba(255, 255, 255, 0.9);
+  fill: currentColor;
+}
+@media (min-width: 1200px) {
+  /* Zweite Zeile: die Reiter des Hubs */
+  .navbar > .navbar-container {
+    flex-wrap: wrap;
+  }
+  .navbar #navbarCollapse {
+    order: 5;
+    flex: 0 0 100%;
+    align-items: flex-start;
+    height: 3rem;
+  }
+  .navbar #navbarCollapse > .navbar-nav {
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding-left: 0.75rem;
+  }
+  .navbar #navbarCollapse .nav-item {
+    padding: 0 0.75rem;
+  }
+  .navbar #navbarCollapse .nav-link {
+    position: relative;
+    padding: 0 0.25rem;
+    line-height: 1.3;
+  }
+  .navbar #navbarCollapse .nav-link[href$="/workshops/"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--bp-teal);
+  }
+  .navbar .quarto-navbar-tools {
+    order: 3;
+  }
+  .navbar > .navbar-container > #quarto-search {
+    order: 4;
+  }
+  .navbar #quarto-search.type-textbox .aa-Autocomplete,
+  .navbar #quarto-search.type-textbox .aa-Form {
+    width: 14.625rem;
+  }
+}
+@media (max-width: 1199.98px) {
+  /* Schmaler als 1200 px: eine Zeile, 48 px hoch wie im Hub, Reiter im Menü */
+  .navbar > .navbar-container {
+    min-height: 3rem;
+    padding: 0 0.5rem;
+  }
+  .navbar .navbar-brand-container {
+    height: 3rem;
+  }
+  .navbar .navbar-brand-logo img,
+  .navbar-brand img {
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+  .navbar .navbar-brand:not(.navbar-brand-logo) {
+    margin-left: 1rem;
+  }
 }
 
 /* Zweite Leiste (nur schmal): Knopf, der die Kapitelliste aufklappt */
@@ -113,74 +249,90 @@ body {
   color: var(--bp-ink);
 }
 
-/* ---------- Seitenleiste: Kapitel, darunter die Abschnitte der Seite ---------- */
+/* ---------- Kapitelliste links und Inhaltsverzeichnis rechts, wie im Hub ----------
+   Im Hub: Titel der Rubrik halbfett, darunter Einträge in 14 px ohne Kasten, der
+   aktive Eintrag in Navy, Hover in Coral. Gleiches gilt für das Inhaltsverzeichnis. */
 #quarto-sidebar.sidebar {
-  border-right: 1px solid var(--ws-border);
+  border-right: 0;
 }
 .sidebar-navigation .sidebar-item {
   margin: 0;
 }
+.sidebar-navigation .sidebar-menu-container > ul.list-unstyled {
+  margin: 0;
+  padding: 0;
+}
 .sidebar-navigation .sidebar-item a.sidebar-link {
   display: block;
-  padding: 0.38rem 0.7rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  line-height: 1.35;
+  margin-top: 0.55rem;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.875rem;
+  line-height: 1.3;
   color: var(--bp-ink);
   text-decoration: none;
   hyphens: auto;
-  transition: background 0.2s ease;
+  transition: color 0.2s ease;
 }
 .sidebar-navigation .sidebar-item a.sidebar-link:hover {
-  background: var(--bp-cream);
+  background: none;
+  color: var(--bp-coral);
 }
 .sidebar-navigation .sidebar-item a.sidebar-link.active {
-  background: var(--ws-accent-soft);
-  color: var(--ws-accent-text);
-  font-weight: 650;
+  background: none;
+  color: var(--bp-navy);
+  font-weight: 600;   /* Navy allein ist vom dunklen Text kaum zu unterscheiden */
 }
-.sidebar nav[role="doc-toc"] {
-  margin: 1.1rem 0 0 0;
-  padding: 0.9rem 0 0 0;
-  border-top: 1px solid var(--ws-border);
-}
-.sidebar nav[role="doc-toc"] > h2 {
-  margin: 0 0 0.4rem 0.7rem;
-  padding: 0;
-  border: 0;
-  font-size: 0.7rem;
+/* Erster Eintrag: der Name des Workshops, halbfett wie im Hub der Name der Rubrik */
+#quarto-sidebar .sidebar-menu-container > ul > li:first-child a.sidebar-link {
+  margin-top: 0;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ws-muted);
 }
-.sidebar nav[role="doc-toc"] > h2::before {
-  display: none;
-}
-.sidebar nav[role="doc-toc"] ul {
+#quarto-margin-sidebar nav[role="doc-toc"] {
   margin: 0;
   padding: 0;
+  border: 0;
+}
+#quarto-margin-sidebar nav[role="doc-toc"] > h2 {
+  margin: 0 0 0.1rem 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ws-muted);
+}
+#quarto-margin-sidebar nav[role="doc-toc"] > h2::before {
+  display: none;
+}
+#quarto-margin-sidebar nav[role="doc-toc"] ul {
+  margin: 0;
+  padding: 0;
+  border: 0;
   list-style: none;
 }
-.sidebar nav[role="doc-toc"] ul a {
+#quarto-margin-sidebar nav[role="doc-toc"] ul ul {
+  padding-left: 0.75rem;
+}
+#quarto-margin-sidebar nav[role="doc-toc"] ul li a {
   display: block;
-  padding: 0.28rem 0.7rem;
+  margin-top: 0.55rem;
+  padding: 0;
   border: 0;
-  border-left: 2px solid var(--ws-border);
-  margin-left: 0.7rem;
-  font-size: 0.85rem;
-  line-height: 1.35;
-  color: var(--ws-muted);
-  text-decoration: none;
-}
-.sidebar nav[role="doc-toc"] ul a:hover {
+  font-size: 0.875rem;
+  line-height: 1.3;
   color: var(--bp-ink);
-  border-left-color: var(--bp-ink);
+  text-decoration: none;
+  hyphens: auto;
 }
-.sidebar nav[role="doc-toc"] ul a.active {
-  color: var(--ws-accent-text);
-  border-left-color: var(--ws-accent);
-  font-weight: 600;
+#quarto-margin-sidebar nav[role="doc-toc"] ul li a:hover {
+  color: var(--bp-coral);
+}
+#quarto-margin-sidebar nav[role="doc-toc"] ul li a.active {
+  color: var(--bp-navy);
+  font-weight: 600;   /* Navy allein ist vom dunklen Text kaum zu unterscheiden */
 }
 
 /* ---------- Textspalte und Überschriften ---------- */
@@ -197,12 +349,15 @@ main.content li {
 h1, h2, h3 {
   letter-spacing: -0.015em;
 }
+/* Größen wie im Hub (gemessen): h1 32 px, h2 25 px, h3 20 px, alle fett.
+   Die Abstände über h2 sind kleiner als im Hub (40 statt 60 px): Die Kapitel
+   haben viele kurze Abschnitte, so bleibt weniger Leerraum zum Scrollen. */
 main.content h1,
 #title-block-header h1.title {
-  font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
   hyphens: auto;
   overflow-wrap: anywhere;
 }
@@ -210,28 +365,35 @@ main.content h1,
   margin-block-end: 0.6rem;
 }
 main.content h2 {
-  margin-top: 2.6rem;
-  margin-bottom: 0.9rem;
+  position: relative;
+  margin-top: 2.5rem;
+  margin-bottom: 0.8rem;
   padding-bottom: 0;
+  /* hängender Einzug wie im Hub: die zweite Zeile beginnt bündig mit dem Text */
+  padding-left: calc(6px + 0.6em);
+  text-indent: calc(-6px - 0.6em);
   border-bottom: 0;
-  font-size: 1.45rem;
-  line-height: 1.25;
+  font-size: 1.5625rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 /* Verlaufsbalken vor h2 wie im Hub */
 main.content h2::before {
   content: "";
   display: inline-block;
   width: 6px;
-  height: 1.05em;
-  margin-right: 0.55em;
+  height: 1.1em;
+  margin-right: 0.6em;
   border-radius: 4px;
   vertical-align: -0.15em;
   background: linear-gradient(180deg, var(--bp-teal), var(--bp-coral));
 }
 main.content h3 {
-  margin-top: 1.8rem;
-  margin-bottom: 0.6rem;
-  font-size: 1.15rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 main.content h4 {
   margin-top: 1.4rem;
@@ -245,6 +407,8 @@ main.content strong {
   color: var(--bp-navy);
 }
 
+/* Links in Navy wie im Hub, Hover in Coral. Anders als im Hub bleiben sie
+   unterstrichen: Navy ist vom Fließtext kaum zu unterscheiden. */
 main.content a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -269,22 +433,23 @@ main.content math[display="block"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0.9rem 0 1.8rem 0;
+  margin: 0 0 1.6rem 0;
 }
 .ws-meta p {
   display: contents;
 }
+/* Pille wie .bp-pill im Hub: 14 px, Versalien, halbfett, Akzentfarbe auf hellem Grund */
 .ws-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.2rem 0.75rem;
   border-radius: 999px;
   background: var(--ws-accent-soft);
   color: var(--ws-accent-text);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -427,24 +592,26 @@ main.content .callout .callout-collapse .callout-body {
 }
 
 /* ---------- Tabellen ---------- */
+/* Wie im Hub: Kopfzeile Navy mit weißer Schrift, runde Ecken, leichter Schatten */
 main.content table {
   width: 100%;
   margin: 1.5rem 0;
-  border-collapse: collapse;
-  font-size: 0.93rem;
+  border-collapse: separate;
+  border-spacing: 0;
   border: 0;
+  border-radius: var(--ws-r-sm);
+  box-shadow: var(--ws-shadow-sm);
+  overflow: hidden;
+  font-size: 0.93rem;
 }
 main.content table > thead > tr > th {
-  padding: 0.55rem 0.75rem;
+  padding: 0.6rem 0.75rem;
   border: 0;
-  border-bottom: 2px solid var(--bp-navy);
-  background: transparent;
-  color: var(--bp-navy);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  background: var(--bp-navy);
+  color: #fff;
+  font-weight: 600;
   text-align: left;
+  vertical-align: bottom;
 }
 main.content table > tbody > tr > td {
   padding: 0.55rem 0.75rem;
@@ -469,13 +636,13 @@ main.content a.ws-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.4rem;
+  padding: 0.85rem 1.4rem;
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--ws-accent);
   color: #fff;
-  font-weight: 650;
-  font-size: 0.98rem;
+  font-weight: 600;
+  font-size: 1.125rem;           /* wie .bp-btn im Hub (0,95 rem bei 20 px) */
   text-decoration: none;
   box-shadow: var(--ws-shadow-sm);
   transition: transform 0.25s var(--ws-ease), box-shadow 0.25s var(--ws-ease);
@@ -843,18 +1010,19 @@ main.content .shinylive-container {
   .workshop-nav .wnav-spacer { display: none; }
 }
 
-/* ---------- Fußzeile ---------- */
+/* ---------- Fußzeile wie im Hub ----------
+   Dunkles Band, eine Zeile in 12,8 px, links am Raster (Text 16 px vom Rand). */
 .nav-footer {
-  margin-top: 3rem;
-  padding: 1.4rem 1rem;
-  border-top: 4px solid var(--ws-accent);
-  background: var(--bp-ink);
-  color: #d6dbe6;
-  font-size: 0.82rem;
-  line-height: 1.7;
+  margin-top: 1.5rem;
+  padding: 1.35rem 0;
+  border-top: 0;
+  background: #14192a;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  line-height: 1.6;
 }
 /* Nur die mittlere Spalte hat Inhalt. Die leeren Spalten links und rechts
-   fallen weg, damit jede Zeile der Fußzeile die volle Breite hat. */
+   fallen weg, damit die Fußzeile die volle Breite hat. */
 .nav-footer .nav-footer-left,
 .nav-footer .nav-footer-right {
   display: none;
@@ -862,20 +1030,21 @@ main.content .shinylive-container {
 .nav-footer .nav-footer-center {
   flex: 1 1 100%;
   min-height: 0;
+  max-width: 76.25rem;
+  margin-inline: auto;
+  padding: 0 1rem;
+  text-align: left;
 }
 .nav-footer p {
   margin: 0;
 }
 .nav-footer a {
-  color: #fff;
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 .nav-footer a:hover {
   color: var(--bp-sand);
-}
-.nav-footer .ws-nobr {
-  white-space: nowrap;
 }
 
 /* ---------- Schmal ---------- */
@@ -914,4 +1083,237 @@ main.content .shinylive-container {
   .nav-footer {
     display: none;
   }
+}
+
+/* ---------- Raster wie im Hub ----------
+   Kapitelliste links, Inhalt in der Mitte, Inhaltsverzeichnis rechts, zusammen
+   1220 px und zentriert (Spalten in _quarto.yml: 242 · 24 · 688 · 24 · 242).
+   Inhalt, Kapitelliste und Inhaltsverzeichnis beginnen 30 px unter der
+   Kopfzeile auf derselben Höhe, die Überschrift 20 px tiefer, wie im Hub.
+   Ab 1600 und 2000 px wächst im Hub alles um 10 und 20 Prozent (Material
+   setzt die Grundschrift auf 137,5 und 150 Prozent). Hier ebenso. */
+#quarto-content {
+  padding-top: 1.875rem;
+}
+/* Quarto hängt unter den Inhalt eine leere Zeile von 60 px. Ohne sie steht die
+   Fußzeile wie im Hub kurz unter dem Seitenende. */
+#quarto-content.page-columns {
+  grid-template-rows: [content-top] max-content [content-bottom] 0 [page-bottom];
+}
+#quarto-content > main.content {
+  margin-top: 0;
+  padding-top: 0;
+}
+main.content > #title-block-header {
+  margin-top: 1.25rem;
+}
+/* Text der Kapitelliste und des Inhaltsverzeichnisses 16 px vom Spaltenrand, wie im Hub */
+#quarto-sidebar.sidebar,
+#quarto-margin-sidebar.sidebar {
+  padding-top: 1.5rem;
+  padding-left: 1rem;
+}
+#quarto-sidebar .sidebar-menu-container,
+#quarto-sidebar.sidebar > * {
+  padding-top: 0;
+}
+#quarto-sidebar .sidebar-menu-container > ul {
+  margin-top: 0 !important;
+}
+/* Schmaler als 992 px (Tablet, Handy): Die Kapitelliste steckt im Knopf der zweiten
+   Leiste. Wie im Hub entfällt dann auch das Inhaltsverzeichnis rechts, und der Text
+   bekommt die volle Breite statt einer schmalen Spalte daneben. */
+@media (max-width: 991.98px) {
+  #quarto-margin-sidebar {
+    display: none;
+  }
+  body.floating #quarto-content > main.content {
+    grid-column: body-content-start / screen-end-inset;
+  }
+}
+@media (min-width: 1600px) {
+  :root {
+    font-size: 17.6px;
+  }
+  body.floating .page-columns {
+    grid-template-columns: [screen-start] 1.5rem [screen-start-inset] 5fr [page-start] minmax(26.62px, 53.24px)
+      [page-start-inset] minmax(53.24px, 159.72px) [body-start-outset] minmax(26.62px, 53.24px)
+      [body-start] 1.5rem [body-content-start] minmax(500px, calc(809.6px - 3rem)) [body-content-end] 1.5rem
+      [body-end] minmax(26.62px, 53.24px) [body-end-outset] minmax(53.24px, 159.72px)
+      [page-end-inset] minmax(26.62px, 53.24px) [page-end] 5fr [screen-end-inset] 1.5rem [screen-end];
+  }
+}
+@media (min-width: 2000px) {
+  :root {
+    font-size: 19.2px;
+  }
+  body.floating .page-columns {
+    grid-template-columns: [screen-start] 1.5rem [screen-start-inset] 5fr [page-start] minmax(29.04px, 58.08px)
+      [page-start-inset] minmax(58.08px, 174.24px) [body-start-outset] minmax(29.04px, 58.08px)
+      [body-start] 1.5rem [body-content-start] minmax(500px, calc(883.2px - 3rem)) [body-content-end] 1.5rem
+      [body-end] minmax(29.04px, 58.08px) [body-end-outset] minmax(58.08px, 174.24px)
+      [page-end-inset] minmax(29.04px, 58.08px) [page-end] 5fr [screen-end-inset] 1.5rem [screen-end];
+  }
+}
+#quarto-margin-sidebar {
+  transition: opacity 0.2s var(--ws-ease);
+}
+body.ws-app-im-bild #quarto-margin-sidebar {
+  opacity: 0;
+  pointer-events: none;
+}
+main.content div.shinylive-wrapper,
+main.content .ws-loading,
+main.content .ws-appbox {
+  position: relative;
+  z-index: 2;
+}
+/* Ladehinweis liegt im leeren Feld der ladenden App (assets/ws.html, setupAppBox),
+   so verschiebt sich beim Verschwinden nichts. */
+main.content .ws-appbox {
+  margin: 0.4rem 0 2rem 0;
+}
+main.content .ws-appbox > pre.shinylive-python,
+main.content .ws-appbox > div.shinylive-wrapper {
+  margin: 0;
+}
+main.content .ws-appbox > .ws-loading {
+  position: absolute;
+  z-index: 3;
+  top: 1.25rem;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 2.5rem);
+  margin: 0;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: var(--ws-shadow-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  #quarto-margin-sidebar { transition: none; }
+}
+
+/* ---------- Schritt-Leiste: ein Schritt der Aufgabe direkt über der App ---------- */
+#deine-aufgabe.ws-schritte-aktiv > ol {
+  display: none;
+}
+#deine-aufgabe.ws-schritte-aktiv.ws-schritte-alle > ol {
+  display: block;
+}
+#deine-aufgabe.ws-schritte-alle .ws-schritte__text,
+#deine-aufgabe.ws-schritte-alle .ws-schritte__zahl,
+#deine-aufgabe.ws-schritte-alle .ws-schritte__zurueck,
+#deine-aufgabe.ws-schritte-alle .ws-schritte__weiter {
+  display: none;
+}
+.ws-schritte {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  /* kompakt: Leiste und App sollen zusammen in ein Laptop-Fenster passen */
+  margin: 1rem 0 0.4rem 0;
+  padding: 0.45rem 0.9rem 0.5rem 0.9rem;
+  border: 1px solid var(--ws-accent-line);
+  border-left: 5px solid var(--ws-accent);
+  border-radius: var(--ws-r-sm);
+  background: var(--ws-accent-soft);
+}
+.ws-schritte__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.ws-schritte__zahl {
+  color: var(--ws-accent-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.ws-schritte__knoepfe {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.ws-schritte button {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bp-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease);
+}
+.ws-schritte button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--ws-shadow-sm);
+}
+.ws-schritte button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ws-schritte button:focus-visible {
+  outline: 3px solid var(--ws-accent);
+  outline-offset: 2px;
+}
+.ws-schritte button.ws-schritte__weiter {
+  background: var(--bp-navy, #2a3f66);
+  border-color: var(--bp-navy, #2a3f66);
+  color: #fff;
+}
+.ws-schritte button.ws-schritte__alle {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ws-schritte__text {
+  /* Mindesthöhe setzt assets/ws.html auf den längsten Schritt: beim Blättern springt nichts.
+     Keine Übergänge: Die Regel für weniger Bewegung unten setzt sonst auch hier eine
+     Übergangszeit, und das Skript misst dann die alte statt der neuen Höhe. */
+  transition: none !important;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.ws-schritte__text > :last-child {
+  margin-bottom: 0;
+}
+.ws-sprung {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 999px;
+  color: var(--bp-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+main.content a.ws-sprung {
+  color: var(--bp-ink);
+  text-decoration: none;
+}
+main.content a.ws-sprung:hover {
+  border-color: var(--ws-accent);
+  color: var(--ws-accent-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-schritte button { transition: none; }
+  .ws-schritte button:hover:not(:disabled) { transform: none; }
+}
+@media print {
+  .ws-schritte, .ws-sprung { display: none !important; }
+  #deine-aufgabe.ws-schritte-aktiv > ol { display: block !important; }
 }
