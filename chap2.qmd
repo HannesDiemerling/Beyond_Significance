@@ -351,9 +351,9 @@ app = App(app_ui, server)
 - [ ] 3 und 3&nbsp;Minuten
   - Das ist die Standardabweichung, eine häufige Verwechslung. Sie beschreibt die einzelnen Fahrten und bleibt bei mehr Daten gleich. Der Standardfehler beschreibt, wie genau du den Mittelwert kennst, und er schrumpft.
 - [ ] 0,5 und 0,005&nbsp;Minuten
-  - Fast. Bei 36&nbsp;Fahrten passt es. Hundertmal so viele Fahrten machen den Standardfehler aber nicht hundertmal kleiner, sondern nur zehnmal, denn $\sqrt{100} = 10$.
+  - Fast. Bei 36&nbsp;Fahrten passt es. Hundertmal so viele Fahrten machen den Standardfehler aber nicht hundertmal kleiner, sondern nur zehnmal, denn die Wurzel aus 100 ist 10.
 - [x] 0,5 und 0,05&nbsp;Minuten
-  - Genau. 3&nbsp;÷&nbsp;$\sqrt{36}$&nbsp;=&nbsp;3&nbsp;÷&nbsp;6&nbsp;=&nbsp;0,5&nbsp;Minuten und 3&nbsp;÷&nbsp;$\sqrt{3600}$&nbsp;=&nbsp;3&nbsp;÷&nbsp;60&nbsp;=&nbsp;0,05&nbsp;Minuten, also 3&nbsp;Sekunden. Hundertmal so viele Daten machen den Standardfehler zehnmal kleiner. Die Standardabweichung bleibt bei 3&nbsp;Minuten.
+  - Genau. Die Wurzel aus 36 ist 6, also 3&nbsp;÷&nbsp;6&nbsp;=&nbsp;0,5&nbsp;Minuten. Die Wurzel aus 3.600 ist 60, also 3&nbsp;÷&nbsp;60&nbsp;=&nbsp;0,05&nbsp;Minuten oder 3&nbsp;Sekunden. Hundertmal so viele Daten machen den Standardfehler zehnmal kleiner. Die Standardabweichung bleibt bei 3&nbsp;Minuten.
 :::
 :::
 
