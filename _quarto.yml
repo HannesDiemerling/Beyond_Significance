@@ -26,27 +26,32 @@ website:
         href: https://hannesdiemerling.github.io/Frequent-Reformation/workshops/
   sidebar:
     style: "docked"
+    # Zwischen Nummer, Punkt und Titel stehen geschützte Leerzeichen (U+00A0),
+    # damit die Nummer nie allein am Zeilenende steht.
     contents:
       - text: "Start"
         href: index.qmd
-      - text: "1 · Fehlinterpretationen und binäres Denken"
+      - text: "1 · Fehlinterpretationen und binäres Denken"
         href: chap1.qmd
-      - text: "2 · p-Wert und Stichprobengröße"
+      - text: "2 · p-Wert und Stichprobengröße"
         href: chap2.qmd
-      - text: "3 · Unstandardisierte Effekte"
+      - text: "3 · Unstandardisierte Effekte"
         href: chap3.qmd
-      - text: "4 · Standardisierte Effektgrößen"
+      - text: "4 · Standardisierte Effektgrößen"
         href: chap4.qmd
-      - text: "5 · Praktische Bedeutsamkeit"
+      - text: "5 · Praktische Bedeutsamkeit"
         href: chap5.qmd
-      - text: "6 · Publikationsbias"
+      - text: "6 · Publikationsbias"
         href: chap6.qmd
       - text: "Begriffe und Formeln"
         href: begriffe.qmd
   page-footer:
+    # Drei feste Zeilen. Jeder Trennpunkt ist mit &nbsp; an beide Nachbarn gebunden,
+    # so hängt er in keiner Breite allein am Zeilenende oder -anfang.
     center: |
-      Beyond p-values · in Trägerschaft der HMU Health and Medical University Erfurt · gefördert durch die VolkswagenStiftung<br>
-      [Impressum](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/) · [Datenschutz](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/datenschutz/) · Texte [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Code MIT
+      [Beyond p-values]{.ws-nobr}&nbsp;·&nbsp;in Trägerschaft der HMU Health and Medical University Erfurt<br>
+      gefördert durch die VolkswagenStiftung<br>
+      [Impressum](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/impressum/)&nbsp;·&nbsp;[Datenschutz](https://hannesdiemerling.github.io/Frequent-Reformation/rechtliches/datenschutz/)&nbsp;·&nbsp;Texte [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), Code MIT
 
 execute:
   enabled: false

@@ -853,7 +853,14 @@ main.content .shinylive-container {
   font-size: 0.82rem;
   line-height: 1.7;
 }
+/* Nur die mittlere Spalte hat Inhalt. Die leeren Spalten links und rechts
+   fallen weg, damit jede Zeile der Fußzeile die volle Breite hat. */
+.nav-footer .nav-footer-left,
+.nav-footer .nav-footer-right {
+  display: none;
+}
 .nav-footer .nav-footer-center {
+  flex: 1 1 100%;
   min-height: 0;
 }
 .nav-footer p {
@@ -866,6 +873,9 @@ main.content .shinylive-container {
 }
 .nav-footer a:hover {
   color: var(--bp-sand);
+}
+.nav-footer .ws-nobr {
+  white-space: nowrap;
 }
 
 /* ---------- Schmal ---------- */
