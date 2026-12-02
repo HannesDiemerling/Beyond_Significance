@@ -1212,7 +1212,7 @@ main.content .ws-appbox > .ws-loading {
   box-sizing: border-box;
   /* kompakt: Leiste und App sollen zusammen in ein Laptop-Fenster passen */
   margin: 1rem 0 0.4rem 0;
-  padding: 0.45rem 0.9rem 0.5rem 0.9rem;
+  padding: 0.4rem 0.9rem 0.45rem 0.9rem;
   border: 1px solid var(--ws-accent-line);
   border-left: 5px solid var(--ws-accent);
   border-radius: var(--ws-r-sm);
@@ -1286,6 +1286,36 @@ main.content .ws-appbox > .ws-loading {
 }
 .ws-schritte__text > :last-child {
   margin-bottom: 0;
+}
+/* Breite Leiste (Laptop): keine eigene Kopfzeile. „Schritt 1 von 4“ steht vor dem Text,
+   die Knöpfe stehen rechts daneben, der Text fließt um beide herum. So ist die Leiste
+   eine Zeile niedriger, und Leiste und App passen öfter zusammen ins Fenster. */
+.ws-schritte {
+  container-type: inline-size;
+  display: flow-root;
+}
+@container (min-width: 600px) {
+  .ws-schritte__kopf {
+    display: contents;
+  }
+  .ws-schritte__zahl {
+    float: left;
+    margin: 0 0.7rem 0 0;
+    line-height: 1.4rem;
+  }
+  .ws-schritte__knoepfe {
+    float: right;
+    margin: 0 0 0.2rem 1rem;
+  }
+  .ws-schritte__text {
+    margin-top: 0;
+  }
+  #deine-aufgabe.ws-schritte-alle .ws-schritte__knoepfe {
+    float: none;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+  }
 }
 .ws-sprung {
   display: inline-flex;
