@@ -28,7 +28,7 @@ Nach dem Workshop kannst du
 - Signifikanz und praktische Bedeutsamkeit unterscheiden,
 - erklären, wie Publikationsbias entsteht.
 
-**Das Beispiel.** Durch alle Kapitel begleitet dich SmartRail: eine erfundene Software der Deutschen Bahn, die Verspätungen verringern soll. In jedem Kapitel untersuchst du eine andere Frage dazu. Alle Zahlen sind ausgedacht.
+**Das Beispiel.** SmartRail ist ein fiktives Pilot-System der Deutschen Bahn, das in den Workshops als durchgängiges Beispiel dient. Es soll Verspätungen von ICE-Zügen verringern. In jedem Kapitel untersuchst du eine andere Frage dazu. Alle Zahlen sind ausgedacht.
 
 ## Für wen
 

@@ -55,7 +55,7 @@ Beispiel: Eine Klasse schreibt mit Nachhilfe im Schnitt 4&nbsp;Punkte mehr als o
 
 ## Beispiel SmartRail: Zwei Strecken, eine Entscheidung
 
-Durch den ganzen Workshop begleitet dich ein Beispiel: SmartRail. Stell dir vor, die Deutsche Bahn testet eine neue Software. Sie regelt Geschwindigkeit und Abstände der Züge und soll so Verspätungen verringern. Das System und alle Zahlen dazu sind erfunden.
+SmartRail ist ein fiktives Pilot-System der Deutschen Bahn, das in den Workshops als durchgängiges Beispiel dient. Es soll Verspätungen von ICE-Zügen verringern. Alle Zahlen dazu sind erfunden.
 
 Der erste Test läuft auf zwei Strecken: München–Frankfurt und Hamburg–Berlin. Auf jeder Strecke werden 30 ICE-Fahrten mit SmartRail gemessen und mit 30&nbsp;Fahrten im alten Betrieb verglichen.
 
