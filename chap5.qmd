@@ -292,22 +292,39 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Jemand sagt: „p&nbsp;<&nbsp;0.001, also lohnt sich SmartRail.“ Was antwortest du?
+::: {.ws-frage}
+**Frage 1.** Eine Studie mit 200.000&nbsp;Fahrten misst 4&nbsp;Sekunden Zeitgewinn. Jemand sagt: „p&nbsp;<&nbsp;0.001, also lohnt sich SmartRail.“ Was antwortest du am besten?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob er sich lohnt, hängt an seiner Größe (hier 4&nbsp;Sekunden) und an einer begründeten Schwelle. Erst der Vergleich von beidem beantwortet die Frage.
+- [ ] „Stimmt, so ein kleiner p-Wert zeigt, dass der Effekt groß ist.“
+  - Das denken viele. Der winzige p-Wert kommt hier vor allem von den 200.000&nbsp;Fahrten. Der Effekt selbst sind 4&nbsp;Sekunden.
+- [ ] „Stimmt erst, wenn zusätzlich Cohens d über 0.20 liegt.“
+  - Naheliegend, aber auch d sagt nicht, ob ein Effekt seine Kosten wert ist. Das entscheidet sich in echten Einheiten: gesparte Sekunden gegen 180&nbsp;Millionen Euro.
+- [x] „Ob es sich lohnt, zeigt der Effekt in Sekunden, verglichen mit einer begründeten Schwelle.“
+  - Genau. Der p-Wert sagt nur, dass solche Daten ohne Effekt selten wären. Hier spart SmartRail 4&nbsp;Sekunden, und jede gesparte Stunde kostet 32.400&nbsp;Euro.
+- [ ] „Stimmt nicht, denn erst ab p&nbsp;<&nbsp;0.0001 ist ein Effekt sicher wichtig.“
+  - Fast. Auch eine strengere Grenze beantwortet die Frage nicht. Wichtigkeit misst du am Effekt in echten Einheiten, nicht am p-Wert.
 :::
 
+::: {.ws-frage}
 **Frage 2.** Zwei Lern-Apps werden getestet. App A verbessert das Klausurergebnis um 0,5 von 100 Punkten (50.000 Teilnehmende, p&nbsp;<&nbsp;0.001). App B verbessert es um 6&nbsp;Punkte (40 Teilnehmende, p&nbsp;=&nbsp;0.08). Welche App würdest du eher weiter untersuchen?
 
-::: {.callout-note collapse="true" title="Lösung"}
-App B. Ihr gemessener Effekt wäre groß genug, um etwas zu bedeuten. Er ist nur noch unsicher, weil die Stichprobe klein ist. Bei App A weißt du dagegen ziemlich sicher, dass der Effekt winzig ist. Die Signifikanz allein hätte dich zur falschen App geführt.
+- [ ] App A, denn nur ihr Ergebnis ist signifikant, also hat nur sie einen Effekt.
+  - Das denken viele. „Signifikant“ zeigt bei 50.000 Teilnehmenden vor allem die riesige Stichprobe. Und p&nbsp;=&nbsp;0.08 heißt nicht, dass App B keinen Effekt hat.
+- [ ] Keine von beiden, denn A ist zu klein und B ist nicht signifikant.
+  - Fast. Für App A passt das. App B verfehlt die Grenze aber nur, weil 40 Teilnehmende wenig sind. Ihr gemessener Effekt ist der interessantere.
+- [x] App B, denn ihr Effekt wäre groß genug, um etwas zu bedeuten, ist aber noch unsicher.
+  - Genau. Eine größere Studie kann klären, wie groß der Effekt von App B wirklich ist. Bei App A weißt du dagegen ziemlich sicher, dass der Effekt winzig ist. Die Signifikanz allein hätte dich zur anderen App geführt.
 :::
 
+::: {.ws-frage}
 **Frage 3.** Warum ist es klug, die Relevanzschwelle festzulegen, bevor du die Daten siehst?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Sonst ist die Versuchung groß, die Schwelle an das Ergebnis anzupassen: ein bisschen tiefer, und schon gilt der Effekt als relevant. Eine vorher begründete Schwelle ist ein ehrlicher Maßstab.
+- [x] Damit du sie nicht nachträglich so verschiebst, dass dein Ergebnis gerade noch zählt.
+  - Genau. Sonst ist die Versuchung groß: ein bisschen tiefer, und schon gilt der Effekt als relevant. Eine vorher begründete Schwelle ist ein ehrlicher Maßstab.
+- [ ] Weil die Statistik vorgibt, dass die Schwelle bei d&nbsp;=&nbsp;0.20 liegen muss.
+  - Naheliegend, aber die Relevanzschwelle kommt nicht aus der Statistik. Du begründest sie inhaltlich, zum Beispiel über Kosten oder darüber, ab wann jemand den Unterschied merkt.
+- [ ] Weil eine später gewählte Schwelle den p-Wert der Studie verändern würde.
+  - Fast. Der p-Wert hängt nicht an deiner Schwelle. Es geht darum, dass du den Maßstab nicht an das Ergebnis anpasst.
 :::
 :::
 

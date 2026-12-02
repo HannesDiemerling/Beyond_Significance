@@ -288,22 +288,41 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
+::: {.ws-frage}
 **Frage 1.** Von 40 Studien werden nur die 23 signifikanten veröffentlicht. Ihr Durchschnitt liegt bei 2,53&nbsp;Minuten, der wahre Effekt bei 2&nbsp;Minuten. Warum, wenn doch niemand gefälscht hat?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Signifikant wird eine Studie vor allem dann, wenn sie zufällig einen eher hohen Wert gemessen hat. Der Filter „nur Signifikantes“ lässt also bevorzugt die Ausreißer nach oben durch. Die Studien, die zufällig zu wenig gemessen haben, fehlen als Gegengewicht.
+- [ ] Die signifikanten Studien messen genauer und finden deshalb den höheren, echten Wert.
+  - Das denken viele. Der wahre Effekt ist aber überall 2&nbsp;Minuten. Genau messen heißt nah an 2 liegen, nicht darüber.
+- [ ] Auf den Strecken der signifikanten Studien wirkt SmartRail in Wahrheit stärker.
+  - Naheliegend, aber im Beispiel ist der wahre Effekt auf allen 40 Strecken derselbe. Die Unterschiede zwischen den Studien sind Zufall.
+- [x] Signifikant werden vor allem Studien, die zufällig einen eher hohen Wert gemessen haben.
+  - Genau. Der Filter „nur Signifikantes“ lässt bevorzugt die Ausreißer nach oben durch. Die Studien, die zufällig zu wenig gemessen haben, fehlen als Gegengewicht.
+- [ ] 23 Studien sind zu wenige. Mit mehr veröffentlichten Studien läge der Schnitt bei 2.
+  - Fast. Mehr Studien helfen nur, wenn auch die nicht signifikanten erscheinen. Solange der Filter wirkt, bleibt auch der Durchschnitt aus vielen Studien zu hoch.
 :::
 
+::: {.ws-frage}
 **Frage 2.** Du liest eine Übersicht über 15 veröffentlichte Studien zu einem Lerntraining. Alle 15 sind signifikant. Macht dich das sicherer oder skeptischer?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Skeptischer. Selbst wenn das Training wirkt, verfehlen normalerweise einige Studien die Signifikanz, einfach durch Zufall. Fehlen sie ganz, liegen vermutlich weitere Studien in Schubladen. Der wahre Effekt ist dann wohl kleiner, als die 15 Studien nahelegen.
+- [ ] Sicherer, denn 15 signifikante Studien zeigen, dass das Training stark wirkt.
+  - Das denken viele, denn 15 Treffer wirken überzeugend. Gerade dass nicht signifikante Studien ganz fehlen, macht die Übersicht aber verdächtig.
+- [x] Skeptischer, denn auch bei echtem Effekt verfehlen meist einige Studien die Signifikanz.
+  - Genau. Selbst wenn das Training wirkt, verfehlen normalerweise einige Studien die Grenze. In der App waren nur 23 von 40 Studien signifikant, obwohl SmartRail wirkt. Fehlen solche Studien ganz, liegen vermutlich weitere in Schubladen, und der wahre Effekt ist wohl kleiner.
+- [ ] Sicherer, solange niemand Daten gefälscht oder geschönt hat.
+  - Naheliegend, aber Publikationsbias braucht keinen Betrug. Es reicht, dass nicht signifikante Ergebnisse in der Schublade bleiben.
 :::
 
+::: {.ws-frage}
 **Frage 3.** Was könnte eine Fachzeitschrift ändern, damit weniger Studien in der Schublade landen?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Sie könnte Studien nach der Qualität von Frage und Methode beurteilen und nicht danach, ob das Ergebnis signifikant ist. Dann lohnt sich das Einreichen bei jedem Ergebnis.
+- [ ] Nur noch Studien mit p&nbsp;<&nbsp;0.01 annehmen, damit weniger Zufallsfunde erscheinen.
+  - Naheliegend, aber eine strengere Grenze verstärkt den Filter. Noch mehr Studien landen in der Schublade, und die veröffentlichten überschätzen den Effekt noch stärker.
+- [ ] Eingereichte Daten strenger auf Fälschungen prüfen.
+  - Das denken viele, weil Verzerrung nach Betrug klingt. Publikationsbias entsteht aber ohne Fälschung, allein durch die Auswahl.
+- [ ] Nur noch große Studien annehmen, weil kleine zu ungenau messen.
+  - Fast. Große Studien messen genauer, das hilft. Alle kleinen Studien landen dann aber in der Schublade, es werden also mehr statt weniger.
+- [x] Studien nach Frage und Methode beurteilen, nicht danach, ob das Ergebnis signifikant ist.
+  - Genau. Dann lohnt sich das Einreichen bei jedem Ergebnis, und die Literatur zeigt alle Studien, nicht nur die mit hohen Werten.
 :::
 :::
 

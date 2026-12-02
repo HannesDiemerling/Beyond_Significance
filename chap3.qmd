@@ -305,22 +305,41 @@ app = App(app_ui, server)
 ## Prüfe dich
 
 ::: {.ws-pruefe}
-**Frage 1.** Auf einer Strecke sinkt die mittlere Verspätung von 15 auf 12&nbsp;Minuten. Wie groß ist der unstandardisierte Effekt? Und was verrät er nicht?
+::: {.ws-frage}
+**Frage 1.** Auf einer Strecke sinkt die mittlere Verspätung von 15 auf 12&nbsp;Minuten. Welcher Satz beschreibt den unstandardisierten Effekt?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Der Effekt beträgt 3&nbsp;Minuten. Er verrät nicht, wie stark die einzelnen Fahrten schwanken. Er sagt also nicht, ob fast jede Fahrt profitiert oder nur der Durchschnitt.
+- [ ] 12&nbsp;Minuten pro Fahrt. So viel Verspätung bleibt nach der Änderung übrig.
+  - Fast. Die 12&nbsp;Minuten sind die Verspätung, die bleibt. Der Effekt ist der Unterschied zwischen vorher und nachher.
+- [ ] 3&nbsp;Minuten pro Fahrt. In welche Richtung der Unterschied geht, verrät er nicht.
+  - Die Größe passt. Die Richtung verrät ein unstandardisierter Effekt aber sehr wohl: Die Verspätung sinkt. Genau das kann ein p-Wert nicht.
+- [x] 3&nbsp;Minuten pro Fahrt. Wie stark die einzelnen Fahrten schwanken, verrät er nicht.
+  - Genau. 15 minus 12 sind 3&nbsp;Minuten. Ob fast jede Fahrt profitiert oder nur der Durchschnitt, hängt zusätzlich von der Streuung ab. In der App hat die Streuung den Direktvergleich verändert, den Effekt nicht.
+- [ ] 20&nbsp;Prozent. Ein Effekt wird immer relativ zum Ausgangswert angegeben.
+  - Naheliegend, denn 3 von 15&nbsp;Minuten sind 20&nbsp;%. Ein unstandardisierter Effekt steht aber in der Einheit der Messung, hier also in Minuten.
 :::
 
-**Frage 2.** Ein Bericht sagt nur: „Die Wirkung von SmartRail ist signifikant, p&nbsp;=&nbsp;0.01.“ Welche Angaben fehlen dir, um zu beurteilen, ob das System etwas bringt?
+::: {.ws-frage}
+**Frage 2.** Ein Bericht sagt nur: „Die Wirkung von SmartRail ist signifikant, p&nbsp;=&nbsp;0.01.“ Welche Angabe fehlt dir vor allem, um zu beurteilen, ob das System etwas bringt?
 
-::: {.callout-note collapse="true" title="Lösung"}
-Es fehlen Richtung und Größe des Effekts in Minuten. Der p-Wert sagt nur: Solche Daten wären selten, wenn der Effekt null wäre. Ob die Züge 5&nbsp;Sekunden oder 5&nbsp;Minuten früher ankommen, steht dort nicht.
+- [ ] Ein noch kleinerer p-Wert, zum Beispiel unter 0.001.
+  - Naheliegend, aber auch ein kleinerer p-Wert sagt nichts über die Größe. Er kann allein durch mehr Fahrten entstehen, das kennst du aus Kapitel&nbsp;2.
+- [x] Richtung und Größe des Effekts, also wie viele Minuten es sind.
+  - Genau. Aus „p&nbsp;=&nbsp;0.01“ kannst du weder die Richtung noch die Größe ablesen. Ob die Züge 5&nbsp;Sekunden oder 5&nbsp;Minuten früher ankommen, steht dort nicht.
+- [ ] Die Signifikanzschwelle, die das Team verwendet hat.
+  - Fast. Die Schwelle sagt nur, wo das Team die Grenze zieht. Wie viel das System bringt, erfährst du daraus nicht.
+- [ ] Nichts mehr, denn „signifikant“ zeigt den Nutzen schon.
+  - Das denken viele, weil „signifikant“ nach „wichtig“ klingt. Es heißt aber nur, dass der p-Wert unter der Grenze liegt.
 :::
 
+::: {.ws-frage}
 **Frage 3.** Rechne selbst: Eine neue Ampelschaltung spart dir auf dem Weg zur Uni 1,5&nbsp;Minuten pro Fahrt. Du fährst an 200 Tagen im Jahr hin und zurück. Wie viele Stunden sparst du im Jahr?
 
-::: {.callout-note collapse="true" title="Lösung"}
-400&nbsp;Fahrten mal 1,5&nbsp;Minuten sind 600&nbsp;Minuten, also 10&nbsp;Stunden im Jahr. So eine Umrechnung geht nur mit einem Effekt in echten Einheiten.
+- [ ] 5&nbsp;Stunden
+  - Fast. Das ist eine Richtung. Du fährst an 200 Tagen hin und zurück, also 400-mal.
+- [ ] 6&nbsp;Stunden
+  - Fast. Die Zahl der Fahrten passt. Beim Umrechnen hat eine Stunde aber 60&nbsp;Minuten, nicht 100.
+- [x] 10&nbsp;Stunden
+  - Genau. 400&nbsp;Fahrten mal 1,5&nbsp;Minuten sind 600&nbsp;Minuten, also 10&nbsp;Stunden im Jahr. So eine Umrechnung geht nur mit einem Effekt in echten Einheiten.
 :::
 :::
 
