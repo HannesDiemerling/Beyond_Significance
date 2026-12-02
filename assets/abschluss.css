@@ -1159,7 +1159,7 @@ main.content .wsa-kurv__rueck .wsa-erkl-text {
 .wsa-kurv__bild {
   position: relative;
   flex: 1 1 auto;
-  min-height: 10.5rem;
+  min-height: 9rem;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-md);
   background: #fff;
@@ -1762,4 +1762,9 @@ main.content .wsa-ende--da .wsa-ende__liste li {
 /* Satz-Situation: drei Sätze untereinander brauchen Platz, das Bild darf dort flacher sein */
 .wsa-kurv__rechts--satz .wsa-kurv__bild {
   min-height: 6.5rem;
+}
+@media (max-height: 640px) and (min-width: 992px) {
+  .wsa-kurv__rechts--satz .wsa-kurv__bild { min-height: 5.5rem; }
+  .wsa-kurv__rechts--satz .wsa-legende { display: none; }
+  .wsa-wahlen--satz .wsa-wahl { padding: 0.3rem 0.55rem; }
 }
