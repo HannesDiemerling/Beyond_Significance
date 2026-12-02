@@ -89,6 +89,6 @@ Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregun
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <span class="wnav-prev wnav-spacer"></span>
-  <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
+  <a class="wnav-hub" href="index.html#die-kapitel"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Kapitelübersicht</span></a>
   <a class="wnav-next" href="chap1.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">1&nbsp;·&nbsp;Fehlinterpretationen und binäres Denken</span></a>
 </nav>

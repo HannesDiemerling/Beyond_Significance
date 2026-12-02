@@ -344,6 +344,6 @@ Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop&nbs
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5&nbsp;·&nbsp;Praktische Bedeutsamkeit</span></a>
-  <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
+  <a class="wnav-hub" href="index.html#die-kapitel"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Kapitelübersicht</span></a>
   <a class="wnav-next" href="https://hannesdiemerling.github.io/True_Reliability/"><span class="wnav-dir">Weiter</span><span class="wnav-sub">Workshop&nbsp;02&nbsp;·&nbsp;Reprä&shy;sen&shy;ta&shy;ti&shy;vi&shy;tät &amp; Stichprobengröße</span></a>
 </nav>

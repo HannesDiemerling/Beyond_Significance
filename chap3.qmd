@@ -327,6 +327,6 @@ Der Effekt in Minuten sagt noch nichts über die Streuung. Das nächste Kapitel 
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap2.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">2&nbsp;·&nbsp;p-Wert und Stichprobengröße</span></a>
-  <a class="wnav-hub" href="https://hannesdiemerling.github.io/Frequent-Reformation/workshops/"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Alle Workshops</span></a>
+  <a class="wnav-hub" href="index.html#die-kapitel"><span class="wnav-dir">Übersicht</span><span class="wnav-sub">Kapitelübersicht</span></a>
   <a class="wnav-next" href="chap4.html"><span class="wnav-dir">Weiter</span><span class="wnav-sub">4&nbsp;·&nbsp;Standardisierte Effektgrößen</span></a>
 </nav>
