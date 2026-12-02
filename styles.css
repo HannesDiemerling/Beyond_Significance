@@ -869,11 +869,10 @@ main.content .ws-optionen > li.ws-opt {
 main.content .ws-opt__urteil {
   margin: 0;
   padding-top: 0.1rem;
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.01em;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 .ws-opt--passt .ws-opt__urteil { color: #2F6366; }
 .ws-opt--nicht .ws-opt__urteil { color: #6B4F30; }
