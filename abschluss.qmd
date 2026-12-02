@@ -20,7 +20,7 @@ Hier steht die Liste aller Aussagen, jeweils mit Einordnung und Erklärung. Mit 
 ::: {.wsa-aussage data-ziel="links" data-kapitel="1" data-bild="pwert" data-thema="p-Wert"}
 Ein Bericht meldet p&nbsp;=&nbsp;0.01. Also ist der Unterschied mit 99&nbsp;% Wahrscheinlichkeit echt.
 
-[Stimmt so nicht.]{.wsa-einordnung} Der p-Wert sagt nur, wie selten solche Daten wären, wenn es keinen Unterschied gäbe. Eine Wahrscheinlichkeit dafür, dass der Unterschied echt ist, steckt nicht in ihm. [Kapitel&nbsp;1]{.wsa-kap}
+[Stimmt so nicht.]{.wsa-einordnung} Der p-Wert sagt nur, wie selten so deutliche oder noch deutlichere Daten wären, wenn es keinen Unterschied gäbe. Eine Wahrscheinlichkeit dafür, dass der Unterschied echt ist, steckt nicht in ihm. [Kapitel&nbsp;1]{.wsa-kap}
 :::
 
 ::: {.wsa-aussage data-ziel="links" data-kapitel="1" data-bild="grenze" data-thema="Grenze 0.05"}
@@ -32,7 +32,7 @@ An zwei Mensen spart ein Leitsystem je 3&nbsp;Minuten Wartezeit: einmal p&nbsp;=
 ::: {.wsa-aussage data-ziel="rechts" data-kapitel="2" data-bild="stichprobe" data-thema="Stichprobengröße"}
 Mit 50.000 Fahrten je Gruppe kann schon ein Zeitgewinn von 5&nbsp;Sekunden signifikant werden.
 
-[Stimmt.]{.wsa-einordnung} Bei einer Streuung von 3&nbsp;Minuten wie in Kapitel&nbsp;2 ist der Standardfehler des Unterschieds dann nur gut 1&nbsp;Sekunde. 5&nbsp;Sekunden sind gut das Vierfache davon und fallen unter die Grenze 0.05, obwohl sie niemand bemerkt. [Kapitel&nbsp;2]{.wsa-kap}
+[Stimmt.]{.wsa-einordnung} Bei einer Streuung von 3&nbsp;Minuten wie in Kapitel&nbsp;2 ist der Standardfehler des Unterschieds dann nur gut 1&nbsp;Sekunde. 5&nbsp;Sekunden sind gut das Vierfache davon. Der p-Wert fällt damit weit unter 0.05, obwohl niemand den Unterschied bemerkt. [Kapitel&nbsp;2]{.wsa-kap}
 :::
 
 ::: {.wsa-aussage data-ziel="links" data-kapitel="2" data-bild="intervall" data-thema="Konfidenzintervall"}
@@ -48,7 +48,7 @@ SmartRail spart im Mittel 2&nbsp;Minuten. Also kommt jede einzelne Fahrt 2&nbsp;
 :::
 
 ::: {.wsa-aussage data-ziel="rechts" data-kapitel="3" data-bild="uhr" data-thema="Effekt in Minuten"}
-Mit dem Fahrrad statt dem Bus bist du an jedem Arbeitstag 4&nbsp;Minuten schneller an der Uni. Bei 210&nbsp;Arbeitstagen sind das 14&nbsp;Stunden im Jahr.
+Mit dem Fahrrad statt dem Bus bist du im Mittel 4&nbsp;Minuten je Arbeitstag schneller an der Uni. Über 210&nbsp;Arbeitstage summiert sich das auf 14&nbsp;Stunden im Jahr.
 
 [Stimmt.]{.wsa-einordnung} 4 mal 210 ergibt 840&nbsp;Minuten, also 14&nbsp;Stunden. Weil der Effekt in Minuten vorliegt, kannst du ihn direkt auf dein Jahr hochrechnen. [Kapitel&nbsp;3]{.wsa-kap}
 :::
@@ -66,7 +66,7 @@ Ob ein Effekt von d&nbsp;=&nbsp;0.15 viel oder wenig ist, kannst du an der Zahl 
 :::
 
 ::: {.wsa-aussage data-ziel="rechts" data-kapitel="4" data-bild="glocken" data-thema="Cohens d"}
-Ein Training verbessert einen Konzentrationstest im Mittel um 9&nbsp;Punkte. Die Werte streuen um 15&nbsp;Punkte. Das ergibt d&nbsp;=&nbsp;0.60.
+In einem Konzentrationstest schneidet eine trainierte Gruppe im Mittel 9&nbsp;Punkte besser ab als die Vergleichsgruppe. In beiden Gruppen streuen die Werte um 15&nbsp;Punkte. Das ergibt d&nbsp;=&nbsp;0.60.
 
 [Stimmt.]{.wsa-einordnung} 9 geteilt durch 15 ergibt 0.60: Die Gruppen liegen 0,6 Standardabweichungen auseinander. Ob 9&nbsp;Punkte praktisch etwas bedeuten, sagt d allein nicht. [Kapitel&nbsp;4]{.wsa-kap}
 :::
@@ -92,7 +92,7 @@ Zu einer Achtsamkeits-App erscheinen nur die Studien mit signifikantem Ergebnis.
 ::: {.wsa-aussage data-ziel="links" data-kapitel="6" data-bild="schublade" data-thema="Publikationsbias"}
 Eine verzerrte Fachliteratur setzt voraus, dass jemand bewusst täuscht.
 
-[Stimmt so nicht.]{.wsa-einordnung} Es genügt, dass Studien ohne signifikantes Ergebnis seltener eingereicht und gedruckt werden. Dann fehlen die kleinen Effekte, obwohl jede veröffentlichte Studie korrekt ist. [Kapitel&nbsp;6]{.wsa-kap}
+[Stimmt so nicht.]{.wsa-einordnung} Es genügt, dass Studien ohne signifikantes Ergebnis seltener eingereicht und gedruckt werden. Dann fehlen die kleinen gemessenen Effekte, obwohl jede veröffentlichte Studie korrekt ist. [Kapitel&nbsp;6]{.wsa-kap}
 :::
 
 ::: {.wsa-mitnehmen}

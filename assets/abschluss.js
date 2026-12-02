@@ -454,7 +454,7 @@
     }
 
     /* Die obersten drei Karten im Stapel zeigen, die oberste aufdecken */
-    function zeichnen(ersteMal) {
+    function zeichnen(ersteMal, nachFlug) {
       deck.forEach(function (e, i) {
         if (i < 3) {
           if (!e.el) { e.el = karteBauen(e.k); stapel.appendChild(e.el); }
@@ -471,7 +471,7 @@
           var oben = deck[0] && deck[0].el;
           if (!oben) { return; }
           busy = true;
-          spaeter(ersteMal ? 380 : 140, function () {
+          spaeter(ersteMal ? 380 : (nachFlug ? 260 : 140), function () {
             oben.setAttribute("data-seite", "vorne");
             oben.removeAttribute("aria-hidden");
             oben.setAttribute("tabindex", "0");
@@ -614,7 +614,7 @@
       stempel(karte, 0, 0);
       function umdrehen() {
         karte.setAttribute("data-seite", "erkl");
-        ansagen((passt ? WORT_PASST : WORT_NICHT) + ". Einordnung: " + (k.ziel === "links" ? LINKS : RECHTS) + ". " +
+        ansagen((passt ? WORT_PASST : WORT_NICHT) + ". " + erkl.querySelector(".wsa-einordnung-zeile").textContent + " " +
           textAus(k.erkl) + (passt ? "" : " Die Karte kommt später noch einmal."));
         spaeter(600, function () {
           karte.classList.remove("wsa-karte--schwung", "wsa-karte--zurueck");
@@ -668,7 +668,7 @@
       }
       phase = "vorne";
       busy = false;
-      zeichnen(false);
+      zeichnen(false, e.passt);
     }
 
     /* Fenstergröße geändert, während gezogen wird: Karte federt zurück */
@@ -753,6 +753,7 @@
         var r = el("div", "wsa-sort__rueckseite");
         r.style.setProperty("--n", n);
         r.setAttribute("aria-hidden", "true");
+        r.appendChild(muster());
         platz.insertBefore(r, platz.firstChild);
       }
     }
@@ -788,7 +789,9 @@
       hinweis.className = "wsa-sort__hinweis";
       hinweis.innerHTML = "";
       var p = el("p", "wsa-sort__hinweis-start");
-      p.textContent = "Tastatur: Tasten 1 bis " + felder.length + ". Passt eine Karte nicht ganz, steht hier eine Frage, die weiterhilft.";
+      var grob = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      p.appendChild(el("span", "wsa-sort__hinweis-bild", '<svg class="wsa-bild" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle class="f" cx="12" cy="16.9" r="1"/></svg>'));
+      p.appendChild(document.createTextNode((grob ? "" : "Tastatur: Tasten 1 bis " + felder.length + ". ") + "Passt eine Karte nicht ganz, steht hier eine Frage, die weiterhilft."));
       hinweis.appendChild(p);
     }
 
@@ -915,9 +918,12 @@
       var zx = ab.left + n * 1.7 * rem + cw / 2, zy = ab.bottom - ch / 2;
       if (passt) {
         /* Text blendet aus, die Karte landet als kleine Karte im Fächer des Feldes */
-        k.classList.add("wsa-kk--flug", "wsa-kk--landet");
-        lage(k, zx - bx, zy - by, cw / (k.offsetWidth || 300), (n - 1) * 3);
-        spaeter(400, function () {
+        var sk = cw / (k.offsetWidth || 300);
+        requestAnimationFrame(function () {
+          k.classList.add("wsa-kk--flug", "wsa-kk--landet");
+          lage(k, zx - bx, zy - by, sk, (n - 1) * 3);
+        });
+        spaeter(420, function () {
           box.classList.remove("wsa-box--passt");
           void box.offsetWidth;
           box.classList.add("wsa-box--passt");
@@ -996,6 +1002,8 @@
       rueck.appendChild(b);
       rueck.removeAttribute("aria-hidden");
       platz.parentNode.classList.add("wsa-sort__quelle--rueck");
+      hinweis.className = "wsa-sort__hinweis";
+      hinweis.innerHTML = "";
       requestAnimationFrame(function () { rueck.classList.add("wsa-sort__rueck--da"); });
       ansagen(WORT_PASST + ". Gehört zu: " + f.titel + ". " + textAus(a.k.erkl));
       begriffe(t);
@@ -1298,7 +1306,16 @@
         if (f.typ === "beta") { gx = 100 * (f.a - 1) / (f.a + f.b - 2); txt = zahl(gx, 0) + " %"; }
         if (gx == null) { return; }
         var gy = Y(formWert(f, gx, sz)), k = extra.gipfel, bw = txt.length * 7.5 + 16;
-        var oben = Math.max(pt + 2, gy - 34);
+        var hoch = gy;
+        zustand.forEach(function (q) {
+          if (q.deck > 0.05 && ["normal", "beta", "flach", "mix"].indexOf(q.form.typ) >= 0) {
+            for (var dx = -bw / 2; dx <= bw / 2; dx += 4) {
+              var xx = x0 + (X(gx) + dx - pl) / (w - pl - pr) * (x1 - x0);
+              hoch = Math.min(hoch, Y(formWert(q.form, xx, sz)));
+            }
+          }
+        });
+        var oben = Math.max(pt + 2, hoch - 32);
         var g2 = sv("g", { "class": "wsa-gipfel", opacity: Math.min(1, k) }, svg);
         sv("circle", { "class": "wsa-gipfel__punkt", cx: X(gx), cy: gy, r: 5.5 * k }, g2);
         sv("rect", { "class": "wsa-schild", x: X(gx) - bw / 2, y: oben, width: bw, height: 22, rx: 11 }, g2);
@@ -1437,6 +1454,7 @@
       /* Reihenfolge der Antworten je Situation mischen, sonst steht die passende oft vorn */
       sz.wl = mischen(sz.wahlen.slice());
       wahlBox.classList.toggle("wsa-wahlen--satz", satz);
+      rechts.classList.toggle("wsa-kurv__rechts--satz", satz);
       sz.wl.forEach(function (w, n) {
         var b = el("button", "wsa-wahl" + (satz ? " wsa-wahl--satz" : ""));
         b.type = "button";
@@ -1450,6 +1468,10 @@
         }
         var t = el("span", "wsa-wahl__text", w.text);
         b.appendChild(t);
+        var nr = el("span", "wsa-wahl__nr");
+        nr.setAttribute("aria-hidden", "true");
+        nr.textContent = String(n + 1);
+        b.appendChild(nr);
         var mk = el("span", "wsa-wahl__marke");
         mk.setAttribute("aria-hidden", "true");
         b.appendChild(mk);
@@ -1596,6 +1618,13 @@
       ansagen(WORT_NICHT + ": " + w.textRein + ". " + textAus(w.hinweis) + " Wähle noch einmal.");
     }
 
+    /* Ziffern 1 bis 3 wählen eine Kachel, auch ohne Fokus in der Bühne */
+    document.addEventListener("keydown", function (ev) {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.defaultPrevented || !wahlKnoepfe.length || geloest) { return; }
+      if (!sindWirDran(ev)) { return; }
+      var n = parseInt(ev.key, 10);
+      if (n >= 1 && n <= wahlKnoepfe.length) { ev.preventDefault(); fokus(wahlKnoepfe[n - 1]); waehlen(n - 1); }
+    });
     /* Fenstergröße: Bild und kleine Bilder neu zeichnen, mitten in der Bewegung ebenso */
     var rz = 0;
     window.addEventListener("resize", function () {
