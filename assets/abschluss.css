@@ -1,0 +1,1647 @@
+/* =========================================================
+   Beyond p-values: Abschlussaufgabe „Alles zusammen“ (Seite abschluss.qmd).
+   Diese Datei ist in allen drei Workshop-Repos byte-gleich, wie assets/abschluss.js.
+   Wie man die Inhalte schreibt, steht im Hub-Repo unter Feedback/Workshop-Geruest.md,
+   Abschnitt „Abschlussaufgabe“.
+
+   Aufbau:
+     1. Grundgerüst: Bühne, Rückmeldung, Knöpfe
+     2. Workshop 01: Kartenstapel zum Wischen        (.wsa-wisch)
+     3. Workshop 02: Karten in Felder einsortieren   (.wsa-sort)
+     4. Workshop 03: Kurven-Bühne                    (.wsa-kurv)
+     5. Schlussbild „Das nimmst du mit“              (.wsa-ende)
+     6. Schmale Fenster, ruhige Bewegung, ohne JavaScript, Druck
+
+   Farben nur aus den Tokens (--bp-*, --ws-*). „Passt“ und „Passt nicht ganz“ in denselben
+   Farben wie die Auswahlfragen in „Prüfe dich“ (styles.css): Teal mit Haken, gedämpfter
+   Sand mit Kreuz, Wort in normaler Schreibung. Symbol und Wort tragen das Urteil, die
+   Farbe unterstützt nur. Kontraste: Urteil #2F6366 auf #EAF5F4 6,1:1, #6B4F30 auf
+   #F8EEE2 6,6:1; weißes Symbol auf #3A7376 5,4:1 und auf #7A5C3A 6,1:1.
+   Bewegung nur über transform und opacity, Dauer 200 bis 600 ms.
+   ========================================================= */
+
+.ws-abschluss {
+  --wsa-passt-grund: #EAF5F4;
+  --wsa-passt-rand: var(--bp-teal);
+  --wsa-passt-marke: #3A7376;
+  --wsa-passt-text: #2F6366;
+  --wsa-nicht-grund: #F8EEE2;
+  --wsa-nicht-rand: #C9A77C;
+  --wsa-nicht-marke: #7A5C3A;
+  --wsa-nicht-text: #6B4F30;
+  --wsa-grau: #8A94A6;              /* wie GRAU in den Apps (Prior, Vergleich) */
+  --wsa-feder: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Höhe der Bühne am Laptop: passt mit Luft ins Fenster (1366 x 768 und kleiner) */
+  --wsa-h: clamp(22rem, calc(100vh - 15.5rem), 34rem);
+  margin: 0.75rem 0 2.25rem 0;
+}
+
+/* ---------- 1. Grundgerüst ---------- */
+.wsa-aktiv > .wsa-quelle {
+  display: none;
+}
+.wsa-spiel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--wsa-h);
+  padding: 0.9rem 1.1rem 1.1rem 1.1rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-md);
+  background-color: var(--bp-cream);
+  /* feines Punktraster wie Millimeterpapier, sehr zurückhaltend */
+  background-image: radial-gradient(rgba(42, 63, 102, 0.075) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+  box-shadow: var(--ws-shadow-sm);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.wsa-kopf {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem 0;
+}
+main.content .wsa-anleitung {
+  margin: 0;
+  color: var(--bp-ink);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.wsa-anleitung strong {
+  color: var(--bp-navy);
+}
+.wsa-buehne {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wsa-buehne > * {
+  transition: opacity 0.25s ease;
+}
+.wsa-buehne--weg > * {
+  opacity: 0;
+}
+
+/* Symbole (eigene Zeichnungen, 24 x 24, Linie in der Textfarbe) */
+.wsa-bild {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wsa-bild .f {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Rückmeldung: Symbol und Wort wie im Baustein „Prüfe dich“ (Kreis 1,6 rem, Wort 0,84 rem
+   halbfett). In Karte und Rückmeldefeld als Farbband über die volle Breite (--wsa-pad). */
+.wsa-urteil {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.wsa-urteil--band {
+  display: flex;
+  align-self: stretch;
+  margin: 0 calc(-1 * var(--wsa-pad, 1rem)) 0.75rem;
+  padding: 0.6rem var(--wsa-pad, 1rem);
+  border-bottom: 1px solid;
+  font-size: 0.9rem;
+}
+.wsa-marke {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.wsa-marke circle {
+  fill: currentColor;
+}
+.wsa-marke path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wsa-urteil--passt {
+  border-color: var(--wsa-passt-rand);
+  color: var(--wsa-passt-text);
+}
+.wsa-urteil--band.wsa-urteil--passt { background: var(--wsa-passt-grund); }
+.wsa-urteil--band.wsa-urteil--nicht { background: var(--wsa-nicht-grund); }
+.wsa-urteil--passt .wsa-marke {
+  color: var(--wsa-passt-marke);
+}
+.wsa-urteil--nicht {
+  border-color: var(--wsa-nicht-rand);
+  color: var(--wsa-nicht-text);
+}
+.wsa-urteil--nicht .wsa-marke {
+  color: var(--wsa-nicht-marke);
+}
+.wsa-urteil .wsa-marke {
+  animation: wsa-marke-da 0.42s var(--wsa-feder) 0.25s both;
+}
+@keyframes wsa-marke-da {
+  from { transform: scale(0.4); }
+  to   { transform: scale(1); }
+}
+
+/* Knöpfe: rund wie im Hub; Haupt-Knopf Navy, leiser Knopf als Umriss */
+.wsa-knopf,
+main.content a.wsa-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--bp-navy);
+  border-radius: 999px;
+  background: var(--bp-navy);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease), background-color 0.2s ease;
+}
+.wsa-knopf:hover,
+main.content a.wsa-knopf:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ws-shadow-sm);
+  color: #fff;
+}
+.wsa-knopf--leise,
+main.content a.wsa-knopf--leise {
+  background: #fff;
+  color: var(--bp-ink);
+  border-color: var(--ws-border);
+}
+.wsa-knopf--leise:hover,
+main.content a.wsa-knopf--leise:hover {
+  border-color: var(--bp-navy);
+  color: var(--bp-ink);
+}
+.wsa-knopf .wsa-bild {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 2;
+}
+.wsa-kap-zeile {
+  margin: 0;
+  color: var(--ws-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* Kartenrücken: Navy mit feinen Glockenkurven (assets/abschluss.js, muster()) */
+.wsa-muster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.wsa-muster .glocke { fill: none; stroke: var(--bp-cream); stroke-opacity: 0.2; stroke-width: 1.3; }
+.wsa-muster .glocke--hell { stroke-opacity: 0.42; stroke-width: 1.6; }
+.wsa-muster .punkt { fill: var(--bp-coral); }
+
+/* ---------- 2. Workshop 01: Kartenstapel zum Wischen ---------- */
+.wsa-wisch {
+  display: grid;
+  grid-template-columns: minmax(8.75rem, 1fr) minmax(17rem, 27rem) minmax(8.75rem, 1fr);
+  grid-template-areas: "links stapel rechts";
+  align-items: stretch;
+  gap: 0 1.5rem;
+  height: 100%;
+}
+.wsa-stapel {
+  grid-area: stapel;
+  position: relative;
+  align-self: center;
+  height: min(calc(100% - 1.5rem), 22.5rem);
+  min-height: 0;
+  margin-bottom: 1.5rem;          /* Platz für die Karten darunter (Tiefe) */
+  touch-action: pan-y;
+}
+.wsa-seite--links { grid-area: links; }
+.wsa-seite--rechts { grid-area: rechts; }
+
+/* Die beiden Seiten sind zugleich die Knöpfe */
+.wsa-seite {
+  --nah: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 10rem;
+  min-height: 0;
+  margin: 0 0 1.5rem 0;
+  padding: 1rem 0.75rem;
+  border: 1.5px dashed rgba(42, 63, 102, calc(0.22 + var(--nah) * 0.6));
+  border-radius: var(--ws-r-md);
+  background: rgba(255, 255, 255, calc(0.55 + var(--nah) * 0.45));
+  color: var(--bp-navy);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.25s var(--ws-ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s var(--ws-ease);
+}
+.wsa-seite:hover {
+  transform: translateY(-2px);
+  border-style: solid;
+  border-color: var(--bp-navy);
+  background: #fff;
+  box-shadow: var(--ws-shadow-sm);
+}
+.wsa-seite__pfeil {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(42, 63, 102, calc(0.07 + var(--nah) * 0.93));
+  color: var(--bp-navy);
+  transition: background-color 0.15s ease, transform 0.25s var(--ws-ease);
+  transform: translateX(calc(var(--nah) * var(--richtung, 1) * 6px)) scale(calc(1 + var(--nah) * 0.08));
+}
+.wsa-seite--links .wsa-seite__pfeil { --richtung: -1; }
+.wsa-seite__pfeil .wsa-bild {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 2.2;
+}
+.wsa-seite--voll .wsa-seite__pfeil,
+.wsa-seite:hover .wsa-seite__pfeil {
+  background: var(--bp-navy);
+}
+.wsa-seite--voll .wsa-seite__pfeil,
+.wsa-seite:hover .wsa-seite__pfeil {
+  color: #fff;
+}
+.wsa-seite__text {
+  display: flex;
+  align-items: center;
+  min-height: 2.5em;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+/* während der Erklärung treten die Seiten zurück */
+.wsa-spiel--erkl .wsa-seite {
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+/* im Schlussbild gilt die Anleitung nicht mehr (Platz bleibt, nichts springt) */
+.wsa-spiel--ende .wsa-kopf {
+  visibility: hidden;
+}
+.wsa-seite__taste {
+  color: var(--ws-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.wsa-seite--gewaehlt {
+  border-style: solid;
+  border-color: var(--bp-navy);
+  background: #fff;
+}
+
+/* Eine Karte: Lage im Stapel über --tiefe (0 = oben) */
+.wsa-karte {
+  --tiefe: 0;
+  --dreh: 180deg;
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  --kipp: 0deg;
+  transform: translateY(calc(var(--tiefe) * 11px)) scale(calc(1 - var(--tiefe) * 0.045)) rotate(var(--kipp));
+  transform-origin: 50% 100%;
+  transition: transform 0.45s var(--ws-ease), opacity 0.35s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.wsa-karte[data-tiefe="1"] { --kipp: -1.2deg; }
+.wsa-karte[data-tiefe="2"] { --kipp: 1deg; }
+.wsa-karte--neu {
+  opacity: 0;
+  transform: translateY(calc(var(--tiefe) * 11px + 14px)) scale(calc(1 - var(--tiefe) * 0.045 - 0.03));
+}
+.wsa-karte[data-tiefe="0"] {
+  cursor: grab;
+}
+.wsa-karte--zieht {
+  cursor: grabbing;
+  transition: none;
+}
+.wsa-karte--feder {
+  transition: transform 0.5s var(--wsa-feder);
+}
+.wsa-karte--schwung {
+  transition: transform 0.18s var(--ws-ease);
+}
+.wsa-karte--zurueck {
+  transition: transform 0.42s var(--ws-ease);
+}
+.wsa-karte--weg {
+  transition: transform 0.46s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.2s ease 0.24s;
+}
+.wsa-karte--einstecken {
+  opacity: 0;
+  transform: translateY(26px) scale(0.86);
+  transition: transform 0.4s var(--ws-ease), opacity 0.32s ease;
+}
+.wsa-karte__dreh {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ws-r-md);
+  transform-style: preserve-3d;
+  transition: transform 0.56s var(--ws-ease);
+}
+.wsa-karte[data-seite="rueck"] .wsa-karte__dreh,
+.wsa-karte[data-seite="erkl"] .wsa-karte__dreh {
+  transform: rotateY(var(--dreh));
+}
+.wsa-karte__seite {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ws-r-md);
+  background: #fff;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 1px 2px rgba(27, 36, 54, 0.08), 0 10px 28px rgba(27, 36, 54, 0.12);
+  overflow: hidden;
+}
+.wsa-karte[data-tiefe="1"] .wsa-karte__seite,
+.wsa-karte[data-tiefe="2"] .wsa-karte__seite {
+  box-shadow: 0 1px 2px rgba(27, 36, 54, 0.08), 0 4px 10px rgba(27, 36, 54, 0.08);
+}
+.wsa-karte__hinten {
+  transform: rotateY(180deg);
+}
+.wsa-karte__hinten,
+.wsa-sort__rueckseite {
+  background: var(--bp-navy);
+}
+.wsa-karte__hinten::after,
+.wsa-sort__rueckseite::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1.2px solid var(--bp-sand);
+  border-radius: 12px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.wsa-karte__hinten.wsa-karte__hinten--erkl {
+  background: #fff;
+}
+.wsa-karte__hinten--erkl::after {
+  content: none;
+}
+.wsa-karte__vorne {
+  padding: 1.4rem 1.5rem 1.2rem 1.5rem;
+  border: 1px solid var(--ws-border);
+}
+.wsa-karte__kopf {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.wsa-karte__symbol {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--ws-accent-soft);
+  color: var(--ws-accent-text);
+}
+.wsa-karte__thema {
+  color: var(--ws-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+main.content .wsa-karte__aussage {
+  position: relative;
+  display: block;
+  flex: 0 1 auto;
+  max-width: 21em;
+  margin: auto 0;
+  padding-top: 2.3rem;
+  color: var(--bp-ink);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.wsa-karte__aussage::before {
+  /* deutsches öffnendes Anführungszeichen steht tief: über der Aussage im eigenen Raum */
+  content: "„";
+  position: absolute;
+  top: -2.15rem;
+  left: -0.12em;
+  color: var(--ws-accent);
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.wsa-karte__wasser {
+  position: absolute;
+  right: -1.2rem;
+  bottom: -1.4rem;
+  width: 9rem;
+  height: 9rem;
+  color: var(--ws-accent);
+  opacity: 0.07;
+  stroke-width: 1.1;
+  pointer-events: none;
+}
+.wsa-karte__fussnote {
+  margin: 0.6rem 0 0 0;
+  color: var(--ws-muted);
+  font-size: 0.78rem;
+}
+/* Stempel beim Ziehen: Welche Seite gilt, wenn du jetzt loslässt */
+.wsa-stempel {
+  position: absolute;
+  bottom: 1.2rem;
+  padding: 0.22rem 0.6rem;
+  border: 2px solid var(--bp-navy);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--bp-navy);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+}
+.wsa-stempel--rechts {
+  right: 1.2rem;
+  transform: rotate(7deg);
+  opacity: var(--anteil-r, 0);
+}
+.wsa-stempel--links {
+  left: 1.2rem;
+  transform: rotate(-7deg);
+  opacity: var(--anteil-l, 0);
+}
+.wsa-stapel--zeigt-rechts .wsa-karte[data-tiefe="0"] .wsa-stempel--rechts,
+.wsa-stapel--zeigt-links .wsa-karte[data-tiefe="0"] .wsa-stempel--links {
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+/* Erklärseite */
+.wsa-karte__erkl {
+  --wsa-pad: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 1.4rem 1.1rem 1.4rem;
+  border: 1px solid var(--ws-border);
+  border-radius: inherit;
+}
+.wsa-karte__erkl--passt {
+  border: 2px solid var(--wsa-passt-rand);
+}
+.wsa-karte__erkl--nicht {
+  border-color: var(--wsa-nicht-rand);
+  box-shadow: inset 0 0 0 1px var(--wsa-nicht-rand);
+}
+
+main.content .wsa-einordnung-zeile {
+  margin: 0 0 0.4rem 0;
+  color: var(--bp-ink);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.wsa-einordnung-zeile strong {
+  color: var(--bp-navy);
+  font-weight: 700;
+}
+.wsa-einordnung-zeile span {
+  color: var(--ws-muted);
+  font-weight: 500;
+}
+main.content .wsa-erkl-text {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--bp-ink);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.wsa-erkl-text p {
+  margin: 0;
+}
+.wsa-karte__fuss {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+.wsa-karte__erkl > .wsa-kap-zeile {
+  margin-top: 0.45rem;
+}
+main.content .wsa-karte__notiz {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--wsa-nicht-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.wsa-karte__fuss .wsa-knopf {
+  flex: 0 0 auto;
+}
+
+/* Andeutung beim ersten Mal: die oberste Karte deutet beide Richtungen an */
+.wsa-karte--andeutung {
+  animation: wsa-andeutung 1.9s var(--ws-ease) 1;
+}
+@keyframes wsa-andeutung {
+  0%   { transform: none; }
+  20%  { transform: translateX(44px) rotate(3.5deg); }
+  42%  { transform: none; }
+  64%  { transform: translateX(-44px) rotate(-3.5deg); }
+  86%, 100% { transform: none; }
+}
+
+/* ---------- 3. Workshop 02: Karten einsortieren ---------- */
+.wsa-sort {
+  display: grid;
+  grid-template-columns: minmax(17rem, 21rem) 1fr;
+  gap: 1.1rem;
+  height: 100%;
+}
+.wsa-sort__quelle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.wsa-sort__platz {
+  position: relative;
+  flex: 0 0 auto;
+  height: 56%;
+  min-height: 12.5rem;
+}
+.wsa-sort__rueckseite {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ws-r-md);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(27, 36, 54, 0.08), 0 4px 10px rgba(27, 36, 54, 0.08);
+  transform: translate(calc(var(--n) * 6px), calc(var(--n) * 6px));
+  transition: opacity 0.3s ease, transform 0.35s var(--ws-ease);
+}
+.wsa-sort__quelle--rueck .wsa-sort__rueckseite {
+  opacity: 0;
+}
+.wsa-kk {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 0.95rem 1.1rem 1rem 1.1rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-md);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(27, 36, 54, 0.08), 0 10px 28px rgba(27, 36, 54, 0.12);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.4s var(--ws-ease), opacity 0.3s ease, box-shadow 0.25s var(--ws-ease);
+}
+.wsa-kk--neu {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+.wsa-kk--zieht {
+  z-index: 6;
+  cursor: grabbing;
+  transition: box-shadow 0.25s var(--ws-ease);
+  box-shadow: 0 2px 4px rgba(27, 36, 54, 0.1), 0 22px 44px rgba(27, 36, 54, 0.2);
+}
+.wsa-kk--feder {
+  transition: transform 0.52s var(--wsa-feder), box-shadow 0.3s ease;
+}
+.wsa-kk--flug {
+  z-index: 6;
+  transition: transform 0.4s var(--ws-ease), opacity 0.3s ease;
+}
+.wsa-kk--landet > * {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.wsa-kk__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+}
+.wsa-kk__symbol {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--ws-accent-soft);
+  color: var(--ws-accent-text);
+}
+.wsa-kk__symbol .wsa-bild {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.wsa-kk__griff {
+  display: grid;
+  grid-template-columns: repeat(2, 5px);
+  gap: 3px;
+  opacity: 0.6;
+}
+.wsa-kk__griff i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bp-navy);
+}
+main.content .wsa-kk__text {
+  margin: 0;
+  color: var(--bp-ink);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.wsa-kk--andeutung {
+  animation: wsa-kk-andeutung 1.6s var(--ws-ease) 1;
+}
+@keyframes wsa-kk-andeutung {
+  0%   { transform: none; }
+  40%  { transform: translate(var(--ax, 60px), var(--ay, 0px)) rotate(2deg); }
+  62%  { transform: translate(var(--ax, 60px), var(--ay, 0px)) rotate(2deg); }
+  100% { transform: none; }
+}
+.wsa-sort__hinweis {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem;
+  border: 1px dashed rgba(42, 63, 102, 0.22);
+  border-radius: var(--ws-r-md);
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.wsa-sort__hinweis--nicht {
+  border: 1px solid var(--wsa-nicht-rand);
+  background: var(--wsa-nicht-grund);
+}
+main.content .wsa-sort__hinweis p {
+  margin: 0.45rem 0 0 0;
+  color: var(--bp-ink);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.wsa-sort__hinweis-start {
+  color: var(--ws-muted);
+}
+main.content .wsa-sort__hinweis .wsa-sort__hinweis-start {
+  margin: 0;
+  color: var(--ws-muted);
+  font-size: 0.86rem;
+}
+.wsa-sort__rueck {
+  --wsa-pad: 1.15rem;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.15rem 1rem 1.15rem;
+  overflow: hidden;
+  border: 2px solid var(--wsa-passt-rand);
+  border-radius: var(--ws-r-md);
+  background: #fff;
+  box-shadow: var(--ws-shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.14s ease, transform 0.2s var(--ws-ease), visibility 0s linear 0.2s;
+}
+.wsa-sort__rueck--da {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.35s var(--ws-ease), visibility 0s;
+}
+
+.wsa-sort__rueck .wsa-erkl-text {
+  overflow: auto;
+}
+.wsa-sort__rueck .wsa-knopf {
+  align-self: flex-end;
+  margin-top: 0.7rem;
+}
+.wsa-sort__felder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.8rem;
+  min-height: 0;
+}
+.wsa-box {
+  --glanz: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.85rem 0.95rem 0.7rem 0.95rem;
+  border: 1.5px dashed rgba(42, 63, 102, 0.28);
+  border-radius: var(--ws-r-md);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--bp-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s var(--ws-ease), border-color 0.2s ease, background-color 0.25s ease, box-shadow 0.3s var(--ws-ease);
+}
+.wsa-box:hover,
+.wsa-box--ueber {
+  border-style: solid;
+  border-color: var(--bp-navy);
+  background: #fff;
+  box-shadow: var(--ws-shadow-sm);
+}
+.wsa-box.wsa-box--ueber {
+  transform: scale(1.03);
+  border-width: 2px;
+  background: #fff;
+  box-shadow: var(--ws-shadow-md);
+}
+.wsa-box--ueber .wsa-box__titel {
+  color: var(--bp-navy);
+}
+.wsa-box.wsa-box--passt,
+.wsa-box.wsa-box--passt:hover {
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--wsa-passt-rand);
+  background: var(--wsa-passt-grund);
+  animation: wsa-rast 0.5s var(--wsa-feder), wsa-glanz 0.7s ease-out;
+}
+@keyframes wsa-rast {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+@keyframes wsa-glanz {
+  from { box-shadow: 0 0 0 0 rgba(79, 168, 160, 0.45); }
+  to   { box-shadow: 0 0 0 10px rgba(79, 168, 160, 0); }
+}
+.wsa-box.wsa-box--nicht,
+.wsa-box.wsa-box--nicht:hover {
+  border-style: solid;
+  border-color: var(--wsa-nicht-rand);
+  background: var(--wsa-nicht-grund);
+  box-shadow: none;
+  animation: wsa-nicken 0.25s ease-in-out;
+}
+@keyframes wsa-nicken {
+  0%, 100% { transform: none; }
+  33% { transform: translateX(-3px); }
+  66% { transform: translateX(3px); }
+}
+.wsa-box.wsa-box--tipp,
+.wsa-box.wsa-box--tipp:hover {
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--bp-navy);
+}
+.wsa-box.wsa-box--zeig {
+  animation: wsa-glanz-navy 0.8s ease-out;
+}
+@keyframes wsa-glanz-navy {
+  from { box-shadow: 0 0 0 0 rgba(42, 63, 102, 0.35); }
+  to   { box-shadow: 0 0 0 10px rgba(42, 63, 102, 0); }
+}
+.wsa-box {
+  overflow: hidden;
+}
+.wsa-box__wasser {
+  position: absolute;
+  right: -0.8rem;
+  bottom: -0.9rem;
+  width: 7rem;
+  height: 7rem;
+  color: var(--bp-navy);
+  opacity: 0.06;
+  stroke-width: 1.1;
+  pointer-events: none;
+}
+.wsa-box--andeutung {
+  border-style: solid;
+  border-color: var(--bp-navy);
+  background: #fff;
+}
+.wsa-box__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.45rem;
+}
+.wsa-box__symbol {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 12px;
+  background: var(--bp-navy);
+  color: #fff;
+}
+.wsa-box__symbol .wsa-bild {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.wsa-box__nr {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--ws-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ws-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.wsa-box__titel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.wsa-box__unter {
+  min-height: 2.7em;
+  margin-top: 0.15rem;
+  color: var(--ws-muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+/* abgelegte Karten als kleiner Fächer am unteren Rand */
+.wsa-box__ablage {
+  position: relative;
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-height: 1.6rem;
+  margin-top: 0.4rem;
+}
+.wsa-chip {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--i) * 1.7rem);
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 3.1rem;
+  padding-top: 0.35rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ws-accent-text);
+  box-shadow: var(--ws-shadow-sm);
+  overflow: hidden;
+  transform: rotate(calc((var(--i) - 1.5) * 2.6deg));
+  transform-origin: 50% 100%;
+}
+.wsa-chip__streifen {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.4rem;
+  background: var(--ws-accent);
+}
+.wsa-chip .wsa-bild {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 1.9;
+}
+
+/* ---------- 4. Workshop 03: Kurven-Bühne ---------- */
+.wsa-kurv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 16.5rem);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "frage frage" "bild rueck";
+  gap: 0.8rem 1.1rem;
+  height: 100%;
+}
+.wsa-kurv__links {
+  display: contents;
+}
+.wsa-kurv__rechts {
+  grid-area: bild;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.wsa-kurv__frage {
+  grid-area: frage;
+  min-height: 7.6rem;
+  padding: 0.75rem 1.1rem 0.8rem 1.1rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-md);
+  background: #fff;
+  box-shadow: var(--ws-shadow-sm);
+}
+.wsa-kurv__thema {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.3rem 0;
+  color: var(--ws-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wsa-kurv__thema .wsa-bild {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+main.content .wsa-kurv__text {
+  margin: 0;
+  color: var(--bp-ink);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.wsa-kurv__rueck {
+  --wsa-pad: 1.05rem;
+  grid-area: rueck;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.85rem 1.05rem 0.9rem 1.05rem;
+  border: 1px dashed rgba(42, 63, 102, 0.22);
+  border-radius: var(--ws-r-md);
+  background: rgba(255, 255, 255, 0.55);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.wsa-kurv__rueck--passt {
+  padding-top: 0;
+  border: 2px solid var(--wsa-passt-rand);
+  background: #fff;
+}
+.wsa-kurv__rueck--nicht {
+  padding-top: 0;
+  border: 1px solid var(--wsa-nicht-rand);
+  background: #fff;
+}
+main.content .wsa-kurv__leer {
+  margin: auto 0;
+  color: var(--ws-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+.wsa-kurv__leer-bild {
+  width: 5rem;
+  height: 5rem;
+  margin: 0 auto 0.6rem auto;
+  color: var(--bp-navy);
+  opacity: 0.12;
+  stroke-width: 1.2;
+}
+.wsa-kurv__bild--passt {
+  animation: wsa-glanz 0.7s ease-out;
+}
+.wsa-gipfel__punkt { fill: var(--bp-navy); stroke: #fff; stroke-width: 2; }
+.wsa-kurv__rueck .wsa-erkl-text {
+  font-size: 0.93rem;
+}
+.wsa-kurv__rueck .wsa-erkl-text {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wsa-kurv__rueck-fuss {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+}
+.wsa-kurv__rueck-inhalt {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: wsa-auf 0.3s var(--ws-ease);
+}
+@keyframes wsa-auf {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.wsa-legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.2rem 1rem;
+  height: 1.35rem;
+  overflow: hidden;
+  margin: 0 0 0.2rem 0;
+  color: var(--bp-ink);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.wsa-leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+.wsa-leg svg {
+  width: 26px;
+  height: 12px;
+  overflow: visible;
+}
+.wsa-leg--aus {
+  opacity: 0.35;
+}
+.wsa-kurv__bild {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 10.5rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-md);
+  background: #fff;
+  box-shadow: var(--ws-shadow-sm);
+  overflow: hidden;
+}
+.wsa-plot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+/* Linien und Flächen: Farben und Strichart wie in den Apps des Workshops */
+.wsa-plot .achse { stroke: var(--bp-ink); stroke-width: 1; }
+.wsa-plot .gitter { stroke: rgba(42, 63, 102, 0.1); stroke-width: 1; }
+.wsa-plot .tick { stroke: var(--bp-ink); stroke-width: 1; }
+.wsa-plot text { fill: var(--bp-ink); font-size: 12px; }
+.wsa-plot .achsentitel { fill: var(--ws-muted); font-size: 12px; }
+.wsa-plot .wert { font-size: 13px; font-weight: 700; }
+.wsa-plot .wert--leise { fill: var(--ws-muted); font-weight: 600; }
+.wsa-l { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wsa-l--prior, .wsa-l--vorher { stroke: var(--wsa-grau); stroke-dasharray: 0.5 5.5; stroke-width: 3; }
+.wsa-l--daten { stroke: var(--bp-teal); stroke-dasharray: 9 6; }
+.wsa-l--posterior, .wsa-l--quote { stroke: var(--bp-navy); stroke-width: 3.2; }
+.wsa-l--vorhersage, .wsa-l--neu { stroke: var(--bp-coral); stroke-width: 3; }
+.wsa-f { stroke: none; }
+.wsa-f--posterior, .wsa-f--quote { fill: rgba(42, 63, 102, 0.14); }
+.wsa-f--vorhersage { fill: rgba(226, 124, 92, 0.1); }
+.wsa-f--intervall { fill: rgba(42, 63, 102, 0.36); }
+.wsa-punkt { fill: var(--bp-teal); stroke: #fff; stroke-width: 2; }
+.wsa-balken--vorher { fill: var(--wsa-grau); }
+.wsa-balken--nachher { fill: var(--bp-navy); }
+.wsa-balken-rahmen { fill: none; stroke: rgba(42, 63, 102, 0.35); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.wsa-saeule { fill: var(--bp-sand); stroke: #fff; stroke-width: 1; }
+.wsa-grenze { stroke: var(--bp-navy); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.wsa-schild { fill: var(--bp-navy); }
+.wsa-plot .wsa-schild-text { fill: #fff; font-size: 12px; font-weight: 700; }
+.wsa-plot--mini .wsa-l { stroke-width: 2.2; }
+.wsa-plot--mini .wsa-l--prior, .wsa-plot--mini .wsa-l--vorher { stroke-width: 2.4; stroke-dasharray: 0.5 4; }
+.wsa-plot--mini .wsa-l--daten { stroke-dasharray: 6 4; }
+.wsa-plot--mini .grundlinie { stroke: rgba(42, 63, 102, 0.3); stroke-width: 1; }
+.wsa-plot--mini .wsa-punkt { stroke-width: 1.2; }
+.wsa-plot--mini .leise { opacity: 0.55; }
+
+.wsa-wahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+  flex: 0 0 auto;
+  margin-top: 0.75rem;
+}
+.wsa-wahlen--satz {
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+}
+.wsa-wahlen--satz .wsa-wahl {
+  min-height: 0;
+  padding: 0.4rem 0.65rem;
+}
+.wsa-wahlen--satz .wsa-wahl__text {
+  font-size: 0.82rem;
+}
+.wsa-wahl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-width: 0;
+  justify-content: flex-start;
+  min-height: 6.45rem;
+  padding: 0.5rem 0.65rem 0.55rem 0.65rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-sm);
+  background: #fff;
+  color: var(--bp-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--ws-shadow-sm);
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease), border-color 0.2s ease, background-color 0.25s ease, opacity 0.25s ease;
+}
+.wsa-wahl:hover:not([aria-disabled="true"]) {
+  transform: translateY(-2px);
+  border-color: var(--bp-navy);
+  box-shadow: var(--ws-shadow-md);
+}
+.wsa-wahl__bild {
+  display: block;
+  height: 2.6rem;
+}
+.wsa-wahl__bild .wsa-plot {
+  height: 100%;
+}
+.wsa-wahl__text {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.wsa-wahl--satz .wsa-wahl__text {
+  font-weight: 500;
+}
+.wsa-wahl__marke {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.45rem;
+  line-height: 0;
+}
+.wsa-wahl__marke .wsa-marke {
+  width: 1.45rem;
+  height: 1.45rem;
+  filter: drop-shadow(0 1px 2px rgba(27, 36, 54, 0.2));
+  animation: wsa-marke-da 0.34s var(--ws-ease);
+}
+.wsa-wahl--passt {
+  border-color: var(--wsa-passt-rand);
+  background: var(--wsa-passt-grund);
+  box-shadow: inset 0 0 0 1px var(--wsa-passt-rand);
+}
+.wsa-wahl--passt .wsa-wahl__marke { color: var(--wsa-passt-marke); }
+.wsa-wahl--nicht {
+  border-color: var(--wsa-nicht-rand);
+  background: var(--wsa-nicht-grund);
+  box-shadow: inset 0 0 0 1px var(--wsa-nicht-rand);
+}
+.wsa-wahl--nicht .wsa-wahl__marke { color: var(--wsa-nicht-marke); }
+.wsa-wahl--still {
+  opacity: 0.5;
+  cursor: default;
+}
+.wsa-wahl[aria-disabled="true"] {
+  cursor: default;
+}
+.wsa-wahl--andeutung {
+  animation: wsa-wahl-andeutung 0.9s var(--ws-ease) 1 both;
+}
+@keyframes wsa-wahl-andeutung {
+  0%, 100% { transform: none; border-color: var(--ws-border); }
+  45% { transform: translateY(-4px); border-color: var(--bp-navy); box-shadow: var(--ws-shadow-md); }
+}
+
+/* ---------- 5. Schlussbild „Das nimmst du mit“ ---------- */
+.wsa-ende {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.8fr) 1.4fr;
+  align-items: center;
+  gap: 1.75rem;
+  height: 100%;
+  padding: 0 0.6rem;
+}
+.wsa-ende__bild {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.wsa-ende__faecher {
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  overflow: visible;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+}
+.wsa-faecher__karte {
+  transform-box: view-box;
+  transform-origin: 120px 188px;
+  transform: rotate(0deg);
+  transition: transform 0.7s var(--wsa-feder);
+  transition-delay: calc(var(--i) * 0.22s);
+}
+.wsa-ende--da .wsa-faecher__karte {
+  transform: rotate(var(--w));
+}
+.wsa-faecher__innen {
+  transition: transform 0.25s var(--ws-ease);
+}
+.wsa-faecher__karte--hoch .wsa-faecher__innen {
+  transform: translateY(-6px);
+}
+.wsa-faecher__karte rect.k { fill: #fff; stroke: rgba(42, 63, 102, 0.2); stroke-width: 1.2; }
+.wsa-faecher__karte .streifen { fill: var(--ws-accent); stroke: none; }
+.wsa-faecher__karte .ziffer { fill: var(--bp-navy); font-size: 22px; font-weight: 700; }
+.wsa-faecher__linie {
+  fill: none;
+  stroke: var(--ws-accent);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: var(--laenge, 400);
+  stroke-dashoffset: var(--laenge, 400);
+  transition: stroke-dashoffset 1.1s var(--ws-ease) 1.35s;
+}
+.wsa-ende--da .wsa-faecher__linie {
+  stroke-dashoffset: 0;
+}
+.wsa-faecher__punkt {
+  fill: var(--ws-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+}
+.wsa-ende--da .wsa-faecher__punkt {
+  animation: wsa-punkt 0.4s var(--wsa-feder) 2.3s both;
+}
+@keyframes wsa-punkt {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.wsa-ende__kurven .grund { fill: none; stroke: rgba(42, 63, 102, 0.3); stroke-width: 1.5; }
+.wsa-ende__kurven .zug {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: var(--laenge, 400);
+  stroke-dashoffset: var(--laenge, 400);
+  transition: stroke-dashoffset 0.9s var(--ws-ease);
+}
+.wsa-ende__kurven .zug--prior { stroke: var(--wsa-grau); transition-delay: 0.2s; }
+.wsa-ende__kurven .zug--daten { stroke: var(--bp-teal); transition-delay: 0.75s; }
+.wsa-ende__kurven .zug--post { stroke: var(--bp-navy); stroke-width: 3.6; transition-delay: 1.3s; }
+.wsa-ende--da .wsa-ende__kurven .zug { stroke-dashoffset: 0; }
+.wsa-ende__kurven .flaeche { fill: rgba(42, 63, 102, 0.14); opacity: 0; transition: opacity 0.6s ease 2s; }
+.wsa-ende--da .wsa-ende__kurven .flaeche { opacity: 1; }
+/* Strichart wie in den Apps, erst nach dem Zeichnen (die Linie zeichnet sich durchgehend) */
+.wsa-ende__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.wsa-ende__text {
+  min-width: 0;
+}
+.wsa-ende__dach {
+  margin: 0 0 0.2rem 0;
+  color: var(--ws-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+main.content .wsa-ende__titel {
+  margin: 0 0 0.8rem 0;
+  padding: 0;
+  border: 0;
+  color: var(--bp-ink);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.wsa-ende__titel:focus,
+.wsa-ende__titel:focus-visible {
+  outline: none;
+}
+main.content .wsa-ende__liste {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: wsa;
+}
+main.content .wsa-ende__liste li {
+  position: relative;
+  margin: 0 0 0.55rem 0;
+  padding: 0 0 0 2.4rem;
+  color: var(--bp-ink);
+  font-size: 0.97rem;
+  line-height: 1.45;
+  counter-increment: wsa;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.45s var(--ws-ease), color 0.2s ease;
+  transition-delay: calc(0.2s + var(--i) * 0.22s), calc(0.2s + var(--i) * 0.22s), 0s;
+}
+main.content .wsa-ende__liste li.wsa-hoch {
+  color: var(--bp-navy);
+}
+main.content .wsa-ende--da .wsa-ende__liste li {
+  opacity: 1;
+  transform: none;
+}
+.wsa-ende__liste li::before {
+  content: counter(wsa);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--bp-navy);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.wsa-ende__liste li p {
+  margin: 0;
+}
+
+/* ---------- 6a. Schmale Fenster ---------- */
+/* Niedrige Laptop-Fenster (1024 x 576 mit 125 % Zoom): etwas dichter */
+@media (max-height: 640px) and (min-width: 992px) {
+  .wsa-spiel { padding-top: 0.7rem; padding-bottom: 0.8rem; }
+  main.content .wsa-karte__aussage { font-size: 1.12rem; }
+  main.content .wsa-karte__aussage { padding-top: 1.7rem; }
+  .wsa-karte__aussage::before { top: -1.65rem; font-size: 3.2rem; }
+  .wsa-seite { height: 8.5rem; }
+  .wsa-karte__vorne { padding: 1.1rem 1.3rem 1rem 1.3rem; }
+  .wsa-karte__erkl { padding: 0.9rem 1.2rem; }
+  main.content .wsa-erkl-text { font-size: 0.91rem; line-height: 1.45; }
+  .wsa-sort__platz { height: 54%; min-height: 9.5rem; }
+  main.content .wsa-kk__text { font-size: 0.95rem; line-height: 1.38; }
+  .wsa-kk { padding: 0.75rem 0.95rem; }
+  .wsa-kk__kopf { margin-bottom: 0.35rem; }
+  .wsa-kk__symbol { width: 1.9rem; height: 1.9rem; }
+  .wsa-sort__hinweis { margin-top: 0.6rem; padding: 0.6rem 0.8rem; }
+  main.content .wsa-sort__hinweis p { font-size: 0.85rem; }
+  .wsa-sort__felder { gap: 0.6rem; }
+  .wsa-box { padding: 0.55rem 0.75rem 0.45rem 0.75rem; }
+  .wsa-box__kopf { margin-bottom: 0.25rem; }
+  .wsa-box__symbol { width: 1.8rem; height: 1.8rem; border-radius: 10px; }
+  .wsa-box__symbol .wsa-bild { width: 1.1rem; height: 1.1rem; }
+  .wsa-box__titel { font-size: 0.88rem; }
+  .wsa-box__unter { min-height: 0; font-size: 0.78rem; }
+  .wsa-box__ablage { min-height: 2.2rem; margin-top: 0.2rem; }
+  .wsa-chip { width: 1.9rem; height: 2.4rem; left: calc(var(--i) * 1.35rem); }
+  .wsa-wahl__bild { height: 2.2rem; }
+  .wsa-kurv__frage { min-height: 6.4rem; padding: 0.6rem 0.95rem; }
+  main.content .wsa-kurv__text { font-size: 0.92rem; line-height: 1.42; }
+  .wsa-wahl { min-height: 5.4rem; }
+  .wsa-kurv__bild { min-height: 8rem; }
+  .wsa-ende { gap: 1.2rem; }
+  .wsa-ende__faecher { max-width: 11.5rem; }
+  .wsa-ende__bild { gap: 0.6rem; }
+  main.content .wsa-ende__titel { margin-bottom: 0.45rem; font-size: 1.22rem; }
+  main.content .wsa-ende__liste li { margin-bottom: 0.3rem; font-size: 0.875rem; line-height: 1.4; }
+  .wsa-ende__liste li::before { width: 1.35rem; height: 1.35rem; font-size: 0.72rem; }
+}
+/* Tablet, Handy: keine feste Höhe, alles untereinander */
+@media (max-width: 991.98px) {
+  .wsa-spiel {
+    height: auto;
+    min-height: 0;
+  }
+  .wsa-buehne {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 760px) {
+  .wsa-spiel {
+    padding: 0.8rem 0.75rem 0.9rem 0.75rem;
+  }
+  .wsa-wisch {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 25rem auto;
+    grid-template-areas: "stapel stapel" "links rechts";
+    gap: 0.75rem 0.6rem;
+  }
+  .wsa-stapel {
+    margin: 0 0.25rem 1.1rem 0.25rem;
+  }
+  .wsa-seite {
+    flex-direction: row;
+    min-height: 3.4rem;
+    margin: 0;
+    padding: 0.5rem 0.6rem;
+    gap: 0.5rem;
+  }
+  .wsa-seite__pfeil {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex: 0 0 auto;
+  }
+  .wsa-seite__pfeil .wsa-bild { width: 1.2rem; height: 1.2rem; }
+  .wsa-seite__text { font-size: 0.92rem; text-align: left; }
+  .wsa-seite__taste { display: none; }
+  .wsa-karte__vorne { padding: 1.1rem 1.15rem; }
+  main.content .wsa-karte__aussage { font-size: 1.06rem; }
+  .wsa-karte__erkl { padding: 0.9rem 1rem; }
+  main.content .wsa-erkl-text { font-size: 0.92rem; line-height: 1.45; }
+  .wsa-karte__fuss { flex-wrap: wrap; }
+
+  .wsa-sort {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .wsa-sort__quelle {
+    min-height: 19rem;
+  }
+  .wsa-sort__platz { height: 11.5rem; }
+  .wsa-sort__felder {
+    grid-template-rows: auto auto;
+    gap: 0.55rem;
+  }
+  .wsa-box { padding: 0.6rem 0.65rem 0.5rem 0.65rem; }
+  .wsa-box__symbol { width: 1.9rem; height: 1.9rem; border-radius: 10px; }
+  .wsa-box__nr { display: none; }
+  .wsa-box__titel { font-size: 0.9rem; }
+  .wsa-box__unter { font-size: 0.78rem; }
+
+  .wsa-kurv {
+    grid-template-columns: 1fr;
+  }
+  .wsa-kurv { grid-template-areas: none; grid-template-rows: none; }
+  .wsa-kurv__frage { order: 1; }
+  .wsa-kurv__rechts { order: 2; }
+  .wsa-kurv__rueck { order: 3; min-height: 11rem; }
+  .wsa-kurv__bild { flex: 0 0 auto; height: 13rem; }
+  .wsa-wahlen { grid-template-columns: 1fr; }
+  .wsa-wahl { flex-direction: row; align-items: center; gap: 0.7rem; }
+  .wsa-wahl__bild { flex: 0 0 6.5rem; height: 2.4rem; }
+
+  .wsa-ende {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0.4rem 0.2rem;
+  }
+  .wsa-ende__faecher { max-width: 12rem; }
+}
+
+/* ---------- 6b. Ruhige Bewegung: alles bedienbar, nichts fliegt ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .wsa-spiel *,
+  .wsa-spiel *::before {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .wsa-karte--andeutung,
+  .wsa-kk--andeutung,
+  .wsa-wahl--andeutung { animation: none !important; }
+  .wsa-seite:hover,
+  .wsa-wahl:hover,
+  .wsa-knopf:hover { transform: none !important; }
+}
+
+/* ---------- 6c. Ohne JavaScript und im Druck: lesbare Liste ---------- */
+.wsa-quelle > p:first-child,
+.ws-abschluss:not(.wsa-aktiv) > .wsa-liste-titel {
+  margin-top: 0;
+}
+.wsa-ohne-js {
+  display: none;
+}
+@media (scripting: none) {
+  .wsa-ohne-js { display: block; }
+}
+.ws-abschluss:not(.wsa-aktiv) .wsa-aussage,
+.ws-abschluss:not(.wsa-aktiv) .wsa-fall,
+.ws-abschluss:not(.wsa-aktiv) .wsa-feld,
+.ws-abschluss:not(.wsa-aktiv) .wsa-szene,
+.wsa-quelle .wsa-aussage,
+.wsa-quelle .wsa-fall,
+.wsa-quelle .wsa-feld,
+.wsa-quelle .wsa-szene {
+  margin: 0 0 0.75rem 0;
+  padding: 0.75rem 1rem 0.6rem 1rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-sm);
+  background: #fff;
+  break-inside: avoid;
+}
+.ws-abschluss .wsa-aussage > p:first-child,
+.ws-abschluss .wsa-fall > p:first-child,
+.ws-abschluss .wsa-szene > p:first-child {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+.ws-abschluss .wsa-aussage > p:last-child,
+.ws-abschluss .wsa-fall > p:last-child,
+.ws-abschluss .wsa-szene > p:last-child,
+.ws-abschluss .wsa-feld > p:last-child {
+  margin-bottom: 0;
+}
+.ws-abschluss .wsa-einordnung {
+  color: var(--wsa-passt-text);
+  font-weight: 700;
+}
+.ws-abschluss .wsa-kap {
+  color: var(--ws-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.ws-abschluss .wsa-feld {
+  background: var(--bp-cream);
+}
+.ws-abschluss .wsa-tipp,
+.ws-abschluss .wsa-hinweis {
+  color: var(--ws-muted);
+  font-size: 0.9rem;
+}
+.ws-abschluss .wsa-szene ul {
+  margin: 0.2rem 0 0.5rem 0;
+}
+.ws-abschluss .wsa-wahl-q[data-passt="ja"] {
+  color: var(--wsa-passt-text);
+  font-weight: 700;
+}
+.ws-abschluss .wsa-wahl-q[data-passt="ja"]::after {
+  content: " \2713\00a0passt";
+}
+.ws-abschluss .wsa-mitnehmen {
+  margin: 1.25rem 0 0 0;
+  padding: 0.9rem 1.1rem 0.4rem 1.1rem;
+  border-radius: var(--ws-r-sm);
+  background: var(--bp-cream);
+}
+@media print {
+  .wsa-spiel {
+    display: none !important;
+  }
+  .wsa-aktiv > .wsa-quelle {
+    display: block !important;
+  }
+  .wsa-quelle .wsa-aussage,
+  .wsa-quelle .wsa-fall,
+  .wsa-quelle .wsa-feld,
+  .wsa-quelle .wsa-szene {
+    border-color: #bbb;
+  }
+}
+
+/* Einleitungssatz in derselben Zeile wie die Dauer-Pille (spart Höhe am Laptop) */
+.ws-meta .wsa-meta-text {
+  align-self: center;
+  margin-left: 0.35rem;
+  color: var(--ws-muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
