@@ -62,6 +62,15 @@ body {
 .ws-hero :focus-visible {
   outline-color: #fff;
 }
+/* Bootstrap ersetzt den Ring an Links der Kopfzeile durch einen Schatten in Navy,
+   der auf der Navy-Kopfzeile unsichtbar ist. Hier gilt derselbe weiße Ring wie
+   an Logo und Titel, auch am Suchfeld. */
+.navbar .nav-link:focus-visible,
+.navbar #quarto-search .aa-Form:focus-within {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
 
 /* ---------- Kopfzeile im Stil des Hubs, ohne seine Reiter ----------
    Eine Zeile auf Navy, 56 px plus 4 px Unterkante (--ws-accent-bar). Links das Logo,
@@ -464,6 +473,13 @@ main.content h2 {
   font-size: 1.5625rem;
   font-weight: 700;
   line-height: 1.4;
+}
+/* Sprünge („Direkt zur Aufgabe“, Inhaltsverzeichnis) setzen die Überschrift nicht
+   bündig an den oberen Fensterrand, sondern lassen etwas Luft darüber. Der Anker
+   ist bei Quarto der Abschnitt (section), bei manchen Seiten die Überschrift. */
+main.content section[id],
+main.content :is(h2, h3, h4)[id] {
+  scroll-margin-top: 1rem;
 }
 /* Verlaufsbalken vor h2 wie im Hub */
 main.content h2::before {
@@ -1169,6 +1185,25 @@ main.content .shinylive-container {
   .ws-chapters li:hover,
   .ws-more li:hover {
     transform: none;
+  }
+}
+
+/* ---------- Ohne JavaScript ----------
+   Ohne JavaScript startet keine App, und Bootstrap klappt nichts auf. Statt eines
+   Ladehinweises, der nie verschwindet, und eines leeren Felds steht ein klarer Satz.
+   Inhaltsverzeichnis, Auflösung und Lösungen sind offen, damit alles lesbar bleibt. */
+@media (scripting: none) {
+  .ws-loading::before,
+  .ws-loading p,
+  main.content pre.shinylive-python {
+    display: none;
+  }
+  .ws-loading::after {
+    content: "Die App braucht JavaScript. Aufgabe, Auflösung und Lösungen kannst du auch ohne lesen.";
+  }
+  #TOC ul.collapse,
+  main.content .callout .callout-collapse.collapse {
+    display: block;
   }
 }
 
