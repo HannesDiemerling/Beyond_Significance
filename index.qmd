@@ -82,7 +82,7 @@ Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregun
 ## Die anderen Workshops
 
 ::: {.ws-more}
-- [Workshop&nbsp;02&nbsp;·&nbsp;Repräsentativität & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
+- [Workshop&nbsp;02&nbsp;·&nbsp;Reprä&shy;sen&shy;ta&shy;ti&shy;vi&shy;tät & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/) Wie verlässlich verallgemeinert deine Studie?
 - [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/) Bayesianische Intuition aufbauen
 - [[Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/) Alle Workshops, Methoden und Ressourcen im Überblick.
 :::
