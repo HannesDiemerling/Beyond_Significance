@@ -4,7 +4,6 @@ title: "Abschluss: Alles zusammen"
 # bleiben unverändert. Inhalte als Markup, das Skript assets/abschluss.js baut daraus
 # den Kartenstapel; ohne JavaScript und im Druck bleibt die Liste stehen.
 # Schreibweise: Hub-Repo, Feedback/Workshop-Geruest.md, Abschnitt „Abschlussaufgabe“.
-toc: false
 ---
 
 ::: {.ws-meta}

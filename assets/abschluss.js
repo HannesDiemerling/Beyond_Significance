@@ -70,7 +70,12 @@
     t[0] = t[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     return (x < 0 && Math.abs(x) >= Math.pow(10, -(n || 0)) / 2 ? "−" : "") + t.join(",");
   }
-  function fokus(e) { if (e && e.focus) { try { e.focus({ preventScroll: true }); } catch (_) { e.focus(); } } }
+  /* Nach Maus, Finger oder Stift kein sichtbarer Fokusring am Knopf, der danach den Fokus bekommt;
+     nach der Tastatur schon */
+  var zeiger = false;
+  document.addEventListener("pointerdown", function () { zeiger = true; }, true);
+  document.addEventListener("keydown", function () { zeiger = false; }, true);
+  function fokus(e) { if (e && e.focus) { try { e.focus({ preventScroll: true, focusVisible: !zeiger }); } catch (_) { e.focus(); } } }
 
   /* ---------- Symbole (eigene Zeichnungen, 24 x 24) ---------- */
   var BILDER = {
@@ -147,6 +152,15 @@
   function kapZeile(n) {
     var p = el("p", "wsa-kap-zeile");
     p.textContent = kapitelName(n);
+    /* Passt der Kapiteltitel nicht in die Zeile, steht nur „Kapitel N“ da (statt abgeschnitten) */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (n && p.isConnected && p.clientWidth > 0 && p.scrollWidth > p.clientWidth + 1) {
+          p.title = p.textContent;
+          p.textContent = "Kapitel " + n;
+        }
+      });
+    });
     return p;
   }
   /* Glossar-Tooltips nur im Erklärtext (assets/glossar.js), nicht auf den Karten */
@@ -204,12 +218,13 @@
     breite();
     window.addEventListener("resize", breite);
   }
-  /* Breite wie bei den Apps: Die Seite hat kein Inhaltsverzeichnis, die Bühne läuft bis an
-     den rechten Rand des Rasters (1220 px, wie die Kopfzeile), höchstens 1110 px. */
+  /* Breite wie bei den Apps: Die Bühne läuft über die Spalte des Inhaltsverzeichnisses bis an
+     den rechten Rand des Rasters (1220 px, wie die Kopfzeile), höchstens 1110 px. Solange sie
+     im Bild ist, blendet assets/ws.html das Inhaltsverzeichnis aus (ab 992 px, solange es eine Spalte hat). */
   function breite() {
     var leiste = document.querySelector(".navbar > .navbar-container");
     var w = "";
-    if (leiste && window.innerWidth >= 1200) {
+    if (leiste && window.innerWidth >= 992) {
       var rechts = Math.min(leiste.getBoundingClientRect().right - 4, window.innerWidth - 16);
       var links = root.parentElement.getBoundingClientRect().left;
       var raum = Math.floor(rechts - links), eigen = root.parentElement.clientWidth;

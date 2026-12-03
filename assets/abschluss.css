@@ -1463,8 +1463,9 @@ main.content .wsa-ende--da .wsa-ende__liste li {
 }
 
 /* ---------- 6a. Schmale Fenster ---------- */
-/* Niedrige Laptop-Fenster (1024 x 576 mit 125 % Zoom): etwas dichter */
-@media (max-height: 640px) and (min-width: 992px) {
+/* Niedrige Laptop-Fenster: 1024 x 576 (125 % Zoom), aber auch 1366 x 768 und 1280 x 720 mit
+   Browserleisten (Innenhöhe rund 620 bis 660 px): etwas dichter. Grenze 719 px, darüber ist Platz. */
+@media (max-height: 719px) and (min-width: 992px) {
   .wsa-spiel { padding-top: 0.7rem; padding-bottom: 0.8rem; }
   main.content .wsa-karte__aussage { font-size: 1.12rem; }
   main.content .wsa-karte__aussage { padding-top: 1.9rem; }
@@ -1703,6 +1704,10 @@ main.content .wsa-ende--da .wsa-ende__liste li {
   line-height: 1.4;
 }
 
+/* Fokusring in Navy (Coral wirkte neben „Passt nicht ganz“ wie eine Fehlermeldung) */
+.ws-abschluss :focus-visible {
+  outline-color: var(--bp-navy);
+}
 /* Fokusring folgt der Rundung der Karten und Kacheln */
 .wsa-karte:focus-visible,
 .wsa-kk:focus-visible,
@@ -1716,11 +1721,11 @@ main.content .wsa-ende--da .wsa-ende__liste li {
   border-radius: var(--ws-r-sm);
 }
 /* Feldtitel dürfen umbrechen, wo der Platz knapp ist */
-@media (max-width: 1100px), (max-height: 640px) {
+@media (max-width: 1100px), (max-height: 719px) {
   .wsa-box__titel { white-space: normal; hyphens: manual; font-size: 0.86rem; min-height: 2.3em; }
 }
 /* niedrige Laptop-Fenster: Workshop 03 dichter */
-@media (max-height: 640px) and (min-width: 992px) {
+@media (max-height: 719px) and (min-width: 992px) {
   .wsa-kurv { grid-template-columns: minmax(0, 1fr) 14rem; gap: 0.6rem 0.8rem; }
   .wsa-kurv__frage { min-height: 0; padding: 0.5rem 0.9rem; }
   .wsa-kurv__thema { margin-bottom: 0.15rem; }
@@ -1752,7 +1757,7 @@ main.content .wsa-ende--da .wsa-ende__liste li {
 }
 
 /* niedrige Laptop-Fenster (1024 x 576): Felder ohne Untertitel, er steht sinngemäß in der Leitfrage */
-@media (max-height: 640px) and (min-width: 992px) {
+@media (max-height: 719px) and (min-width: 992px) {
   .wsa-box__unter { display: none; }
   .wsa-box__titel { min-height: 0; }
   /* Kurven-Bühne: lieber etwas scrollen als ein gestauchtes Bild */
@@ -1763,7 +1768,7 @@ main.content .wsa-ende--da .wsa-ende__liste li {
 .wsa-kurv__rechts--satz .wsa-kurv__bild {
   min-height: 6.5rem;
 }
-@media (max-height: 640px) and (min-width: 992px) {
+@media (max-height: 719px) and (min-width: 992px) {
   .wsa-kurv__rechts--satz .wsa-kurv__bild { min-height: 5.5rem; }
   .wsa-kurv__rechts--satz .wsa-legende { display: none; }
   .wsa-wahlen--satz .wsa-wahl { padding: 0.3rem 0.55rem; }
