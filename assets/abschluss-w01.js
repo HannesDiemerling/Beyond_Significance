@@ -108,7 +108,8 @@
       e.kappen = h.sv("path", { "class": "w1-a__ki w1-a__ki--kappe" }, svg);
       h.sv("circle", { "class": "w1-a__punkt", cx: X(12).toFixed(1), cy: yI, r: 6 }, svg);
       e.text = h.sv("text", { "class": "w1-a__kitext", x: X(12).toFixed(1), y: yI + 30, "text-anchor": "middle" }, svg);
-      e.name = h.sv("text", { "class": "w1-a__kiname", x: X(12).toFixed(1), y: yI - 16, "text-anchor": "middle" }, svg);
+      /* rechts neben der Null-Linie, damit sie die Beschriftung nicht kreuzt */
+      e.name = h.sv("text", { "class": "w1-a__kiname", x: (X(0) + 8).toFixed(1), y: yI - 16, "text-anchor": "start" }, svg);
       e.name.textContent = "95-%-Konfidenzintervall";
       malen();
     });
@@ -239,7 +240,7 @@
     links.appendChild(hinweis); links.appendChild(bild);
     var seite = h.el("div", "w1-b__seite wsp-tafel");
     seite.innerHTML =
-      '<div class="w1-b__d"><span class="w1-b__dname">Cohens d</span><span class="w1-b__dwert"></span><span class="w1-b__formel"></span></div>' +
+      '<div class="w1-b__d"><span class="w1-b__dname">Cohens d</span><span class="w1-b__dwert"></span><span class="w1-b__formel"></span><span class="w1-b__naehe" aria-hidden="true"></span></div>' +
       '<div class="w1-b__zeile w1-b__zeile--u"><span class="w1-b__zname">Unterschied</span><span class="w1-b__zwert"></span><span class="w1-b__spur"><i></i></span></div>' +
       '<div class="w1-b__zeile w1-b__zeile--s"><span class="w1-b__zname">Streuung</span><span class="w1-b__zwert"></span><span class="w1-b__spur"><i></i></span></div>' +
       '<div class="w1-b__welten">' +
@@ -249,6 +250,8 @@
     wurzel.appendChild(links); wurzel.appendChild(seite);
     ctx.buehne.appendChild(wurzel);
     var dWert = seite.querySelector(".w1-b__dwert"), dFeld = seite.querySelector(".w1-b__d"), dFormel = seite.querySelector(".w1-b__formel");
+    var dNaehe = seite.querySelector(".w1-b__naehe");
+    var FANG = 0.4;   /* Einrasten: so nah (in Minuten) zieht der Griff auf genau d = 0.50 */
     var uWert = seite.querySelector(".w1-b__zeile--u .w1-b__zwert"), uSpur = seite.querySelector(".w1-b__zeile--u i");
     var sWert = seite.querySelector(".w1-b__zeile--s .w1-b__zwert"), sSpur = seite.querySelector(".w1-b__zeile--s i");
 
@@ -288,14 +291,20 @@
       var u0 = 0;
       var schieb = {
         start: function () { halt(); u0 = z.u; wurzel.classList.add("ist-zug"); },
-        zug: function (p) { setU(klemme(runde(u0 - p.dx / pxMin, 0.25), 0, U_MAX)); },
+        zug: function (p) {
+          var roh = u0 - p.dx / pxMin, ziel = z.sd / 2;
+          setU(klemme(Math.abs(roh - ziel) < FANG ? ziel : runde(roh, 0.25), 0, U_MAX));
+        },
         ende: function () { wurzel.classList.remove("ist-zug"); }
       };
       h.ziehen(e.navyF, schieb); h.ziehen(e.gSchieb, schieb);
       var s0 = 0;
       h.ziehen(e.gBreit, {
         start: function () { halt(); s0 = z.sd; wurzel.classList.add("ist-zug"); },
-        zug: function (p) { setSd(klemme(runde(s0 + p.dx / pxMin, 0.5), SD_MIN, SD_MAX)); },
+        zug: function (p) {
+          var roh = s0 + p.dx / pxMin, ziel = 2 * z.u;
+          setSd(klemme(ziel >= SD_MIN && ziel <= SD_MAX && Math.abs(roh - ziel) < FANG ? ziel : runde(roh, 0.5), SD_MIN, SD_MAX));
+        },
         ende: function () { wurzel.classList.remove("ist-zug"); }
       });
       h.griff(e.gSchieb, {
@@ -343,6 +352,9 @@
       dWert.textContent = dZahl().toFixed(2);
       dFormel.textContent = de(z.u, 2) + " min ÷ " + de(z.sd, 1) + " min";
       dFeld.classList.toggle("ist-ziel", trifft());
+      /* Nähe zu 0.50, ohne Wertung: wohin es noch geht */
+      var ab = dZahl() - 0.5, nah = trifft() ? "genau 0.50" : (Math.abs(ab) <= 0.15 ? (ab < 0 ? "fast: etwas weiter auseinander" : "fast: etwas enger zusammen") : "Ziel: d = 0.50");
+      if (dNaehe.textContent !== nah) { dNaehe.textContent = nah; }
       uWert.textContent = de(z.u, 2) + " min"; sWert.textContent = de(z.sd, 1) + " min";
       uSpur.style.transform = "scaleX(" + (z.u / SD_MAX).toFixed(4) + ")";
       sSpur.style.transform = "scaleX(" + (z.sd / SD_MAX).toFixed(4) + ")";
@@ -593,8 +605,8 @@
       h.sv("text", { x: X(A0) - 4, y: yA + 37, "class": "w1-achse__titel" }, e.achse).textContent = b < 520 ? "Zeitgewinn (Minuten)" : "Gemessener Zeitgewinn (Minuten)";
       schwarm(pkt, yA - r - 3, "hy", "hx");
       schwarm(nicht, yS + SH - 13 - r - 3, "sy", "sx", 3, X(A0) + r, X(A1) - r);
-      attr(e.wahr, { x1: X(WAHR), x2: X(WAHR), y1: 22, y2: yA });
-      attr(e.wahrT, { x: X(WAHR), y: 14 });
+      attr(e.wahr, { x1: X(WAHR), x2: X(WAHR), y1: 26, y2: yA });
+      attr(e.wahrT, { x: X(WAHR), y: 18 });
       var sx = X(A0) - 8, sb = X(A1) - X(A0) + 16;
       attr(e.innen, { x: sx, y: yS, width: sb, height: SH });
       attr(e.rand, { x: sx, y: yS, width: sb, height: SH });
@@ -602,7 +614,7 @@
       attr(e.frontR, { x: sx, y: yS, width: sb, height: SH + 8 });
       attr(e.frontG, { x: sx + sb / 2 - 26, y: yS + 3.5, width: 52, height: 6 });
       attr(e.frontT, { x: sx + sb / 2, y: yS + 16 + (SH - 16) / 2 + 5 });
-      attr(e.alleL, { x1: X(MITTEL_ALLE), x2: X(MITTEL_ALLE), y1: 44, y2: yS + SH });
+      attr(e.alleL, { x1: X(MITTEL_ALLE), x2: X(MITTEL_ALLE), y1: 48, y2: yS + SH });
       attr(e.alleT, { x: X(MITTEL_ALLE) + 7, y: yA + 37 });
       e.alleT.textContent = "mit Schublade: " + de(MITTEL_ALLE, 2);
       front(); male(true);
@@ -636,9 +648,9 @@
       gezeigt = m;
       if (!e.mittel) { return; }
       var x = X(m), bT = B < 430 ? 150 : 216, xt = klemme(x, X(A0) - 8 + bT / 2, X(A1) + 8 - bT / 2);
-      attr(e.mittelL, { x1: x, x2: x, y1: 44, y2: yA });
-      attr(e.mittelR, { x: xt - bT / 2, y: 23, width: bT, height: 21 });
-      attr(e.mittelT, { x: xt, y: 38 });
+      attr(e.mittelL, { x1: x, x2: x, y1: 48, y2: yA });
+      attr(e.mittelR, { x: xt - bT / 2, y: 27, width: bT, height: 21 });
+      attr(e.mittelT, { x: xt, y: 42 });
       e.mittelT.textContent = (B < 430 ? "Gedruckt: " : "Durchschnitt gedruckt: ") + de(m, 2) + " min";
       var a = Math.min(X(WAHR), x), bb = Math.abs(x - X(WAHR));
       attr(e.band, { x: a, y: 44, width: bb, height: Math.max(0, yA - 44) });

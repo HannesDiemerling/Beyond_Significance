@@ -505,3 +505,8 @@ main.content .w1-a__unter {
 .w1-b__formel { text-align: right; }
 .w1-c__zn { white-space: nowrap; }
 .w1-c__zw { min-width: 6.5ch; }
+
+/* Station B: Naehe zu d = 0.50, eine feste Zeile, damit nichts springt */
+.w1-b__naehe { flex: 1 0 100%; font-size: 0.72rem; line-height: 1.3; color: var(--ws-muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Station F: Klammern liegen eng an den Bausteinen an */
+.w1-f__nb .w1-f__marke { padding-left: 0.16em; padding-right: 0.16em; margin: 0 -0.05em; }
