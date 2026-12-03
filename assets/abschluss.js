@@ -1,22 +1,21 @@
 /* =========================================================
-   Beyond p-values: Abschlussaufgabe „Alles zusammen“ (Seite abschluss.qmd).
+   Beyond p-values: Abschluss-Parcours (Seite abschluss.qmd).
    Diese Datei ist in allen drei Workshop-Repos byte-gleich, wie assets/abschluss.css.
 
-   Das Skript liest die Inhalte aus dem Markup der Seite (.ws-abschluss) und baut daraus
-   eine von drei Mechaniken (Attribut data-art):
-     "wischen"    Kartenstapel: Karte nach rechts („Stimmt“) oder links („Stimmt so
-                  nicht“) ziehen, danach dreht sie sich um und erklärt (Workshop 01)
-     "sortieren"  Karten mit Situationen in eines von vier Feldern ziehen (Workshop 02)
-     "kurven"     Kurven-Bühne: je Situation das passende Bild wählen, die Kurve
-                  bewegt sich dorthin (Workshop 03)
-   Gemeinsam: Rückmeldung „Passt“ / „Passt nicht ganz“ (Symbol und Wort, nie nur Farbe),
-   gleichwertige Bedienung mit Knöpfen und Tastatur, Ansage für Vorleseprogramme,
-   Schlussbild „Das nimmst du mit“. Nichts wird gezählt, gespeichert oder übertragen.
-   Ohne JavaScript und im Druck bleibt das Markup als lesbare Liste stehen.
-   Wie man die Inhalte schreibt: Hub-Repo, Feedback/Workshop-Geruest.md, „Abschlussaufgabe“.
+   Aufbau:
+     1. Helfer (auch für die Stationen: WSP.h)
+     2. Die drei alten Mechaniken (Kartenstapel, Einsortieren, Kurven-Bühne). Sie leben als
+        Station „alt“ weiter: altMechanik(root, rahmen) startet sie in der Bühne.
+     3. Rahmen: Strecke mit Halten und Zug, Stationskopf, Bühne, Fuß mit Einsicht und Knöpfen,
+        Einstieg, Schlussbild; Anmeldung der Stationen über WSP.station(id, fn).
+   Die Stationen eines Workshops stehen in assets/abschluss-w0N*.js, die Texte in abschluss.qmd.
+   Nichts wird gezählt, gespeichert oder übertragen. Ohne JavaScript und im Druck bleibt das
+   Markup als lesbare Liste stehen (assets/abschluss.css).
+   Bauanleitung: Hub-Repo, Feedback/Parcours-Bauanleitung.md.
    ========================================================= */
 (function () {
   "use strict";
+  if (window.WSP) { return; }
 
   var WORT_PASST = "Passt";
   var WORT_NICHT = "Passt nicht ganz";
@@ -111,10 +110,13 @@
     /* wie im Baustein „Prüfe dich“: dunkler Sandkreis mit Kreuz */
     nein: '<svg class="wsa-marke" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="m7.1 7.1 5.8 5.8M12.9 7.1l-5.8 5.8"/></svg>'
   };
-  function urteil(passt, band) {
+  function urteil(passt, wort) {
     var s = el("span", "wsa-urteil " + (passt ? "wsa-urteil--passt" : "wsa-urteil--nicht"));
-    s.innerHTML = (passt ? MARKE.ja : MARKE.nein) + "<span>" + (passt ? WORT_PASST : WORT_NICHT) + "</span>";
-    if (band) { s.classList.add("wsa-urteil--band"); }
+    var t = el("span", "wsp-urteil__wort");
+    t.textContent = typeof wort === "string" && wort ? wort : (passt ? WORT_PASST : WORT_NICHT);
+    s.innerHTML = passt ? MARKE.ja : MARKE.nein;
+    s.appendChild(t);
+    if (wort === true) { s.classList.add("wsa-urteil--band"); }
     return s;
   }
   /* Kartenrücken: Navy mit drei feinen Glockenkurven und einem Punkt am Gipfel */
@@ -134,10 +136,17 @@
     return s;
   }
 
-  /* ---------- Start ---------- */
-  var root = document.querySelector(".ws-abschluss");
-  if (!root || root.getAttribute("data-wsa-bereit")) { return; }
-  root.setAttribute("data-wsa-bereit", "1");
+  function schuetzen(html) {
+    return html.replace(/(p|t)-(Wert|Werte|Werts|Hacking)/g, "$1‑$2").replace(/(\d+)-%-/g, "$1‑%‑");
+  }
+  function textAus(html) { var d = el("div", null, html); return d.textContent.replace(/\s+/g, " ").trim(); }
+
+  /* ===================================================================
+     DIE DREI ALTEN MECHANIKEN als Station „alt“
+     root: der Block .ws-abschluss (Kopie in der Bühne), R: { aktiv(), erreicht() }
+     =================================================================== */
+  function altMechanik(root, R) {
+  var tot = false;
   var ART = root.getAttribute("data-art") || "wischen";
 
   function daten(name, ersatz) { var v = root.getAttribute("data-" + name); return v == null || v === "" ? ersatz : v; }
@@ -189,10 +198,6 @@
     };
   }
   /* geschützter Bindestrich: „p-“ und „95-%-“ nie allein am Zeilenende (nur auf Karten ohne Tooltips) */
-  function schuetzen(html) {
-    return html.replace(/(p|t)-(Wert|Werte|Werts|Hacking)/g, "$1‑$2").replace(/(\d+)-%-/g, "$1‑%‑");
-  }
-  function textAus(html) { var d = el("div", null, html); return d.textContent.replace(/\s+/g, " ").trim(); }
 
   /* ---------- Hülle: Bühne, Anleitung, Ansage ---------- */
   var spiel, buehne, ansage, quelle, neuGemischt = false;
@@ -215,22 +220,6 @@
     spiel.appendChild(ansage);
     root.appendChild(spiel);
     root.appendChild(quelle);
-    breite();
-    window.addEventListener("resize", breite);
-  }
-  /* Breite wie bei den Apps: Die Bühne läuft über die Spalte des Inhaltsverzeichnisses bis an
-     den rechten Rand des Rasters (1220 px, wie die Kopfzeile), höchstens 1110 px. Solange sie
-     im Bild ist, blendet assets/ws.html das Inhaltsverzeichnis aus (ab 992 px, solange es eine Spalte hat). */
-  function breite() {
-    var leiste = document.querySelector(".navbar > .navbar-container");
-    var w = "";
-    if (leiste && window.innerWidth >= 992) {
-      var rechts = Math.min(leiste.getBoundingClientRect().right - 4, window.innerWidth - 16);
-      var links = root.parentElement.getBoundingClientRect().left;
-      var raum = Math.floor(rechts - links), eigen = root.parentElement.clientWidth;
-      if (raum > eigen + 40) { w = Math.min(1110, raum) + "px"; }
-    }
-    if (root.style.width !== w) { root.style.width = w; root.style.maxWidth = w ? "none" : ""; }
   }
   var ansageTimer = 0;
   function ansagen(text) {
@@ -240,10 +229,14 @@
   }
   /* Bühne leeren mit kurzer Blende, dann neu füllen */
   /* Tasten auf Seitenebene nur, wenn niemand tippt und die Bühne im Bild ist */
+  /* Im Parcours beginnt die Mechanik mit der ersten Karte der Seite; gemischt wird erst nach „Noch einmal mischen“ */
+  function reihenfolge(liste) { return neuGemischt ? mischen(liste.slice()) : liste.slice(); }
   function sindWirDran(ev) {
+    if (tot || !R.aktiv() || !spiel.isConnected) { return false; }
     var t = ev.target;
     if (t && t.closest && t.closest("input, textarea, select, [contenteditable], .navbar, .nav-footer, #quarto-sidebar")) { return false; }
-    if (t && t !== document.body && t.closest && !t.closest(".wsa-spiel")) { return false; }
+    /* im Parcours zählt auch der Stationstitel, der nach „Weiter“ den Fokus hat */
+    if (t && t !== document.body && t.closest && !t.closest(".wsa-spiel") && !t.closest(".wsp-kopf__titel")) { return false; }
     var r = spiel.getBoundingClientRect();
     return r.top < window.innerHeight - 80 && r.bottom > 80;
   }
@@ -257,117 +250,27 @@
     }, 260);
   }
 
-  /* ---------- Schlussbild „Das nimmst du mit“ ---------- */
+
+  /* ---------- Ende der Mechanik: Der Rahmen zeigt die Einsicht, hier bleibt ein ruhiges Schlussbild ---------- */
   function ende(neu) {
-    var m = quelle.querySelector(".wsa-mitnehmen");
-    var titel = m && m.querySelector("strong") ? m.querySelector("strong").textContent.trim() : "Das nimmst du mit";
-    var saetze = m ? alle("li", m).map(function (li) { return li.innerHTML; }) : [];
-    spiel.classList.add("wsa-spiel--ende");
     spiel.classList.remove("wsa-spiel--erkl");
+    R.erreicht();
     wechseln(function () {
-      var box = el("div", "wsa-ende");
-      var links = el("div", "wsa-ende__bild");
-      var fa = ART === "kurven" ? kurvenBild() : faecher(saetze.length);
-      links.appendChild(fa);
-      var knoepfe = el("div", "wsa-ende__knoepfe");
+      var box = el("div", "wsa-fertig");
+      var kreis = el("div", "wsa-fertig__bild");
+      kreis.setAttribute("aria-hidden", "true");
+      kreis.appendChild(muster());
+      var t = el("p", "wsa-fertig__text");
+      t.textContent = daten("geschafft", "Alle Karten liegen") + ".";
       var nochmal = el("button", "wsa-knopf wsa-knopf--leise");
       nochmal.type = "button";
       nochmal.appendChild(bild("mischen"));
       nochmal.appendChild(document.createTextNode("Noch einmal mischen"));
       nochmal.addEventListener("click", function () { neuGemischt = true; neu(); });
-      knoepfe.appendChild(nochmal);
-      var weiterHref = daten("weiter", "");
-      if (weiterHref) {
-        var w = el("a", "wsa-knopf");
-        w.href = weiterHref;
-        w.textContent = daten("weiter-text", "Weiter");
-        w.appendChild(bild("weiter"));
-        knoepfe.appendChild(w);
-      }
-      links.appendChild(knoepfe);
-      var rechts = el("div", "wsa-ende__text");
-      var dach = el("p", "wsa-ende__dach");
-      dach.textContent = daten("geschafft", "Alle Karten liegen");
-      var h = el("p", "wsa-ende__titel");
-      h.textContent = titel;
-      h.setAttribute("role", "heading");
-      h.setAttribute("aria-level", "2");
-      h.setAttribute("tabindex", "-1");
-      var ol = el("ol", "wsa-ende__liste");
-      saetze.forEach(function (s, i) {
-        var li = el("li", null, s);
-        li.style.setProperty("--i", i);
-        /* Satz und Karte gehören zusammen: zeigt man auf das eine, hebt sich das andere */
-        var karte = fa.querySelectorAll(".wsa-faecher__karte")[i];
-        function an() { if (karte) { karte.classList.add("wsa-faecher__karte--hoch"); } li.classList.add("wsa-hoch"); }
-        function aus() { if (karte) { karte.classList.remove("wsa-faecher__karte--hoch"); } li.classList.remove("wsa-hoch"); }
-        li.addEventListener("mouseenter", an); li.addEventListener("mouseleave", aus);
-        if (karte) { karte.addEventListener("mouseenter", an); karte.addEventListener("mouseleave", aus); }
-        ol.appendChild(li);
-      });
-      rechts.appendChild(dach);
-      rechts.appendChild(h);
-      rechts.appendChild(ol);
-      box.appendChild(links);
-      box.appendChild(rechts);
+      box.appendChild(kreis); box.appendChild(t); box.appendChild(nochmal);
       buehne.appendChild(box);
-      begriffe(ol);
-      /* zwei Frames warten, damit die Übergänge vom Ausgangszustand starten */
-      /* erst ein Stapel, kurz Pause, dann fächert er auf */
-      requestAnimationFrame(function () { window.setTimeout(function () { box.classList.add("wsa-ende--da"); }, ruhig() ? 0 : 150); });
-      fokus(h);
-      ansagen(titel + ": " + saetze.map(textAus).join(" "));
+      ansagen(t.textContent);
     });
-  }
-  /* Schlussbild in Workshop 03: Prior, Likelihood, dann zeichnet sich der Posterior */
-  function kurvenBild() {
-    var s = sv("svg", { "class": "wsa-ende__faecher wsa-ende__kurven", viewBox: "0 0 240 190", "aria-hidden": "true", focusable: "false" });
-    function glocke(m, sd, h) {
-      var d = "";
-      for (var i = 0; i <= 80; i++) {
-        var x = 10 + 220 * i / 80, z = (x - m) / sd;
-        d += (i ? "L" : "M") + x.toFixed(1) + " " + (170 - h * Math.exp(-0.5 * z * z)).toFixed(1);
-      }
-      return d;
-    }
-    sv("path", { "class": "grund", d: "M10 170H230" }, s);
-    var prior = sv("path", { "class": "zug zug--prior", d: glocke(150, 30, 62) }, s);
-    var daten = sv("path", { "class": "zug zug--daten", d: glocke(96, 19, 92) }, s);
-    var post = sv("path", { "class": "zug zug--post", d: glocke(108, 15, 128) }, s);
-    sv("path", { "class": "flaeche", d: glocke(108, 15, 128) + "L230 170L10 170Z" }, s);
-    sv("circle", { "class": "wsa-faecher__punkt", cx: 108, cy: 42, r: 5 }, s);
-    [prior, daten, post].forEach(function (p) {
-      p.style.setProperty("--laenge", 400);
-      window.setTimeout(function () { try { p.style.setProperty("--laenge", Math.ceil(p.getTotalLength())); } catch (_) {} }, 0);
-    });
-    return s;
-  }
-  /* Die Karten der Kernsätze fächern sich auf, darunter zeichnet sich eine Glockenkurve */
-  function faecher(n) {
-    n = Math.max(1, Math.min(n || 5, 5));
-    var s = sv("svg", { "class": "wsa-ende__faecher", viewBox: "0 0 240 190", "aria-hidden": "true", focusable: "false" });
-    var winkel = n === 1 ? [0] : Array.apply(null, Array(n)).map(function (_, i) { return -30 + 60 * i / (n - 1); });
-    var mitte = (n - 1) / 2;
-    winkel.forEach(function (w, i) {
-      var g = sv("g", { "class": "wsa-faecher__karte" }, s);
-      g.style.setProperty("--w", w + "deg");
-      g.style.setProperty("--i", i);
-      var innen = sv("g", { "class": "wsa-faecher__innen" }, g);
-      var gross = Math.abs(i - mitte) < 0.6 ? 1.08 : 1;
-      var bw = 54 * gross, bh = 76 * gross, x = 120 - bw / 2, y = 84 - bh;
-      sv("rect", { "class": "k", x: x, y: y, width: bw, height: bh, rx: 8 }, innen);
-      sv("path", { "class": "streifen", d: "M" + x + " " + (y + 12) + "V" + (y + 8) + "a8 8 0 0 1 8-8h" + (bw - 16) + "a8 8 0 0 1 8 8v4z" }, innen);
-      var t = sv("text", { "class": "ziffer", x: 120, y: y + bh / 2 + 14, "text-anchor": "middle" }, innen);
-      t.textContent = String(i + 1);
-    });
-    var d = "M14 176 H52 C80 176 92 120 120 120 S160 176 188 176 H226";
-    var linie = sv("path", { "class": "wsa-faecher__linie", d: d }, s);
-    sv("circle", { "class": "wsa-faecher__punkt", cx: 120, cy: 120, r: 5 }, s);
-    linie.style.setProperty("--laenge", 300);
-    window.setTimeout(function () {
-      try { linie.style.setProperty("--laenge", Math.ceil(linie.getTotalLength())); } catch (_) {}
-    }, 0);
-    return s;
   }
 
   /* ===================================================================
@@ -454,7 +357,7 @@
     }
 
     function start() {
-      deck = mischen(karten.slice()).map(function (k) { return { k: k, el: null }; });
+      deck = reihenfolge(karten).map(function (k) { return { k: k, el: null }; });
       phase = "vorne"; busy = false; zug = null;
       wechseln(function () {
         var w = el("div", "wsa-wisch");
@@ -720,7 +623,7 @@
     var phase = "karte", busy = false, zug = null, andeutungOffen = true, andeutungTimer = [];
 
     function start() {
-      deck = mischen(faelle.slice()).map(function (k) { return { k: k, versuche: 0 }; });
+      deck = reihenfolge(faelle).map(function (k) { return { k: k, versuche: 0 }; });
       phase = "karte"; busy = false; zug = null; aktuell = null; karte = null;
       wechseln(function () {
         var s = el("div", "wsa-sort");
@@ -1357,7 +1260,7 @@
     var links, frageBox, rueckBox, rechts, legende, bildBox, svg, wahlBox, wahlKnoepfe = [], minis = [];
 
     function start() {
-      reihe = mischen(szenen.slice());
+      reihe = reihenfolge(szenen);
       i = 0; ersteSzene = true;
       wechseln(function () {
         var k = el("div", "wsa-kurv");
@@ -1650,12 +1553,779 @@
     start();
   }
 
-  /* ---------- los ---------- */
-  function los() {
-    huelleBauen();
-    if (ART === "sortieren") { sortieren(); }
-    else if (ART === "kurven") { kurven(); }
-    else { wischen(); }
+  huelleBauen();
+  if (ART === "sortieren") { sortieren(); }
+  else if (ART === "kurven") { kurven(); }
+  else { wischen(); }
+  return { aus: function () { tot = true; } };
   }
-  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", los); } else { los(); }
+
+  /* ===================================================================
+     RAHMEN DES PARCOURS
+     Helfer WSP.h, Anmeldung WSP.station(id, fn), Strecke mit Halten und Zug,
+     Stationskopf, Bühne, Fuß mit Einsicht und Knöpfen, Einstieg, Schlussbild.
+     =================================================================== */
+
+  /* ---------- weitere Helfer für Stationen ---------- */
+  function federwert(start, o) {
+    o = o || {};
+    var x = start, v = 0, z = start, raf = 0, zuletzt = 0;
+    var k = o.steif || 170, c = o.daempf || 22, genau = o.genau || 0.0005;
+    function bildF(t) {
+      var dt = Math.min(0.032, (t - zuletzt) / 1000 || 0.016);
+      zuletzt = t;
+      v += (k * (z - x) - c * v) * dt;
+      x += v * dt;
+      if (Math.abs(z - x) < genau && Math.abs(v) < genau * 10) { x = z; v = 0; raf = 0; if (o.schritt) { o.schritt(x); } return; }
+      if (o.schritt) { o.schritt(x); }
+      raf = requestAnimationFrame(bildF);
+    }
+    return {
+      ziel: function (n) {
+        z = n;
+        if (ruhig()) { x = z; v = 0; if (o.schritt) { o.schritt(x); } return; }
+        if (!raf) { zuletzt = performance.now(); raf = requestAnimationFrame(bildF); }
+      },
+      setze: function (n) { x = z = n; v = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } },
+      wert: function () { return x; },
+      stopp: function () { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    };
+  }
+
+  /* Ziehen mit Maus, Finger und Stift. p = { x, y, dx, dy } relativ zu bezug (Vorgabe: nächstes svg, sonst das Element). */
+  function ziehen(k, o) {
+    o = o || {};
+    var s = null;
+    function bezug() { return o.bezug || (k.closest && k.closest("svg")) || k; }
+    function P(ev) {
+      var r = bezug().getBoundingClientRect();
+      return { x: ev.clientX - r.left, y: ev.clientY - r.top, dx: s ? ev.clientX - s.x : 0, dy: s ? ev.clientY - s.y : 0 };
+    }
+    function ende(ev) {
+      if (!s || (ev.pointerId != null && s.id != null && ev.pointerId !== s.id)) { return; }
+      var p = P(ev);
+      s = null;
+      try { k.releasePointerCapture(ev.pointerId); } catch (_) {}
+      if (o.ende) { o.ende(p, ev); }
+    }
+    try { k.style.touchAction = "none"; } catch (_) {}
+    k.addEventListener("pointerdown", function (ev) {
+      if (ev.button > 0 || s) { return; }
+      s = { x: ev.clientX, y: ev.clientY, id: ev.pointerId };
+      if (o.start && o.start(P(ev), ev) === false) { s = null; return; }
+      try { k.setPointerCapture(ev.pointerId); } catch (_) {}
+      ev.preventDefault();
+      if (k.getAttribute && k.getAttribute("tabindex") != null) { fokus(k); }
+    });
+    k.addEventListener("pointermove", function (ev) {
+      if (s && (s.id == null || ev.pointerId === s.id) && o.zug) { o.zug(P(ev), ev); }
+    });
+    k.addEventListener("pointerup", ende);
+    k.addEventListener("pointercancel", ende);
+    k.addEventListener("lostpointercapture", ende);
+    /* touch-action wirkt in Chrome nur am <svg>, nicht an Formen darin: Solange ein Zug läuft,
+       hält dieser Listener den Bildlauf an, sonst bricht der Browser den Zug mit pointercancel ab. */
+    k.addEventListener("touchstart", function (ev) { if (s && ev.cancelable) { ev.preventDefault(); } }, { passive: false });
+    k.addEventListener("touchmove", function (ev) { if (s && ev.cancelable) { ev.preventDefault(); } }, { passive: false });
+  }
+
+  /* Tastatur-Griff: macht aus einem Element einen fokussierbaren Schieber */
+  function griff(k, o) {
+    function neu() {
+      var v = o.wert();
+      k.setAttribute("aria-valuenow", v);
+      if (o.text) { k.setAttribute("aria-valuetext", o.text(v)); }
+    }
+    k.setAttribute("tabindex", "0");
+    k.setAttribute("role", "slider");
+    if (o.name) { k.setAttribute("aria-label", o.name); }
+    k.setAttribute("aria-valuemin", o.min);
+    k.setAttribute("aria-valuemax", o.max);
+    if (o.senkrecht) { k.setAttribute("aria-orientation", "vertical"); }
+    k.addEventListener("keydown", function (ev) {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey) { return; }
+      var t = ev.key, v = o.wert(), s = o.schritt || 1, g = o.grob || s * 5;
+      if (t === "ArrowRight" || t === "ArrowUp") { v += s; }
+      else if (t === "ArrowLeft" || t === "ArrowDown") { v -= s; }
+      else if (t === "PageUp") { v += g; }
+      else if (t === "PageDown") { v -= g; }
+      else if (t === "Home") { v = o.min; }
+      else if (t === "End") { v = o.max; }
+      else { return; }
+      ev.preventDefault();
+      o.setzen(begrenzen(v, o.min, o.max));
+      neu();
+    });
+    k.wspGriff = { neu: neu };
+    neu();
+  }
+
+  function regler(o) {
+    var l = el("label", "wsp-regler");
+    var n = el("span", "wsp-regler__name"); n.textContent = o.name || "";
+    var a = el("output", "wsp-regler__wert");
+    var i = el("input", "wsp-regler__zug");
+    var log = !!o.log && o.min > 0;
+    i.type = "range";
+    if (log) { i.min = 0; i.max = 1000; i.step = 1; }
+    else { i.min = o.min; i.max = o.max; i.step = o.schritt || 1; }
+    function raus() {
+      if (!log) { return +i.value; }
+      var v = o.min * Math.pow(o.max / o.min, +i.value / 1000), s = o.schritt || 1;
+      return begrenzen(Math.round(v / s) * s, o.min, o.max);
+    }
+    function rein(v) { i.value = log ? 1000 * Math.log(v / o.min) / Math.log(o.max / o.min) : v; }
+    function zeige() {
+      var v = raus();
+      a.textContent = o.format ? o.format(v) : zahl(v, 0);
+      i.style.setProperty("--wsp-anteil", ((+i.value - +i.min) / ((+i.max - +i.min) || 1) * 100).toFixed(1) + "%");
+    }
+    rein(o.wert == null ? o.min : o.wert);
+    i.addEventListener("input", function () { zeige(); if (o.aendern) { o.aendern(raus()); } });
+    l.appendChild(n); l.appendChild(a); l.appendChild(i);
+    zeige();
+    l.setze = function (v) { rein(v); zeige(); };
+    l.wert = raus;
+    l.eingabe = i;
+    return l;
+  }
+
+  function knopf(text, o) {
+    o = o || {};
+    var b = el("button", "wsp-knopf" + (o.leise ? " wsp-knopf--leise" : ""));
+    b.type = "button";
+    if (o.bild) { b.appendChild(bild(o.bild)); }
+    var t = el("span", "wsp-knopf__text", text);
+    b.appendChild(t);
+    if (o.klick) { b.addEventListener("click", o.klick); }
+    return b;
+  }
+
+  function schalter(o) {
+    o = o || {};
+    var b = el("button", "wsp-schalter");
+    b.type = "button";
+    b.setAttribute("role", "switch");
+    b.appendChild(el("span", "wsp-schalter__bahn", '<span class="wsp-schalter__knauf"></span>'));
+    var t = el("span", "wsp-schalter__name"); t.innerHTML = o.name || "";
+    b.appendChild(t);
+    b.setze = function (an) { b.setAttribute("aria-checked", an ? "true" : "false"); };
+    b.an = function () { return b.getAttribute("aria-checked") === "true"; };
+    b.setze(!!o.an);
+    b.addEventListener("click", function () { var an = !b.an(); b.setze(an); if (o.aendern) { o.aendern(an); } });
+    return b;
+  }
+
+  /* Zeichenfläche in echten Pixeln: füllt das Elternelement, zeichne(svg, b, h) bei jeder Größenänderung */
+  function flaeche(eltern, zeichne) {
+    var s = sv("svg", { "class": "wsp-flaeche", focusable: "false" }, eltern);
+    var b0 = -1, h0 = -1;
+    function neu() {
+      var b = eltern.clientWidth, hh = eltern.clientHeight;
+      if (b < 2 || hh < 2) { return; }
+      b0 = b; h0 = hh;
+      s.setAttribute("width", b); s.setAttribute("height", hh);
+      zeichne(s, b, hh);
+    }
+    function beiGroesse() { if (eltern.clientWidth !== b0 || eltern.clientHeight !== h0) { neu(); } }
+    if (window.ResizeObserver) { new window.ResizeObserver(beiGroesse).observe(eltern); }
+    else { window.addEventListener("resize", beiGroesse); }
+    neu();
+    return { svg: s, neu: neu, b: function () { return eltern.clientWidth; }, h: function () { return eltern.clientHeight; } };
+  }
+
+  function skala(d0, d1, r0, r1) {
+    var f = function (x) { return r0 + (x - d0) / (d1 - d0) * (r1 - r0); };
+    f.zurueck = function (p) { return d0 + (p - r0) / (r1 - r0) * (d1 - d0); };
+    return f;
+  }
+  /* waagerechte Achse mit Strichen, Zahlen und Titel in eine Gruppe g */
+  function achse(g, o) {
+    var X = o.skala, y = o.y, i, n = Math.round((o.bis - o.von) / o.schritt);
+    sv("path", { "class": "wsp-achse__linie", d: "M" + X(o.von).toFixed(1) + " " + y + "H" + X(o.bis).toFixed(1) }, g);
+    for (i = 0; i <= n; i++) {
+      var w = o.von + i * o.schritt, x = X(w).toFixed(1);
+      sv("path", { "class": "wsp-achse__strich", d: "M" + x + " " + y + "v5" }, g);
+      var t = sv("text", { "class": "wsp-achse__zahl" + (o.klein ? " wsp-achse__zahl--klein" : ""), x: x, y: y + 19, "text-anchor": "middle" }, g);
+      t.textContent = o.format ? o.format(w) : zahl(w, 0);
+    }
+    if (o.titel) {
+      var ti = sv("text", { "class": "wsp-achse__titel", x: ((X(o.von) + X(o.bis)) / 2).toFixed(1), y: y + 38, "text-anchor": "middle" }, g);
+      ti.textContent = o.titel;
+    }
+    return g;
+  }
+  function pfad(fn, von, bis, X, Y, n) {
+    var d = "", i;
+    n = n || 120;
+    for (i = 0; i <= n; i++) {
+      var x = von + (bis - von) * i / n;
+      d += (i ? "L" : "M") + X(x).toFixed(1) + " " + Y(fn(x)).toFixed(1);
+    }
+    return d;
+  }
+
+  /* ---------- Statistik ---------- */
+  function lgamma(z) {
+    var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var x = z, y = z, t = x + 5.5, s = 1.000000000190015;
+    t -= (x + 0.5) * Math.log(t);
+    for (var j = 0; j < 6; j++) { s += c[j] / ++y; }
+    return -t + Math.log(2.5066282746310005 * s / x);
+  }
+  function erfc(x) {
+    var z = Math.abs(x), t = 2 / (2 + z), ty = 4 * t - 2, d = 0, dd = 0, tmp, j;
+    var c = [-1.3026537197817094, 6.4196979235649026e-1, 1.9476473204185836e-2, -9.561514786808631e-3, -9.46595344482036e-4,
+      3.66839497852761e-4, 4.2523324806907e-5, -2.0278578112534e-5, -1.624290004647e-6, 1.303655835580e-6, 1.5626441722e-8,
+      -8.5238095915e-8, 6.529054439e-9, 5.059343495e-9, -9.91364156e-10, -2.27365122e-10, 9.6467911e-11, 2.394038e-12,
+      -6.886027e-12, 8.94487e-13, 3.13092e-13, -1.12708e-13, 3.81e-16, 7.106e-15, -1.523e-15, -9.4e-17, 1.21e-16, -2.8e-17];
+    for (j = c.length - 1; j > 0; j--) { tmp = d; d = ty * d - dd + c[j]; dd = tmp; }
+    var r = t * Math.exp(-z * z + 0.5 * (c[0] + ty * d) - dd);
+    return x >= 0 ? r : 2 - r;
+  }
+  function normPdf(x, m, sd) {
+    m = m || 0; sd = sd == null ? 1 : sd;
+    var z = (x - m) / sd;
+    return Math.exp(-0.5 * z * z) / (sd * 2.5066282746310002);
+  }
+  function normCdf(x, m, sd) {
+    m = m || 0; sd = sd == null ? 1 : sd;
+    return 0.5 * erfc(-(x - m) / (sd * Math.SQRT2));
+  }
+  function normInv(p) {
+    if (p <= 0) { return -Infinity; }
+    if (p >= 1) { return Infinity; }
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    var q, r, x;
+    if (p < 0.02425) {
+      q = Math.sqrt(-2 * Math.log(p));
+      x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    } else if (p <= 1 - 0.02425) {
+      q = p - 0.5; r = q * q;
+      x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    } else {
+      q = Math.sqrt(-2 * Math.log(1 - p));
+      x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    /* ein Schritt nach Halley macht den Wert auf volle Genauigkeit */
+    var e = normCdf(x) - p, u = e * 2.5066282746310002 * Math.exp(x * x / 2);
+    return x - u / (1 + x * u / 2);
+  }
+  /* regularisierte unvollständige Betafunktion (Kettenbruch) */
+  function betaI(x, a, b) {
+    if (x <= 0) { return 0; }
+    if (x >= 1) { return 1; }
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    function kb(x, a, b) {
+      var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap, m, m2, aa, del, hh;
+      if (Math.abs(d) < 1e-300) { d = 1e-300; }
+      d = 1 / d; hh = d;
+      for (m = 1; m <= 300; m++) {
+        m2 = 2 * m;
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+        d = 1 + aa * d; if (Math.abs(d) < 1e-300) { d = 1e-300; }
+        c = 1 + aa / c; if (Math.abs(c) < 1e-300) { c = 1e-300; }
+        d = 1 / d; hh *= d * c;
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+        d = 1 + aa * d; if (Math.abs(d) < 1e-300) { d = 1e-300; }
+        c = 1 + aa / c; if (Math.abs(c) < 1e-300) { c = 1e-300; }
+        d = 1 / d; del = d * c; hh *= del;
+        if (Math.abs(del - 1) < 3e-14) { break; }
+      }
+      return hh;
+    }
+    return x < (a + 1) / (a + b + 2) ? bt * kb(x, a, b) / a : 1 - bt * kb(1 - x, b, a) / b;
+  }
+  function tCdf(t, df) {
+    var p = 0.5 * betaI(df / (df + t * t), df / 2, 0.5);
+    return t >= 0 ? 1 - p : p;
+  }
+  function tInv(p, df) {
+    if (p <= 0) { return -Infinity; }
+    if (p >= 1) { return Infinity; }
+    var lo = -1, hi = 1, i, m;
+    while (tCdf(lo, df) > p) { lo *= 2; }
+    while (tCdf(hi, df) < p) { hi *= 2; }
+    for (i = 0; i < 90; i++) { m = (lo + hi) / 2; if (tCdf(m, df) < p) { lo = m; } else { hi = m; } }
+    return (lo + hi) / 2;
+  }
+  function betaPdf(x, a, b) {
+    if (x <= 0 || x >= 1) { return 0; }
+    return Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + (a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x));
+  }
+  function zufall(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function normal(rnd) {
+    var u = 0, v = 0;
+    while (u === 0) { u = rnd(); }
+    v = rnd();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  var h = {
+    el: el, sv: sv, alle: alle, mischen: mischen, begrenzen: begrenzen, zw: zw, zahl: zahl, ruhig: ruhig, spaeter: spaeter,
+    bild: bild, urteil: function (passt, wort) { var u = urteil(passt, wort); u.classList.add("wsp-urteil"); return u; }, animiere: animiere, weich: weich, feder: feder, federwert: federwert,
+    ziehen: ziehen, griff: griff, regler: regler, knopf: knopf, schalter: schalter,
+    flaeche: flaeche, skala: skala, achse: achse, pfad: pfad,
+    glocke: function (mitte, sd) { return function (x) { return normPdf(x, mitte, sd); }; },
+    fokus: fokus,
+    stat: {
+      normPdf: normPdf, normCdf: normCdf, normInv: normInv, tCdf: tCdf, tInv: tInv,
+      pZweiseitigT: function (t, df) { return 2 * (1 - tCdf(Math.abs(t), df)); },
+      betaPdf: betaPdf, lgam: lgamma, zufall: zufall, normal: normal
+    }
+  };
+
+  /* ---------- Anmeldung ---------- */
+  var STATIONEN = {}, laeufe = [];
+  var WSP = window.WSP = {
+    h: h,
+    station: function (id, fn) {
+      STATIONEN[id] = fn;
+      laeufe.forEach(function (p) { p.gemeldet(id); });
+    }
+  };
+
+  /* Die drei alten Mechaniken leben als Station „alt“ weiter: Der Block .ws-abschluss der Station
+     wird je Aufbau frisch kopiert und in der Bühne gestartet. */
+  WSP.station("alt", function (ctx) {
+    var roh = ctx.block ? ctx.block.querySelector(".ws-abschluss") : null;
+    if (!roh) { return {}; }
+    var kopie = roh.cloneNode(true);
+    kopie.classList.add("wsa-im-parcours");
+    ctx.buehne.appendChild(kopie);
+    var m = altMechanik(kopie, { aktiv: ctx.aktiv, erreicht: function () { ctx.erreicht(); } });
+    return {
+      zeig: function () { ctx.erreicht(); },
+      abbauen: function () { if (m && m.aus) { m.aus(); } }
+    };
+  });
+
+  /* ---------- der Parcours ---------- */
+  var ZUG = '<svg class="wsp-zug__bild" viewBox="0 0 44 20" aria-hidden="true" focusable="false">' +
+    '<path class="wsp-zug__leib" d="M3 4.5A3.5 3.5 0 0 1 6.500 1H31c6.500 0 11 5.200 11 10.500V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' +
+    '<path class="wsp-zug__fenster" d="M7 5h5v4H7zM14.500 5h5v4h-5zM22 5h5v4h-5zM29.500 5h2.300c2.700 0 4.700 1.700 5.700 4h-8z"/>' +
+    '<path class="wsp-zug__band" d="M3 11.500h39"/>' +
+    '<circle class="wsp-zug__rad" cx="10" cy="16.500" r="2.300"/><circle class="wsp-zug__rad" cx="33" cy="16.500" r="2.300"/></svg>';
+
+  function kapitelText(k) {
+    var t = (k || "").split(/[\s,]+/).filter(function (x) { return x; });
+    if (!t.length) { return "Quer durch den Workshop"; }
+    if (t.length === 1) { return "Kapitel " + t[0]; }
+    return "Kapitel " + t.slice(0, -1).join(", ") + " und " + t[t.length - 1];
+  }
+  function innen(knoten) {
+    if (!knoten) { return ""; }
+    var ps = alle(":scope > p", knoten);
+    if (ps.length === 1 && knoten.children.length === 1) { return ps[0].innerHTML.trim(); }
+    return knoten.innerHTML.trim();
+  }
+
+  function parcours(root) {
+    if (root.getAttribute("data-wsp-bereit")) { return; }
+    root.setAttribute("data-wsp-bereit", "1");
+    root.classList.add("bp-no-tip");
+
+    var FALL = root.getAttribute("data-fall") || "Abschluss";
+    var ein = root.querySelector(":scope > .wsp-einstieg");
+    var st = alle(":scope > .wsp-station", root).map(function (b, i) {
+      var tp = b.querySelector(":scope > p > strong");
+      return {
+        nr: i, id: b.getAttribute("data-station") || "", halt: b.getAttribute("data-halt") || String(i + 1),
+        kapitel: b.getAttribute("data-kapitel") || "", bildName: b.getAttribute("data-bild") || "kurve",
+        titel: tp ? tp.innerHTML : (b.getAttribute("data-halt") || ""),
+        auftrag: innen(b.querySelector(":scope > .wsp-auftrag")),
+        einsicht: innen(b.querySelector(":scope > .wsp-einsicht")),
+        kern: innen(b.querySelector(":scope > .wsp-kern")),
+        block: b, feld: null, api: null, gebaut: false, erreicht: false, besucht: false, auftragJetzt: null, einsichtJetzt: null
+      };
+    });
+    if (!st.length) { return; }
+    var N = st.length, ort = -1, merken = {}, selbst = { gemeldet: gemeldet };
+
+    /* ----- Gerüst ----- */
+    var quelle = el("div", "wsp-quelle");
+    while (root.firstChild) { quelle.appendChild(root.firstChild); }
+    var rahmen = el("section", "wsp-rahmen");
+    rahmen.setAttribute("aria-label", "Abschluss-Parcours: " + FALL);
+    /* unsichtbare Marke: assets/ws.html blendet das Inhaltsverzeichnis aus, solange eine .ws-abschluss im Bild ist */
+    var marke = el("div", "ws-abschluss wsp-marke");
+    marke.setAttribute("aria-hidden", "true");
+
+    var strecke = el("nav", "wsp-strecke");
+    strecke.setAttribute("aria-label", "Strecke: " + FALL);
+    var gleis = el("div", "wsp-strecke__gleis", '<span class="wsp-strecke__gefahren"></span>');
+    var zug = el("div", "wsp-zug", ZUG);
+    zug.setAttribute("aria-hidden", "true");
+    var halte = el("ol", "wsp-strecke__halte");
+    var haltKnopf = [];
+    function haltBauen(n, name) {
+      var li = el("li", "wsp-halt"), b = el("button", "wsp-halt__knopf");
+      b.type = "button";
+      b.appendChild(el("span", "wsp-halt__punkt"));
+      var t = el("span", "wsp-halt__name"); t.innerHTML = name;
+      b.appendChild(t);
+      b.addEventListener("click", function () { geh(n, true); });
+      li.appendChild(b); halte.appendChild(li);
+      haltKnopf.push(b);
+    }
+    haltBauen(-1, "Start");
+    st.forEach(function (s) { haltBauen(s.nr, s.halt); });
+    haltBauen(N, "Ziel");
+    strecke.appendChild(gleis); strecke.appendChild(halte); strecke.appendChild(zug);
+
+    var ansicht = el("div", "wsp-ansicht");
+
+    /* Einstieg */
+    var einstieg = el("div", "wsp-start");
+    var eText = el("div", "wsp-start__text");
+    var eDach = el("p", "wsp-dach"); eDach.textContent = "Abschluss-Parcours";
+    var eTitel = el("p", "wsp-start__titel"); eTitel.textContent = FALL;
+    eTitel.setAttribute("role", "heading"); eTitel.setAttribute("aria-level", "2"); eTitel.setAttribute("tabindex", "-1");
+    eText.appendChild(eDach); eText.appendChild(eTitel);
+    if (ein) {
+      alle(":scope > p", ein).forEach(function (p, i) {
+        if (i === 0 && p.children.length === 1 && p.firstElementChild.tagName === "STRONG" && p.textContent.trim() === p.firstElementChild.textContent.trim()) { return; }
+        var q = el("p", "wsp-start__satz"); q.innerHTML = p.innerHTML; eText.appendChild(q);
+      });
+    }
+    var eLos = knopf("Los geht’s", { bild: "weiter", klick: function () { geh(0, true); } });
+    eLos.classList.add("wsp-knopf--gross", "wsp-knopf--bild-hinten");
+    var eZeile = el("div", "wsp-start__knoepfe"); eZeile.appendChild(eLos);
+    eText.appendChild(eZeile);
+    var eBild = el("div", "wsp-start__bild");
+    eBild.setAttribute("aria-hidden", "true");
+    eBild.appendChild(muster());
+    einstieg.appendChild(eText); einstieg.appendChild(eBild);
+
+    /* Station: Kopf, Bühne, Fuß */
+    var halt = el("div", "wsp-station-b");
+    var kopf = el("header", "wsp-kopf");
+    var kSymbol = el("span", "wsp-kopf__symbol"); kSymbol.setAttribute("aria-hidden", "true");
+    var kTitel = el("p", "wsp-kopf__titel");
+    kTitel.setAttribute("role", "heading"); kTitel.setAttribute("aria-level", "2"); kTitel.setAttribute("tabindex", "-1");
+    var kKap = el("span", "wsp-kopf__kapitel");
+    var kAuftrag = el("div", "wsp-kopf__auftrag");
+    var kZeile = el("div", "wsp-kopf__zeile");
+    kZeile.appendChild(kSymbol); kZeile.appendChild(kTitel); kZeile.appendChild(kKap);
+    kopf.appendChild(kZeile); kopf.appendChild(kAuftrag);
+    var buehne = el("div", "wsp-buehne");
+    var fuss = el("footer", "wsp-fuss");
+    var fEinsicht = el("div", "wsp-einsicht-b");
+    fEinsicht.setAttribute("role", "status");
+    var fKnoepfe = el("div", "wsp-fuss__knoepfe");
+    var bZeig = knopf("Zeig es mir", { leise: true, klick: function () { zeigMir(); } });
+    bZeig.classList.add("wsp-knopf--zeig");
+    var bZurueck = knopf("Zurück", { leise: true, bild: "links", klick: function () { geh(ort - 1, true); } });
+    bZurueck.classList.add("wsp-knopf--rund");
+    bZurueck.setAttribute("aria-label", "Zurück");
+    bZurueck.title = "Zurück";
+    var bWeiter = knopf("Weiter", { bild: "weiter", klick: function () { geh(ort + 1, true); } });
+    bWeiter.classList.add("wsp-knopf--weiter", "wsp-knopf--bild-hinten");
+    fKnoepfe.appendChild(bZeig); fKnoepfe.appendChild(bZurueck); fKnoepfe.appendChild(bWeiter);
+    fuss.appendChild(fEinsicht); fuss.appendChild(fKnoepfe);
+    halt.appendChild(kopf); halt.appendChild(buehne); halt.appendChild(fuss);
+
+    /* Schlussbild */
+    var schluss = el("div", "wsp-schluss");
+
+    var ansage = el("p", "visually-hidden wsp-ansage");
+    ansage.setAttribute("aria-live", "polite"); ansage.setAttribute("aria-atomic", "true");
+
+    ansicht.appendChild(einstieg); ansicht.appendChild(halt); ansicht.appendChild(schluss);
+    rahmen.appendChild(strecke); rahmen.appendChild(ansicht); rahmen.appendChild(ansage);
+    root.appendChild(marke); root.appendChild(rahmen); root.appendChild(quelle);
+    root.classList.add("wsp-aktiv");
+
+    /* ----- Breite wie bei den Apps: über die Spalte des Inhaltsverzeichnisses bis an den Rand des Rasters ----- */
+    function breite() {
+      var leiste = document.querySelector(".navbar > .navbar-container");
+      var w = "";
+      if (leiste && window.innerWidth >= 992 && root.parentElement) {
+        var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        var rechts = Math.min(leiste.getBoundingClientRect().right - 4, window.innerWidth - 16);
+        var links = root.parentElement.getBoundingClientRect().left;
+        var raum = Math.floor(rechts - links), eigen = root.parentElement.clientWidth;
+        if (raum > eigen + 40) { w = Math.round(Math.min(59 * rem, raum)) + "px"; }
+      }
+      if (root.style.width !== w) { root.style.width = w; root.style.maxWidth = w ? "none" : ""; }
+    }
+
+    /* ----- Ansage, gedrosselt ----- */
+    var ansageT = 0, ansageZuletzt = "";
+    function ansagen(text) {
+      text = String(text == null ? "" : text);
+      clearTimeout(ansageT);
+      ansageT = window.setTimeout(function () {
+        if (text === ansageZuletzt) { ansage.textContent = ""; }
+        ansageZuletzt = text;
+        window.setTimeout(function () { ansage.textContent = text; }, 60);
+      }, 350);
+    }
+
+    /* ----- Zug und Halte ----- */
+    function zugSetzen(sofort) {
+      var i = ort + 1, b = haltKnopf[i];
+      if (!b) { return; }
+      var p = b.querySelector(".wsp-halt__punkt");
+      var rs = strecke.getBoundingClientRect(), rp = p.getBoundingClientRect();
+      var r0 = haltKnopf[0].querySelector(".wsp-halt__punkt").getBoundingClientRect();
+      var r1 = haltKnopf[haltKnopf.length - 1].querySelector(".wsp-halt__punkt").getBoundingClientRect();
+      if (!rs.width) { return; }
+      var x = rp.left + rp.width / 2 - rs.left, x0 = r0.left + r0.width / 2 - rs.left, x1 = r1.left + r1.width / 2 - rs.left;
+      if (sofort) { strecke.classList.add("wsp-strecke--sofort"); }
+      gleis.style.left = x0.toFixed(1) + "px";
+      gleis.style.width = (x1 - x0).toFixed(1) + "px";
+      gleis.firstChild.style.transform = "scaleX(" + ((x - x0) / ((x1 - x0) || 1)).toFixed(4) + ")";
+      zug.style.transform = "translateX(" + x.toFixed(1) + "px)";
+      if (sofort) { void strecke.offsetWidth; strecke.classList.remove("wsp-strecke--sofort"); }
+    }
+    function halteZeigen() {
+      haltKnopf.forEach(function (b, i) {
+        var n = i - 1, s = st[n];
+        var hier = n === ort;
+        b.classList.toggle("wsp-halt__knopf--hier", hier);
+        b.classList.toggle("wsp-halt__knopf--besucht", n < 0 || (s ? s.besucht : false));
+        b.classList.toggle("wsp-halt__knopf--gesehen", !!(s && s.erreicht));
+        if (hier) { b.setAttribute("aria-current", "step"); } else { b.removeAttribute("aria-current"); }
+      });
+    }
+
+    /* ----- Kopf und Fuß der aktuellen Station ----- */
+    function kopfZeigen() {
+      var s = st[ort];
+      if (!s) { return; }
+      kSymbol.innerHTML = ""; kSymbol.appendChild(bild(s.bildName));
+      kTitel.innerHTML = s.titel;
+      kKap.innerHTML = "";
+      var hn = el("span", "wsp-kopf__haltname"); hn.innerHTML = s.halt;
+      kKap.appendChild(hn);
+      kKap.appendChild(document.createTextNode(kapitelText(s.kapitel)));
+      kAuftrag.innerHTML = s.auftragJetzt != null ? s.auftragJetzt : s.auftrag;
+    }
+    function fussZeigen() {
+      var s = st[ort];
+      if (!s) { return; }
+      var html = s.erreicht ? (s.einsichtJetzt != null ? s.einsichtJetzt : s.einsicht) : "";
+      var neuH = html ? '<span class="wsp-einsicht-b__dach">Das hast du gerade gesehen:</span> <span class="wsp-einsicht-b__text">' + html + "</span>" : "";
+      if (fEinsicht.getAttribute("data-html") !== neuH) {
+        fEinsicht.setAttribute("data-html", neuH);
+        fEinsicht.innerHTML = neuH;
+        fEinsicht.classList.remove("wsp-einsicht-b--da");
+        fEinsicht.classList.remove("wsp-einsicht-b--eng");
+        if (neuH) {
+          void fEinsicht.offsetWidth;
+          fEinsicht.classList.add("wsp-einsicht-b--da");
+          if (fEinsicht.scrollHeight > fEinsicht.clientHeight + 1) { fEinsicht.classList.add("wsp-einsicht-b--eng"); }
+        }
+      }
+      bWeiter.classList.toggle("wsp-knopf--bereit", !!s.erreicht);
+      bZeig.hidden = false;
+      bWeiter.querySelector(".wsp-knopf__text").textContent = ort === N - 1 ? "Zum Ziel" : "Weiter";
+    }
+
+    /* ----- Stationen bauen, zeigen, verlassen ----- */
+    function ruf(s, name, a, b) {
+      if (!s || !s.api || typeof s.api[name] !== "function") { return undefined; }
+      try { return s.api[name](a, b); }
+      catch (e) { if (window.console && console.error) { console.error("Abschluss-Parcours, Station " + s.id + ", " + name + "():", e); } }
+      return undefined;
+    }
+    function ctxFuer(s) {
+      return {
+        buehne: s.feld,
+        block: s.block,
+        text: function (name) {
+          var k = alle(":scope > .wsp-text", s.block).filter(function (e) { return e.getAttribute("data-name") === name; })[0];
+          return k ? innen(k) : "";
+        },
+        auftrag: function (html) { s.auftragJetzt = html == null || html === "" ? null : html; if (st[ort] === s) { kopfZeigen(); } },
+        erreicht: function (html) {
+          var neu = !s.erreicht;
+          s.erreicht = true;
+          s.einsichtJetzt = html == null || html === "" ? null : html;
+          if (st[ort] === s) { fussZeigen(); }
+          halteZeigen();
+          if (neu && st[ort] === s) { ansagen("Das hast du gerade gesehen: " + textAus(s.einsichtJetzt != null ? s.einsichtJetzt : s.einsicht)); }
+        },
+        offen: function () { s.erreicht = false; s.einsichtJetzt = null; if (st[ort] === s) { fussZeigen(); } halteZeigen(); },
+        ansagen: ansagen,
+        schmal: function () { return (s.feld.clientWidth || buehne.clientWidth || 0) < 640; },
+        merken: merken,
+        aktiv: function () { return st[ort] === s && s.gebaut && !document.hidden; }
+      };
+    }
+    function hinweisIn(s, text) {
+      var k = el("div", "wsp-hinweis wsp-hinweis--mitte"); k.textContent = text;
+      s.feld.appendChild(k);
+    }
+    function bauen(s) {
+      if (s.gebaut) { return; }
+      var fn = STATIONEN[s.id];
+      s.feld.innerHTML = "";
+      if (typeof fn !== "function") {
+        s.api = {};
+        hinweisIn(s, "Diese Station wird gerade noch gebaut. Mit „Weiter“ geht es zur nächsten.");
+        return;
+      }
+      s.gebaut = true;
+      try { s.api = fn(ctxFuer(s)) || {}; }
+      catch (e) {
+        s.api = {};
+        if (window.console && console.error) { console.error("Abschluss-Parcours, Station " + s.id + ":", e); }
+        if (!s.feld.firstChild) { hinweisIn(s, "Diese Station lässt sich gerade nicht zeigen. Mit „Weiter“ geht es zur nächsten."); }
+      }
+    }
+    function gemeldet(id) {
+      var s = st[ort];
+      if (s && s.id === id && !s.gebaut && s.feld) { bauen(s); }
+    }
+    function zeigMir() {
+      var s = st[ort];
+      if (!s) { return; }
+      if (s.api && typeof s.api.zeig === "function") { ruf(s, "zeig"); }
+      else { s.erreicht = true; fussZeigen(); halteZeigen(); }
+    }
+
+    function modus(name) {
+      rahmen.setAttribute("data-ansicht", name);
+      einstieg.hidden = name !== "start";
+      halt.hidden = name !== "halt";
+      schluss.hidden = name !== "ziel";
+    }
+
+    function geh(n, vonHand) {
+      n = begrenzen(n, -1, N);
+      var alt = st[ort];
+      if (n === ort && rahmen.getAttribute("data-ansicht")) { return; }
+      if (alt) { var a0 = alt; ort = -2; ruf(a0, "verlassen"); if (a0.feld) { a0.feld.hidden = true; } }
+      ort = n;
+      var s = st[n];
+      if (s) {
+        modus("halt");
+        s.besucht = true;
+        if (!s.feld) {
+          s.feld = el("div", "wsp-buehne__station");
+          s.feld.setAttribute("data-station", s.id);
+          buehne.appendChild(s.feld);
+        }
+        s.feld.hidden = false;
+        kopfZeigen(); fussZeigen();
+        if (!s.gebaut) { bauen(s); } else { ruf(s, "zeigen"); }
+        if (!ruhig()) { s.feld.classList.remove("wsp-rein"); void s.feld.offsetWidth; s.feld.classList.add("wsp-rein"); }
+      } else if (n < 0) {
+        modus("start");
+      } else {
+        schlussBauen();
+        modus("ziel");
+      }
+      halteZeigen();
+      zugSetzen(!vonHand);
+      if (vonHand) {
+        ruecken();
+        fokus(s ? kTitel : (n < 0 ? eTitel : schluss.querySelector(".wsp-schluss__titel")));
+        ansagen(s ? "Halt " + textAus(s.halt) + ": " + textAus(s.titel) + ". " + textAus(s.auftrag) : (n < 0 ? "Start: " + FALL : "Ziel: Das nimmst du mit"));
+      }
+    }
+
+    /* Rahmen an die Fensteroberkante rücken */
+    function ruecken() {
+      var r = rahmen.getBoundingClientRect();
+      var hoch = window.innerHeight || document.documentElement.clientHeight;
+      var ziel = r.top - begrenzen((hoch - r.height) / 2, 0, 8);
+      if (Math.abs(ziel) < 2) { return; }
+      if (r.top >= 0 && r.bottom <= hoch) { return; }
+      var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) + ziel);
+      try { window.scrollTo({ top: y, behavior: ruhig() ? "auto" : "smooth" }); } catch (_) { window.scrollTo(0, y); }
+    }
+
+    /* ----- Schlussbild ----- */
+    function schlussBauen() {
+      schluss.innerHTML = "";
+      var kopfS = el("div", "wsp-schluss__kopf");
+      var dach = el("p", "wsp-dach"); dach.textContent = FALL;
+      var titel = el("p", "wsp-schluss__titel"); titel.textContent = "Das nimmst du mit";
+      titel.setAttribute("role", "heading"); titel.setAttribute("aria-level", "2"); titel.setAttribute("tabindex", "-1");
+      kopfS.appendChild(dach); kopfS.appendChild(titel);
+      var liste = el("ol", "wsp-schluss__liste");
+      liste.setAttribute("data-zahl", N);
+      st.forEach(function (s, i) {
+        var li = el("li", "wsp-kern-b");
+        li.style.setProperty("--i", i);
+        var b = el("button", "wsp-kern-b__knopf");
+        b.type = "button";
+        b.setAttribute("aria-label", "Zurück zum Halt " + textAus(s.halt));
+        var bi = el("span", "wsp-kern-b__bild");
+        var eigen = s.gebaut ? ruf(s, "bild") : null;
+        if (eigen && eigen.nodeType === 1) { eigen.classList.add("wsp-kern-b__eigen"); eigen.setAttribute("aria-hidden", "true"); bi.appendChild(eigen); bi.classList.add("wsp-kern-b__bild--eigen"); }
+        else { bi.appendChild(bild(s.bildName)); }
+        var tx = el("span", "wsp-kern-b__text");
+        var hn = el("span", "wsp-kern-b__halt"); hn.innerHTML = s.halt;
+        var ks = el("span", "wsp-kern-b__satz"); ks.innerHTML = s.kern || s.titel;
+        tx.appendChild(hn); tx.appendChild(ks);
+        b.appendChild(bi); b.appendChild(tx);
+        b.addEventListener("click", function () { geh(s.nr, true); });
+        li.appendChild(b); liste.appendChild(li);
+      });
+      var knoepfe = el("div", "wsp-schluss__knoepfe");
+      knoepfe.appendChild(knopf("Noch einmal von vorn", { leise: true, bild: "mischen", klick: vonVorn }));
+      var href = root.getAttribute("data-weiter");
+      if (href) {
+        var w = el("a", "wsp-knopf wsp-knopf--bild-hinten");
+        w.href = href;
+        w.appendChild(el("span", "wsp-knopf__text", root.getAttribute("data-weiter-text") || "Weiter"));
+        w.appendChild(bild("weiter"));
+        knoepfe.appendChild(w);
+      }
+      schluss.appendChild(kopfS); schluss.appendChild(liste); schluss.appendChild(knoepfe);
+    }
+    function vonVorn() {
+      st.forEach(function (s) {
+        ruf(s, "verlassen"); ruf(s, "abbauen");
+        if (s.feld && s.feld.parentNode) { s.feld.parentNode.removeChild(s.feld); }
+        s.feld = null; s.api = null; s.gebaut = false; s.erreicht = false; s.besucht = false; s.auftragJetzt = null; s.einsichtJetzt = null;
+      });
+      for (var k in merken) { if (Object.prototype.hasOwnProperty.call(merken, k)) { delete merken[k]; } }
+      geh(-1, true);
+    }
+
+    /* ----- Größe ----- */
+    var gb = 0, gh = 0;
+    function groesse() {
+      breite();
+      zugSetzen(true);
+      var s = st[ort], b = buehne.clientWidth, hh = buehne.clientHeight;
+      if (s && s.gebaut && (b !== gb || hh !== gh)) { ruf(s, "groesse", b, hh); }
+      gb = b; gh = hh;
+    }
+    window.addEventListener("resize", groesse);
+    if (window.ResizeObserver) { new window.ResizeObserver(groesse).observe(buehne); new window.ResizeObserver(function () { zugSetzen(true); }).observe(strecke); }
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { ruf(st[ort], "verlassen"); } else { ruf(st[ort], "zeigen"); } });
+
+    laeufe.push(selbst);
+    breite();
+    /* direkt zu einer Station: abschluss.html#halt=w01-b */
+    var m = /halt=([\w-]+)/.exec(window.location.hash || ""), ziel = -1;
+    if (m) { st.forEach(function (s) { if (s.id === m[1] && ziel < 0) { ziel = s.nr; } }); if (m[1] === "ziel") { ziel = N; } }
+    geh(ziel, false);
+    if (ziel >= 0) { window.setTimeout(function () { ruecken(); zugSetzen(true); }, 60); }
+    window.setTimeout(function () { breite(); zugSetzen(true); }, 300);
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) { document.fonts.ready.then(function () { zugSetzen(true); }); }
+    WSP._parcours = { geh: geh, stationen: st, vonVorn: vonVorn };
+  }
+
+  function los() { alle(".ws-parcours").forEach(parcours); }
+  /* Glossar-Tooltips nicht in den Texten des Parcours (die Stationen setzen sie in eigene Felder) */
+  alle(".ws-parcours").forEach(function (p) { p.classList.add("bp-no-tip"); });
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", los); } else { window.setTimeout(los, 0); }
 })();

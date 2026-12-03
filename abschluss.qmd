@@ -1,16 +1,195 @@
 ---
 title: "Abschluss: Alles zusammen"
 # Kein nummeriertes Kapitel: Kapitelzahl und Gesamtdauer auf der Startseite und im Hub
-# bleiben unverändert. Inhalte als Markup, das Skript assets/abschluss.js baut daraus
-# den Kartenstapel; ohne JavaScript und im Druck bleibt die Liste stehen.
-# Schreibweise: Hub-Repo, Feedback/Workshop-Geruest.md, Abschnitt „Abschlussaufgabe“.
+# bleiben unverändert. Abschluss-Parcours: Die Texte stehen hier, den Rahmen baut
+# assets/abschluss.js, die Stationen assets/abschluss-w01.js. Ohne JavaScript und im Druck
+# steht je Station eine Kurzfassung (Auftrag, Einsicht).
+# Schreibweise: Hub-Repo, Feedback/Parcours-Bauanleitung.md und Workshop-Geruest.md, Abschnitt 9.
 ---
 
 ::: {.ws-meta}
-[Dauer: etwa 5&nbsp;min]{.ws-pill} [Der ganze Workshop noch einmal, mit neuen Beispielen. Ohne Punkte, ohne Zeit.]{.wsa-meta-text}
+[Dauer: etwa 12 bis 15&nbsp;min]{.ws-pill} [Der ganze Workshop als Parcours: ausprobieren statt abfragen. Ohne Punkte, ohne Zeit.]{.wsa-meta-text}
 :::
 
-:::: {.ws-abschluss data-art="wischen" data-titel="Abschlussaufgabe: Kartenstapel" data-anleitung="Stimmt die Aussage? Ziehe die Karte nach rechts oder links, oder tippe auf eine Seite." data-links="Stimmt so nicht" data-rechts="Stimmt" data-geschafft="Alle Karten liegen" data-weiter="https://hannesdiemerling.github.io/True_Reliability/" data-weiter-text="Weiter zu Workshop 02"}
+:::::: {.ws-parcours data-fall="Der Bericht an den Vorstand" data-weiter="https://hannesdiemerling.github.io/True_Reliability/" data-weiter-text="Weiter zu Workshop 02"}
+
+::::: {.wsp-einstieg}
+**Der Bericht an den Vorstand**
+
+Du gehörst zum Projektteam von SmartRail, dem Pilot-System der Deutschen Bahn. Nächste Woche will der Vorstand wissen: Wirkt SmartRail, und lohnt es sich? In sechs kurzen Stationen prüfst du, was in den Bericht gehört. Du probierst aus, nichts wird gezählt oder gespeichert.
+:::::
+
+::::: {.wsp-station data-station="w01-a" data-halt="Schlagzeile" data-kapitel="2" data-bild="stichprobe"}
+**Mach es signifikant**
+
+:::: {.wsp-auftrag}
+Bring die Schlagzeile zum Kippen: Zieh am Regler und gib dem Test mehr Fahrten. Achte darauf, was dabei mit dem Zeitgewinn passiert.
+::::
+
+:::: {.wsp-einsicht}
+Am Zug hat sich nichts geändert: Der Zeitgewinn ist hier fest 12&nbsp;Sekunden. Gekippt ist nur das Etikett, weil mehr Fahrten das Intervall schmaler machen.
+::::
+
+:::: {.wsp-kern}
+Mit genug Daten wird auch ein winziger Effekt signifikant. Wie groß er ist, sagt das nicht.
+::::
+
+:::: {.wsp-text data-name="schlagzeile-nein"}
+Kein Effekt nachweisbar
+::::
+
+:::: {.wsp-text data-name="schlagzeile-ja"}
+SmartRail wirkt!
+::::
+
+:::: {.wsp-text data-name="unterzeile-nein"}
+Mit SmartRail waren Züge im Test 12&nbsp;Sekunden schneller: nicht signifikant.
+::::
+
+:::: {.wsp-text data-name="unterzeile-ja"}
+Mit SmartRail waren Züge im Test 12&nbsp;Sekunden schneller: jetzt signifikant.
+::::
+:::::
+
+::::: {.wsp-station data-station="w01-b" data-halt="Zwei Welten" data-kapitel="3 4" data-bild="glocken"}
+**Gleiche Zahl, zwei Welten**
+
+:::: {.wsp-auftrag}
+Mach die Hügel am rechten Griff schmal und schieb den blauen Hügel, bis wieder d&nbsp;=&nbsp;0.50 dasteht. Dann dasselbe mit breiten Hügeln.
+::::
+
+:::: {.wsp-einsicht}
+Zweimal d&nbsp;=&nbsp;0.50, aber verschieden viele Minuten. Cohens d zählt den Unterschied in Streuungen, nicht in Minuten.
+::::
+
+:::: {.wsp-kern}
+Cohens d verbindet Unterschied und Streuung. Was es praktisch heißt, sagen die Minuten.
+::::
+
+:::: {.wsp-text data-name="einsicht-zahlen"}
+Zweimal d&nbsp;=&nbsp;0.50: einmal sind es {a}&nbsp;Minuten Unterschied, einmal {b}. Cohens d zählt den Unterschied in Streuungen, nicht in Minuten.
+::::
+
+:::: {.wsp-text data-name="start"}
+So kennst du SmartRail: 2&nbsp;Minuten Unterschied bei 4&nbsp;Minuten Streuung.
+::::
+
+:::: {.wsp-text data-name="mitte"}
+Zieh am rechten Griff: Mach die Hügel deutlich schmaler oder breiter.
+::::
+
+:::: {.wsp-text data-name="schmal"}
+Schmale Hügel. Schieb jetzt den blauen Hügel, bis d&nbsp;=&nbsp;0.50 dasteht.
+::::
+
+:::: {.wsp-text data-name="breit"}
+Breite Hügel. Schieb jetzt den blauen Hügel, bis d&nbsp;=&nbsp;0.50 dasteht.
+::::
+
+:::: {.wsp-text data-name="fest-schmal"}
+Festgehalten. Jetzt dasselbe mit breiten Hügeln.
+::::
+
+:::: {.wsp-text data-name="fest-breit"}
+Festgehalten. Jetzt dasselbe mit schmalen Hügeln.
+::::
+
+:::: {.wsp-text data-name="beide"}
+Zwei Welten, dieselbe Zahl: Vergleiche die Minuten in den beiden Bildern.
+::::
+
+:::: {.wsp-text data-name="leer-schmal"}
+schmale Hügel, d&nbsp;=&nbsp;0.50
+::::
+
+:::: {.wsp-text data-name="leer-breit"}
+breite Hügel, d&nbsp;=&nbsp;0.50
+::::
+
+:::::
+
+::::: {.wsp-station data-station="w01-c" data-halt="Schwelle" data-kapitel="5" data-bild="ziel"}
+**Lohnt sich das?**
+
+:::: {.wsp-auftrag}
+Ab wie vielen Sekunden zählt ein Zeitgewinn? Zieh die drei Situationen auf die Achse, setz deine Schwelle und deck erst dann das Ergebnis auf.
+::::
+
+:::: {.wsp-einsicht}
+Gemessen sind 4&nbsp;Sekunden, daran ändert der winzige p-Wert nichts. Und weil deine Schwelle vorher stand, kann das Ergebnis sie nicht mehr verschieben.
+::::
+
+:::: {.wsp-kern}
+Die Relevanzschwelle kommt aus der Sache, und du setzt sie, bevor du die Daten siehst.
+::::
+
+:::: {.wsp-text data-name="fall"}
+Gedankenexperiment aus Kapitel&nbsp;5: SmartRail hat 180&nbsp;Mio.&nbsp;€ gekostet. Die Studie mit 200.000&nbsp;Fahrten ist fertig, ihr Ergebnis liegt noch verdeckt.
+::::
+
+:::: {.wsp-text data-name="setzen"}
+Die Schwelle ist deine Entscheidung. Die Situationen helfen dir, sie zu begründen.
+::::
+
+:::: {.wsp-text data-name="aufgedeckt"}
+Die Studie meldet p&nbsp;<&nbsp;0.001. Gemessen sind 4&nbsp;Sekunden je Fahrt.
+::::
+
+:::: {.wsp-text data-name="gesperrt"}
+Deine Schwelle steht. Sie jetzt noch zum Ergebnis zu schieben, wäre der bequeme Weg. Genau davor schützt das Festlegen vorher.
+::::
+
+:::: {.wsp-text data-name="rechner"}
+180&nbsp;Mio.&nbsp;€ geteilt durch die Stunden, die 5&nbsp;Mio. Fahrten in 10&nbsp;Jahren gewinnen.
+::::
+
+:::::
+
+::::: {.wsp-station data-station="w01-d" data-halt="Schublade" data-kapitel="6" data-bild="schublade"}
+**Die Schublade**
+
+:::: {.wsp-auftrag}
+40 Teams haben SmartRail getestet, der wahre Effekt ist überall 2&nbsp;Minuten. Leg den Schalter um und zieh danach die Schublade auf.
+::::
+
+:::: {.wsp-einsicht}
+Keine Studie ist gefälscht, jeder Punkt ist ehrlich gemessen. Verzerrt ist die Auswahl: Ungenaue Studien werden nur gedruckt, wenn sie zufällig hoch lagen. So werden aus 2&nbsp;Minuten 2,53.
+::::
+
+:::: {.wsp-kern}
+Wird nur Signifikantes gedruckt, überschätzt die Literatur den Effekt. Ganz ohne Betrug.
+::::
+
+:::: {.wsp-text data-name="alle"}
+Alle 40 Studien sind gedruckt. Ihr Durchschnitt liegt nah am wahren Effekt.
+::::
+
+:::: {.wsp-text data-name="filter"}
+17 Studien liegen in der Schublade. Gedruckt sind nur die 23 signifikanten.
+::::
+
+:::: {.wsp-text data-name="offen"}
+In der Schublade liegen vor allem kleine gemessene Werte. Mit ihnen läge der Durchschnitt bei 1,93&nbsp;Minuten.
+::::
+
+:::::
+
+::::: {.wsp-station data-station="alt" data-halt="Gegencheck" data-kapitel="" data-bild="pwert"}
+**Stimmt das so?**
+
+:::: {.wsp-auftrag}
+Sechs Aussagen aus anderen Projekten. Stimmt die Aussage? Zieh die Karte nach rechts oder links, oder tippe auf eine Seite.
+::::
+
+:::: {.wsp-einsicht}
+Die Muster aus dem Workshop stecken auch in anderen Projekten: ein p-Wert als Beweis, eine Null im Intervall als „bringt nichts“, ein kleiner p-Wert als großer Gewinn.
+::::
+
+:::: {.wsp-kern}
+Die Denkfehler rund um den p-Wert tauchen in jedem Feld auf, nicht nur bei der Bahn.
+::::
+
+:::: {.ws-abschluss data-art="wischen" data-titel="Abschlussaufgabe: Kartenstapel" data-anleitung="Stimmt die Aussage? Ziehe die Karte nach rechts oder links, oder tippe auf eine Seite." data-links="Stimmt so nicht" data-rechts="Stimmt" data-geschafft="Alle Karten liegen"}
 
 ::: {.wsa-ohne-js}
 Hier steht die Liste aller Aussagen, jeweils mit Einordnung und Erklärung. Mit JavaScript wird daraus ein Kartenstapel.
@@ -22,28 +201,10 @@ Ein Bericht meldet p&nbsp;=&nbsp;0.01. Also ist der Unterschied mit 99&nbsp;% Wa
 [Stimmt so nicht.]{.wsa-einordnung} Der p-Wert sagt nur, wie selten so deutliche oder noch deutlichere Daten wären, wenn es keinen Unterschied gäbe. Eine Wahrscheinlichkeit dafür, dass der Unterschied echt ist, steckt nicht in ihm. [Kapitel&nbsp;1]{.wsa-kap}
 :::
 
-::: {.wsa-aussage data-ziel="links" data-kapitel="1" data-bild="grenze" data-thema="Grenze 0.05"}
-An zwei Mensen spart ein Leitsystem je 3&nbsp;Minuten Wartezeit: einmal p&nbsp;=&nbsp;0.04, einmal p&nbsp;=&nbsp;0.06. Also wirkt es nur in der ersten Mensa.
-
-[Stimmt so nicht.]{.wsa-einordnung} Beide Mensen zeigen denselben Effekt von 3&nbsp;Minuten. Erst die Grenze 0.05 macht aus fast gleichen p-Werten ein Ja und ein Nein. [Kapitel&nbsp;1]{.wsa-kap}
-:::
-
-::: {.wsa-aussage data-ziel="rechts" data-kapitel="2" data-bild="stichprobe" data-thema="Stichprobengröße"}
-Mit 50.000 Fahrten je Gruppe kann schon ein Zeitgewinn von 5&nbsp;Sekunden signifikant werden.
-
-[Stimmt.]{.wsa-einordnung} Bei einer Streuung von 3&nbsp;Minuten wie in Kapitel&nbsp;2 ist der Standardfehler des Unterschieds dann nur gut 1&nbsp;Sekunde. 5&nbsp;Sekunden sind gut das Vierfache davon. Der p-Wert fällt damit weit unter 0.05, obwohl niemand den Unterschied bemerkt. [Kapitel&nbsp;2]{.wsa-kap}
-:::
-
 ::: {.wsa-aussage data-ziel="links" data-kapitel="2" data-bild="intervall" data-thema="Konfidenzintervall"}
-Zeitgewinn 2&nbsp;Minuten, [95-%-Konfidenzintervall]{.text-nowrap} von −1 bis 5&nbsp;Minuten. Das zeigt: SmartRail bringt nichts.
+Ein Lesetraining bringt im Mittel 2&nbsp;Punkte mehr im Test, [95-%-Konfidenzintervall]{.text-nowrap} von −1 bis 5&nbsp;Punkten. Das zeigt: Das Training bringt nichts.
 
-[Stimmt so nicht.]{.wsa-einordnung} Das Intervall enthält die Null, aber auch 5&nbsp;Minuten. Die Daten lassen vieles offen, von einem kleinen Verlust bis zu einem großen Gewinn. [Kapitel&nbsp;2]{.wsa-kap}
-:::
-
-::: {.wsa-aussage data-ziel="links" data-kapitel="3" data-bild="uhr" data-thema="Effekt in Minuten"}
-SmartRail spart im Mittel 2&nbsp;Minuten. Also kommt jede einzelne Fahrt 2&nbsp;Minuten pünktlicher an.
-
-[Stimmt so nicht.]{.wsa-einordnung} 2&nbsp;Minuten sind ein Mittelwert, einzelne Fahrten schwanken stark. Im Direktvergleich zweier Fahrten war die mit SmartRail nur in 64 von 100 Fällen pünktlicher. [Kapitel&nbsp;3]{.wsa-kap}
+[Stimmt so nicht.]{.wsa-einordnung} Das Intervall enthält die Null, aber auch 5&nbsp;Punkte. Die Daten lassen vieles offen, von 1&nbsp;Punkt Verlust bis zu 5&nbsp;Punkten Gewinn. [Kapitel&nbsp;2]{.wsa-kap}
 :::
 
 ::: {.wsa-aussage data-ziel="rechts" data-kapitel="3" data-bild="uhr" data-thema="Effekt in Minuten"}
@@ -55,31 +216,13 @@ Mit dem Fahrrad statt dem Bus bist du im Mittel 4&nbsp;Minuten je Arbeitstag sch
 ::: {.wsa-aussage data-ziel="rechts" data-kapitel="4" data-bild="glocken" data-thema="Cohens d"}
 Eine Studie misst Stress mit einem Fragebogen von 0 bis 40&nbsp;Punkten, eine andere auf einer Skala von 1 bis 7. Mit Cohens d lassen sich ihre Effekte vergleichen.
 
-[Stimmt.]{.wsa-einordnung} Cohens d teilt den Unterschied durch die Streuung, die Einheit fällt heraus. Das setzt voraus, dass beide Fragebögen dasselbe messen. [Kapitel&nbsp;4]{.wsa-kap}
-:::
-
-::: {.wsa-aussage data-ziel="links" data-kapitel="4" data-bild="glocken" data-thema="Cohens d"}
-Ob ein Effekt von d&nbsp;=&nbsp;0.15 viel oder wenig ist, kannst du an der Zahl allein ablesen.
-
-[Stimmt so nicht.]{.wsa-einordnung} Dafür brauchst du Vergleiche: mit anderen Effekten im selben Feld und mit dem Nutzen in echten Einheiten. Bei einer günstigen App für sehr viele Lernende kann 0.15 viel sein. [Kapitel&nbsp;4]{.wsa-kap}
-:::
-
-::: {.wsa-aussage data-ziel="rechts" data-kapitel="4" data-bild="glocken" data-thema="Cohens d"}
-In einem Konzentrationstest schneidet eine trainierte Gruppe im Mittel 9&nbsp;Punkte besser ab als die Vergleichsgruppe. In beiden Gruppen streuen die Werte um 15&nbsp;Punkte. Das ergibt d&nbsp;=&nbsp;0.60.
-
-[Stimmt.]{.wsa-einordnung} 9 geteilt durch 15 ergibt 0.60: Die Gruppen liegen 0,6 Standardabweichungen auseinander. Ob 9&nbsp;Punkte praktisch etwas bedeuten, sagt d allein nicht. [Kapitel&nbsp;4]{.wsa-kap}
+[Stimmt.]{.wsa-einordnung} Cohens d teilt den Unterschied durch die Streuung, die Einheit fällt heraus. Das setzt voraus, dass beide Fragebögen dasselbe messen und die Gruppen ähnlich gemischt sind. [Kapitel&nbsp;4]{.wsa-kap}
 :::
 
 ::: {.wsa-aussage data-ziel="links" data-kapitel="5" data-bild="ziel" data-thema="Relevanz"}
 Ein Navi-Update verkürzt Fahrten im Mittel um 6&nbsp;Sekunden, p&nbsp;<&nbsp;0.001 bei 2&nbsp;Millionen Fahrten. Der winzige p-Wert zeigt: Für Pendelnde ist das ein großer Gewinn.
 
-[Stimmt so nicht.]{.wsa-einordnung} Den winzigen p-Wert liefern die 2&nbsp;Millionen Fahrten. Über die Größe sagt er nichts, und 6&nbsp;Sekunden bemerkt im Alltag kaum jemand. [Kapitel&nbsp;5]{.wsa-kap}
-:::
-
-::: {.wsa-aussage data-ziel="rechts" data-kapitel="5" data-bild="ziel" data-thema="Relevanz"}
-Ob 30&nbsp;Sekunden Zeitgewinn zählen, hängt davon ab, wofür die Zeit gebraucht wird, zum Beispiel für einen knappen Anschluss.
-
-[Stimmt.]{.wsa-einordnung} Die Relevanzschwelle kommt aus der Sache: Kosten, Nutzen, ab wann jemand den Unterschied merkt. Am besten legst du sie fest, bevor du die Daten siehst. [Kapitel&nbsp;5]{.wsa-kap}
+[Stimmt so nicht.]{.wsa-einordnung} Den winzigen p-Wert liefern die 2&nbsp;Millionen Fahrten. Über die Größe sagt er nichts. Ob 6&nbsp;Sekunden zählen, entscheidet eine Schwelle aus der Sache. [Kapitel&nbsp;5]{.wsa-kap}
 :::
 
 ::: {.wsa-aussage data-ziel="rechts" data-kapitel="6" data-bild="schublade" data-thema="Publikationsbias"}
@@ -88,25 +231,75 @@ Zu einer Achtsamkeits-App erscheinen nur die Studien mit signifikantem Ergebnis.
 [Stimmt.]{.wsa-einordnung} Signifikant wird eine Studie eher, wenn sie zufällig einen hohen Wert gemessen hat. Fehlen die übrigen, rutscht der Durchschnitt nach oben. In Kapitel&nbsp;6 lag er bei 2,53 statt 2&nbsp;Minuten. [Kapitel&nbsp;6]{.wsa-kap}
 :::
 
-::: {.wsa-aussage data-ziel="links" data-kapitel="6" data-bild="schublade" data-thema="Publikationsbias"}
-Eine verzerrte Fachliteratur setzt voraus, dass jemand bewusst täuscht.
+::::
+:::::
 
-[Stimmt so nicht.]{.wsa-einordnung} Es genügt, dass Studien ohne signifikantes Ergebnis seltener eingereicht und gedruckt werden. Dann fehlen die kleinen gemessenen Effekte, obwohl jede veröffentlichte Studie korrekt ist. [Kapitel&nbsp;6]{.wsa-kap}
-:::
+::::: {.wsp-station data-station="w01-f" data-halt="Berichtssatz" data-kapitel="3 5" data-bild="plan"}
+**Schreib den Satz für den Bericht**
 
-::: {.wsa-mitnehmen}
-**Das nimmst du mit**
-
-- Der p-Wert ist ein fließendes Maß. Die Grenze 0.05 macht daraus ein Ja oder Nein, das die Daten nicht hergeben.
-- Mit genug Daten wird auch ein winziger Effekt signifikant. Wie groß ein Effekt ist, sagt die Signifikanz nicht.
-- Nenne den Effekt in echten Einheiten, mit seinem Intervall. Cohens d macht Studien vergleichbar, und einordnen heißt vergleichen.
-- Ob ein Effekt zählt, entscheidet eine Schwelle, die du vorher inhaltlich begründest.
-- Wenn vor allem Signifikantes erscheint, überschätzt die Literatur die Effekte, auch ohne Betrug.
-:::
-
+:::: {.wsp-auftrag}
+Bau den Satz für den Vorstand: Zieh Bausteine auf das Blatt oder tippe sie an. Was braucht der Satz, damit er ehrlich sagt, was SmartRail bringt?
 ::::
 
+:::: {.wsp-einsicht}
+Ein ehrlicher Satz nennt den Effekt in Minuten, das Intervall dazu und die Schwelle, an der du ihn misst. Das Wort „signifikant“ braucht er nicht.
+::::
+
+:::: {.wsp-kern}
+In den Bericht gehören Effekt, Intervall und Maßstab. „Signifikant“ kann wegbleiben.
+::::
+
+:::: {.wsp-text data-name="daten"}
+Die Auswertung: 100&nbsp;Fahrten, 50 je Gruppe. Ohne SmartRail 12,5&nbsp;Minuten Verspätung, mit SmartRail 10,5. Streuung 4&nbsp;Minuten.
+::::
+
+:::: {.wsp-text data-name="leer"}
+Noch sagt der Satz nichts. Welcher Baustein gehört zuerst hinein?
+::::
+
+:::: {.wsp-text data-name="nur-etikett"}
+So steht es in vielen Berichten. Wie viel SmartRail bringt, erfährt der Vorstand daraus nicht. Es fehlt der Effekt in Minuten.
+::::
+
+:::: {.wsp-text data-name="nur-d"}
+d&nbsp;=&nbsp;0.50 hilft beim Vergleichen mit anderen Studien. Wie viele Minuten es sind, steht aber nicht da.
+::::
+
+:::: {.wsp-text data-name="ohne-effekt"}
+Dem Satz fehlt die Hauptsache: Wie viel bringt SmartRail? Das sagt der Effekt in Minuten.
+::::
+
+:::: {.wsp-text data-name="ohne-intervall"}
+2&nbsp;Minuten, aber wie genau ist das? Bei 100&nbsp;Fahrten bleibt viel offen. Das zeigt erst das Intervall.
+::::
+
+:::: {.wsp-text data-name="ohne-schwelle"}
+Effekt und Genauigkeit stehen da. Sind 2&nbsp;Minuten genug? Dafür fehlt der Maßstab, den ihr vorab festgelegt habt.
+::::
+
+:::: {.wsp-text data-name="mit-etikett"}
+Fast. Das Wort „signifikant“ klingt nach „wichtig“, heißt aber nur: p liegt unter 0.05. Der Satz trägt ohne es besser.
+::::
+
+:::: {.wsp-text data-name="traegt"}
+Der Satz sagt, wie viel SmartRail bringt, wie genau das ist und woran ihr es messt. Ehrlich bleibt er auch: Das Intervall reicht von 0,4 bis 3,6&nbsp;Minuten, also auch unter eure Schwelle. Ob es reicht, ist noch offen.
+::::
+
+:::: {.wsp-text data-name="traegt-p"}
+Der Satz trägt. Der p-Wert darf dabeistehen, die Entscheidung stützen aber Effekt, Intervall und Schwelle. Und das Intervall reicht noch unter die Schwelle.
+::::
+
+:::: {.wsp-text data-name="traegt-ohne-d"}
+Der Satz trägt, und er zeigt: Das Intervall reicht noch unter die Schwelle. Mit d&nbsp;=&nbsp;0.50 dazu könnten andere Teams den Effekt mit ihren Studien vergleichen.
+::::
+
+:::::
+
+::::::
+
+<link rel="stylesheet" href="assets/abschluss-w01.css">
 <script src="assets/abschluss.js"></script>
+<script src="assets/abschluss-w01.js"></script>
 
 ## Wie es weitergeht
 

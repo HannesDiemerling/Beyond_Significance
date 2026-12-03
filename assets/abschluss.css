@@ -1,5 +1,5 @@
 /* =========================================================
-   Beyond p-values: Abschlussaufgabe „Alles zusammen“ (Seite abschluss.qmd).
+   Beyond p-values: Abschluss-Parcours (Seite abschluss.qmd).
    Diese Datei ist in allen drei Workshop-Repos byte-gleich, wie assets/abschluss.js.
    Wie man die Inhalte schreibt, steht im Hub-Repo unter Feedback/Workshop-Geruest.md,
    Abschnitt „Abschlussaufgabe“.
@@ -9,8 +9,11 @@
      2. Workshop 01: Kartenstapel zum Wischen        (.wsa-wisch)
      3. Workshop 02: Karten in Felder einsortieren   (.wsa-sort)
      4. Workshop 03: Kurven-Bühne                    (.wsa-kurv)
-     5. Schlussbild „Das nimmst du mit“              (.wsa-ende)
      6. Schmale Fenster, ruhige Bewegung, ohne JavaScript, Druck
+     7. Rahmen des Parcours: Strecke, Stationskopf, Bühne, Fuß, Einstieg, Schlussbild,
+        Bausteine für Stationen                       (.ws-parcours, .wsp-*)
+   Die Abschnitte 1 bis 6 gehören zu den drei alten Mechaniken, die als Station „alt“ in der
+   Bühne des Parcours laufen.
 
    Farben nur aus den Tokens (--bp-*, --ws-*). „Passt“ und „Passt nicht ganz“ in denselben
    Farben wie die Auswahlfragen in „Prüfe dich“ (styles.css): Teal mit Haken, gedämpfter
@@ -20,6 +23,7 @@
    Bewegung nur über transform und opacity, Dauer 200 bis 600 ms.
    ========================================================= */
 
+.ws-parcours,
 .ws-abschluss {
   --wsa-passt-grund: #EAF5F4;
   --wsa-passt-rand: var(--bp-teal);
@@ -1303,165 +1307,6 @@ main.content .wsa-kurv__rueck .wsa-erkl-text {
   45% { transform: translateY(-4px); border-color: var(--bp-navy); box-shadow: var(--ws-shadow-md); }
 }
 
-/* ---------- 5. Schlussbild „Das nimmst du mit“ ---------- */
-.wsa-ende {
-  display: grid;
-  grid-template-columns: minmax(13rem, 0.8fr) 1.4fr;
-  align-items: center;
-  gap: 1.75rem;
-  height: 100%;
-  padding: 0 0.6rem;
-}
-.wsa-ende__bild {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-.wsa-ende__faecher {
-  width: 100%;
-  max-width: 17rem;
-  height: auto;
-  overflow: visible;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
-}
-.wsa-faecher__karte {
-  transform-box: view-box;
-  transform-origin: 120px 188px;
-  transform: rotate(0deg);
-  transition: transform 0.7s var(--wsa-feder);
-  transition-delay: calc(var(--i) * 0.22s);
-}
-.wsa-ende--da .wsa-faecher__karte {
-  transform: rotate(var(--w));
-}
-.wsa-faecher__innen {
-  transition: transform 0.25s var(--ws-ease);
-}
-.wsa-faecher__karte--hoch .wsa-faecher__innen {
-  transform: translateY(-6px);
-}
-.wsa-faecher__karte rect.k { fill: #fff; stroke: rgba(42, 63, 102, 0.2); stroke-width: 1.2; }
-.wsa-faecher__karte .streifen { fill: var(--ws-accent); stroke: none; }
-.wsa-faecher__karte .ziffer { fill: var(--bp-navy); font-size: 22px; font-weight: 700; }
-.wsa-faecher__linie {
-  fill: none;
-  stroke: var(--ws-accent);
-  stroke-width: 3.2;
-  stroke-linecap: round;
-  stroke-dasharray: var(--laenge, 400);
-  stroke-dashoffset: var(--laenge, 400);
-  transition: stroke-dashoffset 1.1s var(--ws-ease) 1.35s;
-}
-.wsa-ende--da .wsa-faecher__linie {
-  stroke-dashoffset: 0;
-}
-.wsa-faecher__punkt {
-  fill: var(--ws-accent);
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0);
-}
-.wsa-ende--da .wsa-faecher__punkt {
-  animation: wsa-punkt 0.4s var(--wsa-feder) 2.3s both;
-}
-@keyframes wsa-punkt {
-  0%   { transform: scale(0); }
-  70%  { transform: scale(1.3); }
-  100% { transform: scale(1); }
-}
-.wsa-ende__kurven .grund { fill: none; stroke: rgba(42, 63, 102, 0.3); stroke-width: 1.5; }
-.wsa-ende__kurven .zug {
-  fill: none;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: var(--laenge, 400);
-  stroke-dashoffset: var(--laenge, 400);
-  transition: stroke-dashoffset 0.9s var(--ws-ease);
-}
-.wsa-ende__kurven .zug--prior { stroke: var(--wsa-grau); transition-delay: 0.2s; }
-.wsa-ende__kurven .zug--daten { stroke: var(--bp-teal); transition-delay: 0.75s; }
-.wsa-ende__kurven .zug--post { stroke: var(--bp-navy); stroke-width: 3.6; transition-delay: 1.3s; }
-.wsa-ende--da .wsa-ende__kurven .zug { stroke-dashoffset: 0; }
-.wsa-ende__kurven .flaeche { fill: rgba(42, 63, 102, 0.14); opacity: 0; transition: opacity 0.6s ease 2s; }
-.wsa-ende--da .wsa-ende__kurven .flaeche { opacity: 1; }
-/* Strichart wie in den Apps, erst nach dem Zeichnen (die Linie zeichnet sich durchgehend) */
-.wsa-ende__knoepfe {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-}
-.wsa-ende__text {
-  min-width: 0;
-}
-.wsa-ende__dach {
-  margin: 0 0 0.2rem 0;
-  color: var(--ws-accent-text);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-main.content .wsa-ende__titel {
-  margin: 0 0 0.8rem 0;
-  padding: 0;
-  border: 0;
-  color: var(--bp-ink);
-  font-size: 1.7rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.wsa-ende__titel:focus,
-.wsa-ende__titel:focus-visible {
-  outline: none;
-}
-main.content .wsa-ende__liste {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: wsa;
-}
-main.content .wsa-ende__liste li {
-  position: relative;
-  margin: 0 0 0.55rem 0;
-  padding: 0 0 0 2.4rem;
-  color: var(--bp-ink);
-  font-size: 0.97rem;
-  line-height: 1.45;
-  counter-increment: wsa;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.4s ease, transform 0.45s var(--ws-ease), color 0.2s ease;
-  transition-delay: calc(0.2s + var(--i) * 0.22s), calc(0.2s + var(--i) * 0.22s), 0s;
-}
-main.content .wsa-ende__liste li.wsa-hoch {
-  color: var(--bp-navy);
-}
-main.content .wsa-ende--da .wsa-ende__liste li {
-  opacity: 1;
-  transform: none;
-}
-.wsa-ende__liste li::before {
-  content: counter(wsa);
-  position: absolute;
-  left: 0;
-  top: 0.05rem;
-  display: grid;
-  place-items: center;
-  width: 1.55rem;
-  height: 1.55rem;
-  border-radius: 50%;
-  background: var(--bp-navy);
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-.wsa-ende__liste li p {
-  margin: 0;
-}
-
 /* ---------- 6a. Schmale Fenster ---------- */
 /* Niedrige Laptop-Fenster: 1024 x 576 (125 % Zoom), aber auch 1366 x 768 und 1280 x 720 mit
    Browserleisten (Innenhöhe rund 620 bis 660 px): etwas dichter. Grenze 719 px, darüber ist Platz. */
@@ -1772,4 +1617,1034 @@ main.content .wsa-ende--da .wsa-ende__liste li {
   .wsa-kurv__rechts--satz .wsa-kurv__bild { min-height: 5.5rem; }
   .wsa-kurv__rechts--satz .wsa-legende { display: none; }
   .wsa-wahlen--satz .wsa-wahl { padding: 0.3rem 0.55rem; }
+}
+
+/* =========================================================
+   7. RAHMEN DES PARCOURS (.ws-parcours, .wsp-*)
+   Höhen am Laptop (in rem, damit sie mit der Schrift wachsen):
+     Polster oben 0,5 · Strecke 3,75 · Abstand 0,25 · Stationskopf 5,25 · Abstand 0,375
+     · BÜHNE · Abstand 0,375 · Fuß 4,375 · Polster unten 0,5  =  15,375 rem ohne Bühne.
+   Rahmen: Fensterhöhe minus 16 px, höchstens 45 rem. Bühne mindestens 22,5 rem (360 px).
+   ========================================================= */
+.ws-parcours {
+  position: relative;
+  margin: 0.75rem 0 2.25rem 0;
+}
+.ws-parcours .ws-abschluss {
+  margin: 0;
+}
+.wsp-marke {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.wsp-aktiv > .wsp-quelle {
+  display: none;
+}
+.wsp-rahmen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--ws-r-md);
+  background-color: var(--bp-cream);
+  background-image: radial-gradient(rgba(42, 63, 102, 0.075) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+  box-shadow: 0 0 0 1px var(--ws-border), var(--ws-shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+}
+.wsp-rahmen [hidden] {
+  display: none !important;
+}
+.wsp-rahmen p {
+  margin: 0;
+}
+@media (min-width: 992px) {
+  .wsp-rahmen {
+    height: min(calc(100vh - 16px), 45rem);
+    min-height: 37.875rem;
+  }
+}
+/* Niedrige Fenster (1280 x 720 mit Browserleisten, Innenhöhe unter 622 px): alles etwas dichter,
+   damit Kopf, Bühne (mindestens 22,5 rem) und Fuß zusammen ins Fenster passen.
+   Polster 0,25 + Strecke 3,25 + Abstand 0,125 + Kopf 4,875 + 2 x 0,25 + Fuß 4 + Polster 0,25 = 13,25 rem. */
+@media (min-width: 992px) and (max-height: 622px) {
+  .wsp-rahmen {
+    height: calc(100vh - 4px);
+    min-height: 35.75rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .wsp-rahmen .wsp-strecke { flex-basis: 3.25rem; height: 3.25rem; margin-bottom: 0.125rem; }
+  .wsp-rahmen .wsp-halt__name { margin-top: 0.15rem; }
+  .wsp-rahmen .wsp-kopf { flex-basis: 4.875rem; height: 4.875rem; }
+  .wsp-rahmen .wsp-kopf__auftrag { margin-top: 0.15rem; line-height: 1.36; }
+  .wsp-rahmen .wsp-buehne { margin: 0.25rem 0; }
+  .wsp-rahmen .wsp-fuss { flex-basis: 4rem; height: 4rem; }
+  .wsp-rahmen .wsp-einsicht-b { font-size: 0.84rem; line-height: 1.36; }
+  .wsp-rahmen .wsp-einsicht-b--da { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .wsp-rahmen .wsp-einsicht-b--eng { font-size: 0.78rem; line-height: 1.3; }
+  .wsp-rahmen .wsp-start { padding-top: 0.6rem; }
+  .wsp-rahmen .wsp-start__titel { margin: 0.15rem 0 0.45rem 0; font-size: 1.6rem; }
+  .wsp-rahmen .wsp-start__satz { font-size: 0.97rem; line-height: 1.45; }
+  .wsp-rahmen .wsp-start__knoepfe { margin-top: 0.8rem; }
+  .wsp-rahmen .wsp-knopf--gross { min-height: 2.6rem; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .wsp-rahmen .wsp-start__bild { width: min(100%, 15rem); }
+}
+
+/* ---------- Strecke: Gleis, Halte, Zug ---------- */
+.wsp-strecke {
+  position: relative;
+  flex: 0 0 3.75rem;
+  height: 3.75rem;
+  margin-bottom: 0.25rem;
+}
+.wsp-strecke__gleis {
+  position: absolute;
+  top: calc(1.75rem - 1.5px);
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(42, 63, 102, 0.18);
+  overflow: hidden;
+}
+.wsp-strecke__gefahren {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bp-navy);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.75s var(--ws-ease);
+}
+.wsp-strecke__halte {
+  position: relative;
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wsp-halt {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.wsp-halt__knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: calc(1.75rem - 0.375rem) 0.15rem 0 0.15rem;
+  border: 0;
+  border-radius: var(--ws-r-sm);
+  background: none;
+  color: var(--ws-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.wsp-halt__punkt {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid rgba(42, 63, 102, 0.45);
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s var(--ws-ease), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.wsp-halt__name {
+  max-width: 100%;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.wsp-halt__knopf--besucht .wsp-halt__punkt {
+  border-color: var(--bp-navy);
+  background: var(--bp-navy);
+}
+.wsp-halt__knopf--hier {
+  color: var(--bp-navy);
+}
+.wsp-halt__knopf--hier .wsp-halt__name {
+  font-weight: 700;
+}
+.wsp-halt__knopf--hier .wsp-halt__punkt {
+  border-color: var(--bp-navy);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(42, 63, 102, 0.14);
+}
+.wsp-halt__knopf:hover .wsp-halt__punkt {
+  transform: scale(1.25);
+}
+.wsp-halt__knopf:hover {
+  color: var(--bp-navy);
+}
+.wsp-zug {
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  width: 2.75rem;
+  height: 1.25rem;
+  margin-left: -1.375rem;
+  pointer-events: none;
+  transition: transform 0.75s var(--ws-ease);
+}
+.wsp-strecke--sofort .wsp-zug,
+.wsp-strecke--sofort .wsp-strecke__gefahren {
+  transition: none;
+}
+.wsp-zug__bild {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(27, 36, 54, 0.22));
+}
+.wsp-zug__leib { fill: var(--bp-navy); }
+.wsp-zug__fenster { fill: var(--bp-cream); }
+.wsp-zug__band { fill: none; stroke: var(--bp-coral); stroke-width: 1.6; }
+.wsp-zug__rad { fill: var(--bp-ink); }
+
+/* ---------- Ansicht: Einstieg, Station, Schlussbild liegen im selben Feld ---------- */
+.wsp-ansicht {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.wsp-station-b,
+.wsp-start,
+.wsp-schluss {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wsp-station-b {
+  display: flex;
+  flex-direction: column;
+}
+.wsp-dach {
+  color: var(--ws-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Stationskopf: Titel, Kapitel, Auftrag in zwei Zeilen */
+.wsp-kopf {
+  flex: 0 0 5.25rem;
+  height: 5.25rem;
+  padding: 0 0.25rem;
+  overflow: hidden;
+}
+.wsp-kopf__zeile {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.1rem;
+}
+.wsp-kopf__symbol {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--bp-navy);
+  color: #fff;
+}
+.wsp-kopf__symbol .wsa-bild {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+main.content .wsp-kopf__titel,
+.wsp-kopf__titel {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--bp-navy);
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wsp-kopf__titel:focus {
+  outline: none;
+}
+.wsp-kopf__kapitel {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ws-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.wsp-kopf__haltname {
+  display: none;
+}
+.wsp-kopf__auftrag {
+  margin-top: 0.3rem;
+  color: var(--bp-ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.42;
+}
+.wsp-kopf__auftrag p {
+  display: inline;
+}
+
+/* Bühne */
+.wsp-buehne {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0.375rem 0;
+  border-radius: var(--ws-r-md);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0 0 1px var(--ws-border);
+  overflow: hidden;
+  overflow: clip;
+}
+.wsp-buehne__station {
+  position: absolute;
+  inset: 0;
+}
+.wsp-rein {
+  animation: wsp-rein 0.4s var(--ws-ease) both;
+}
+@keyframes wsp-rein {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.wsp-buehne :focus-visible,
+.wsp-rahmen :focus-visible {
+  outline: 3px solid var(--bp-navy);
+  outline-offset: 2px;
+}
+.wsp-buehne svg :focus-visible {
+  outline-offset: 3px;
+}
+
+/* Fuß: Einsicht links, Knöpfe rechts */
+.wsp-fuss {
+  display: flex;
+  flex: 0 0 4.375rem;
+  align-items: center;
+  gap: 0.9rem;
+  height: 4.375rem;
+}
+.wsp-einsicht-b {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  color: var(--bp-ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  opacity: 0;
+}
+.wsp-einsicht-b > span {
+  display: contents;
+}
+.wsp-einsicht-b--da {
+  display: block;
+  height: auto;
+  max-height: 100%;
+  padding: 0.3rem 0.8rem;
+  border-left: 3px solid var(--bp-navy);
+  border-radius: 0 var(--ws-r-sm) var(--ws-r-sm) 0;
+  background: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  opacity: 1;
+  animation: wsp-einsicht 0.5s var(--ws-ease) both;
+}
+/* sehr lange Einsicht: etwas kleiner, damit sie in die feste Höhe passt */
+.wsp-einsicht-b--eng {
+  font-size: 0.8rem;
+  line-height: 1.32;
+}
+@keyframes wsp-einsicht {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.wsp-einsicht-b__dach {
+  color: var(--bp-navy);
+  font-weight: 700;
+}
+.wsp-einsicht-b p {
+  display: inline;
+}
+.wsp-fuss__knoepfe {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Bausteine für Stationen ---------- */
+.wsp-knopf,
+main.content a.wsp-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--bp-navy);
+  border-radius: 999px;
+  background: var(--bp-navy);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.wsp-knopf:hover,
+main.content a.wsp-knopf:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ws-shadow-sm);
+  color: #fff;
+}
+.wsp-knopf:disabled {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+  cursor: default;
+}
+.wsp-knopf--leise {
+  border-color: var(--ws-border);
+  background: #fff;
+  color: var(--bp-ink);
+}
+.wsp-knopf--leise:hover {
+  border-color: var(--bp-navy);
+  color: var(--bp-ink);
+}
+.wsp-knopf .wsa-bild {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 2;
+}
+.wsp-knopf--bild-hinten .wsa-bild {
+  order: 2;
+}
+/* runder Knopf nur mit Symbol (das Wort steht im aria-label) */
+.wsp-knopf--rund {
+  width: 2.5rem;
+  padding: 0;
+}
+.wsp-knopf--rund .wsp-knopf__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.wsp-knopf--gross {
+  min-height: 3rem;
+  padding: 0.6rem 1.5rem;
+  font-size: 1.05rem;
+}
+/* „Weiter“ geht immer; hervorgehoben wird es, sobald die Einsicht da ist */
+.wsp-knopf--weiter {
+  min-width: 7.6rem;
+  border-color: var(--bp-navy);
+  background: #fff;
+  color: var(--bp-navy);
+}
+.wsp-knopf--weiter:hover {
+  color: var(--bp-navy);
+}
+.wsp-knopf--weiter.wsp-knopf--bereit {
+  background: var(--bp-navy);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(42, 63, 102, 0.14);
+}
+
+.wsp-tafel {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--ws-r-md);
+  background: #fff;
+  box-shadow: var(--ws-shadow-sm);
+}
+.wsp-kennzahl {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.wsp-kennzahl__name {
+  color: var(--ws-muted);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+.wsp-kennzahl__wert {
+  color: var(--bp-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Mehrere Kennzahlen nebeneinander: Name über Wert, gleich breite Spalten.
+   <div class="wsp-kennzahlen"><span class="wsp-kennzahl">…</span>…</div>; einzeln geht auch .wsp-kennzahl--hoch */
+.wsp-kennzahlen {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.75rem;
+}
+.wsp-kennzahlen > .wsp-kennzahl,
+.wsp-kennzahl--hoch {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.wsp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bp-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.wsp-hinweis {
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--ws-r-sm);
+  background: var(--wsa-nicht-grund);
+  color: var(--wsa-nicht-text);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.wsp-hinweis--mitte {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: 26rem;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.wsp-griff {
+  fill: #fff;
+  stroke: var(--bp-navy);
+  stroke-width: 2.5;
+  cursor: grab;
+}
+.wsp-griff:active {
+  cursor: grabbing;
+}
+.wsp-flaeche {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.wsp-achse__linie,
+.wsp-achse__strich {
+  fill: none;
+  stroke: rgba(42, 63, 102, 0.45);
+  stroke-width: 1.2;
+}
+.wsp-achse__zahl {
+  fill: var(--ws-muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.wsp-achse__zahl--klein {
+  font-size: 11px;
+}
+.wsp-achse__titel {
+  fill: var(--bp-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+/* Urteil der Stationen: Marke mit Haken oder Kreuz und Wort, als ruhige Pille */
+.wsp-urteil {
+  gap: 0.4rem;
+  padding: 0.2rem 0.75rem 0.2rem 0.25rem;
+  border: 1px solid;
+  border-radius: 999px;
+}
+.wsp-urteil.wsa-urteil--passt { background: var(--wsa-passt-grund); }
+.wsp-urteil.wsa-urteil--nicht { background: var(--wsa-nicht-grund); }
+.wsp-urteil .wsa-marke {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+/* Regler: Name links, Wert rechts in fester Breite, darunter der Zug */
+.wsp-regler {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.75rem;
+  align-items: baseline;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+.wsp-regler__name {
+  color: var(--bp-ink);
+  font-weight: 600;
+}
+.wsp-regler__wert {
+  min-width: 4.5ch;
+  color: var(--bp-navy);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.wsp-regler input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--bp-navy);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+/* Schalter */
+.wsp-schalter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--bp-ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.wsp-schalter__bahn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--wsa-grau);
+  transition: background-color 0.25s ease;
+}
+.wsp-schalter__knauf {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(27, 36, 54, 0.3);
+  transition: transform 0.3s var(--ws-ease);
+}
+.wsp-schalter[aria-checked="true"] .wsp-schalter__bahn {
+  background: var(--bp-navy);
+}
+.wsp-schalter[aria-checked="true"] .wsp-schalter__knauf {
+  transform: translateX(1.1rem);
+}
+
+/* ---------- Einstieg ---------- */
+.wsp-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem;
+  padding: 1.1rem 2.5rem 1.5rem 2.5rem;
+}
+.wsp-start__text {
+  max-width: 35rem;
+}
+main.content .wsp-start__titel,
+.wsp-start__titel {
+  margin: 0.25rem 0 0.7rem 0;
+  color: var(--bp-navy);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.wsp-start__titel:focus,
+.wsp-schluss__titel:focus {
+  outline: none;
+}
+.wsp-start__satz {
+  color: var(--bp-ink);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.wsp-start__knoepfe {
+  margin-top: 1.1rem;
+}
+.wsp-start__bild {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 18rem);
+  aspect-ratio: 7 / 5;
+  border-radius: var(--ws-r-md);
+  background: var(--bp-navy);
+  box-shadow: var(--ws-shadow-md);
+  transform: rotate(-2.5deg);
+}
+
+/* ---------- Schlussbild „Das nimmst du mit“ ---------- */
+.wsp-schluss {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.75rem 0.75rem;
+}
+main.content .wsp-schluss__titel,
+.wsp-schluss__titel {
+  margin-top: 0.15rem;
+  color: var(--bp-navy);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.wsp-schluss__liste {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 5.25rem);
+  align-content: start;
+  gap: 0.6rem 0.75rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wsp-kern-b {
+  margin: 0;
+  padding: 0;
+  animation: wsp-rein 0.5s var(--ws-ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.wsp-kern-b__knopf {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-sm);
+  background: #fff;
+  color: var(--bp-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease), border-color 0.2s ease;
+}
+.wsp-kern-b__knopf:hover {
+  border-color: var(--bp-navy);
+  box-shadow: var(--ws-shadow-sm);
+  transform: translateY(-2px);
+}
+.wsp-kern-b__bild {
+  display: flex;
+  flex: 0 0 5.4rem;
+  align-items: center;
+  justify-content: center;
+  width: 5.4rem;
+  height: 3.6rem;
+  max-height: 100%;
+  border-radius: 8px;
+  background: var(--bp-cream);
+  color: var(--bp-navy);
+  overflow: hidden;
+}
+.wsp-kern-b__eigen {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wsp-kern-b__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wsp-kern-b__halt {
+  color: var(--ws-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.wsp-kern-b__satz {
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.wsp-kern-b__satz p {
+  display: inline;
+}
+.wsp-schluss__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* ---------- Die alten Mechaniken in der Bühne ---------- */
+.wsp-buehne .ws-abschluss {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100%;
+}
+.wsp-buehne .wsa-spiel {
+  height: 100%;
+  padding: 0.6rem 0.9rem 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.wsp-buehne .wsa-kopf {
+  display: none;
+}
+.wsa-fertig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  height: 100%;
+}
+.wsa-fertig__bild {
+  position: relative;
+  width: 9.8rem;
+  height: 7rem;
+  border-radius: var(--ws-r-md);
+  background: var(--bp-navy);
+  box-shadow: var(--ws-shadow-md);
+}
+main.content .wsa-fertig__text,
+.wsa-fertig__text {
+  margin: 0;
+  color: var(--bp-navy);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* ---------- Tablet und Handy ---------- */
+@media (max-width: 991.98px) {
+  .wsp-buehne {
+    flex: 0 0 auto;
+    height: 26rem;
+  }
+  .wsp-start {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1rem 0.75rem 1.5rem 0.75rem;
+  }
+  .wsp-start__bild {
+    width: min(70%, 15rem);
+  }
+  .wsp-schluss__liste {
+    grid-template-columns: minmax(0, 1fr);
+    /* eine Spalte, Höhe frei: Kernsätze brauchen hier mehr Zeilen als die feste Kartenhöhe */
+    grid-auto-rows: minmax(5.25rem, auto);
+  }
+}
+@media (max-width: 760px) {
+  /* Die Bühne bekommt am Handy die volle Breite (340 px bei 390 px Fensterbreite) */
+  .wsp-rahmen {
+    padding: 0.5rem 1px 0.75rem 1px;
+  }
+  .wsp-strecke,
+  .wsp-kopf,
+  .wsp-fuss,
+  .wsp-schluss,
+  .wsp-start {
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+  }
+  .wsp-schluss,
+  .wsp-start {
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+  }
+  .wsp-strecke {
+    flex-basis: 2.9rem;
+    height: 2.9rem;
+  }
+  .wsp-halt__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .wsp-kopf {
+    flex: 0 0 auto;
+    height: auto;
+    overflow: visible;
+  }
+  .wsp-kopf__zeile {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0.25rem;
+  }
+  main.content .wsp-kopf__titel,
+  .wsp-kopf__titel {
+    flex: 1 1 0;
+    white-space: normal;
+  }
+  .wsp-kopf__kapitel {
+    order: -1;
+    flex: 1 0 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .wsp-kopf__haltname {
+    display: inline;
+    color: var(--bp-navy);
+    font-weight: 700;
+  }
+  .wsp-kopf__haltname::after {
+    content: "\00a0\00b7\00a0";
+    color: var(--ws-muted);
+    font-weight: 600;
+  }
+  .wsp-buehne {
+    height: auto;
+    min-height: 14rem;
+  }
+  .wsp-buehne__station {
+    position: relative;
+    inset: auto;
+    min-height: 14rem;
+  }
+  .wsp-buehne .ws-abschluss,
+  .wsp-buehne .wsa-spiel {
+    height: auto;
+  }
+  .wsp-fuss {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    height: auto;
+  }
+  .wsp-einsicht-b {
+    height: auto;
+    min-height: 0;
+  }
+  .wsp-fuss__knoepfe {
+    justify-content: space-between;
+  }
+  .wsp-fuss__knoepfe .wsp-knopf {
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+  .wsp-knopf--weiter {
+    min-width: 0;
+  }
+  main.content .wsp-start__titel,
+  .wsp-start__titel {
+    font-size: 1.6rem;
+  }
+}
+
+/* ---------- Ruhige Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .wsp-zug,
+  .wsp-strecke__gefahren,
+  .wsp-halt__punkt,
+  .wsp-knopf,
+  .wsp-kern-b__knopf,
+  .wsp-schalter__knauf {
+    transition: none !important;
+  }
+  .wsp-rein,
+  .wsp-kern-b,
+  .wsp-einsicht-b--da {
+    animation: none !important;
+  }
+}
+
+/* ---------- Ohne JavaScript und im Druck: je Station eine Karte ---------- */
+.ws-parcours:not(.wsp-aktiv) > .wsp-einstieg,
+.wsp-quelle > .wsp-einstieg {
+  margin: 0 0 1rem 0;
+}
+.ws-parcours:not(.wsp-aktiv) > .wsp-station,
+.wsp-quelle > .wsp-station {
+  margin: 0 0 0.9rem 0;
+  padding: 0.85rem 1.1rem 0.7rem 1.1rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-r-sm);
+  background: #fff;
+  break-inside: avoid;
+}
+.wsp-station > .wsp-text,
+.wsp-station > .wsp-kern {
+  display: none;
+}
+.wsp-station > p:first-child {
+  margin-bottom: 0.35rem;
+  color: var(--bp-navy);
+}
+.wsp-station > .wsp-auftrag p,
+.wsp-station > .wsp-einsicht p {
+  margin-bottom: 0.4rem;
+}
+.wsp-station > .wsp-einsicht p::before {
+  content: "Das hast du gerade gesehen: ";
+  font-weight: 700;
+}
+@media print {
+  .wsp-rahmen,
+  .wsp-marke {
+    display: none !important;
+  }
+  .wsp-aktiv > .wsp-quelle {
+    display: block !important;
+  }
 }

@@ -75,7 +75,7 @@ Der ganze Workshop dauert etwa 95&nbsp;Minuten. Bei jedem Kapitel steht, wie lan
 6. [Publikationsbias](chap6.qmd) [15&nbsp;min]{.ws-pill}
 :::
 
-Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort spielst du den ganzen Workshop in etwa 5&nbsp;Minuten noch einmal durch, mit neuen Beispielen und ohne Punkte.
+Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort arbeitest du als Teil des Projektteams einen Fall durch: ein Parcours aus kleinen Experimenten zum Ausprobieren, etwa 12 bis 15&nbsp;Minuten, mit neuen Beispielen und ohne Punkte.
 
 ## Fragen und Rückmeldungen
 

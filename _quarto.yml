@@ -13,8 +13,11 @@ project:
     - assets/glossar.js
     # Auswahlfragen „Prüfe dich“ (in allen drei Workshops byte-gleich)
     - assets/quiz.js
-    # Abschlussaufgabe (in allen drei Workshops byte-gleich), geladen nur auf abschluss.qmd
+    # Abschluss-Parcours (in allen drei Workshops byte-gleich), geladen nur auf abschluss.qmd:
+    # Rahmen abschluss.js, Stationen abschluss-w01/-w02/-w03 (eingebunden wird nur die eigene Datei)
     - assets/abschluss.js
+    - assets/abschluss-w0*.js
+    - assets/abschluss-w0*.css
 
 lang: de
 # Platzhalter im Suchfeld wie im Hub
