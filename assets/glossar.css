@@ -16,24 +16,39 @@
 :root {
   --bp-tip-grund: #1B2436;      /* --bp-ink des Hubs */
   --bp-tip-akzent: #E27C5C;     /* --bp-coral des Hubs */
+  --bp-tip-begriff: #2563C4;    /* markierter Begriff im Fließtext */
 }
 
-/* Der markierte Begriff: Textfarbe bleibt, nur eine dünne gepunktete Linie.
-   1 px statt der früheren 1,5 px: In Absätzen mit mehreren Fachbegriffen
-   wirkt der Text so ruhiger. Beim Zeigen wird die Linie kräftiger. */
+/* Der markierte Begriff: blau, ohne Linie. So bleibt der Absatz ruhig, und
+   der Begriff ist trotzdem auf einen Blick zu finden. Das Blau ist heller als
+   das Navy der Textlinks, damit beides nicht verwechselt wird. Beim Zeigen
+   und bei Tastaturfokus kommt eine gepunktete Linie dazu. */
 abbr.bp-begriff[data-tip] {
-  text-decoration: underline dotted var(--bp-tip-akzent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--bp-tip-begriff);
+  text-decoration: none;
   cursor: help;
   font-weight: inherit;
   font-style: inherit;
-  color: inherit;
   border: 0;
 }
 abbr.bp-begriff.bp-nobreak { white-space: nowrap; }
 abbr.bp-begriff[data-tip]:hover,
-abbr.bp-begriff[data-tip][aria-describedby] { text-decoration-thickness: 2px; }
+abbr.bp-begriff[data-tip][aria-describedby] {
+  text-decoration: underline dotted currentColor;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+/* Auf dunklen und farbigen Flächen wäre Blau nicht lesbar: dort bleibt die
+   Textfarbe, und die gepunktete Linie markiert den Begriff wie bisher. */
+[data-md-color-scheme="slate"] abbr.bp-begriff[data-tip],
+.bp-bento__cell.tone-navy abbr.bp-begriff[data-tip],
+.bp-bento__cell.tone-coral abbr.bp-begriff[data-tip],
+.bp-bento__cell.tone-teal abbr.bp-begriff[data-tip] {
+  color: inherit;
+  text-decoration: underline dotted currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 abbr.bp-begriff[data-tip]:focus-visible {
   outline: 2px solid var(--bp-tip-akzent);
   outline-offset: 3px;
