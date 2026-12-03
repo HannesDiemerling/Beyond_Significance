@@ -529,8 +529,12 @@ main.content math {
 main.content math[display="block"] {
   max-width: var(--ws-measure);
   margin: 1.2rem 0;
+  /* Luft oben und unten: sonst ist der Inhalt ein paar Pixel höher als der Kasten, und
+     overflow-x: auto macht ihn auch senkrecht scrollbar (das Mausrad schluckt den ersten Dreh) */
+  padding-block: 0.35em;
   font-size: 1.25em;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 /* ---------- Meta-Pille (Kapiteldauer) ---------- */
@@ -759,15 +763,23 @@ main.content .ws-optionen > li.ws-opt {
   text-align: left;
   cursor: pointer;
 }
-/* Fokus als Ring um die ganze Karte (3 px Coral wie überall) */
+/* Fokus als Ring um die ganze Karte, 3 px in Navy: Coral wirkte neben dem Sandton der
+   Rückmeldung wie eine Fehlermeldung (wie in den Abschlussaufgaben) */
+.ws-pruefe :focus-visible {
+  outline-color: var(--bp-navy);
+}
 @supports selector(:has(*)) {
   .ws-opt__knopf:focus-visible {
     outline: none;
   }
   .ws-opt:has(> .ws-opt__knopf:focus-visible) {
-    outline: 3px solid var(--bp-coral);
+    outline: 3px solid var(--bp-navy);
     outline-offset: 2px;
   }
+}
+/* Sprung „Direkt zur Aufgabe“ per Tastatur setzt den Fokus auf die Überschrift, ohne Ring */
+main.content h2[tabindex="-1"]:focus {
+  outline: none;
 }
 .ws-opt__marke {
   flex: 0 0 auto;

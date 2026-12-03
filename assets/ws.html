@@ -235,6 +235,32 @@
     a.href = "#deine-aufgabe";
     a.textContent = "Direkt zur Aufgabe ↓";
     (meta.querySelector("p") || meta).appendChild(a);
+    a.addEventListener("click", springen);
+    var toc = document.querySelector('#toc-deine-aufgabe, #TOC a[href$="#deine-aufgabe"]');
+    if (toc) { toc.addEventListener("click", springen); }
+  }
+  /* Sprungziel so, dass Schritt-Leiste und App zusammen im Fenster stehen und darüber so viel
+     von der Einleitung bleibt, wie Platz ist: höchstens bis zur Leiste (8 px Luft), mindestens
+     so weit, dass die App unten 12 px Luft hat, aber nicht über die Überschrift hinaus. */
+  function springen(ev) {
+    var h = document.getElementById("deine-aufgabe");
+    var leiste = document.querySelector("main.content .ws-schritte");
+    var app = document.querySelector("main.content .ws-appbox");
+    if (!h || !leiste || !app) { return; }
+    var y0 = window.pageYOffset;
+    var oben = h.getBoundingClientRect().top + y0 - 16;
+    var leisteOben = leiste.getBoundingClientRect().top + y0 - 8;
+    var appUnten = app.getBoundingClientRect().bottom + y0;
+    var ziel = Math.max(0, Math.min(leisteOben, Math.max(oben, appUnten - window.innerHeight + 12)));
+    ev.preventDefault();
+    window.scrollTo(0, ziel);
+    try { history.replaceState(null, "", "#deine-aufgabe"); } catch (_) {}
+    if (ev.detail === 0) {
+      /* Tastatur: der nächste Tab-Schritt beginnt bei der Aufgabe */
+      var kopf = h.querySelector("h2") || h;
+      if (!kopf.hasAttribute("tabindex")) { kopf.setAttribute("tabindex", "-1"); }
+      try { kopf.focus({ preventScroll: true }); } catch (_) { kopf.focus(); }
+    }
   }
 
   /* Die App läuft bis an den rechten Rand des Rasters (bei 1220 px Raster 954 px breit,
@@ -271,8 +297,9 @@
       var vh = window.innerHeight || document.documentElement.clientHeight;
       /* alles, was über die Spalte läuft: Schritt-Leiste, App (auch solange sie lädt).
          Schon ein schmaler Rest der App am oberen oder unteren Rand zählt, sonst liegt
-         die App über dem Kopf des Inhaltsverzeichnisses. */
-      wide.forEach(function (el) {
+         die App über dem Kopf des Inhaltsverzeichnisses. Ebenso die Bühne der
+         Abschlussaufgabe; ihre Breite setzt assets/abschluss.js. */
+      wide.concat(Array.prototype.slice.call(document.querySelectorAll("main.content .ws-abschluss"))).forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (r.width > 0 && r.right > sideBox.left + 8 && r.top < vh && r.bottom > 0) { inView = true; }
       });
