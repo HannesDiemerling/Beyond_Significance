@@ -77,6 +77,8 @@ Der ganze Workshop dauert etwa 95&nbsp;Minuten. Bei jedem Kapitel steht, wie lan
 
 Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort arbeitest du als Teil des Projektteams einen Fall durch: ein Parcours aus kleinen Experimenten zum Ausprobieren, etwa 12 bis 15&nbsp;Minuten, mit neuen Beispielen und ohne Punkte.
 
+Spickzettel zu diesem Workshop: [ansehen ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-01-beyond-significance.html){target="_blank" rel="noopener"} · [PDF ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-01-beyond-significance.pdf){target="_blank" rel="noopener"}
+
 ## Fragen und Rückmeldungen
 
 Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).

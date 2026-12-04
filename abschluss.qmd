@@ -303,6 +303,8 @@ Der Satz trägt, und er zeigt: Das Intervall reicht noch unter die Schwelle. Mit
 
 ## Wie es weitergeht
 
+Zum Nachschlagen gibt es zwei Spickzettel. Zu diesem Workshop: [ansehen ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-01-beyond-significance.html){target="_blank" rel="noopener"} · [PDF ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-01-beyond-significance.pdf){target="_blank" rel="noopener"}. Zum Berichten von Ergebnissen: [ansehen ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/ergebnisse-berichten.html){target="_blank" rel="noopener"} · [PDF ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/ergebnisse-berichten.pdf){target="_blank" rel="noopener"}.
+
 Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt Workshop&nbsp;02.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
