@@ -682,7 +682,7 @@
     "p-Werten"
    ],
    "auch": [],
-   "text": "Wahrscheinlichkeit, ein mindestens so extremes Ergebnis wie das beobachtete zu sehen, wenn die Nullhypothese wahr wäre. Er sagt nichts darüber, wie wahrscheinlich die Hypothese selbst ist."
+   "text": "Wahrscheinlichkeit, ein mindestens so extremes Ergebnis wie das beobachtete zu sehen, wenn es in Wahrheit keinen Effekt gäbe (die sogenannte Nullhypothese). Er sagt nichts darüber, wie wahrscheinlich die Hypothese selbst ist."
   },
   {
    "id": "parameter",
@@ -703,7 +703,7 @@
    "auch": [
     "Pearson's r"
    ],
-   "text": "Korrelationskoeffizient: Stärke und Richtung eines linearen Zusammenhangs zweier Variablen, im Bereich [-1, 1]."
+   "text": "Korrelationskoeffizient: Stärke und Richtung eines linearen Zusammenhangs zweier Variablen, im Bereich [−1, 1]."
   },
   {
    "id": "pioniervorhaben",
@@ -1050,7 +1050,7 @@
     "signifikant"
    ],
    "auch": [],
-   "text": "Aussage, dass ein Ergebnis unter der Nullhypothese unwahrscheinlich genug ist, um sie zu verwerfen. Sie sagt nichts über Effektgröße oder Bedeutsamkeit."
+   "text": "Bezeichnung für ein Ergebnis, dessen p-Wert unter der vorher festgelegten Schwelle liegt (meist 0.05): Gäbe es keinen Effekt, wäre ein solches Ergebnis selten. Sie sagt nichts über Effektgröße oder Bedeutsamkeit."
   },
   {
    "id": "signifikanzschwelle",
