@@ -67,7 +67,7 @@ Die Versuchung ist groß, das als technischen Durchbruch zu feiern. Dabei hat si
 
 ## Deine Aufgabe
 
-Die App zeigt zwei Plots. Der Plot mit der Kurve zeigt, wie sich der p-Wert mit der Zahl der Fahrten verändert. Der Plot mit dem Balken zeigt den gemessenen Zeitgewinn und sein 95-%-Konfidenzintervall. Mit dem Regler stellst du ein, wie viele ICE-Fahrten je Gruppe gemessen werden. Die App hält den gemessenen Zeitgewinn fest, damit du nur siehst, was die Zahl der Fahrten ändert. Echte Studien messen jedes Mal etwas anderes (Kapitel&nbsp;6).
+Die App zeigt zwei Plots. Der Plot mit der Kurve zeigt, wie sich der p-Wert mit der Zahl der Fahrten verändert. Der Plot mit dem Balken zeigt den gemessenen Zeitgewinn und sein 95-%-Konfidenzintervall. Mit dem Regler stellst du ein, wie viele ICE-Fahrten je Gruppe gemessen werden. Die App hält den gemessenen Zeitgewinn fest, damit du nur siehst, was die Zahl der Fahrten ändert. In echten Studien fällt der gemessene Zeitgewinn jedes Mal etwas anders aus (Kapitel&nbsp;6).
 
 1. **Wenig Daten.** Die App startet mit 20&nbsp;Fahrten je Gruppe. Lies den p-Wert und das Konfidenzintervall ab. Enthält das Intervall die Null?
 2. **Mehr Daten.** Stelle erst 500, dann 1.000&nbsp;Fahrten ein. Was passiert mit dem p-Wert? Was passiert mit der Breite des Intervalls? Und was passiert mit dem gemessenen Zeitgewinn?
