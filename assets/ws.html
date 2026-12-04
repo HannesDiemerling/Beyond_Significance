@@ -619,8 +619,26 @@
      steht der Abschnitt oben. Ohne ?q= ändert sich nichts. */
   function setupSuchtreffer() {
     var wurzel = document.querySelector("main");
+    /* Quarto schreibt beim Laden alle Links absolut um, solange ?q= noch in der Adresse steht.
+       Links auf diese Seite (Inhaltsverzeichnis, Anker) trügen sonst das Suchwort weiter: Ein
+       Klick lüde die Seite neu und spränge wieder zur Fundstelle. Das Suchwort kommt deshalb
+       aus allen Links auf diese Seite heraus. */
+    if (suchwort) {
+      Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
+        try {
+          if (a.origin !== window.location.origin || a.pathname !== window.location.pathname || !a.search) { return; }
+          var u = new URL(a.href);
+          if (u.searchParams.get("q") !== suchwort) { return; }
+          u.searchParams.delete("q");
+          a.href = u.pathname + u.search + u.hash;
+          if (a.dataset && a.dataset.originalHref) { a.dataset.originalHref = a.href; }
+        } catch (_) {}
+      });
+    }
     if (!suchwort || !wurzel || !wurzel.querySelector("mark")) { suchRuhe = 0; return; }
-    var zu = Array.prototype.filter.call(wurzel.querySelectorAll(".callout-collapse.collapse:not(.show)"), function (inhalt) {
+    /* nur echte Kästen: Die Rückmeldungen der Auswahlfragen tragen dieselben Klassen
+       (quiz.js) und bleiben zu, bis eine Antwort gewählt ist */
+    var zu = Array.prototype.filter.call(wurzel.querySelectorAll(".callout-collapse.collapse:not(.show):not(.ws-opt__fb)"), function (inhalt) {
       return !!inhalt.querySelector("mark");
     });
     var offen = zu.length, fertig = false;

@@ -283,6 +283,10 @@ main.content :not(pre) > code {
 :is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="true"] .search-item :is(mark.search-match, .search-match.mark) {
   background-color: var(--ws-such-marke-wahl);
 }
+/* Seitentitel über dem gewählten Treffer: am Handy (abgelöste Suche) setzt Quarto ihn nicht hell */
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="true"] .search-result-doc:not(.document-selectable) :is(.search-result-title-container, .search-result-icon) {
+  color: #fff;
+}
 .aa-DetachedOverlay {
   background-color: var(--ws-such-schleier);
 }

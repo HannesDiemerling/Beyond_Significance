@@ -342,7 +342,8 @@ async function main() {
   for (const e of eintraege) {
     if (typeof e.text !== "string") { neu.push(e); continue; }
     const vorher = e.text;
-    e.text = leerzeilenZusammenfassen(e.text);
+    // weiche Trennstellen (&shy;) raus, sonst findet die Suche das Wort nicht
+    e.text = leerzeilenZusammenfassen(e.text).replace(/­/g, "");
     if (e.text !== vorher) geaendert.add(e);
     const nurTitel = e.text === "" || e.text === (e.section ?? "").trim();
     if (geaendert.has(e) && nurTitel && e.href.includes("#")) { weg++; continue; }
