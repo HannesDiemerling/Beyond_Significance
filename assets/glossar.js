@@ -24,7 +24,9 @@
    Wort. Es zählen nur ganze Wörter: „Prior“ trifft nicht in „Priorität“.
    Längere Begriffe gehen vor kürzeren. In einem Bindestrich-Kompositum
    („Posterior-Verteilung“) bekommt nur der vordere Begriff einen Tooltip;
-   soll das ganze Wort markiert werden, steht es als Form in mkdocs.yml. */
+   soll das ganze Wort markiert werden, steht es als Form in mkdocs.yml.
+   Ein Vorsatz aus Zahl und Prozent („95-%-Konfidenzintervall“) wird mit
+   markiert. */
 (function () {
   "use strict";
 
@@ -35,6 +37,8 @@
   var WORT = "A-Za-z0-9_À-ɏ­̀-ͯ";
   var WORT_RE = new RegExp("[" + WORT + "]");
   var ENDUNGEN = ["ern", "en", "er", "es", "em", "e", "n", "s"];
+  // „95-%-“, „89,5-%-“, „90 %-“ direkt vor einem Begriff
+  var PROZENT_VOR = /\d+(?:[.,]\d+)?[-‑   ]?%[-‑]$/;
 
   // ============================================================
   // Ausnahmen: hier wird nie markiert
@@ -178,7 +182,11 @@
       }
       var g = begriffZu(m[0]);
       if (g) {
-        out.push({ start: s, ende: s + m[0].length, wort: m[0], id: g.id, begriff: g });
+        // Vorsatz aus Zahl und Prozent („95-%-Konfidenzintervall“, „89-%-HDI“)
+        // gehört zum Wort und wird mit markiert.
+        var a = s, vor = PROZENT_VOR.exec(text.slice(Math.max(0, s - 14), s));
+        if (vor && !(s - vor[0].length > 0 && WORT_RE.test(text.charAt(s - vor[0].length - 1)))) a = s - vor[0].length;
+        out.push({ start: a, ende: s + m[0].length, wort: text.slice(a, s + m[0].length), id: g.id, begriff: g });
         letztesEnde = s + m[0].length;
       }
     }
