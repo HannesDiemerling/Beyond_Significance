@@ -4,6 +4,12 @@ project:
   # Arbeitsnotizen (claudenavbar.md, claudeplot.md) bleiben draußen.
   render:
     - "*.qmd"
+  # Nach dem Rendern den Suchindex bereinigen: App-Code, Kapitelnavigation, TeX-Quelltext
+  # der Formeln und das unsichtbare „Hinweis“ vor Kastentiteln kommen aus search.json.
+  # Läuft mit dem Deno, das Quarto mitbringt, also auch im Deploy (in allen drei
+  # Workshops byte-gleich).
+  post-render:
+    - tools/suchindex.ts
   resources:
     - assets/fonts/*.woff2
     # Logo und Favicon: kleine Fassungen von p_icon.png (512 px, 300 KB), wie im Hub.
@@ -19,8 +25,9 @@ project:
     - assets/glossar.js
     # Auswahlfragen „Prüfe dich“ (in allen drei Workshops byte-gleich)
     - assets/quiz.js
-    # Abschluss-Parcours (in allen drei Workshops byte-gleich), geladen nur auf abschluss.qmd:
-    # Rahmen abschluss.js, Stationen abschluss-w01/-w02/-w03 (eingebunden wird nur die eigene Datei)
+    # Abschluss-Parcours, Skripte geladen nur auf abschluss.qmd. Byte-gleich in allen drei
+    # Workshops ist der Rahmen (abschluss.js, dazu abschluss.css unter format → css). Die
+    # Stationsdateien abschluss-w01/-w02/-w03 (.js, .css) hat jeder Workshop für sich.
     - assets/abschluss.js
     - assets/abschluss-w0*.js
     - assets/abschluss-w0*.css

@@ -1116,6 +1116,7 @@
     var w = svg.clientWidth || svg.getBoundingClientRect().width, h = svg.clientHeight || svg.getBoundingClientRect().height;
     if (!w || !h) { return; }
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg._wsaB = w; svg._wsaH = h;
     while (svg.firstChild) { svg.removeChild(svg.firstChild); }
     extra = extra || {};
     var balken = zustand.some(function (e) { return e.form.typ === "balken"; });
@@ -1287,6 +1288,19 @@
         bildBox = el("div", "wsa-kurv__bild");
         svg = sv("svg", { "class": "wsa-plot", role: "img" });
         bildBox.appendChild(svg);
+        /* Das Bild misst sich beim Zeichnen. Ändert sich seine Größe danach (die Antworten
+           darunter kommen erst später ins Layout, bei reduzierter Bewegung gibt es keine
+           weiteren Bilder der Animation), wird es in der neuen Größe noch einmal gezeichnet. */
+        if (window.ResizeObserver) {
+          var roBild = 0;
+          new window.ResizeObserver(function () {
+            cancelAnimationFrame(roBild);
+            roBild = requestAnimationFrame(function () {
+              var b = svg.clientWidth, hh = svg.clientHeight;
+              if (b && hh && (Math.abs(b - (svg._wsaB || 0)) > 0.5 || Math.abs(hh - (svg._wsaH || 0)) > 0.5)) { zeichnen(); }
+            });
+          }).observe(svg);
+        }
         wahlBox = el("div", "wsa-wahlen");
         wahlBox.setAttribute("role", "group");
         wahlBox.setAttribute("aria-label", "Antworten");
@@ -2242,7 +2256,16 @@
         z.beob.observe(s.feld, { subtree: true, childList: true, attributes: true, characterData: true });
       }
       if (s.feld) { s.feld.addEventListener("pointerdown", zeigFrei, true); s.feld.addEventListener("keydown", zeigFrei, true); }
+      buehneHolen();
       ruf(s, "zeig");
+    }
+    /* Im schmalen Fenster steht die Bühne beim Antippen von „Zeig es mir“ oft oben aus dem Bild,
+       weil der Knopf unter ihr liegt. Dann holt der Start der Vorführung sie herein. Der Fokus
+       bleibt auf dem Knopf. */
+    function buehneHolen() {
+      if ((window.innerWidth || document.documentElement.clientWidth) >= 700) { return; }
+      if (buehne.getBoundingClientRect().top >= 0) { return; }
+      try { buehne.scrollIntoView({ block: "start", behavior: ruhig() ? "auto" : "smooth" }); } catch (_) { buehne.scrollIntoView(true); }
     }
 
     function modus(name) {
@@ -2346,6 +2369,10 @@
         s.feld = null; s.api = null; s.gebaut = false; s.erreicht = false; s.besucht = false; s.auftragJetzt = null; s.einsichtJetzt = null;
       });
       for (var k in merken) { if (Object.prototype.hasOwnProperty.call(merken, k)) { delete merken[k]; } }
+      /* Ein Direktsprung (#halt=…) gilt nach „Von vorn“ nicht mehr: Neuladen beginnt am Start */
+      if (/halt=/.test(window.location.hash || "")) {
+        try { history.replaceState(history.state, "", window.location.pathname + window.location.search); } catch (_) {}
+      }
       geh(-1, true);
     }
 
