@@ -11,7 +11,7 @@ title: "Abschluss: Alles zusammen"
 [Dauer: etwa 12 bis 15&nbsp;min]{.ws-pill} [Der ganze Workshop als Parcours: ausprobieren statt abfragen. Ohne Punkte, ohne Zeit.]{.wsa-meta-text}
 :::
 
-:::::: {.ws-parcours data-fall="Der Bericht an den Vorstand" data-weiter="https://hannesdiemerling.github.io/True_Reliability/" data-weiter-text="Weiter zu Workshop 02"}
+:::::: {.ws-parcours data-dunkel="ja" data-fall="Der Bericht an den Vorstand" data-weiter="https://hannesdiemerling.github.io/True_Reliability/" data-weiter-text="Weiter zu Workshop 02"}
 
 ::::: {.wsp-einstieg}
 **Der Bericht an den Vorstand**
