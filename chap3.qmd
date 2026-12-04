@@ -70,13 +70,12 @@ from matplotlib.layout_engine import ConstrainedLayoutEngine
 # ---------------------------------------------------------------
 # Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
 # ---------------------------------------------------------------
-# Farben des Hubs mit festen Rollen
-NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
-GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
-CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
-TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
-SAND  = "#E8C9A4"   # Flächen, Bereiche
-INK   = "#1B2436"   # Text, Achsen
+# Farben des Hubs mit festen Rollen, je Schema ein Satz (siehe farben())
+HELL = dict(NAVY="#2A3F66", GRAU="#8A94A6", CORAL="#E27C5C", TEAL="#4FA8A0",
+            SAND="#E8C9A4", INK="#1B2436", GRUND="#FFFFFF")
+DUNKEL = dict(NAVY="#9DB4E8", GRAU="#A3ACBC", CORAL="#EE8C6C", TEAL="#5FBDB4",
+              SAND="#C9AE8A", INK="#D5D8DF", GRUND="#222B42")
+globals().update(HELL)
 
 PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
 
@@ -88,6 +87,18 @@ plt.rcParams.update({
     "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
     "xtick.color": INK, "ytick.color": INK,
 })
+
+def farben(input):
+    """Erste Zeile jeder Funktion mit @render.plot: liest das Schema der Seite
+    und stellt Farbnamen und matplotlib darauf ein. Wechselt das Schema,
+    zeichnet Shiny den Plot neu. Achsen und Layout bleiben."""
+    f = DUNKEL if input.ws_dunkel() else HELL
+    globals().update(f)
+    plt.rcParams.update({
+        "figure.facecolor": f["GRUND"], "axes.facecolor": f["GRUND"], "savefig.facecolor": f["GRUND"],
+        "axes.edgecolor": f["INK"], "axes.labelcolor": f["INK"], "text.color": f["INK"],
+        "xtick.color": f["INK"], "ytick.color": f["INK"],
+    })
 
 def de(x, n=1):
     """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
@@ -150,6 +161,49 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
 .shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
 :focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+/* Dunkles Schema der Seite (APP_JS setzt data-ws-schema am <html> der App). Nur Farben, keine Maße. */
+@media screen {
+  html[data-ws-schema="dunkel"], html[data-ws-schema="dunkel"] body { background: #222B42; }
+  html[data-ws-schema="dunkel"] body { color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .card, html[data-ws-schema="dunkel"] .card-body { background: #222B42; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] h5, html[data-ws-schema="dunkel"] .control-label { color: #E6E8EE; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-bar,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-handle { background: #9DB4E8; border-color: #9DB4E8; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-single { background: #9DB4E8; color: #1B2436; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-min,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-max { background: #1A2238; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-line { background: #3A4560; border-color: #3A4560; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-grid-text { color: #9AA1B0; }
+  html[data-ws-schema="dunkel"] .ws-info { background: #1A2238; }
+  html[data-ws-schema="dunkel"] .ws-info .ws-klein { color: #9AA1B0; }
+}
+@media screen { html.ws-wechsel .shiny-plot-output img { visibility: hidden; } }
+"""
+APP_JS = """
+(function () {
+  var seite = null, letzter = null;
+  try { seite = window.parent.document.documentElement; } catch (e) {}
+  function dunkel() { return !!(seite && seite.getAttribute("data-ws-schema") === "dunkel"); }
+  function setzen() {
+    var d = dunkel(), h = document.documentElement;
+    h.setAttribute("data-ws-schema", d ? "dunkel" : "hell");
+    if (!(window.Shiny && Shiny.setInputValue)) { return false; }
+    if (d !== letzter) {
+      if (letzter !== null) { h.classList.add("ws-wechsel"); }
+      letzter = d;
+      Shiny.setInputValue("ws_dunkel", d);
+    }
+    return true;
+  }
+  setzen();
+  var warte = setInterval(function () { if (setzen()) { clearInterval(warte); } }, 50);
+  if (seite && window.MutationObserver) {
+    new MutationObserver(setzen).observe(seite, { attributes: true, attributeFilter: ["data-ws-schema"] });
+  }
+  function fertig() { document.documentElement.classList.remove("ws-wechsel"); }
+  if (window.jQuery) { jQuery(document).on("shiny:idle", fertig); }
+  document.addEventListener("shiny:idle", fertig);
+})();
 """
 # ---------------------------------------------------------------
 from scipy.stats import norm
@@ -168,14 +222,20 @@ DATA_OLD = MEAN_OLD + SD_OLD * Z_OLD
 BINS  = np.arange(-15, 41, 1)                 # Klassen von je 1 Minute
 ANTEIL = np.full(N_SIM, 100.0 / N_SIM)        # jede Fahrt zählt 1/2000, in Prozent
 
-# Mischfarbe, wo sich beide Histogramme überlagern: Navy (60 % deckend)
-# über Grau (60 % deckend) auf Weiß. Sie bekommt einen eigenen Legendeneintrag.
+# Deckung der beiden Histogramme (ohne, mit SmartRail), je Schema. Im Hellen beide 60 %.
+# Im Dunkeln sind Grau und das helle Blau fast gleich hell. Dort deckt Navy stärker,
+# damit sich ohne, mit und Überlappung auch in der Helligkeit unterscheiden.
+DECKUNG = {False: (0.6, 0.6), True: (0.6, 0.75)}   # Schlüssel: input.ws_dunkel()
+
+# Mischfarbe, wo sich beide Histogramme überlagern: Navy über Grau auf dem Plotgrund.
+# Sie bekommt einen eigenen Legendeneintrag. Erst beim Zeichnen berechnet, weil
+# Farben, Deckung und Grund vom Schema abhängen.
 from matplotlib.colors import to_rgb
 from matplotlib.patches import Rectangle
-DECKUNG = 0.6
-def _ueber(farbe, grund):
-    return tuple(DECKUNG * f + (1 - DECKUNG) * g for f, g in zip(to_rgb(farbe), grund))
-MISCH = _ueber(NAVY, _ueber(GRAU, (1.0, 1.0, 1.0)))
+def _ueber(farbe, deckung, grund):
+    return tuple(deckung * f + (1 - deckung) * g for f, g in zip(to_rgb(farbe), grund))
+def misch(d_alt, d_neu):
+    return _ueber(NAVY, d_neu, _ueber(GRAU, d_alt, to_rgb(GRUND)))
 
 # Die Regler zeigen Dezimalkomma statt Dezimalpunkt.
 # Bis das Komma gesetzt ist, bleiben die Zahlen am Regler unsichtbar.
@@ -206,6 +266,7 @@ def legende_breit(fig, ax, breite_px):
 
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
+    ui.tags.script(APP_JS),
     ui.card(
         ui.card_header("SmartRail: Der Effekt in Minuten"),
         ui.layout_columns(
@@ -234,19 +295,21 @@ def server(input, output, session):
 
     @render.plot
     def hist_plot():
+        farben(input)
         mean_new = input.new_mean()
         sd_new   = input.new_sd()
         effect   = MEAN_OLD - mean_new
         data_new = mean_new + sd_new * Z_NEW
+        d_alt, d_neu = DECKUNG[bool(input.ws_dunkel())]
 
         fig, ax = figur()
 
-        ax.hist(DATA_OLD, bins=BINS, weights=ANTEIL, alpha=DECKUNG, color=GRAU,
+        ax.hist(DATA_OLD, bins=BINS, weights=ANTEIL, alpha=d_alt, color=GRAU,
                 label=f"Ohne SmartRail (Mittel {de(MEAN_OLD)} Minuten)")
-        ax.hist(data_new, bins=BINS, weights=ANTEIL, alpha=DECKUNG, color=NAVY,
+        ax.hist(data_new, bins=BINS, weights=ANTEIL, alpha=d_neu, color=NAVY,
                 label=f"Mit SmartRail (Mittel {de(mean_new)} Minuten)")
         # Nur für die Legende: Fläche ohne Ausdehnung in der Mischfarbe
-        ax.add_patch(Rectangle((0, 0), 0, 0, color=MISCH,
+        ax.add_patch(Rectangle((0, 0), 0, 0, color=misch(d_alt, d_neu),
                                label="Überlappung: beide Verteilungen"))
         ax.axvline(MEAN_OLD, color=GRAU, linestyle="dotted", linewidth=2)
         ax.axvline(mean_new, color=NAVY, linestyle="dotted", linewidth=2)
@@ -293,8 +356,10 @@ def server(input, output, session):
         return ui.div(
             ui.tags.p(ui.tags.strong("Effekt: ",
                       ui.tags.span(de(abs(effect)), class_="ws-zahl"), f" Minuten {wort}")),
+            # Ohne Unterschied nur „0,0 Stunden“: Die Zeile darüber sagt es schon, und
+            # so passt die Zeile auch am Handy (390 px) ganz hinein.
             ui.tags.p("Pro Jahr: ", ui.tags.span(de(stunden), class_="ws-zahl"),
-                      f" Stunden {wort}"),
+                      f" Stunden {wort}" if effect != 0 else " Stunden"),
             ui.tags.p("Direktvergleich zweier Fahrten:"),
             ui.tags.p("SmartRail in ", ui.tags.span(f"{prob:.0f}", class_="ws-zahl"),
                       " von 100 pünktlicher"),

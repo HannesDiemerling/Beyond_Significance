@@ -90,13 +90,12 @@ from matplotlib.layout_engine import ConstrainedLayoutEngine
 # ---------------------------------------------------------------
 # Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
 # ---------------------------------------------------------------
-# Farben des Hubs mit festen Rollen
-NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
-GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
-CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
-TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
-SAND  = "#E8C9A4"   # Flächen, Bereiche
-INK   = "#1B2436"   # Text, Achsen
+# Farben des Hubs mit festen Rollen, je Schema ein Satz (siehe farben())
+HELL = dict(NAVY="#2A3F66", GRAU="#8A94A6", CORAL="#E27C5C", TEAL="#4FA8A0",
+            SAND="#E8C9A4", INK="#1B2436", GRUND="#FFFFFF")
+DUNKEL = dict(NAVY="#9DB4E8", GRAU="#A3ACBC", CORAL="#EE8C6C", TEAL="#5FBDB4",
+              SAND="#C9AE8A", INK="#D5D8DF", GRUND="#222B42")
+globals().update(HELL)
 
 PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
 
@@ -108,6 +107,18 @@ plt.rcParams.update({
     "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
     "xtick.color": INK, "ytick.color": INK,
 })
+
+def farben(input):
+    """Erste Zeile jeder Funktion mit @render.plot: liest das Schema der Seite
+    und stellt Farbnamen und matplotlib darauf ein. Wechselt das Schema,
+    zeichnet Shiny den Plot neu. Achsen und Layout bleiben."""
+    f = DUNKEL if input.ws_dunkel() else HELL
+    globals().update(f)
+    plt.rcParams.update({
+        "figure.facecolor": f["GRUND"], "axes.facecolor": f["GRUND"], "savefig.facecolor": f["GRUND"],
+        "axes.edgecolor": f["INK"], "axes.labelcolor": f["INK"], "text.color": f["INK"],
+        "xtick.color": f["INK"], "ytick.color": f["INK"],
+    })
 
 def de(x, n=1):
     """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
@@ -170,6 +181,49 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
 .shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
 :focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+/* Dunkles Schema der Seite (APP_JS setzt data-ws-schema am <html> der App). Nur Farben, keine Maße. */
+@media screen {
+  html[data-ws-schema="dunkel"], html[data-ws-schema="dunkel"] body { background: #222B42; }
+  html[data-ws-schema="dunkel"] body { color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .card, html[data-ws-schema="dunkel"] .card-body { background: #222B42; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] h5, html[data-ws-schema="dunkel"] .control-label { color: #E6E8EE; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-bar,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-handle { background: #9DB4E8; border-color: #9DB4E8; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-single { background: #9DB4E8; color: #1B2436; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-min,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-max { background: #1A2238; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-line { background: #3A4560; border-color: #3A4560; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-grid-text { color: #9AA1B0; }
+  html[data-ws-schema="dunkel"] .ws-info { background: #1A2238; }
+  html[data-ws-schema="dunkel"] .ws-info .ws-klein { color: #9AA1B0; }
+}
+@media screen { html.ws-wechsel .shiny-plot-output img { visibility: hidden; } }
+"""
+APP_JS = """
+(function () {
+  var seite = null, letzter = null;
+  try { seite = window.parent.document.documentElement; } catch (e) {}
+  function dunkel() { return !!(seite && seite.getAttribute("data-ws-schema") === "dunkel"); }
+  function setzen() {
+    var d = dunkel(), h = document.documentElement;
+    h.setAttribute("data-ws-schema", d ? "dunkel" : "hell");
+    if (!(window.Shiny && Shiny.setInputValue)) { return false; }
+    if (d !== letzter) {
+      if (letzter !== null) { h.classList.add("ws-wechsel"); }
+      letzter = d;
+      Shiny.setInputValue("ws_dunkel", d);
+    }
+    return true;
+  }
+  setzen();
+  var warte = setInterval(function () { if (setzen()) { clearInterval(warte); } }, 50);
+  if (seite && window.MutationObserver) {
+    new MutationObserver(setzen).observe(seite, { attributes: true, attributeFilter: ["data-ws-schema"] });
+  }
+  function fertig() { document.documentElement.classList.remove("ws-wechsel"); }
+  if (window.jQuery) { jQuery(document).on("shiny:idle", fertig); }
+  document.addEventListener("shiny:idle", fertig);
+})();
 """
 # ---------------------------------------------------------------
 from scipy.stats import norm
@@ -187,10 +241,16 @@ BASE_NORD, BASE_SUED = 2.7, 45.0     # Zufriedenheit ohne SmartRail
 def dichte_max(sd):
     return 1.0 / (sd * np.sqrt(2 * np.pi))
 
-def huegel(ax, x, m_alt, m_neu, sd, y_max):
+# Deckung der beiden Hügel (ohne, mit SmartRail), je Schema. Im Hellen beide 55 %.
+# Im Dunkeln sind Grau und das helle Blau fast gleich hell. Dort decken beide stärker
+# und Navy mehr als Grau, damit sich ohne, mit und Überlappung auch in der Helligkeit
+# unterscheiden und jede Fläche mindestens 3:1 zum Grund hat.
+DECKUNG = {False: (0.55, 0.55), True: (0.6, 0.75)}   # Schlüssel: input.ws_dunkel()
+
+def huegel(ax, x, m_alt, m_neu, sd, y_max, deckung):
     """Zwei Verteilungen mit ihren Mittelwerten."""
-    ax.fill_between(x, norm.pdf(x, m_alt, sd), color=GRAU, alpha=0.55, label="Ohne SmartRail")
-    ax.fill_between(x, norm.pdf(x, m_neu, sd), color=NAVY, alpha=0.55, label="Mit SmartRail")
+    ax.fill_between(x, norm.pdf(x, m_alt, sd), color=GRAU, alpha=deckung[0], label="Ohne SmartRail")
+    ax.fill_between(x, norm.pdf(x, m_neu, sd), color=NAVY, alpha=deckung[1], label="Mit SmartRail")
     ax.axvline(m_alt, color=GRAU, linestyle="dotted", linewidth=2)
     ax.axvline(m_neu, color=NAVY, linestyle="dotted", linewidth=2)
     ax.set_ylim(0, y_max)
@@ -245,8 +305,20 @@ $(document).on("shiny:sessioninitialized", function () {
 });
 """
 
+# Auswahlknöpfe im dunklen Schema (Shiny-Markup .radio input, nicht .form-check-input):
+# Rand mindestens 3:1 zur Karte, angewählt im hellen Blau mit dunklem Punkt.
+FARB_CSS = """
+@media screen {
+  html[data-ws-schema="dunkel"] .shiny-input-container .radio input[type="radio"] { background-color: #222B42; border-color: #7A8296; }
+  html[data-ws-schema="dunkel"] .shiny-input-container .radio input[type="radio"]:checked { background-color: #9DB4E8; border-color: #9DB4E8;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%231B2436'/%3e%3c/svg%3e"); }
+}
+"""
+
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
+    ui.tags.script(APP_JS),
+    ui.tags.style(FARB_CSS),
     ui.card(
         ui.card_header("SmartRail: Cohens d in zwei Ansichten"),
         # Am Laptop drei Spalten. Im schmalen Fenster stehen die beiden Bedienfelder
@@ -294,6 +366,7 @@ def server(input, output, session):
 
     @render.plot
     def main_plot():
+        farben(input)
         # Die Balkenzeile braucht Platz für zwei Beschriftungen und „Balken vergrößert“.
         hoehen = {"height_ratios": [2, 1]}
         # Am Laptop stehen Titel und Legende in je einer Zeile. Das hält die App flach
@@ -301,6 +374,7 @@ def server(input, output, session):
         breite_px = session.clientdata.output_width("main_plot") or 0
         breit = breite_px >= 500
         zeichen = 60 if breit else 26
+        deckung = DECKUNG[bool(input.ws_dunkel())]
 
         if input.aspekt() == "detect":
             sd = input.sd_val()
@@ -308,7 +382,7 @@ def server(input, output, session):
             fig, (ax, axb) = figur(2, 1, gridspec_kw=hoehen)
             x = np.linspace(-15, 40, 600)
             # Feste Höhe: reicht für die schmalste Verteilung (Streuung 2,0).
-            huegel(ax, x, MEAN_OLD, MEAN_NEW, sd, 1.15 * dichte_max(SD_MIN))
+            huegel(ax, x, MEAN_OLD, MEAN_NEW, sd, 1.15 * dichte_max(SD_MIN), deckung)
             ax.set_xlim(-15, 40)
             ax.set_xticks([-10, 0, 10, 20, 30, 40])
             ax.xaxis.set_major_formatter(
@@ -329,7 +403,7 @@ def server(input, output, session):
         # Beide Achsen sind gleich viele Streuungen breit: Nord 5 Punkte (0,5 bis 5,5),
         # Süd 100 Punkte, je 8,3 Streuungen. So sehen gleiche d auch gleich aus.
         x_n = np.linspace(0.5, 5.5, 400)
-        huegel(ax1, x_n, BASE_NORD, BASE_NORD + d * SD_NORD, SD_NORD, 1.15 * dichte_max(SD_NORD))
+        huegel(ax1, x_n, BASE_NORD, BASE_NORD + d * SD_NORD, SD_NORD, 1.15 * dichte_max(SD_NORD), deckung)
         ax1.set_xlim(0.5, 5.5)
         ax1.set_xticks([1, 2, 3, 4, 5])
         ax1.set_xlabel("Punkte")
@@ -337,7 +411,7 @@ def server(input, output, session):
         ax1.set_title(f"Team Nord{trenner}Skala 1 bis 5", fontsize=10.5)
 
         x_s = np.linspace(0, 100, 400)
-        huegel(ax2, x_s, BASE_SUED, BASE_SUED + d * SD_SUED, SD_SUED, 1.15 * dichte_max(SD_SUED))
+        huegel(ax2, x_s, BASE_SUED, BASE_SUED + d * SD_SUED, SD_SUED, 1.15 * dichte_max(SD_SUED), deckung)
         ax2.set_xlim(0, 100)
         ax2.set_xticks([0, 25, 50, 75, 100])
         ax2.set_xlabel("Punkte")

@@ -84,13 +84,12 @@ from matplotlib.layout_engine import ConstrainedLayoutEngine
 # ---------------------------------------------------------------
 # Gemeinsamer Kopf aller Workshop-Apps (siehe App-Vorlage.md)
 # ---------------------------------------------------------------
-# Farben des Hubs mit festen Rollen
-NAVY  = "#2A3F66"   # das Neue, die Hauptreihe (SmartRail)
-GRAU  = "#8A94A6"   # das Alte, die Vergleichsreihe
-CORAL = "#E27C5C"   # Hervorhebung: aktueller Wert, Schwelle
-TEAL  = "#4FA8A0"   # zweite Hervorhebung, Hilfslinien
-SAND  = "#E8C9A4"   # Flächen, Bereiche
-INK   = "#1B2436"   # Text, Achsen
+# Farben des Hubs mit festen Rollen, je Schema ein Satz (siehe farben())
+HELL = dict(NAVY="#2A3F66", GRAU="#8A94A6", CORAL="#E27C5C", TEAL="#4FA8A0",
+            SAND="#E8C9A4", INK="#1B2436", GRUND="#FFFFFF")
+DUNKEL = dict(NAVY="#9DB4E8", GRAU="#A3ACBC", CORAL="#EE8C6C", TEAL="#5FBDB4",
+              SAND="#C9AE8A", INK="#D5D8DF", GRUND="#222B42")
+globals().update(HELL)
 
 PLOT_H = "270px"    # feste Höhe jedes Plots, in jeder Fensterbreite
 
@@ -102,6 +101,18 @@ plt.rcParams.update({
     "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK,
     "xtick.color": INK, "ytick.color": INK,
 })
+
+def farben(input):
+    """Erste Zeile jeder Funktion mit @render.plot: liest das Schema der Seite
+    und stellt Farbnamen und matplotlib darauf ein. Wechselt das Schema,
+    zeichnet Shiny den Plot neu. Achsen und Layout bleiben."""
+    f = DUNKEL if input.ws_dunkel() else HELL
+    globals().update(f)
+    plt.rcParams.update({
+        "figure.facecolor": f["GRUND"], "axes.facecolor": f["GRUND"], "savefig.facecolor": f["GRUND"],
+        "axes.edgecolor": f["INK"], "axes.labelcolor": f["INK"], "text.color": f["INK"],
+        "xtick.color": f["INK"], "ytick.color": f["INK"],
+    })
 
 def de(x, n=1):
     """Zahl mit Dezimalkomma: de(2.5) ergibt 2,5"""
@@ -164,6 +175,49 @@ h5 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }
 .ws-info .ws-klein { font-size: .82rem; color: #5b6577; margin-top: 8px; }
 .shiny-html-output.recalculating, .shiny-plot-output.recalculating { opacity: 1; }
 :focus-visible { outline: 3px solid #E27C5C; outline-offset: 2px; }
+/* Dunkles Schema der Seite (APP_JS setzt data-ws-schema am <html> der App). Nur Farben, keine Maße. */
+@media screen {
+  html[data-ws-schema="dunkel"], html[data-ws-schema="dunkel"] body { background: #222B42; }
+  html[data-ws-schema="dunkel"] body { color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .card, html[data-ws-schema="dunkel"] .card-body { background: #222B42; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] h5, html[data-ws-schema="dunkel"] .control-label { color: #E6E8EE; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-bar,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-handle { background: #9DB4E8; border-color: #9DB4E8; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-single { background: #9DB4E8; color: #1B2436; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-min,
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-max { background: #1A2238; color: #C5C8D0; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-line { background: #3A4560; border-color: #3A4560; }
+  html[data-ws-schema="dunkel"] .irs--shiny .irs-grid-text { color: #9AA1B0; }
+  html[data-ws-schema="dunkel"] .ws-info { background: #1A2238; }
+  html[data-ws-schema="dunkel"] .ws-info .ws-klein { color: #9AA1B0; }
+}
+@media screen { html.ws-wechsel .shiny-plot-output img { visibility: hidden; } }
+"""
+APP_JS = """
+(function () {
+  var seite = null, letzter = null;
+  try { seite = window.parent.document.documentElement; } catch (e) {}
+  function dunkel() { return !!(seite && seite.getAttribute("data-ws-schema") === "dunkel"); }
+  function setzen() {
+    var d = dunkel(), h = document.documentElement;
+    h.setAttribute("data-ws-schema", d ? "dunkel" : "hell");
+    if (!(window.Shiny && Shiny.setInputValue)) { return false; }
+    if (d !== letzter) {
+      if (letzter !== null) { h.classList.add("ws-wechsel"); }
+      letzter = d;
+      Shiny.setInputValue("ws_dunkel", d);
+    }
+    return true;
+  }
+  setzen();
+  var warte = setInterval(function () { if (setzen()) { clearInterval(warte); } }, 50);
+  if (seite && window.MutationObserver) {
+    new MutationObserver(setzen).observe(seite, { attributes: true, attributeFilter: ["data-ws-schema"] });
+  }
+  function fertig() { document.documentElement.classList.remove("ws-wechsel"); }
+  if (window.jQuery) { jQuery(document).on("shiny:idle", fertig); }
+  document.addEventListener("shiny:idle", fertig);
+})();
 """
 # ---------------------------------------------------------------
 
@@ -196,8 +250,22 @@ def stunden_gesamt(sek):
 def kosten_je_stunde(sek):
     return INVESTITION_MIO * 1_000_000 / stunden_gesamt(sek)
 
+# Farben dieser App, die nicht aus dem Plot kommen, je Schema ein Wert.
+# Das Wort im Infofeld trägt eine Klasse statt einer Farbe aus Python:
+# So zeichnet das Infofeld beim Umschalten nicht neu. Werte wie HELL und DUNKEL.
+FARB_CSS = """
+.ws-navy { color: #2A3F66; }
+.ws-coral { color: #E27C5C; }
+@media screen {
+  html[data-ws-schema="dunkel"] .ws-navy { color: #9DB4E8; }
+  html[data-ws-schema="dunkel"] .ws-coral { color: #EE8C6C; }
+}
+"""
+
 app_ui = ui.page_fluid(
     ui.tags.style(APP_CSS),
+    ui.tags.script(APP_JS),
+    ui.tags.style(FARB_CSS),
     ui.card(
         ui.card_header("SmartRail: Signifikanz und praktische Bedeutsamkeit"),
         ui.layout_columns(
@@ -219,6 +287,7 @@ def server(input, output, session):
 
     @render.plot
     def relevanz_plot():
+        farben(input)
         eff      = input.eff_sek()
         schwelle = input.schwelle()
 
@@ -228,11 +297,11 @@ def server(input, output, session):
         ax.barh([1], [eff], color=CORAL, height=0.42)
         ax.barh([0], [schwelle], color=NAVY, height=0.42)
         # Schwellenlinie nur durch die beiden Balken, nicht durch die Beschriftung.
-        # Sie liegt über den Balken und ragt etwas über sie hinaus. Ein weißer Saum
-        # darunter hält sie sichtbar, auch auf dem dunklen Balken und dort, wo ein
-        # Balken genau an der Schwelle endet.
+        # Sie liegt über den Balken und ragt etwas über sie hinaus. Ein Saum in der
+        # Farbe des Plotgrunds darunter hält sie sichtbar, auch auf dem Navy-Balken und
+        # dort, wo ein Balken genau an der Schwelle endet.
         for y0 in (0, 1):
-            ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color="white",
+            ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color=GRUND,
                     linewidth=5, solid_capstyle="butt", zorder=3)
             ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color=INK,
                     linestyle="dotted", linewidth=2, zorder=4)
@@ -242,10 +311,10 @@ def server(input, output, session):
         # Beschriftung über jedem Balken, immer an derselben Stelle
         ax.text(0.01, 1.30, f"Gemessen: {eff} Sekunde" + ("" if eff == 1 else "n"), in_layout=False,
                 transform=ax.get_yaxis_transform(), ha="left", va="bottom", fontweight="bold",
-                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+                bbox=dict(facecolor=GRUND, edgecolor="none", pad=1.5))
         ax.text(0.01, 0.30, f"Schwelle: {schwelle} Sekunden", in_layout=False,
                 transform=ax.get_yaxis_transform(), ha="left", va="bottom", fontweight="bold",
-                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+                bbox=dict(facecolor=GRUND, edgecolor="none", pad=1.5))
 
         ax.set_xlim(0, SEK_MAX)
         ax.set_xticks([0, 60, 120, 180, 240, 300])
@@ -267,7 +336,7 @@ def server(input, output, session):
             ui.tags.p(
                 ui.tags.strong("Deine Schwelle: "),
                 ui.tags.strong("erreicht" if erreicht else "nicht erreicht",
-                               style=f"color:{CORAL if erreicht else NAVY};"),
+                               class_="ws-coral" if erreicht else "ws-navy"),
             ),
             ui.tags.p(ui.tags.strong("Investitionsrechner")),
             ui.tags.p("Gesparte Zeit: ",
