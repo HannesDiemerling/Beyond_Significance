@@ -264,7 +264,7 @@ def ki_zahl(x):
 # nur Korall ist im Hellen dunkler, damit das Wort auf dem Infofeld lesbar bleibt.
 FARB_CSS = """
 .ws-navy { color: #2A3F66; }
-.ws-coral { color: #B4532F; }   /* dunkles Korall: 4,47:1 auf dem Infofeld (#F7F2EA) */
+.ws-coral { color: #B04F2E; }   /* dunkles Korall wie im Hub (--bp-coral-text): 4,7:1 auf dem Infofeld (#F7F2EA) */
 @media screen {
   html[data-ws-schema="dunkel"] .ws-navy { color: #9DB4E8; }
   html[data-ws-schema="dunkel"] .ws-coral { color: #EE8C6C; }

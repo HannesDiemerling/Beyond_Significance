@@ -34,7 +34,7 @@ Nach dem Workshop kannst du
 
 Der Workshop ist für alle gedacht, die Studien lesen oder selbst auswerten, zum Beispiel im Psychologie-Studium. Als Vorwissen genügt, dass du weißt, was ein Mittelwert ist. Alle anderen Fachwörter werden im Text erklärt und stehen gesammelt auf der Seite [Begriffe und Formeln](begriffe.qmd).
 
-Du kannst den Workshop allein und im eigenen Tempo durcharbeiten. Besuchst du ihn in einer begleiteten Veranstaltung, stimmt die Kursleitung das Vorgehen mit dir ab.
+Du kannst den Workshop allein und im eigenen Tempo durcharbeiten. Besuchst du ihn als geführten Workshop, stimmen wir das Vorgehen mit dir ab.
 
 ## So funktioniert der Workshop
 
@@ -81,7 +81,7 @@ Spickzettel zu diesem Workshop: [ansehen ↗](https://hannesdiemerling.github.io
 
 ## Fragen und Rückmeldungen
 
-Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen wende dich an die Kursleitung oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
+Deine Rückmeldung hilft, diesen Workshop zu verbessern. Bei Fragen oder Anregungen sprich uns im geführten Workshop direkt an oder nutze die [Kontaktseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/kontakt/).
 
 ## Die anderen Workshops
 

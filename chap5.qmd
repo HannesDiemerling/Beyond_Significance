@@ -23,7 +23,7 @@ Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um im Alltag oder f
 Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen wird das signifikant. Geholfen ist damit niemandem.
 :::
 
-**Für die praktische Bedeutsamkeit zählt meist der unstandardisierte Effekt.** Ob sich etwas lohnt, entscheidet sich in echten Einheiten: gesparte Sekunden, eingesparte Euro, gewonnene Lebensjahre. Cohens d macht Studien vergleichbar. Es sagt aber nicht, ob ein Effekt seine Kosten wert ist.
+**Für die praktische Bedeutsamkeit zählt meist der unstandardisierte Effekt.** Ob sich etwas lohnt, entscheidet sich in echten Einheiten: gesparte Sekunden, eingesparte Euro, gewonnene Lebensjahre. Cohens d macht Studien vergleichbar, wenn sie dasselbe messen. Es sagt aber nicht, ob ein Effekt seine Kosten wert ist.
 
 ### Die Relevanzschwelle
 
