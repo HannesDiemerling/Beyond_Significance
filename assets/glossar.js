@@ -22,7 +22,9 @@
    -er, -ern, -em (bei Abkürzungen nur -s), den großen Anfangsbuchstaben am
    Satzanfang, ’ statt ', geschützte Leerzeichen und weiche Trennstellen im
    Wort. Es zählen nur ganze Wörter: „Prior“ trifft nicht in „Priorität“.
-   Längere Begriffe gehen vor kürzeren. */
+   Längere Begriffe gehen vor kürzeren. In einem Bindestrich-Kompositum
+   („Posterior-Verteilung“) bekommt nur der vordere Begriff einen Tooltip;
+   soll das ganze Wort markiert werden, steht es als Form in mkdocs.yml. */
 (function () {
   "use strict";
 
@@ -159,15 +161,26 @@
       while (i !== -1) { sperre.push([i, i + n.length]); i = text.indexOf(n, i + n.length); }
     });
     muster.lastIndex = 0;
-    var m;
+    var m, letztesEnde = -2;
     while ((m = muster.exec(text)) !== null) {
       var s = m.index;
       // Wortgrenze davor: Steht ein Wortzeichen vor dem Treffer, ab der
       // nächsten Stelle weitersuchen (wie der frühere Lookbehind).
       if (s > 0 && WORT_RE.test(text.charAt(s - 1))) { muster.lastIndex = s + 1; continue; }
       if (sperre.some(function (r) { return s >= r[0] && s < r[1]; })) continue;
+      // Bindestrich-Kompositum: Hängt der Treffer nur über einen Bindestrich
+      // am vorigen Treffer („Posterior-Verteilung“), gehört er zu einem Wort.
+      // Ein Wort bekommt höchstens einen Tooltip, den des vorderen Teils.
+      // Ganze Komposita mit eigenem Tooltip stehen als Form in mkdocs.yml.
+      if (s === letztesEnde + 1 && /[-‑]/.test(text.charAt(letztesEnde))) {
+        letztesEnde = s + m[0].length;
+        continue;
+      }
       var g = begriffZu(m[0]);
-      if (g) out.push({ start: s, ende: s + m[0].length, wort: m[0], id: g.id, begriff: g });
+      if (g) {
+        out.push({ start: s, ende: s + m[0].length, wort: m[0], id: g.id, begriff: g });
+        letztesEnde = s + m[0].length;
+      }
     }
     return out;
   }

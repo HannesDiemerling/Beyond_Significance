@@ -79,7 +79,7 @@
    "auch": [
     "BF"
    ],
-   "text": "Verhältnis der Wahrscheinlichkeit der Daten unter zwei konkurrierenden Hypothesen. Er ist das bayesianische Maß für die Stärke der Evidenz."
+   "text": "Verhältnis der Wahrscheinlichkeit der Daten unter zwei konkurrierenden Hypothesen. Er ist ein bayesianisches Maß für die Stärke der Evidenz."
   },
   {
    "id": "bayes-theorem",
@@ -328,10 +328,13 @@
    "id": "fehlalarmrate",
    "term": "Fehlalarmrate",
    "formen": [
-    "Fehlalarmrate"
+    "Fehlalarmrate",
+    "Falsch-positiv-Rate"
    ],
-   "auch": [],
-   "text": "Anteil der Fälle ohne echtes Ereignis, in denen trotzdem Alarm ausgelöst wird. Sie ist die Rate der falsch-positiven Meldungen."
+   "auch": [
+    "Falsch-positiv-Rate"
+   ],
+   "text": "Anteil der Fälle ohne echtes Ereignis, in denen trotzdem Alarm ausgelöst wird, etwa Studien ohne echten Effekt mit signifikantem Ergebnis. Sie ist die Rate der falsch-positiven Meldungen."
   },
   {
    "id": "frequentismus",
@@ -692,11 +695,14 @@
   },
   {
    "id": "pearsons-r",
-   "term": "Pearson's r",
+   "term": "Pearsons r",
    "formen": [
+    "Pearsons r",
     "Pearson's r"
    ],
-   "auch": [],
+   "auch": [
+    "Pearson's r"
+   ],
    "text": "Korrelationskoeffizient: Stärke und Richtung eines linearen Zusammenhangs zweier Variablen, im Bereich [-1, 1]."
   },
   {
@@ -727,7 +733,8 @@
    "id": "posterior",
    "term": "Posterior",
    "formen": [
-    "Posterior"
+    "Posterior",
+    "Posterior-Verteilung"
    ],
    "auch": [],
    "text": "Aktualisierte Wahrscheinlichkeitsverteilung über einen Parameter NACH Berücksichtigung der beobachteten Daten. Sie ist das Hauptergebnis bayesianischer Analysen."
@@ -1033,7 +1040,7 @@
     "Shinylive"
    ],
    "auch": [],
-   "text": "Technologie, mit der Python-Anwendungen direkt im Browser laufen. Eine Installation ist nicht nötig."
+   "text": "Technologie, mit der Shiny-Anwendungen (hier in Python) direkt im Browser laufen. Eine Installation ist nicht nötig."
   },
   {
    "id": "signifikanz",
@@ -1347,7 +1354,7 @@
    "auch": [
     "Zufallsstichprobe"
    ],
-   "text": "Auswahl, bei der jeder Fall der Population die gleiche Chance hat, in die Stichprobe zu kommen. Sie ist der beste Schutz vor einer Auswahlverzerrung."
+   "text": "Auswahl per Zufallsverfahren: Jede Einheit der Population hat eine bekannte Chance größer als null, in die Stichprobe zu kommen, bei der einfachen Zufallsauswahl alle dieselbe. Sie ist der beste Schutz vor einer Auswahlverzerrung."
   },
   {
    "id": "zufallsfehler",
