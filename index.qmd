@@ -9,7 +9,7 @@ pagetitle: "Start"
 
 Lerne, den p-Wert kritisch zu lesen und zu beurteilen, welche praktische Bedeutung ein Effekt wirklich hat.
 
-[6 Kapitel]{.ws-pill} [ca. 95&nbsp;min]{.ws-pill} [im eigenen Tempo]{.ws-pill}
+[6 Kapitel]{.ws-pill} [ca. 95&nbsp;min]{.ws-pill} [Im eigenen Tempo]{.ws-pill}
 
 [Kapitel&nbsp;1 starten](chap1.qmd){.ws-btn}
 :::
@@ -64,7 +64,7 @@ Die Auflösungen sind eingeklappt, und bei „Prüfe dich“ erscheint die Rück
 
 ## Die Kapitel
 
-Der ganze Workshop dauert etwa 95&nbsp;Minuten. Bei jedem Kapitel steht, wie lange es ungefähr dauert. Die Kapitel bauen aufeinander auf. Halte deshalb am besten die Reihenfolge ein.
+Die sechs Kapitel dauern zusammen etwa 95&nbsp;Minuten. Bei jedem Kapitel steht, wie lange es ungefähr dauert. Die Kapitel bauen aufeinander auf. Halte deshalb am besten die Reihenfolge ein.
 
 ::: {.ws-chapters}
 1. [Fehlinterpretationen und binäres Denken](chap1.qmd) [15&nbsp;min]{.ws-pill}
