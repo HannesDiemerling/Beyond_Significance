@@ -11,7 +11,9 @@
       Leiste und App wirken wie eine Karte. Die Leiste lässt sich einklappen.
    6. Aufteilung wie im Hub: Inhalt in der Mitte, Inhaltsverzeichnis rechts. Die App
       läuft bis an den rechten Rand des Rasters, damit sie breit genug bleibt. Solange
-      eine App im Bild ist, tritt das Inhaltsverzeichnis zurück. */
+      eine App im Bild ist, tritt das Inhaltsverzeichnis zurück.
+   7. Textknopf „Stell es für mich ein“ (.ws-stell): ein Knopf im Aufgabenschritt bringt
+      die Regler der App in die Ausgangsstellung des Schritts (siehe setupStell). */
 (function () {
   "use strict";
 
@@ -39,6 +41,41 @@
       a.classList.toggle("active", isHere);
       if (isHere) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
     });
+    /* Tab-Reihenfolge wie das Auge: Begriffe, Suche, Alle Workshops. Quarto setzt beide
+       Links in eine Liste vor die Suche, styles.css ordnet sie nur optisch um. Der Ausgang
+       bekommt deshalb eine eigene Liste hinter der Suche (gleiche Klassen, gleiches Aussehen). */
+    var nav = document.querySelector("#quarto-header .navbar-container > .navbar-nav");
+    var suche = document.querySelector("#quarto-header .navbar-container > #quarto-search");
+    var aus = nav && nav.querySelector(".nav-item > a[target='_blank']");
+    if (nav && suche && aus && nav.children.length > 1) {
+      var liste = document.createElement("ul");
+      liste.className = nav.className;
+      liste.appendChild(aus.parentNode);
+      suche.parentNode.insertBefore(liste, suche.nextSibling);
+    }
+    setupSearchKeys();
+  }
+
+  /* Suchfeld: Die Lupe ist ein eigener Knopf „Abschicken“ vor dem Feld. Für die Tastatur
+     ist er ein unsichtbarer, wirkungsloser Halt (Enter im Feld sucht schon), und sein Name
+     „Abschicken“ wurde auch zum Namen des Felds. Die Lupe bleibt mit der Maus klickbar,
+     fällt aber aus der Tab-Reihenfolge, das Feld heißt „Suche“ wie sein Platzhalter.
+     Quarto baut das Feld erst nach dem Laden, am Handy erst im aufklappenden Fenster. */
+  function setupSearchKeys() {
+    function fix() {
+      Array.prototype.forEach.call(document.querySelectorAll(".aa-SubmitButton:not([tabindex])"), function (b) {
+        b.setAttribute("tabindex", "-1");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".aa-Form .aa-Label[aria-label]"), function (l) {
+        if (l.getAttribute("aria-label") !== "Suche") { l.setAttribute("aria-label", "Suche"); }
+      });
+    }
+    fix();
+    if (!window.MutationObserver) { return; }
+    var beob = new MutationObserver(fix);
+    var feld = document.getElementById("quarto-search");
+    if (feld) { beob.observe(feld, { childList: true, subtree: true }); }
+    beob.observe(document.body, { childList: true });
   }
 
   function setupCallouts() {
@@ -110,7 +147,8 @@
   function setupSteps() {
     var sec = document.getElementById("deine-aufgabe");
     if (!sec) { return; }
-    var ol = sec.querySelector("ol");
+    /* nur die Aufgabenliste selbst, keine Liste aus einem Baustein im Abschnitt */
+    var ol = sec.querySelector(":scope > ol");
     var hint = sec.querySelector(".ws-loading");
     if (!ol || !hint || sec.querySelector(".ws-schritte")) { return; }
     var items = Array.prototype.filter.call(ol.children, function (li) { return li.tagName === "LI"; });
@@ -147,6 +185,7 @@
         ? "Aufgabe · alle " + items.length + " Schritte"
         : "Aufgabe · Schritt " + (now + 1) + " von " + items.length;
       text.innerHTML = items[now].innerHTML;
+      stellAuffrischen();
       var had = document.activeElement;
       back.disabled = now === 0;
       next.disabled = now === items.length - 1;
@@ -283,7 +322,9 @@
       var w = "";
       if (hasSide) {
         var left = el.parentElement.getBoundingClientRect().left;
-        var room = Math.floor(sideBox.right - left);
+        /* bis an den Inhalt der Spalte: ihr Innenabstand rechts (Platz für den Fokusring,
+           styles.css) gehört nicht zur Breite der App */
+        var room = Math.floor(sideBox.right - (parseFloat(getComputedStyle(side).paddingRight) || 0) - left);
         var own = el.parentElement.clientWidth;
         if (room > own + 40) { w = Math.min(APP_MAX, room) + "px"; }
       }
@@ -307,17 +348,126 @@
     document.body.classList.toggle("ws-app-im-bild", inView);
   }
 
+  /* 7. Textknopf „Stell es für mich ein“. Schreibweise im Aufgabenschritt:
+       3. **Alle Daten.** [Alle Daten bei Streuung 4,1 zeigen]{.ws-stell data-werte="view_mode=full;sd_hb=4.1"} Vergleiche …
+     data-werte: Eingabe-ID der App = Wert, mehrere mit Semikolon. Zahlen mit Punkt,
+     Schalter (Checkbox) true oder false, Auswahl (Radio) mit dem Schlüssel aus choices.
+     Der Knopf stellt nur eine AUSGANGSSTELLUNG ein, nie das Ergebnis der Aufgabe.
+     Ziel ist die App im selben Abschnitt (sonst die nächste App danach). Eingestellt wird
+     über Shinys eigene Bindung (receiveMessage, derselbe Weg wie ui.update_slider vom
+     Server): Regler, Anzeige und Berechnung ziehen mit. Solange die App lädt, ist der Knopf
+     gesperrt (aria-disabled, Sanduhr statt Reglersymbol, Hinweis für Vorleseprogramme);
+     das prüft der Takt in start() alle 500 ms. Weil die Schritt-Leiste ihre Schritte als
+     HTML kopiert, hört ein einziger Klick-Empfänger am Dokument auf alle Kopien. */
+  var stellAnsage = null;
+  function setupStell() {
+    var spans = document.querySelectorAll("main.content span.ws-stell[data-werte]");
+    if (!spans.length) { return; }
+    Array.prototype.forEach.call(spans, function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ws-stell";
+      b.setAttribute("data-werte", s.getAttribute("data-werte"));
+      b.setAttribute("aria-disabled", "true");
+      b.innerHTML = '<span class="ws-stell__text"></span><span class="visually-hidden ws-stell__sr">, die App lädt noch</span>';
+      b.firstChild.innerHTML = s.innerHTML;
+      s.parentNode.replaceChild(b, s);
+    });
+    stellAnsage = document.createElement("p");
+    stellAnsage.className = "visually-hidden";
+    stellAnsage.setAttribute("aria-live", "polite");
+    document.body.appendChild(stellAnsage);
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button.ws-stell") : null;
+      if (b) { stellen(b); }
+    });
+  }
+  function stellSagen(text) {
+    if (!stellAnsage) { return; }
+    stellAnsage.textContent = "";
+    setTimeout(function () { stellAnsage.textContent = text; }, 60);
+  }
+  /* die App zum Knopf: im selben Abschnitt, sonst die nächste danach */
+  function stellRahmen(b) {
+    var sec = b.closest("section");
+    while (sec) {
+      var f = sec.querySelector("iframe.app-frame");
+      if (f) { return f; }
+      sec = sec.parentElement ? sec.parentElement.closest("section") : null;
+    }
+    var alle = document.querySelectorAll("main.content iframe.app-frame");
+    for (var i = 0; i < alle.length; i++) {
+      if (b.compareDocumentPosition(alle[i]) & 4) { return alle[i]; }
+    }
+    return null;
+  }
+  /* Was der Knopf einstellen soll, wenn die App bereit ist; sonst null */
+  function stellZiel(b) {
+    var f = stellRahmen(b);
+    var w = null, d = null;
+    try { w = f && f.contentWindow; d = f && f.contentDocument; } catch (e) { return null; }
+    if (!w || !d || !w.Shiny || !w.Shiny.shinyapp || !w.jQuery) { return null; }
+    if (w.Shiny.shinyapp.isConnected && !w.Shiny.shinyapp.isConnected()) { return null; }
+    if (!d.querySelector(".shiny-plot-output img, .shiny-html-output > *, .shiny-text-output:not(:empty)")) { return null; }
+    var paare = (b.getAttribute("data-werte") || "").split(";");
+    var ziel = [];
+    for (var i = 0; i < paare.length; i++) {
+      var k = paare[i].indexOf("=");
+      if (k < 1) { continue; }
+      var id = paare[i].slice(0, k).trim();
+      var roh = paare[i].slice(k + 1).trim();
+      var el = d.getElementById(id);
+      var bindung = el && w.jQuery(el).data("shiny-input-binding");
+      if (!bindung || typeof bindung.receiveMessage !== "function") { return null; }
+      var wert = roh;
+      if (el.type === "checkbox") { wert = /^(true|ja|an|1)$/i.test(roh); }
+      else if (el.classList.contains("js-range-slider") || el.type === "number") {
+        var zahlen = roh.split(",").map(Number);
+        if (zahlen.some(isNaN)) { return null; }
+        wert = zahlen.length > 1 ? zahlen : zahlen[0];
+      }
+      ziel.push({ el: el, bindung: bindung, wert: wert });
+    }
+    return ziel.length ? ziel : null;
+  }
+  function stellAuffrischen() {
+    Array.prototype.forEach.call(document.querySelectorAll("main.content button.ws-stell"), function (b) {
+      var bereit = !!stellZiel(b);
+      var soll = bereit ? "false" : "true";
+      if (b.getAttribute("aria-disabled") !== soll) {
+        b.setAttribute("aria-disabled", soll);
+        var sr = b.querySelector(".ws-stell__sr");
+        if (sr) { sr.textContent = bereit ? "" : ", die App lädt noch"; }
+      }
+      if (bereit) { b.removeAttribute("title"); } else { b.title = "Die App lädt noch"; }
+    });
+  }
+  function stellen(b) {
+    var ziel = stellZiel(b);
+    if (!ziel) {
+      stellAuffrischen();
+      stellSagen("Die App lädt noch. Der Knopf geht, sobald sie bereit ist.");
+      return;
+    }
+    ziel.forEach(function (z) { z.bindung.receiveMessage(z.el, { value: z.wert }); });
+    b.classList.add("ws-stell--fertig");
+    clearTimeout(b._wsStellZeit);
+    b._wsStellZeit = setTimeout(function () { b.classList.remove("ws-stell--fertig"); }, 1600);
+    stellSagen("Die App ist eingestellt.");
+  }
+
   function start() {
     setupHeader();
     setupCallouts();
     setupAppBox();
+    setupStell();
     setupSteps();
     setupJump();
     layoutApps();
     window.addEventListener("resize", layoutApps);
     window.addEventListener("scroll", layoutApps, { passive: true });
     if (!document.querySelector(".shinylive-python, .shinylive-wrapper")) { return; }
-    setInterval(function () { tick(); layoutApps(); }, 500);
+    setInterval(function () { tick(); layoutApps(); stellAuffrischen(); }, 500);
     /* Sicherheitsnetz: nach drei Minuten verschwindet jeder Ladehinweis. */
     setTimeout(function () {
       Array.prototype.forEach.call(document.querySelectorAll(".ws-loading"), finish);

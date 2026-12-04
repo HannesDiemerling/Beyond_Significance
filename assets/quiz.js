@@ -20,7 +20,10 @@
    - Jede Antwort bleibt jederzeit anklickbar. Gewählte Antworten behalten ihr Urteil und
      ihre Rückmeldung, bis „Fragen zurücksetzen“ alles wieder auf Anfang stellt.
    - Die Reihenfolge wird beim Laden gemischt und bleibt, solange die Seite offen ist.
-   - Nichts wird gezählt, bewertet oder gespeichert (kein localStorage, keine Cookies). */
+   - Nichts wird gezählt, bewertet oder gespeichert (kein localStorage, keine Cookies).
+
+   Zweiter Teil: Zufall zum Anfassen (.ws-zufall), Münze oder Würfel per Klick, siehe
+   unten bei zufallBauen. Anleitung: Hub-Repo, Feedback/Bausteine-Zufall-Textknopf.md. */
 (function () {
   "use strict";
 
@@ -185,7 +188,168 @@
     };
   }
 
+  /* ---------- Zufall zum Anfassen (.ws-zufall) ----------
+     Schreibweise im Kapitel (Münze: Zahl der Würfe je Klick; Würfel: Zielzahl):
+
+       ::: {.ws-zufall data-art="muenze" data-wuerfe="10"}
+       **Probier es aus.** Wirf eine Münze zehnmal. Wie oft fällt Kopf?
+
+       [Mit einer echten Münze geht es auch: zehnmal werfen und Kopf zählen.]{.ws-ohne-skript}
+       :::
+
+       ::: {.ws-zufall data-art="wuerfel" data-ziel="6"}
+       **Probier es aus.** Würfle, bis eine Sechs fällt.
+
+       [Mit einem echten Würfel geht es auch: würfeln, bis die Sechs fällt, und die Würfe davor zählen.]{.ws-ohne-skript}
+       :::
+
+     Ein Klick wirft (Münze: alle Würfe einer Runde auf einmal; Würfel: ein Wurf). Die
+     Ergebnisse sammeln sich in einer Reihe, darunter steht ein Satz, der angesagt wird
+     (aria-live). „Von vorn“ leert alles. Echte Zufallszahlen aus dem Browser
+     (crypto.getRandomValues), deshalb nennt der Text keine festen Ergebnisse. Es gibt
+     nichts zu treffen und nichts wird bewertet, gezählt oder gespeichert. Ohne Skript und
+     im Druck steht statt der Knöpfe der Satz mit der Klasse ws-ohne-skript. */
+  var ZAHLWORT = ["", "Einmal", "Zweimal", "Dreimal", "Viermal", "Fünfmal", "Sechsmal",
+    "Siebenmal", "Achtmal", "Neunmal", "Zehnmal", "Elfmal", "Zwölfmal"];
+  var AUGEN = ["", "Eins", "Zwei", "Drei", "Vier", "Fünf", "Sechs"];
+  var MUENZE_RUNDEN = 12;   /* so viele Runden zeigt die Reihe, ältere fallen vorn heraus */
+
+  /* gleichverteilte ganze Zahl 0 … n-1 */
+  function zufall(n) {
+    var c = window.crypto;
+    if (c && c.getRandomValues) {
+      var a = new Uint32Array(1);
+      var grenze = Math.floor(4294967296 / n) * n;
+      do { c.getRandomValues(a); } while (a[0] >= grenze);
+      return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  function zufallBauen(box) {
+    if (box.classList.contains("ws-zufall--aktiv")) { return; }
+    var wuerfel = box.getAttribute("data-art") === "wuerfel";
+    var n = Math.max(1, Math.min(1000, parseInt(box.getAttribute("data-wuerfe"), 10) || 10));
+    var ziel = Math.max(1, Math.min(6, parseInt(box.getAttribute("data-ziel"), 10) || 6));
+
+    /* Der Satz für ohne Skript: steht er allein in einem Absatz, verschwindet der ganze Absatz */
+    Array.prototype.forEach.call(box.querySelectorAll(".ws-ohne-skript"), function (s) {
+      var p = s.parentElement;
+      if (p && p !== box && p.tagName === "P" && p.textContent.trim() === s.textContent.trim()) {
+        p.classList.add("ws-ohne-skript");
+      }
+    });
+
+    var bedienung = document.createElement("div");
+    bedienung.className = "ws-zufall__bedienung";
+    var los = document.createElement("button");
+    los.type = "button";
+    los.className = "ws-zufall__los";
+    los.textContent = box.getAttribute("data-knopf") ||
+      (wuerfel ? "Würfeln" : (ZAHLWORT[n] || n + "-mal") + " werfen");
+    var neu = document.createElement("button");
+    neu.type = "button";
+    neu.className = "ws-zufall__neu";
+    neu.textContent = "Von vorn";
+    bedienung.appendChild(los);
+    bedienung.appendChild(neu);
+
+    var reihe = document.createElement("div");
+    reihe.className = "ws-zufall__reihe";
+    var name = document.createElement("span");
+    name.className = "ws-zufall__name";
+    name.id = "ws-zufall-" + (++zaehler) + "-name";
+    name.textContent = wuerfel ? "Würfe:" : "Kopf je Runde:";
+    var liste = document.createElement("ol");
+    liste.className = "ws-zufall__liste";
+    liste.setAttribute("aria-labelledby", name.id);
+    reihe.appendChild(name);
+    reihe.appendChild(liste);
+
+    var stand = document.createElement("p");
+    stand.className = "ws-zufall__stand";
+    stand.setAttribute("aria-live", "polite");
+
+    box.appendChild(bedienung);
+    box.appendChild(reihe);
+    box.appendChild(stand);
+    box.classList.add("ws-zufall--aktiv", wuerfel ? "ws-zufall--wuerfel" : "ws-zufall--muenze");
+
+    var serie = [];        /* Würfel: Augen der laufenden Serie; Münze: Kopf je Runde */
+    var fertig = false;    /* Würfel: Zielzahl gefallen, der nächste Klick beginnt neu */
+    var runde = 0;
+
+    function leer() {
+      serie = []; fertig = false; runde = 0;
+      liste.innerHTML = "";
+      stand.textContent = wuerfel ? "Noch kein Wurf." : "Noch keine Runde.";
+      neu.disabled = true;
+    }
+
+    function stein(text, klasse, sr) {
+      var li = document.createElement("li");
+      li.className = "ws-zufall__stein" + (klasse ? " " + klasse : "");
+      if (sr) {
+        var bild = document.createElement("span");
+        bild.className = "ws-zufall__bild";
+        bild.setAttribute("aria-hidden", "true");
+        bild.textContent = text;
+        var leise = document.createElement("span");
+        leise.className = "visually-hidden";
+        leise.textContent = sr;
+        li.appendChild(bild);
+        li.appendChild(leise);
+      } else {
+        li.textContent = text;
+      }
+      liste.appendChild(li);
+      return li;
+    }
+
+    function werfen() {
+      if (wuerfel) {
+        if (fertig) { serie = []; fertig = false; liste.innerHTML = ""; }
+        var augen = zufall(6) + 1;
+        serie.push(augen);
+        var treffer = augen === ziel;
+        var li = stein("", "ws-zufall__stein--a" + augen + (treffer ? " ws-zufall__stein--ziel" : ""), String(augen));
+        li.setAttribute("data-augen", String(augen));
+        var k = serie.length;
+        var satz = "Wurf " + k + ": eine " + AUGEN[augen] + ".";
+        if (treffer) {
+          fertig = true;
+          satz += k === 1
+            ? " Gleich beim ersten Wurf, diesmal gibt es nichts zu verschweigen. Der nächste Wurf beginnt eine neue Runde."
+            : " Gemeldet wird „Eine " + AUGEN[ziel] + "!“, nicht erwähnt " +
+              (k === 2 ? "ist der eine Wurf davor." : "sind die " + (k - 1) + " Würfe davor.") +
+              " Der nächste Wurf beginnt eine neue Runde.";
+        } else {
+          satz += " Noch keine " + AUGEN[ziel] + ".";
+        }
+        stand.textContent = satz;
+      } else {
+        var kopf = 0;
+        for (var i = 0; i < n; i++) { kopf += zufall(2); }
+        runde++;
+        serie.push(kopf);
+        while (liste.children.length >= MUENZE_RUNDEN) { liste.removeChild(liste.firstChild); }
+        Array.prototype.forEach.call(liste.children, function (x) { x.classList.remove("ws-zufall__stein--neu"); });
+        stein(String(kopf), "ws-zufall__stein--neu");
+        stand.textContent = "Runde " + runde + ": " + kopf + "-mal Kopf, " + (n - kopf) + "-mal Zahl.";
+      }
+      neu.disabled = false;
+    }
+
+    los.addEventListener("click", werfen);
+    neu.addEventListener("click", function () {
+      leer();
+      los.focus();
+    });
+    leer();
+  }
+
   function start() {
+    Array.prototype.forEach.call(document.querySelectorAll("main.content .ws-zufall"), zufallBauen);
     var fragen = document.querySelectorAll("main.content .ws-frage");
     if (!fragen.length) { return; }
     var gruppen = [];   /* je Kasten „Prüfe dich“: { kasten, fragen: [] } */

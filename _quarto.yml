@@ -6,7 +6,13 @@ project:
     - "*.qmd"
   resources:
     - assets/fonts/*.woff2
-    - assets/p_icon.png
+    # Logo und Favicon: kleine Fassungen von p_icon.png (512 px, 300 KB), wie im Hub.
+    # favicon-32.png ist das Favicon, apple-touch-icon.png (180 px) bindet
+    # include-in-header unten ein, p_icon_logo.png (84 px) ist das Logo der Kopfzeile.
+    # Das Original assets/p_icon.png bleibt im Repo, wird aber nicht mehr ausgeliefert.
+    - assets/favicon-32.png
+    - assets/apple-touch-icon.png
+    - assets/p_icon_logo.png
     # Glossar-Tooltips: Begriffe und Skript kommen aus dem Hub (tools/glossar_export.py
     # im Repo Frequent-Reformation), in allen drei Workshops byte-gleich.
     - assets/glossar.json
@@ -26,12 +32,12 @@ language:
 
 website:
   title: "Beyond Significance"
-  favicon: assets/p_icon.png
+  favicon: assets/favicon-32.png
   search:
     location: navbar
     type: textbox
   navbar:
-    logo: assets/p_icon.png
+    logo: assets/p_icon_logo.png
     logo-alt: "Startseite des Workshops"
     # Kopfzeile im Stil des Hubs, aber ohne seine Reiter: Wer sich verklickt, soll
     # nicht aus dem Workshop fallen. Logo und Titel führen zur Startseite DIESES
@@ -101,6 +107,9 @@ format:
     # von einem fremden Server geladen.
     html-math-method: mathml
     include-after-body: assets/ws.html
+    include-in-header:
+      text: |
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     # Raster wie im Hub (1220 px): 242 · 24 · 688 · 24 · 242. Ab 1600 px wächst es wie
     # im Hub um 10 Prozent mit (styles.css, Abschnitt „Raster wie im Hub“).
     grid:

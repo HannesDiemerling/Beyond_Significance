@@ -346,6 +346,12 @@ body.nav-fixed {
 .quarto-secondary-nav .breadcrumb-item a {
   color: var(--bp-ink);
 }
+/* Bootstrap zeigt am Knopf nur einen blassen Schatten; hier der Ring wie überall */
+.quarto-secondary-nav .quarto-btn-toggle:focus-visible {
+  outline: 3px solid var(--bp-coral);
+  outline-offset: 2px;
+  box-shadow: none;
+}
 
 /* ---------- Kapitelliste links und Inhaltsverzeichnis rechts, wie im Hub ----------
    Im Hub: Titel der Rubrik halbfett, darunter Einträge in 14 px ohne Kasten, der
@@ -431,6 +437,28 @@ body.nav-fixed {
 #quarto-margin-sidebar nav[role="doc-toc"] ul li a.active {
   color: var(--bp-navy);
   font-weight: 600;   /* Navy allein ist vom dunklen Text kaum zu unterscheiden */
+}
+/* Fokus im Inhaltsverzeichnis wie überall: 3 px Coral statt Bootstraps blassem Schatten.
+   Beide Spalten scrollen in sich (overflow), ihr Rand schnitt den Ring sonst rechts und
+   am letzten Eintrag unten ab. 6 px Innenabstand, die der negative Außenabstand wieder
+   aufhebt: Spaltenbreite, Umbrüche und Lage der Einträge bleiben gleich. */
+#quarto-margin-sidebar nav[role="doc-toc"] ul li a:focus-visible {
+  outline: 3px solid var(--bp-coral);
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+@media (min-width: 992px) {
+  #quarto-margin-sidebar.sidebar {
+    padding-right: 6px;
+    margin-right: -6px;
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+  }
+  #quarto-sidebar.sidebar {
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+  }
 }
 
 /* ---------- Textspalte und Überschriften ---------- */
@@ -1888,4 +1916,270 @@ main.content a.ws-sprung:hover {
 @media print {
   .ws-schritte, .ws-sprung { display: none !important; }
   #deine-aufgabe.ws-schritte-aktiv > ol { display: block !important; }
+}
+
+/* ---------- Zufall zum Anfassen (.ws-zufall, Skript assets/quiz.js) ----------
+   Karte wie „Prüfe dich“: weiß, dünner Rand, Akzentkante oben. „Würfeln“ bzw.
+   „Zehnmal werfen“ als Umriss-Knopf mit Navy-Rand (wie „Weiter“ in der Schritt-Leiste),
+   „Von vorn“ wie „Fragen zurücksetzen“. Die Ergebnisse stehen als kleine Steine in einer
+   Reihe (Würfel als Würfelbild, Münze als Kreis mit der Zahl Kopf). Nichts wird bewertet:
+   Hervorgehoben ist nur, was gerade passiert ist (neueste Runde mit Navy-Rand, die
+   Zielzahl als gefüllter Würfel in Navy), das Wort dazu steht im Satz darunter. */
+.ws-zufall {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem 0.9rem 1.25rem;
+  border: 1px solid var(--ws-border);
+  border-top: 4px solid var(--ws-accent);
+  border-radius: var(--ws-r-sm);
+  background: #fff;
+  box-shadow: var(--ws-shadow-sm);
+}
+.ws-zufall > p {
+  margin-bottom: 0.6rem;
+}
+.ws-zufall > p:first-child > strong:first-child {
+  color: var(--ws-accent-text);
+}
+.ws-zufall--aktiv .ws-ohne-skript {
+  display: none;
+}
+.ws-zufall__bedienung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.15rem 0 0.75rem 0;
+}
+.ws-zufall__los,
+.ws-zufall__neu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bp-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease), border-color 0.2s ease;
+}
+.ws-zufall__los {
+  padding: 0.3rem 1rem;
+  border-color: var(--bp-navy);
+  color: var(--bp-navy);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ws-zufall--wuerfel .ws-zufall__los::before,
+.ws-zufall--muenze .ws-zufall__los::before {
+  font-family: "bootstrap-icons";
+  font-weight: 400;
+}
+.ws-zufall--wuerfel .ws-zufall__los::before { content: "\f2fb"; }   /* Würfel (Bootstrap Icons) */
+.ws-zufall--muenze .ws-zufall__los::before { content: "\f634"; }    /* Münze */
+.ws-zufall__neu {
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.ws-zufall__neu::before {
+  content: "\f117";               /* Pfeil zurück (Bootstrap Icons) */
+  font-family: "bootstrap-icons";
+  font-weight: 400;
+}
+.ws-zufall__los:hover,
+.ws-zufall__neu:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--bp-navy);
+  box-shadow: var(--ws-shadow-sm);
+}
+.ws-zufall__neu:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ws-zufall__reihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  min-height: 2rem;               /* leer schon so hoch wie eine Reihe Steine: nichts springt */
+}
+.ws-zufall__name {
+  color: var(--ws-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+main.content .ws-zufall__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main.content .ws-zufall__liste > li {
+  margin: 0;
+  padding: 0;
+}
+.ws-zufall__stein {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--bp-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  animation: ws-opt-bestaetigt 0.3s var(--ws-ease);
+}
+.ws-zufall__stein--neu {
+  border-color: var(--bp-navy);
+  box-shadow: inset 0 0 0 1px var(--bp-navy);
+}
+/* Würfel: das Würfelbild ist selbst ein Kästchen, deshalb ohne Rand */
+.ws-zufall--wuerfel .ws-zufall__stein {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.ws-zufall__bild::before {
+  font-family: "bootstrap-icons";
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.ws-zufall__stein--a1 .ws-zufall__bild::before { content: "\f2f3"; }
+.ws-zufall__stein--a2 .ws-zufall__bild::before { content: "\f2f5"; }
+.ws-zufall__stein--a3 .ws-zufall__bild::before { content: "\f2f7"; }
+.ws-zufall__stein--a4 .ws-zufall__bild::before { content: "\f2f9"; }
+.ws-zufall__stein--a5 .ws-zufall__bild::before { content: "\f2fb"; }
+.ws-zufall__stein--a6 .ws-zufall__bild::before { content: "\f2fd"; }
+.ws-zufall__stein--ziel { color: var(--bp-navy); }
+.ws-zufall__stein--ziel.ws-zufall__stein--a1 .ws-zufall__bild::before { content: "\f2f2"; }
+.ws-zufall__stein--ziel.ws-zufall__stein--a2 .ws-zufall__bild::before { content: "\f2f4"; }
+.ws-zufall__stein--ziel.ws-zufall__stein--a3 .ws-zufall__bild::before { content: "\f2f6"; }
+.ws-zufall__stein--ziel.ws-zufall__stein--a4 .ws-zufall__bild::before { content: "\f2f8"; }
+.ws-zufall__stein--ziel.ws-zufall__stein--a5 .ws-zufall__bild::before { content: "\f2fa"; }
+.ws-zufall__stein--ziel.ws-zufall__stein--a6 .ws-zufall__bild::before { content: "\f2fc"; }
+main.content .ws-zufall__stand {
+  min-height: 3em;                /* zwei Zeilen: der längste Satz springt nicht */
+  margin: 0.6rem 0 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .ws-zufall { padding-left: 0.85rem; padding-right: 0.85rem; }
+  main.content .ws-zufall__stand { min-height: 4.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-zufall__los:hover,
+  .ws-zufall__neu:hover:not(:disabled) { transform: none; }
+  .ws-zufall__stein { animation: none; }
+}
+/* Druck: statt der Knöpfe der Satz zum Selbermachen */
+@media print {
+  .ws-zufall {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .ws-zufall__bedienung,
+  .ws-zufall__reihe,
+  main.content .ws-zufall__stand {
+    display: none !important;
+  }
+  .ws-zufall--aktiv .ws-ohne-skript {
+    display: revert;
+  }
+}
+
+/* ---------- Textknopf „Stell es für mich ein“ (.ws-stell, assets/ws.html) ----------
+   Kleiner Umriss-Knopf im Aufgabenschritt, mit Reglersymbol. Er bringt die App in die
+   Ausgangsstellung des Schritts. Solange die App lädt, ist er blass, zeigt eine Sanduhr
+   und tut nichts; nach dem Einstellen steht kurz ein Haken da. Die Symbole sind gleich
+   breit, damit beim Wechsel nichts springt. Ohne Skript und im Druck steht der Text in
+   Klammern. */
+main.content button.ws-stell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: -0.15rem 0.1rem;         /* negativ oben und unten: die Zeile wird durch den Knopf nicht höher */
+  padding: 0.05rem 0.65rem;
+  border: 1px solid var(--bp-navy);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bp-navy);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease), opacity 0.2s ease;
+}
+main.content button.ws-stell::before {
+  content: "\f56b";               /* Regler (Bootstrap Icons) */
+  flex: 0 0 1em;
+  font-family: "bootstrap-icons";
+  font-weight: 400;
+  text-align: center;
+}
+main.content button.ws-stell[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: progress;
+}
+main.content button.ws-stell[aria-disabled="true"]::before {
+  content: "\f41f";               /* Sanduhr: die App lädt noch */
+}
+main.content button.ws-stell.ws-stell--fertig::before {
+  content: "\f272";               /* Haken: eingestellt */
+}
+main.content button.ws-stell:hover:not([aria-disabled="true"]) {
+  transform: translateY(-2px);
+  border-color: var(--bp-navy);
+  box-shadow: var(--ws-shadow-sm);
+}
+main.content button.ws-stell[aria-disabled="true"]:hover {
+  transform: none;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  main.content button.ws-stell:hover:not([aria-disabled="true"]) { transform: none; }
+}
+@media (scripting: none) {
+  span.ws-stell::before { content: "("; }
+  span.ws-stell::after { content: ")"; }
+}
+@media print {
+  main.content button.ws-stell,
+  main.content button.ws-stell[aria-disabled="true"] {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    opacity: 1;
+  }
+  main.content button.ws-stell::before,
+  main.content button.ws-stell[aria-disabled="true"]::before {
+    content: "(";
+    font-family: inherit;
+  }
+  main.content button.ws-stell::after {
+    content: ")";
+  }
 }
