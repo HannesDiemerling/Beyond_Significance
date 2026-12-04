@@ -19,13 +19,16 @@
   --bp-tip-begriff: #2563C4;    /* markierter Begriff im Fließtext */
 }
 
-/* Der markierte Begriff: blau, ohne Linie. So bleibt der Absatz ruhig, und
-   der Begriff ist trotzdem auf einen Blick zu finden. Das Blau ist heller als
-   das Navy der Textlinks, damit beides nicht verwechselt wird. Beim Zeigen
-   und bei Tastaturfokus kommt eine gepunktete Linie dazu. */
+/* Der markierte Begriff: normale Textfarbe, dazu eine durchgezogene blaue
+   Linie. Textlinks unterscheiden sich davon durch ihre Farbe (Navy) und im
+   Hub durch die fehlende Linie. Das Blau ist heller als das Navy der Links.
+   Beim Zeigen und bei Tastaturfokus wird die Linie kräftiger. */
 abbr.bp-begriff[data-tip] {
-  color: var(--bp-tip-begriff);
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline solid var(--bp-tip-begriff);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
   cursor: help;
   font-weight: inherit;
   font-style: inherit;
@@ -34,20 +37,17 @@ abbr.bp-begriff[data-tip] {
 abbr.bp-begriff.bp-nobreak { white-space: nowrap; }
 abbr.bp-begriff[data-tip]:hover,
 abbr.bp-begriff[data-tip][aria-describedby] {
-  text-decoration: underline dotted currentColor;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 3px;
 }
-/* Auf dunklen und farbigen Flächen wäre Blau nicht lesbar: dort bleibt die
-   Textfarbe, und die gepunktete Linie markiert den Begriff wie bisher. */
+/* Auf dunklen und farbigen Flächen wäre die blaue Linie kaum zu sehen:
+   dort hat sie die Textfarbe. */
 [data-md-color-scheme="slate"] abbr.bp-begriff[data-tip],
+.bp-hero abbr.bp-begriff[data-tip],
+.bp-callout abbr.bp-begriff[data-tip],
 .bp-bento__cell.tone-navy abbr.bp-begriff[data-tip],
 .bp-bento__cell.tone-coral abbr.bp-begriff[data-tip],
 .bp-bento__cell.tone-teal abbr.bp-begriff[data-tip] {
-  color: inherit;
-  text-decoration: underline dotted currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
 }
 abbr.bp-begriff[data-tip]:focus-visible {
   outline: 2px solid var(--bp-tip-akzent);
