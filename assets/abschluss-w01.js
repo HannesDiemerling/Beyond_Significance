@@ -150,6 +150,7 @@
 
     return {
       zeig: zeig,
+      zeigen: function () { if (fl && fl.neu) { fl.neu(); } },
       verlassen: function () {
         if (stoppZeig) { stoppZeig(); stoppZeig = null; }
         clearInterval(tippTimer); steht = sig ? T.ja : T.nein; titel.textContent = steht; blatt.classList.remove("ist-schreibt");
@@ -773,7 +774,7 @@
     wurzel.appendChild(links); wurzel.appendChild(seite);
     ctx.buehne.appendChild(wurzel);
     seite.querySelector(".w1-c__fuss").innerHTML = kurz(ctx.text("rechner"));
-    var cSn = seite.querySelector('[data-c="sn"]'), cSw = seite.querySelector('[data-c="sw"]'), cGw = seite.querySelector('[data-c="gw"]'),
+    var cSw = seite.querySelector('[data-c="sw"]'), cGw = seite.querySelector('[data-c="gw"]'),
       cMal = seite.querySelector('[data-c="mal"]'), malFeld = seite.querySelector(".w1-c__mal");
 
     function sag(name) {
@@ -930,19 +931,38 @@
     sag("fall"); male();
 
     return {
+      /* Vorführung wie der Auftrag: erst die drei Situationen auf die Achse (nur die, die noch
+         links stehen; gesetzte bleiben), dann die Schwelle, dann aufdecken. */
       zeig: function () {
         if (aufgedeckt) { cGw.textContent = de(kosten(GEMESSEN), 0) + "\u00a0€"; ctx.erreicht(); return; }
         halt(); ruehr();
-        var meiner = lauf, s0 = schwelle == null ? 5 : schwelle, s1 = schwelle == null ? 120 : schwelle;
-        if (lagen[0].s == null) { lagen[0].s = 120; }
-        stoppZ = laufe(schwelle == null ? 800 : 1, weich, function (t) {
+        var meiner = lauf, ZIELE = [120, 60, 240];   /* knapper Anschluss, Pendelstrecke, Güterzug */
+        var offen = [0, 1, 2].filter(function (k) { return lagen[k].s == null; });
+        function lage(i) {
           if (meiner !== lauf) { return; }
-          schwelle = runde(s0 + (s1 - s0) * t, 5); male();
-        }, function () {
-          if (meiner !== lauf) { return; }
-          schwelle = s1; stoppZ = null; sag("setzen"); male();
-          spaeter(450, function () { if (meiner === lauf && ctx.aktiv()) { deckeAuf(); } });
-        });
+          if (i >= offen.length) { schwelleSetzen(); return; }
+          var k = offen[i], ziel = ZIELE[k];
+          stoppZ = laufe(650, weich, function (t) {
+            if (meiner !== lauf) { return; }
+            lagen[k].s = runde(ziel * t, 5); male();
+          }, function () {
+            if (meiner !== lauf) { return; }
+            lagen[k].s = ziel; stoppZ = null; male();
+            spaeter(200, function () { lage(i + 1); });
+          });
+        }
+        function schwelleSetzen() {
+          var s0 = schwelle == null ? 5 : schwelle, s1 = schwelle == null ? 120 : schwelle;
+          stoppZ = laufe(schwelle == null ? 800 : 1, weich, function (t) {
+            if (meiner !== lauf) { return; }
+            schwelle = runde(s0 + (s1 - s0) * t, 5); male();
+          }, function () {
+            if (meiner !== lauf) { return; }
+            schwelle = s1; stoppZ = null; sag("setzen"); male();
+            spaeter(450, function () { if (meiner === lauf && ctx.aktiv()) { deckeAuf(); } });
+          });
+        }
+        lage(0);
       },
       verlassen: function () {
         halt();
@@ -971,10 +991,10 @@
   WSP.station("w01-f", function (ctx) {
     var STEINE = [
       { id: "effekt", art: "Effekt in Minuten", wert: "2,0 min", satz: "im Mittel um 2,0\u00a0Minuten" },
-      { id: "ki", art: "Konfidenzintervall", wert: "0,4 bis 3,6 min", satz: "95-%-KI von 0,4 bis 3,6\u00a0Minuten" },
+      { id: "ki", art: "Konfidenzintervall", wert: "0,4 bis 3,6 min", satz: "95‑%‑KI von 0,4 bis 3,6\u00a0Minuten" },
       { id: "d", art: "Cohens d", wert: "d = 0.50", satz: "d\u00a0=\u00a00.50" },
       { id: "schwelle", art: "Relevanzschwelle", wert: "vorab 2 min", satz: "Als relevant hatten wir vorab 2\u00a0Minuten festgelegt." },
-      { id: "p", art: "p-Wert", wert: "p = 0.014", satz: "p\u00a0=\u00a00.014" },
+      { id: "p", art: "p‑Wert", wert: "p = 0.014", satz: "p\u00a0=\u00a00.014" },
       { id: "sig", art: "Etikett", wert: "„signifikant“", satz: "signifikant" }
     ];
     var drin = {}, lauf = 0, klickSperre = 0, neuester = null;

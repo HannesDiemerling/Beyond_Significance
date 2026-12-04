@@ -6,16 +6,19 @@
    --wsp-figur Navy als Form in der Zeichnung, --wsp-papier Weiß als Fläche oder Saum,
    --wsp-primaer Navy als gefüllte Bedienfläche, --ws-senke Cream als Fläche. Was dort fehlt,
    steht hier. Hell sind alle Werte die bisherigen; dunkel werden sie nur mit data-dunkel="ja".
+   Coral als Schrift kommt aus der Rolle --wsp-coral-schrift des Rahmens (abschluss.css); nur
+   --w1-rot behält hell seinen bisherigen Wert #B9532F (4,8:1 auf Weiß).
+   Kontraste hell: Ink auf Coral (Schilder „gemessen“, Mittelwert) 5,4:1.
    Kontraste dunkel (Bühne #1F283E, Tafel #222B42): Coral als Schrift #F0977A 6,3:1 auf der Tafel;
    Schrift der Zeitung #ECE5D8 auf #2E2A24 11,4:1; Grauschrift #A3ACBC 6,4:1; Linie „alle
    Studien“ #4FA8A0 5,2:1; Ink auf Coral 5,3:1; Griff der Schublade #A88A63 auf #352B1F 4,3:1. */
 .ws-parcours {
   --w1-rot: #B9532F;                     /* Coral als Schrift (Stationen C, D) */
-  --w1-a-rot: #b4532f;                   /* dasselbe in Station A */
+  --w1-a-rot: var(--wsp-coral-schrift);  /* dasselbe in Station A */
   --w1-a-papier: #fffdf8;                /* Zeitungspapier */
   --w1-a-tinte: var(--bp-ink);           /* Schrift auf dem Zeitungspapier */
   --w1-grauschrift: #667085;             /* Name am grauen Hügel (Station B) */
-  --w1-auf-coral: #fff;                  /* Schrift auf Coral-Schildern */
+  --w1-auf-coral: var(--bp-ink);         /* Schrift auf Coral-Schildern (Weiß hätte 2,9:1) */
   --w1-alle-linie: var(--wsa-passt-marke, #3A7376); /* Linie „mit Schublade“ (Station D) */
   --w1-d-front: var(--bp-sand);          /* Front der Schublade */
   --w1-d-griff: var(--wsa-nicht-marke, #7A5C3A);    /* Griff an der Schublade */
@@ -33,12 +36,10 @@
 }
 @media screen {
   html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"] {
-    --w1-rot: #F0977A;
-    --w1-a-rot: #F0977A;
+    --w1-rot: var(--wsp-coral-schrift);
     --w1-a-papier: #2E2A24;              /* warmes dunkles Papier */
     --w1-a-tinte: #ECE5D8;
     --w1-grauschrift: var(--wsa-grau);
-    --w1-auf-coral: #1B2436;
     --w1-alle-linie: var(--wsa-passt-rand);
     --w1-d-front: var(--wsa-nicht-grund);
     --w1-d-griff: var(--wsa-nicht-rand);

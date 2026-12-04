@@ -38,6 +38,9 @@
                         oder als Saum um Punkte und Säulen; im Dunkeln die Kartenfläche
      --wsp-papier-rgb   dasselbe als Tripel für halbdurchsichtige Flächen (Bühne, Ablagen)
      --wsp-tinte-rgb    Farbe der Schatten
+     --wsp-coral-schrift  Coral als Schrift (Zahlen, Marken, Wörter in Coral): hell der dunklere
+                        Korallton #B4532F (5,0:1 auf Weiß), dunkel #F0977A (6,3:1 auf der Tafel
+                        #222B42). Die Stationen leiten ihre Coral-Schrift-Tokens davon ab.
    Navy als Schrift ist --ws-blau, Navy als Rand eines Bedienelements --ws-blau-linie, Ink als
    Schrift --ws-text, Cream als Fläche --ws-senke, der Fokusring --ws-fokus-quiz (alle styles.css).
    Hell sind alle Werte die bisherigen (das helle Schema bleibt pixelgleich). Dunkel wird der
@@ -54,6 +57,7 @@
   --wsp-papier: #fff;
   --wsp-papier-rgb: 255, 255, 255;
   --wsp-tinte-rgb: 27, 36, 54;
+  --wsp-coral-schrift: #B4532F;
 }
 @media screen {
   html[data-ws-schema="dunkel"] .ws-parcours[data-dunkel="ja"],
@@ -67,6 +71,7 @@
     --wsp-papier: #222B42;             /* wie --ws-flaeche */
     --wsp-papier-rgb: 34, 43, 66;
     --wsp-tinte-rgb: 0, 0, 0;
+    --wsp-coral-schrift: #F0977A;
     --wsa-grau: #A3ACBC;               /* wie GRAU in den Apps im Dunkeln */
   }
 }
@@ -2082,6 +2087,14 @@ main.content a.wsp-knopf:hover {
   transform: none;
   box-shadow: none;
   cursor: default;
+}
+/* „Zeig es mir“, solange die Vorführung läuft (abschluss.js, zeigMir): gedämpft, ohne Anheben */
+.wsp-knopf[aria-disabled="true"],
+.wsp-knopf[aria-disabled="true"]:hover {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+  cursor: progress;
 }
 .wsp-knopf--leise {
   border-color: var(--ws-rand-bedien);

@@ -136,8 +136,22 @@
     return s;
   }
 
+  /* geschützter Bindestrich (U+2011): „p-“, „t-“, „d-“, „95-%-“ und „Bayes-“ stehen nie allein am
+     Zeilenende. Für Text und für HTML (die Muster treffen keine Klassennamen oder Attribute). */
   function schuetzen(html) {
-    return html.replace(/(p|t)-(Wert|Werte|Werts|Hacking)/g, "$1‑$2").replace(/(\d+)-%-/g, "$1‑%‑");
+    return String(html)
+      .replace(/(^|[^\wÄÖÜäöüß-])([ptd])-(?=[A-ZÄÖÜ])/g, "$1$2‑")
+      .replace(/(\d+)-%-/g, "$1‑%‑")
+      .replace(/\bBayes-(?=[A-ZÄÖÜ])/g, "Bayes‑");
+  }
+  /* dasselbe für alle Textknoten unter einem Knoten */
+  function textSchuetzen(knoten) {
+    var w = document.createTreeWalker(knoten, NodeFilter.SHOW_TEXT, null), n, neu;
+    while ((n = w.nextNode())) {
+      if (n.nodeValue.indexOf("-") < 0) { continue; }
+      neu = schuetzen(n.nodeValue);
+      if (neu !== n.nodeValue) { n.nodeValue = neu; }
+    }
   }
   function textAus(html) { var d = el("div", null, html); return d.textContent.replace(/\s+/g, " ").trim(); }
 
@@ -197,7 +211,6 @@
       einordnung: einText
     };
   }
-  /* geschützter Bindestrich: „p-“ und „95-%-“ nie allein am Zeilenende (nur auf Karten ohne Tooltips) */
 
   /* ---------- Hülle: Bühne, Anleitung, Ansage ---------- */
   var spiel, buehne, ansage, quelle, neuGemischt = false;
@@ -1935,6 +1948,7 @@
     if (root.getAttribute("data-wsp-bereit")) { return; }
     root.setAttribute("data-wsp-bereit", "1");
     root.classList.add("bp-no-tip");
+    textSchuetzen(root);
 
     var FALL = root.getAttribute("data-fall") || "Abschluss";
     var ein = root.querySelector(":scope > .wsp-einstieg");
@@ -2151,6 +2165,7 @@
         },
         auftrag: function (html) { s.auftragJetzt = html == null || html === "" ? null : html; if (st[ort] === s) { kopfZeigen(); } },
         erreicht: function (html) {
+          if (st[ort] === s) { zeigEnde(); }
           var neu = !s.erreicht;
           s.erreicht = true;
           s.einsichtJetzt = html == null || html === "" ? null : html;
@@ -2190,11 +2205,44 @@
       var s = st[ort];
       if (s && s.id === id && !s.gebaut && s.feld) { bauen(s); }
     }
+    /* „Zeig es mir“ ist gesperrt, solange die Vorführung läuft: Weitere Klicks (auch Enter und
+       Leertaste) tun nichts, die Vorführung startet nicht neu. Frei wird der Knopf, wenn die Station
+       ihr Ziel meldet (ctx.erreicht) und ihre Bühne danach 600 ms ruht (manche Bewegung läuft nach),
+       sobald man selbst in die Bühne greift (die Station hält ihre Vorführung dann an), beim Verlassen
+       der Station und spätestens nach 12 s. aria-disabled statt disabled: Der Fokus bleibt auf dem
+       Knopf. */
+    var zeigSperre = null;
+    function zeigFrei() {
+      var z = zeigSperre;
+      if (!z) { return; }
+      zeigSperre = null;
+      clearTimeout(z.max); clearTimeout(z.ruhe);
+      if (z.beob) { z.beob.disconnect(); }
+      if (z.feld) { z.feld.removeEventListener("pointerdown", zeigFrei, true); z.feld.removeEventListener("keydown", zeigFrei, true); }
+      bZeig.removeAttribute("aria-disabled");
+      bZeig.classList.remove("wsp-knopf--laeuft");
+    }
+    function zeigEnde() {
+      var z = zeigSperre;
+      if (!z || z.erreicht) { return; }
+      z.erreicht = true;
+      z.ruhe = window.setTimeout(zeigFrei, 600);
+    }
     function zeigMir() {
       var s = st[ort];
-      if (!s) { return; }
-      if (s.api && typeof s.api.zeig === "function") { ruf(s, "zeig"); }
-      else { s.erreicht = true; fussZeigen(); halteZeigen(); }
+      if (!s || zeigSperre) { return; }
+      if (!(s.api && typeof s.api.zeig === "function")) { s.erreicht = true; fussZeigen(); halteZeigen(); return; }
+      var z = zeigSperre = { feld: s.feld, erreicht: false, ruhe: 0, beob: null, max: window.setTimeout(zeigFrei, 12000) };
+      bZeig.setAttribute("aria-disabled", "true");
+      bZeig.classList.add("wsp-knopf--laeuft");
+      if (window.MutationObserver && s.feld) {
+        z.beob = new window.MutationObserver(function () {
+          if (z.erreicht && zeigSperre === z) { clearTimeout(z.ruhe); z.ruhe = window.setTimeout(zeigFrei, 600); }
+        });
+        z.beob.observe(s.feld, { subtree: true, childList: true, attributes: true, characterData: true });
+      }
+      if (s.feld) { s.feld.addEventListener("pointerdown", zeigFrei, true); s.feld.addEventListener("keydown", zeigFrei, true); }
+      ruf(s, "zeig");
     }
 
     function modus(name) {
@@ -2208,6 +2256,7 @@
       n = begrenzen(n, -1, N);
       var alt = st[ort];
       if (n === ort && rahmen.getAttribute("data-ansicht")) { return; }
+      zeigFrei();
       if (alt) { var a0 = alt; ort = -2; ruf(a0, "verlassen"); if (a0.feld) { a0.feld.hidden = true; } }
       ort = n;
       var s = st[n];
@@ -2290,6 +2339,7 @@
       schluss.appendChild(kopfS); schluss.appendChild(liste); schluss.appendChild(knoepfe);
     }
     function vonVorn() {
+      zeigFrei();
       st.forEach(function (s) {
         ruf(s, "verlassen"); ruf(s, "abbauen");
         if (s.feld && s.feld.parentNode) { s.feld.parentNode.removeChild(s.feld); }
