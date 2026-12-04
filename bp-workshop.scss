@@ -24,6 +24,12 @@ $ws-accent-bar: $ws-accent !default;
 // Akzent als Textfarbe: abgedunkelt, damit Links auf Weiß gut lesbar sind.
 $ws-accent-text: mix($bp-ink, $ws-accent, 38%);
 
+// Dunkles Schema (styles.css, Abschnitt „Farben“): Ein dunkler Akzent wie Navy wäre auf
+// dunklem Grund unsichtbar (1,5:1) und wird gegen ein helles Blau getauscht; Coral und
+// Teal bleiben. Als Schrift ist der Akzent um 30 % zu Weiß aufgehellt.
+$ws-accent-dunkel: if(lightness($ws-accent) < 40%, #8FA8DC, $ws-accent) !default;
+$ws-accent-text-dunkel: mix(#ffffff, $ws-accent-dunkel, 30%);
+
 // Keine Schrift von fremden Servern. Inter kommt aus assets/fonts/ (siehe styles.css).
 $web-font-path: false;
 $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -57,6 +63,7 @@ $footer-fg: #d6dbe6;
 /*-- scss:rules --*/
 
 // Die Tokens stehen als Custom Properties bereit, styles.css rechnet nur damit.
+// Die Markenfarben gelten in beiden Schemata.
 :root {
   --bp-navy:  #{$bp-navy};
   --bp-teal:  #{$bp-teal};
@@ -64,9 +71,23 @@ $footer-fg: #d6dbe6;
   --bp-sand:  #{$bp-sand};
   --bp-cream: #{$bp-cream};
   --bp-ink:   #{$bp-ink};
-  --ws-accent:      #{$ws-accent};
   --ws-accent-bar:  #{$ws-accent-bar};
+}
+// Akzent im hellen Schema, dazu die helle Insel des Abschluss-Parcours (wie in styles.css)
+:root,
+.ws-parcours:not([data-dunkel="ja"]),
+.ws-abschluss:not([data-dunkel="ja"]):not(.ws-parcours .ws-abschluss) {
+  --ws-accent:      #{$ws-accent};
   --ws-accent-text: #{$ws-accent-text};
   --ws-accent-soft: #{rgba($ws-accent, 0.10)};
   --ws-accent-line: #{rgba($ws-accent, 0.35)};
+}
+// Akzent im dunklen Schema (nur am Bildschirm; gedruckt wird immer hell)
+@media screen {
+  html[data-ws-schema="dunkel"] {
+    --ws-accent:      #{$ws-accent-dunkel};
+    --ws-accent-text: #{$ws-accent-text-dunkel};
+    --ws-accent-soft: #{rgba($ws-accent-dunkel, 0.16)};
+    --ws-accent-line: #{rgba($ws-accent-dunkel, 0.5)};
+  }
 }

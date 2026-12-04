@@ -31,30 +31,265 @@
 }
 
 :root {
-  /* Die Seiten sind hell gestaltet. Der Browser soll sie im dunklen
-     Systemmodus nicht selbst umfärben. */
+  /* Ohne gewähltes Schema ist die Seite hell. Der Browser soll sie im dunklen
+     Systemmodus nicht selbst umfärben. Das dunkle Schema setzt assets/kopf.html. */
   color-scheme: light;
   --ws-measure: 100%;                  /* Text, Kästen und App sind gleich breit */
   --bp-tip-schrift: 0.975rem;          /* Glossar-Tooltip wie im Hub (15,6 px am Laptop), assets/glossar.css */
-  --ws-border: rgba(42, 63, 102, 0.14);
-  --ws-muted: #5b6577;
   --ws-r-sm: 10px;
   --ws-r-md: 18px;
+  --ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Farben: Rollen-Tokens, hell und dunkel ----------
+   Jede Farbe in dieser Datei kommt aus einem Rollen-Token (--ws-…). Die Markenfarben
+   (--bp-navy, --bp-ink … aus bp-workshop.scss) bleiben in beiden Schemata gleich, nur
+   die Rollen wechseln. Feste Werte stehen nur hier, in Kopfzeile, Hero, Fußzeile und
+   im Druck. Das Schema setzt assets/kopf.html als Attribut am <html>
+   (data-ws-schema="hell" oder "dunkel"), bevor die Seite gezeichnet wird; der Knopf
+   in der Kopfzeile (assets/ws.html, Teil 8) schaltet um. Die akzentabhängigen Werte
+   (--ws-accent, -text, -soft, -line) setzt bp-workshop.scss im selben Muster.
+   Alle dunklen Werte stehen in @media screen: Druck und Seite ohne JavaScript sind hell.
+   Kontraste (WCAG 2): Bauanleitung Dunkelmodus, Abschnitt „Stand nach Paket 1“.
+
+   Helle Insel: Der Abschluss-Parcours (.ws-parcours, allein auch .ws-abschluss) ist
+   noch nicht auf die Tokens umgestellt. Er bekommt deshalb die hellen Werte zurück und
+   steht im dunklen Schema als helle Tafel auf der dunklen Seite. Ist ein Parcours
+   umgestellt und geprüft, setzt sein abschluss.qmd data-dunkel="ja" an den Block. */
+:root,
+.ws-parcours:not([data-dunkel="ja"]),
+.ws-abschluss:not([data-dunkel="ja"]):not(.ws-parcours .ws-abschluss) {
+  --ws-grund: #fff;                    /* Seitengrund, Seitenleisten */
+  --ws-flaeche: #fff;                  /* Karten, Knöpfe, App-Rahmen, Trefferliste */
+  --ws-senke: var(--bp-cream);         /* Begriff-Kasten, Schritt-Leiste, Ladefeld */
+  --ws-text: var(--bp-ink);            /* Fließtext, Listen, Tabellen, Seitenleisten */
+  --ws-kopf: var(--bp-ink);            /* Überschriften, Kartentitel */
+  --ws-muted: #5b6577;                 /* Nebentext */
+  --ws-blau: var(--bp-navy);           /* Navy als Schrift: Links, Kernaussage, aktiver Eintrag */
+  --ws-blau-linie: var(--bp-navy);     /* Navy als Rand: Begriff-Kasten, Hover, Kreisel */
+  --ws-link-hover: var(--bp-coral);
+  --ws-border: rgba(42, 63, 102, 0.14);      /* Zierlinien, Kartenränder */
+  --ws-rand-bedien: rgba(42, 63, 102, 0.14); /* Rand von Knöpfen (im Dunkeln kräftiger) */
+  --ws-tabkopf: var(--bp-navy);
+  --ws-tabkopf-text: #fff;
+  --ws-tabstreifen: rgba(247, 242, 234, 0.6);
+  --ws-auf-akzent: #fff;               /* Schrift auf Akzentfläche: Startknopf, Kapitelnummer */
+  --ws-fokus: var(--bp-coral);
+  --ws-fokus-quiz: var(--bp-navy);
+  --ws-passt-grund: #EAF5F4;
+  --ws-passt-rand: var(--bp-teal);
+  --ws-passt-marke: #3A7376;
+  --ws-passt-wort: #2F6366;
+  --ws-nicht-grund: #F8EEE2;
+  --ws-nicht-rand: #C9A77C;
+  --ws-nicht-marke: #7A5C3A;
+  --ws-nicht-wort: #6B4F30;
+  --ws-auf-marke: #fff;                /* Haken und Kreuz auf der Marke */
+  --ws-code-grund: #f8f9fa;            /* wie Bootstrap */
+  --ws-code-text: var(--bs-code-color);
   --ws-shadow-sm: 0 1px 2px rgba(27, 36, 54, 0.06), 0 2px 6px rgba(27, 36, 54, 0.04);
   --ws-shadow-md: 0 4px 12px rgba(27, 36, 54, 0.08), 0 12px 32px rgba(27, 36, 54, 0.06);
-  --ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ws-schatten-leiste: 0 -1px 4px rgba(27, 36, 54, 0.04);
+  /* Suche: Quarto setzt diese Farben fest, hier dieselben Werte als Tokens */
+  --ws-such-wahl: var(--bp-navy);      /* markierter Treffer, Schrift darauf weiß */
+  --ws-such-marke: rgb(147.475, 169.6125, 210.725);   /* Fundstelle im Treffer */
+  --ws-such-marke-wahl: rgb(53.9, 80.85, 130.9);      /* Fundstelle im markierten Treffer */
+  --ws-such-marke-text: inherit;       /* Schrift in der Fundstelle */
+  --ws-such-kopf: hsl(0, 0%, 95%);     /* Zeile „6 Treffer“ über den Ergebnissen */
+  --ws-such-kopf-text: inherit;
+  --ws-rand-quarto: #dee2e6;          /* Quartos feste Randfarbe (Suche, zweite Leiste) */
+  --ws-such-schleier: rgba(27, 36, 54, 0.4);          /* hinter der Suche am Handy */
+  /* Bootstrap und Quarto rechnen mit diesen Variablen; sie folgen den Tokens.
+     Die rgb-Werte sind --bp-navy und --bp-coral als Zahlentripel. */
+  --bs-body-color: var(--ws-text);
+  --bs-body-bg: var(--ws-grund);
+  --bs-heading-color: var(--ws-kopf);
+  --bs-link-color: var(--ws-blau);
+  --bs-link-color-rgb: 42, 63, 102;
+  --bs-link-hover-color: var(--ws-link-hover);
+  --bs-link-hover-color-rgb: 226, 124, 92;
+  --bs-border-color: #dee2e6;
+  --bp-tip-begriff: #2563C4;           /* wie assets/glossar.css; die Insel braucht den Wert zurück */
+}
+.ws-parcours:not([data-dunkel="ja"]),
+.ws-abschluss:not([data-dunkel="ja"]):not(.ws-parcours .ws-abschluss) {
+  color-scheme: light;
+  color: var(--ws-text);
+}
+@media screen {
+  html[data-ws-schema="dunkel"] {
+    /* Grund und Senke aus dem dunklen Schema des Hubs (Material slate): Grund wie
+       --md-default-bg-color, Fläche wie --bp-surface-strong über dem Grund, Senke wie
+       --bp-cream im Slate. Text wie Materials Vordergrund, als feste Farbe. */
+    color-scheme: dark;
+    --ws-grund: #1E2129;
+    --ws-flaeche: #222B42;
+    --ws-senke: #1A2238;
+    --ws-text: #C5C8D0;
+    --ws-kopf: #E6E8EE;
+    --ws-muted: #9AA1B0;
+    --ws-blau: #A9BEEA;
+    --ws-blau-linie: #A9BEEA;
+    --ws-link-hover: #F0977A;
+    --ws-border: rgba(255, 255, 255, 0.14);
+    --ws-rand-bedien: #7A8296;
+    --ws-tabkopf: var(--bp-navy);
+    --ws-tabkopf-text: #fff;
+    --ws-tabstreifen: rgba(255, 255, 255, 0.04);
+    --ws-auf-akzent: #1B2436;
+    --ws-fokus: var(--bp-coral);
+    --ws-fokus-quiz: #A9BEEA;
+    --ws-passt-grund: #16322F;
+    --ws-passt-rand: #4FA8A0;
+    --ws-passt-marke: #3A7376;
+    --ws-passt-wort: #8ED3CB;
+    --ws-nicht-grund: #352B1F;
+    --ws-nicht-rand: #A88A63;
+    --ws-nicht-marke: #7A5C3A;
+    --ws-nicht-wort: #E3C59C;
+    --ws-auf-marke: #fff;
+    --ws-code-grund: #272B36;
+    --ws-code-text: #D0D4DC;
+    --ws-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30), 0 2px 6px rgba(0, 0, 0, 0.22);
+    --ws-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36), 0 12px 32px rgba(0, 0, 0, 0.28);
+    --ws-schatten-leiste: 0 -1px 4px rgba(0, 0, 0, 0.20);
+    --ws-such-wahl: #34507F;
+    --ws-such-marke: rgba(169, 190, 234, 0.30);
+    --ws-such-marke-wahl: rgba(255, 255, 255, 0.22);
+    --ws-such-marke-text: var(--ws-kopf);
+    --ws-such-kopf: var(--ws-senke);
+    --ws-such-kopf-text: var(--ws-muted);
+    --ws-rand-quarto: rgba(255, 255, 255, 0.14);
+    --ws-such-schleier: rgba(0, 0, 0, 0.55);
+    --bs-body-color: var(--ws-text);
+    --bs-body-bg: var(--ws-grund);
+    --bs-heading-color: var(--ws-kopf);
+    --bs-link-color: var(--ws-blau);
+    --bs-link-color-rgb: 169, 190, 234;
+    --bs-link-hover-color: var(--ws-link-hover);
+    --bs-link-hover-color-rgb: 240, 151, 122;
+    --bs-border-color: rgba(255, 255, 255, 0.14);
+  }
 }
 
 body {
   font-feature-settings: "kern", "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
-  background: #fff;
-  color: var(--bp-ink);
+  background: var(--ws-grund);
+  color: var(--ws-text);
+}
+
+/* ---------- Was Quarto und Bootstrap fest einkompilieren, auf die Tokens gelegt ----------
+   Gleiche Selektoren wie dort, im hellen Schema dieselben Werte. */
+h1, .h1, h2, .h2 {
+  color: var(--ws-kopf);
+}
+nav.sidebar.sidebar-navigation:not(.rollup),
+div.sidebar.sidebar-navigation.rollup.quarto-sidebar-toggle-contents {
+  background-color: var(--ws-grund);
+}
+div.sidebar-item-container {
+  color: var(--ws-text);
+}
+/* Quarto färbt aktiven und überfahrenen Eintrag im Inhaltsverzeichnis mit !important */
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a.active,
+.sidebar nav[role="doc-toc"] ul > li > a:hover,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a:hover {
+  color: var(--ws-blau) !important;
+}
+@media (max-width: 991.98px) {
+  nav.quarto-secondary-nav {
+    background-color: var(--ws-grund);
+    border-bottom-color: var(--ws-rand-quarto);
+  }
+  .sidebar.sidebar-navigation {
+    border-bottom-color: var(--ws-rand-quarto);
+  }
+}
+.quarto-secondary-nav nav.quarto-page-breadcrumbs,
+.quarto-secondary-nav nav.quarto-page-breadcrumbs a,
+.quarto-secondary-nav-title {
+  color: var(--ws-text);
+}
+main.content table {
+  --bs-table-color: var(--ws-text);
+  --bs-table-bg: var(--ws-grund);
+  --bs-table-striped-color: var(--ws-text);
+  --bs-table-active-color: var(--ws-text);
+  --bs-table-hover-color: var(--ws-text);
+}
+main.content :not(pre) > code {
+  background-color: var(--ws-code-grund);
+  color: var(--ws-code-text);
+}
+/* Suche: Feld (am Handy im aufklappenden Fenster), Trefferliste, markierter Treffer */
+.aa-Autocomplete .aa-Form,
+.aa-DetachedFormContainer .aa-Form {
+  background-color: var(--ws-flaeche);
+  border-color: var(--ws-rand-quarto);
+  color: var(--ws-text);
+}
+:is(.aa-Autocomplete, .aa-DetachedFormContainer) .aa-Form .aa-InputWrapperPrefix :is(.aa-Label, .aa-LoadingIndicator) svg,
+:is(.aa-Autocomplete, .aa-DetachedFormContainer) .aa-Form .aa-InputWrapper .aa-Input,
+:is(.aa-Autocomplete, .aa-DetachedFormContainer) .aa-Form .aa-InputWrapper .aa-Input::placeholder,
+:is(.aa-Autocomplete, .aa-DetachedFormContainer) .aa-Form .aa-InputWrapperSuffix :is(.aa-ClearButton, .aa-CopyButton),
+.aa-DetachedCancelButton {
+  color: var(--ws-text);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) .aa-Panel,
+.aa-DetachedContainer .aa-Panel,
+.aa-DetachedFormContainer {
+  background-color: var(--ws-flaeche);
+}
+#quarto-search-results .aa-Panel {
+  border-color: var(--ws-rand-quarto);
+}
+.aa-DetachedFormContainer {
+  border-bottom-color: var(--ws-rand-quarto);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) .aa-Item .search-item {
+  background-color: var(--ws-flaeche);
+  border-color: var(--ws-rand-quarto);
+  color: var(--ws-text);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) .aa-Item .search-result-doc {
+  border-top-color: var(--ws-rand-quarto);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) .aa-Item .search-result-doc:not(.document-selectable) .search-result-title-container {
+  background-color: var(--ws-flaeche);
+  color: var(--ws-kopf);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="false"] .search-item {
+  background-color: var(--ws-flaeche);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="false"] .search-item.search-result-more,
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="false"] .search-item :is(.search-result-section, .search-result-text, .search-result-title-container, .search-result-text-container) {
+  color: var(--ws-text);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="false"] .search-item :is(mark.search-match, .search-match.mark) {
+  background-color: var(--ws-such-marke);
+  color: var(--ws-such-marke-text);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) .aa-SourceHeader .search-result-header {
+  background-color: var(--ws-such-kopf);
+  color: var(--ws-such-kopf-text);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="true"] .search-item,
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="true"] .search-item.search-result-more,
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="true"] .search-item :is(.search-result-section, .search-result-text, .search-result-title-container, .search-result-text-container) {
+  background-color: var(--ws-such-wahl);
+}
+:is(.aa-DetachedOverlay, #quarto-search-results) li.aa-Item[aria-selected="true"] .search-item :is(mark.search-match, .search-match.mark) {
+  background-color: var(--ws-such-marke-wahl);
+}
+.aa-DetachedOverlay {
+  background-color: var(--ws-such-schleier);
 }
 
 /* ---------- Sichtbarer Tastatur-Fokus ---------- */
 :focus-visible {
-  outline: 3px solid var(--bp-coral);
+  outline: 3px solid var(--ws-fokus);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -225,6 +460,51 @@ body.nav-fixed {
 .navbar .aa-DetachedSearchButtonIcon svg {
   color: #fff;
 }
+/* Umschalter hell/dunkel (assets/ws.html, Teil 8) zwischen „Begriffe“ und Suche. Wie im
+   Hub nur ein Symbol: der Mond schaltet das dunkle Schema ein, die Sonne das helle.
+   40 px Trefferfläche, Symbol 24 px. Ohne JavaScript gibt es den Knopf nicht. */
+.navbar .ws-schema {
+  order: 3;                       /* vor der Suche (gleiche Stufe, steht im Quelltext davor) */
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.navbar .ws-schema:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.navbar .ws-schema:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.navbar .ws-schema svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+.navbar .ws-schema .ws-schema__sonne,
+html[data-ws-schema="dunkel"] .navbar .ws-schema .ws-schema__mond {
+  display: none;
+}
+html[data-ws-schema="dunkel"] .navbar .ws-schema .ws-schema__sonne {
+  display: block;
+}
+/* Beim Umschalten färbt nichts nach: Übergänge sind für diesen Moment aus (assets/ws.html) */
+html.ws-schema-wechsel *,
+html.ws-schema-wechsel *::before,
+html.ws-schema-wechsel *::after {
+  transition: none !important;
+}
 /* Suche als Feld wie im Hub, 36 px hoch */
 .navbar #quarto-search .aa-Form {
   height: 2.25rem;
@@ -319,6 +599,13 @@ body.nav-fixed {
   .navbar > .navbar-container > #quarto-search {
     margin-left: auto;
   }
+  /* Steht der Umschalter da, rückt er mit der Suche nach rechts */
+  .navbar > .navbar-container > .ws-schema {
+    margin-left: auto;
+  }
+  .navbar > .navbar-container > .ws-schema ~ #quarto-search {
+    margin-left: 0;
+  }
   .navbar a.nav-link[target="_blank"] {
     padding: 0.35rem 0.55rem;
   }
@@ -337,18 +624,18 @@ body.nav-fixed {
 
 /* Zweite Leiste (nur schmal): Knopf, der die Kapitelliste aufklappt */
 .quarto-secondary-nav {
-  background: var(--bp-cream);
+  background: var(--ws-senke);
   border-bottom: 1px solid var(--ws-border);
-  color: var(--bp-ink);
+  color: var(--ws-text);
 }
 .quarto-secondary-nav .quarto-btn-toggle,
 .quarto-secondary-nav .breadcrumb-item,
 .quarto-secondary-nav .breadcrumb-item a {
-  color: var(--bp-ink);
+  color: var(--ws-text);
 }
 /* Bootstrap zeigt am Knopf nur einen blassen Schatten; hier der Ring wie überall */
 .quarto-secondary-nav .quarto-btn-toggle:focus-visible {
-  outline: 3px solid var(--bp-coral);
+  outline: 3px solid var(--ws-fokus);
   outline-offset: 2px;
   box-shadow: none;
 }
@@ -373,18 +660,18 @@ body.nav-fixed {
   border-radius: 0;
   font-size: 0.875rem;
   line-height: 1.3;
-  color: var(--bp-ink);
+  color: var(--ws-text);
   text-decoration: none;
   hyphens: auto;
   transition: color 0.2s ease;
 }
 .sidebar-navigation .sidebar-item a.sidebar-link:hover {
   background: none;
-  color: var(--bp-coral);
+  color: var(--ws-link-hover);
 }
 .sidebar-navigation .sidebar-item a.sidebar-link.active {
   background: none;
-  color: var(--bp-navy);
+  color: var(--ws-blau);
   font-weight: 600;   /* Navy allein ist vom dunklen Text kaum zu unterscheiden */
 }
 /* Erster Eintrag: der Name des Workshops, halbfett wie im Hub der Name der Rubrik */
@@ -427,15 +714,15 @@ body.nav-fixed {
   border: 0;
   font-size: 0.875rem;
   line-height: 1.3;
-  color: var(--bp-ink);
+  color: var(--ws-text);
   text-decoration: none;
   hyphens: auto;
 }
 #quarto-margin-sidebar nav[role="doc-toc"] ul li a:hover {
-  color: var(--bp-coral);
+  color: var(--ws-link-hover);
 }
 #quarto-margin-sidebar nav[role="doc-toc"] ul li a.active {
-  color: var(--bp-navy);
+  color: var(--ws-blau);
   font-weight: 600;   /* Navy allein ist vom dunklen Text kaum zu unterscheiden */
 }
 /* Fokus im Inhaltsverzeichnis wie überall: 3 px Coral statt Bootstraps blassem Schatten.
@@ -443,7 +730,7 @@ body.nav-fixed {
    am letzten Eintrag unten ab. 6 px Innenabstand, die der negative Außenabstand wieder
    aufhebt: Spaltenbreite, Umbrüche und Lage der Einträge bleiben gleich. */
 #quarto-margin-sidebar nav[role="doc-toc"] ul li a:focus-visible {
-  outline: 3px solid var(--bp-coral);
+  outline: 3px solid var(--ws-fokus);
   outline-offset: 2px;
   border-radius: 4px;
   box-shadow: none;
@@ -537,7 +824,7 @@ main.content h4 {
 /* Fett markierte Kernaussagen */
 main.content strong {
   font-weight: 700;
-  color: var(--bp-navy);
+  color: var(--ws-blau);
 }
 
 /* Links in Navy wie im Hub, Hover in Coral. Anders als im Hub bleiben sie
@@ -605,11 +892,11 @@ main.content math[display="block"] {
 main.content .callout {
   margin: 1.5rem 0;
   border: 1px solid var(--ws-border);
-  border-left: 5px solid var(--bp-navy);
+  border-left: 5px solid var(--ws-blau-linie);
   border-radius: var(--ws-r-sm);
-  background: var(--bp-cream);
+  background: var(--ws-senke);
   box-shadow: none;
-  color: var(--bp-ink);
+  color: var(--ws-text);
   overflow: hidden;
 }
 main.content .callout > .callout-header {
@@ -620,7 +907,7 @@ main.content .callout > .callout-header {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--bp-navy);
+  color: var(--ws-blau);
   opacity: 1;
 }
 main.content .callout .callout-icon-container {
@@ -664,7 +951,7 @@ main.content .callout.ws-collapsible,
 main.content .callout:has(> .callout-header[data-bs-toggle]) {
   border: 1px solid var(--ws-accent-line);
   border-left: 1px solid var(--ws-accent-line);
-  background: #fff;
+  background: var(--ws-flaeche);
 }
 main.content .callout > .callout-header[data-bs-toggle] {
   display: flex;
@@ -718,7 +1005,7 @@ main.content .callout .callout-collapse .callout-body {
   border: 1px solid var(--ws-border);
   border-top: 4px solid var(--ws-accent);
   border-radius: var(--ws-r-sm);
-  background: #fff;
+  background: var(--ws-flaeche);
   box-shadow: var(--ws-shadow-sm);
 }
 .ws-pruefe > p {
@@ -763,7 +1050,7 @@ main.content .ws-optionen > li.ws-opt {
 .ws-opt {
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-sm);
-  background: #fff;
+  background: var(--ws-flaeche);
   transition: transform 0.2s var(--ws-ease), box-shadow 0.2s var(--ws-ease),
     border-color 0.2s ease, background-color 0.25s ease;
 }
@@ -772,7 +1059,7 @@ main.content .ws-optionen > li.ws-opt {
   box-shadow: var(--ws-shadow-sm);
 }
 .ws-opt:not(.ws-opt--gewaehlt):has(> .ws-opt__knopf:hover) {
-  border-color: var(--bp-navy);
+  border-color: var(--ws-blau-linie);
 }
 .ws-opt__knopf {
   display: flex;
@@ -784,7 +1071,7 @@ main.content .ws-optionen > li.ws-opt {
   border: 0;
   border-radius: var(--ws-r-sm);
   background: transparent;
-  color: var(--bp-ink);
+  color: var(--ws-text);
   font: inherit;
   font-size: 0.95rem;
   line-height: 1.42;
@@ -794,14 +1081,14 @@ main.content .ws-optionen > li.ws-opt {
 /* Fokus als Ring um die ganze Karte, 3 px in Navy: Coral wirkte neben dem Sandton der
    Rückmeldung wie eine Fehlermeldung (wie in den Abschlussaufgaben) */
 .ws-pruefe :focus-visible {
-  outline-color: var(--bp-navy);
+  outline-color: var(--ws-fokus-quiz);
 }
 @supports selector(:has(*)) {
   .ws-opt__knopf:focus-visible {
     outline: none;
   }
   .ws-opt:has(> .ws-opt__knopf:focus-visible) {
-    outline: 3px solid var(--bp-navy);
+    outline: 3px solid var(--ws-fokus-quiz);
     outline-offset: 2px;
   }
 }
@@ -815,9 +1102,9 @@ main.content h2[tabindex="-1"]:focus {
   place-items: center;
   width: 1.6rem;
   height: 1.6rem;
-  border: 1px solid var(--ws-border);
+  border: 1px solid var(--ws-rand-bedien);
   border-radius: 50%;
-  background: #fff;
+  background: var(--ws-flaeche);
   color: var(--ws-muted);
   font-size: 0.8rem;
   font-weight: 700;
@@ -833,14 +1120,14 @@ main.content h2[tabindex="-1"]:focus {
 }
 /* Urteil: passt */
 .ws-opt.ws-opt--passt {
-  border-color: var(--bp-teal);
-  box-shadow: inset 0 0 0 1px var(--bp-teal);
-  background: #EAF5F4;
+  border-color: var(--ws-passt-rand);
+  box-shadow: inset 0 0 0 1px var(--ws-passt-rand);
+  background: var(--ws-passt-grund);
 }
 .ws-opt--passt .ws-opt__marke {
-  border-color: #3A7376;
-  background: #3A7376;
-  color: #fff;
+  border-color: var(--ws-passt-marke);
+  background: var(--ws-passt-marke);
+  color: var(--ws-auf-marke);
   font-size: 0;
   animation: ws-opt-bestaetigt 0.3s var(--ws-ease);
 }
@@ -852,14 +1139,14 @@ main.content h2[tabindex="-1"]:focus {
 }
 /* Urteil: passt nicht (gedämpfter Sandton, Kreuz) */
 .ws-opt.ws-opt--nicht {
-  border-color: #C9A77C;
-  box-shadow: inset 0 0 0 1px #C9A77C;
-  background: #F8EEE2;
+  border-color: var(--ws-nicht-rand);
+  box-shadow: inset 0 0 0 1px var(--ws-nicht-rand);
+  background: var(--ws-nicht-grund);
 }
 .ws-opt--nicht .ws-opt__marke {
-  border-color: #7A5C3A;
-  background: #7A5C3A;
-  color: #fff;
+  border-color: var(--ws-nicht-marke);
+  background: var(--ws-nicht-marke);
+  color: var(--ws-auf-marke);
   font-size: 0;
 }
 .ws-opt--nicht .ws-opt__marke::before {
@@ -872,10 +1159,10 @@ main.content h2[tabindex="-1"]:focus {
   box-shadow: var(--ws-shadow-sm);
 }
 .ws-opt.ws-opt--passt:has(> .ws-opt__knopf:hover) {
-  box-shadow: inset 0 0 0 1px var(--bp-teal), var(--ws-shadow-sm);
+  box-shadow: inset 0 0 0 1px var(--ws-passt-rand), var(--ws-shadow-sm);
 }
 .ws-opt.ws-opt--nicht:has(> .ws-opt__knopf:hover) {
-  box-shadow: inset 0 0 0 1px #C9A77C, var(--ws-shadow-sm);
+  box-shadow: inset 0 0 0 1px var(--ws-nicht-rand), var(--ws-shadow-sm);
 }
 @keyframes ws-opt-bestaetigt {
   from { transform: scale(0.7); }
@@ -914,8 +1201,8 @@ main.content .ws-opt__urteil {
   letter-spacing: 0.01em;
   line-height: 1.4;
 }
-.ws-opt--passt .ws-opt__urteil { color: #2F6366; }
-.ws-opt--nicht .ws-opt__urteil { color: #6B4F30; }
+.ws-opt--passt .ws-opt__urteil { color: var(--ws-passt-wort); }
+.ws-opt--nicht .ws-opt__urteil { color: var(--ws-nicht-wort); }
 .ws-opt__urteil::before {
   font-family: "bootstrap-icons";
   font-weight: 400;
@@ -943,10 +1230,10 @@ main.content .ws-opt__urteil {
   align-items: center;
   gap: 0.4rem;
   padding: 0.2rem 0.8rem;
-  border: 1px solid var(--ws-border);
+  border: 1px solid var(--ws-rand-bedien);
   border-radius: 999px;
-  background: #fff;
-  color: var(--bp-ink);
+  background: var(--ws-flaeche);
+  color: var(--ws-text);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -961,7 +1248,7 @@ main.content .ws-opt__urteil {
 }
 .ws-pruefe__zurueck:hover {
   transform: translateY(-2px);
-  border-color: var(--bp-navy);
+  border-color: var(--ws-blau-linie);
   box-shadow: var(--ws-shadow-sm);
 }
 /* Offene Aufgabe („Sag es weiter“): eigener Teil unter den Auswahlfragen, mit
@@ -1003,15 +1290,15 @@ main.content .ws-opt__urteil {
     border-radius: var(--ws-r-sm);
   }
   .ws-frage ul.task-list > li:has(input:checked) {
-    border-color: var(--bp-teal);
-    background: #EAF5F4;
+    border-color: var(--ws-passt-rand);
+    background: var(--ws-passt-grund);
   }
   .ws-frage ul.task-list input[type="checkbox"] {
     display: none;
   }
   .ws-frage ul.task-list > li:has(input:checked) label::after {
     content: " \2713\00a0stimmt";
-    color: #2F6366;
+    color: var(--ws-passt-wort);
     font-weight: 700;
   }
   .ws-frage ul.task-list > li > ul {
@@ -1086,8 +1373,8 @@ main.content table {
 main.content table > thead > tr > th {
   padding: 0.6rem 0.75rem;
   border: 0;
-  background: var(--bp-navy);
-  color: #fff;
+  background: var(--ws-tabkopf);
+  color: var(--ws-tabkopf-text);
   font-weight: 600;
   text-align: left;
   vertical-align: bottom;
@@ -1099,7 +1386,7 @@ main.content table > tbody > tr > td {
   vertical-align: top;
 }
 main.content table > tbody > tr:nth-child(even) > td {
-  background: rgba(247, 242, 234, 0.6);
+  background: var(--ws-tabstreifen);
 }
 /* Breite Tabellen scrollen in sich, nicht die ganze Seite */
 @media (max-width: 600px) {
@@ -1119,7 +1406,7 @@ main.content a.ws-btn {
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--ws-accent);
-  color: #fff;
+  color: var(--ws-auf-akzent);
   font-weight: 600;
   font-size: 1.125rem;           /* wie .bp-btn im Hub (0,95 rem bei 20 px) */
   text-decoration: none;
@@ -1223,7 +1510,7 @@ main.content .ws-hero p:last-child {
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-md);
-  background: var(--bp-cream);
+  background: var(--ws-senke);
 }
 .ws-steps > div > p {
   margin: 0;
@@ -1257,7 +1544,7 @@ main.content .ws-hero p:last-child {
   padding: 1rem 1.1rem 1rem 3.6rem;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-md);
-  background: #fff;
+  background: var(--ws-flaeche);
   box-shadow: var(--ws-shadow-sm);
   hyphens: manual;
   transition: transform 0.25s var(--ws-ease), box-shadow 0.25s var(--ws-ease), border-color 0.2s ease;
@@ -1273,7 +1560,7 @@ main.content .ws-hero p:last-child {
   place-items: center;
   border-radius: 50%;
   background: var(--ws-accent);
-  color: #fff;
+  color: var(--ws-auf-akzent);
   font-weight: 800;
   font-size: 0.95rem;
 }
@@ -1284,7 +1571,7 @@ main.content .ws-hero p:last-child {
   box-shadow: var(--ws-shadow-md);
 }
 main.content .ws-chapters li a {
-  color: var(--bp-ink);
+  color: var(--ws-kopf);
   font-weight: 700;
   font-size: 1.02rem;
   line-height: 1.3;
@@ -1316,7 +1603,7 @@ main.content .ws-chapters li a {
   padding: 1rem 1.1rem;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-md);
-  background: var(--bp-cream);
+  background: var(--ws-senke);
   font-size: 0.92rem;
   color: var(--ws-muted);
   hyphens: manual;
@@ -1330,7 +1617,7 @@ main.content .ws-chapters li a {
 main.content .ws-more li a {
   display: block;
   margin-bottom: 0.2rem;
-  color: var(--bp-ink);
+  color: var(--ws-kopf);
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
@@ -1351,8 +1638,8 @@ main.content .ws-more li a {
   padding: 0.75rem 1rem;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-sm);
-  background: var(--bp-cream);
-  color: var(--bp-ink);
+  background: var(--ws-senke);
+  color: var(--ws-text);
   font-size: 0.92rem;
   transition: opacity 0.4s ease;
 }
@@ -1365,7 +1652,7 @@ main.content .ws-more li a {
   width: 1.1rem;
   height: 1.1rem;
   border: 3px solid var(--ws-border);
-  border-top-color: var(--bp-navy);
+  border-top-color: var(--ws-blau-linie);
   border-radius: 50%;
   animation: ws-spin 0.9s linear infinite;
 }
@@ -1386,7 +1673,7 @@ main.content pre.shinylive-python {
   margin: 0.75rem 0 2rem 0;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-md);
-  background: var(--bp-cream);
+  background: var(--ws-senke);
   color: transparent;
   overflow: hidden;
   user-select: none;
@@ -1399,12 +1686,24 @@ main.content div.shinylive-wrapper {
   margin: 0.75rem 0 2rem 0;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-md);
-  background: #fff;
+  background: var(--ws-flaeche);
   box-shadow: var(--ws-shadow-sm);
   overflow: hidden;
 }
 main.content .shinylive-container {
-  background: #fff;
+  background: var(--ws-flaeche);
+  --colors-bg: var(--ws-flaeche);        /* Shinylives eigene Fläche */
+}
+/* Shinylive setzt Rahmen und Ladefeld der App fest auf Weiß. Im dunklen Schema bleibt
+   das Feld dunkel, bis die App selbst zeichnet. color-scheme light am Rahmen: Sonst
+   malt Chrome unter das noch leere Dokument der App eine weiße Fläche, weil Seite und
+   App verschiedene Schemata haben. */
+main.content .shinylive-viewer iframe,
+main.content .shinylive-viewer .loading-wrapper {
+  background-color: var(--ws-flaeche);
+}
+main.content .shinylive-viewer iframe {
+  color-scheme: light;
 }
 
 /* ---------- Navigationsleiste am Seitenende: Zurück · Übersicht · Weiter ---------- */
@@ -1425,8 +1724,8 @@ main.content .shinylive-container {
   padding: 0.85rem 1.15rem;
   border: 1px solid var(--ws-border);
   border-radius: var(--ws-r-md);
-  background: #fff;
-  color: var(--bp-ink);
+  background: var(--ws-flaeche);
+  color: var(--ws-text);
   line-height: 1.3;
   text-decoration: none;
   transition: transform 0.25s var(--ws-ease), box-shadow 0.25s var(--ws-ease), border-color 0.2s ease;
@@ -1435,7 +1734,7 @@ main.content .shinylive-container {
   transform: translateY(-2px);
   border-color: var(--ws-accent);
   box-shadow: var(--ws-shadow-md);
-  color: var(--bp-ink);
+  color: var(--ws-text);
 }
 .workshop-nav .wnav-dir {
   font-size: 0.72rem;
@@ -1455,7 +1754,7 @@ main.content .shinylive-container {
   overflow-wrap: anywhere;
 }
 .workshop-nav .wnav-prev { align-items: flex-start; text-align: left; }
-.workshop-nav .wnav-hub  { align-items: center; text-align: center; background: var(--bp-cream); }
+.workshop-nav .wnav-hub  { align-items: center; text-align: center; background: var(--ws-senke); }
 .workshop-nav .wnav-next { align-items: flex-end; text-align: right; }
 .workshop-nav .wnav-prev .wnav-dir::before {
   content: "\f12f\00a0";          /* Pfeil nach links */
@@ -1710,7 +2009,7 @@ main.content .ws-appbox > .ws-loading {
   max-width: calc(100% - 2.5rem);
   margin: 0;
   transform: translateX(-50%);
-  background: #fff;
+  background: var(--ws-flaeche);
   box-shadow: var(--ws-shadow-sm);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1746,8 +2045,8 @@ main.content .ws-appbox > .ws-loading {
   border: 1px solid var(--ws-border);
   border-bottom: 0;
   border-radius: var(--ws-r-md) var(--ws-r-md) 0 0;
-  background: var(--bp-cream);
-  box-shadow: 0 -1px 4px rgba(27, 36, 54, 0.04);
+  background: var(--ws-senke);
+  box-shadow: var(--ws-schatten-leiste);
 }
 .ws-schritte.ws-schritte--zu {
   padding-bottom: 0.4rem;
@@ -1783,10 +2082,10 @@ main.content .ws-appbox > .ws-loading {
 }
 .ws-schritte button {
   padding: 0.1rem 0.65rem;
-  border: 1px solid var(--ws-border);
+  border: 1px solid var(--ws-rand-bedien);
   border-radius: 999px;
-  background: #fff;
-  color: var(--bp-ink);
+  background: var(--ws-flaeche);
+  color: var(--ws-text);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -1796,7 +2095,7 @@ main.content .ws-appbox > .ws-loading {
 }
 .ws-schritte button:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: var(--bp-navy);
+  border-color: var(--ws-blau-linie);
   box-shadow: var(--ws-shadow-sm);
 }
 .ws-schritte button:disabled {
@@ -1804,13 +2103,13 @@ main.content .ws-appbox > .ws-loading {
   cursor: default;
 }
 .ws-schritte button:focus-visible {
-  outline: 3px solid var(--bp-coral);
+  outline: 3px solid var(--ws-fokus);
   outline-offset: 2px;
 }
 /* „Weiter“ ist der nächste Schritt: nur leicht hervorgehoben */
 .ws-schritte button.ws-schritte__weiter:not(:disabled) {
-  border-color: var(--bp-navy);
-  color: var(--bp-navy);
+  border-color: var(--ws-blau-linie);
+  color: var(--ws-blau);
   font-weight: 700;
 }
 .ws-schritte button.ws-schritte__alle {
@@ -1891,9 +2190,9 @@ main.content .ws-schritte + .ws-appbox > div.shinylive-wrapper {
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.75rem;
-  border: 1px solid var(--ws-border);
+  border: 1px solid var(--ws-rand-bedien);
   border-radius: 999px;
-  color: var(--bp-ink);
+  color: var(--ws-text);
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1902,7 +2201,7 @@ main.content .ws-schritte + .ws-appbox > div.shinylive-wrapper {
   white-space: nowrap;
 }
 main.content a.ws-sprung {
-  color: var(--bp-ink);
+  color: var(--ws-text);
   text-decoration: none;
 }
 main.content a.ws-sprung:hover {
@@ -1931,7 +2230,7 @@ main.content a.ws-sprung:hover {
   border: 1px solid var(--ws-border);
   border-top: 4px solid var(--ws-accent);
   border-radius: var(--ws-r-sm);
-  background: #fff;
+  background: var(--ws-flaeche);
   box-shadow: var(--ws-shadow-sm);
 }
 .ws-zufall > p {
@@ -1955,10 +2254,10 @@ main.content a.ws-sprung:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border: 1px solid var(--ws-border);
+  border: 1px solid var(--ws-rand-bedien);
   border-radius: 999px;
-  background: #fff;
-  color: var(--bp-ink);
+  background: var(--ws-flaeche);
+  color: var(--ws-text);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -1966,8 +2265,8 @@ main.content a.ws-sprung:hover {
 }
 .ws-zufall__los {
   padding: 0.3rem 1rem;
-  border-color: var(--bp-navy);
-  color: var(--bp-navy);
+  border-color: var(--ws-blau-linie);
+  color: var(--ws-blau);
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.4;
@@ -1992,12 +2291,20 @@ main.content a.ws-sprung:hover {
 .ws-zufall__los:hover,
 .ws-zufall__neu:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: var(--bp-navy);
+  border-color: var(--ws-blau-linie);
   box-shadow: var(--ws-shadow-sm);
 }
 .ws-zufall__neu:disabled {
   opacity: 0.4;
   cursor: default;
+}
+/* Shinylive bringt auf Seiten mit App eine globale Regel button:disabled (Grund #c8c8c8) mit,
+   die hier gewinnt. Im Hellen bleibt das so (unverändert), im Dunkeln wäre die Schrift darauf
+   unsichtbar: dort die Fläche wie bei den anderen Knöpfen. */
+@media screen {
+  html[data-ws-schema="dunkel"] .ws-zufall__neu:disabled {
+    background: var(--ws-flaeche);
+  }
 }
 .ws-zufall__reihe {
   display: flex;
@@ -2034,8 +2341,8 @@ main.content .ws-zufall__liste > li {
   padding: 0 0.3rem;
   border: 1px solid var(--ws-border);
   border-radius: 50%;
-  background: #fff;
-  color: var(--bp-ink);
+  background: var(--ws-flaeche);
+  color: var(--ws-text);
   font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -2043,8 +2350,8 @@ main.content .ws-zufall__liste > li {
   animation: ws-opt-bestaetigt 0.3s var(--ws-ease);
 }
 .ws-zufall__stein--neu {
-  border-color: var(--bp-navy);
-  box-shadow: inset 0 0 0 1px var(--bp-navy);
+  border-color: var(--ws-blau-linie);
+  box-shadow: inset 0 0 0 1px var(--ws-blau-linie);
 }
 /* Würfel: das Würfelbild ist selbst ein Kästchen, deshalb ohne Rand */
 .ws-zufall--wuerfel .ws-zufall__stein {
@@ -2066,7 +2373,7 @@ main.content .ws-zufall__liste > li {
 .ws-zufall__stein--a4 .ws-zufall__bild::before { content: "\f2f9"; }
 .ws-zufall__stein--a5 .ws-zufall__bild::before { content: "\f2fb"; }
 .ws-zufall__stein--a6 .ws-zufall__bild::before { content: "\f2fd"; }
-.ws-zufall__stein--ziel { color: var(--bp-navy); }
+.ws-zufall__stein--ziel { color: var(--ws-blau); }
 .ws-zufall__stein--ziel.ws-zufall__stein--a1 .ws-zufall__bild::before { content: "\f2f2"; }
 .ws-zufall__stein--ziel.ws-zufall__stein--a2 .ws-zufall__bild::before { content: "\f2f4"; }
 .ws-zufall__stein--ziel.ws-zufall__stein--a3 .ws-zufall__bild::before { content: "\f2f6"; }
@@ -2116,10 +2423,10 @@ main.content button.ws-stell {
   gap: 0.35rem;
   margin: -0.15rem 0.1rem;         /* negativ oben und unten: die Zeile wird durch den Knopf nicht höher */
   padding: 0.05rem 0.65rem;
-  border: 1px solid var(--bp-navy);
+  border: 1px solid var(--ws-blau-linie);
   border-radius: 999px;
-  background: #fff;
-  color: var(--bp-navy);
+  background: var(--ws-flaeche);
+  color: var(--ws-blau);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -2147,7 +2454,7 @@ main.content button.ws-stell.ws-stell--fertig::before {
 }
 main.content button.ws-stell:hover:not([aria-disabled="true"]) {
   transform: translateY(-2px);
-  border-color: var(--bp-navy);
+  border-color: var(--ws-blau-linie);
   box-shadow: var(--ws-shadow-sm);
 }
 main.content button.ws-stell[aria-disabled="true"]:hover {

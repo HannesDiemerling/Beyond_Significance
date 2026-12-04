@@ -49,6 +49,14 @@ abbr.bp-begriff[data-tip][aria-describedby] {
 .bp-bento__cell.tone-teal abbr.bp-begriff[data-tip] {
   text-decoration-color: currentColor;
 }
+/* Workshops im dunklen Schema (data-ws-schema am <html>, gesetzt von assets/kopf.html):
+   Linie ebenfalls in der Textfarbe. Hier als Variable, damit die helle Insel des
+   Abschluss-Parcours (styles.css der Workshops) die blaue Linie zurückbekommt. */
+@media screen {
+  html[data-ws-schema="dunkel"] {
+    --bp-tip-begriff: currentColor;
+  }
+}
 abbr.bp-begriff[data-tip]:focus-visible {
   outline: 2px solid var(--bp-tip-akzent);
   outline-offset: 3px;
@@ -122,10 +130,12 @@ abbr.bp-begriff[data-tip]:focus-visible {
 }
 .bp-tip a.bp-tip__link[hidden] { display: none; }
 
-/* Hub im dunklen Modus: Tooltip leicht aufhellen */
-[data-md-color-scheme="slate"] .bp-tip {
+/* Dunkles Schema (Hub: slate, Workshops: data-ws-schema="dunkel"): Tooltip leicht
+   aufhellen, mit feiner heller Kante, damit er sich auch von dunklen Karten abhebt */
+[data-md-color-scheme="slate"] .bp-tip,
+html[data-ws-schema="dunkel"] .bp-tip {
   --bp-tip-grund: #2a3550;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 10px 30px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

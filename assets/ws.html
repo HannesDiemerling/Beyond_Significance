@@ -13,7 +13,9 @@
       läuft bis an den rechten Rand des Rasters, damit sie breit genug bleibt. Solange
       eine App im Bild ist, tritt das Inhaltsverzeichnis zurück.
    7. Textknopf „Stell es für mich ein“ (.ws-stell): ein Knopf im Aufgabenschritt bringt
-      die Regler der App in die Ausgangsstellung des Schritts (siehe setupStell). */
+      die Regler der App in die Ausgangsstellung des Schritts (siehe setupStell).
+   8. Umschalter hell/dunkel in der Kopfzeile (siehe setupSchema). Gelesen und gespeichert
+      wird über window.wsSchema aus assets/kopf.html. */
 (function () {
   "use strict";
 
@@ -22,6 +24,66 @@
      wie im Hub. Das muss vor Quartos eigenem Start (DOMContentLoaded) passieren. */
   var header = document.getElementById("quarto-header");
   if (header) { header.classList.remove("fixed-top"); }
+
+  /* 8. Umschalter hell/dunkel: ein Knopf zwischen „Begriffe“ und der Suche, wie im Hub nur
+     das Symbol (Mond: dunkel einschalten, Sonne: hell einschalten) mit Namen für
+     Vorleseprogramme. Er entsteht sofort, nicht erst nach dem Laden, damit die Kopfzeile
+     nicht nachträglich rückt. Ein Klick setzt das Attribut am <html> und speichert die
+     Wahl im Format des Hubs; der Hub übernimmt sie beim nächsten Laden. Ein anderer Tab
+     (Hub oder Workshop), der umschaltet, zieht diesen Tab mit (storage), ebenso die
+     Rückkehr über den Verlauf (pageshow). Beim Umschalten sind Übergänge kurz aus, damit
+     nichts nachfärbt. Die Apps lesen das Attribut selbst (Paket 2 der Bauanleitung).
+     Zum Drucken steht die Seite kurz auf hell, ohne zu speichern: Die Apps zeichnen
+     ihr Bild dann hell (styles.css druckt ohnehin hell). */
+  function setupSchema() {
+    var S = window.wsSchema;
+    var leiste = document.querySelector("#quarto-header .navbar-container");
+    if (!S || !leiste || leiste.querySelector(".ws-schema")) { return; }
+    var h = document.documentElement;
+    var knopf = document.createElement("button");
+    knopf.type = "button";
+    knopf.className = "ws-schema";
+    knopf.innerHTML =
+      '<svg class="ws-schema__mond" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>' +
+      '<svg class="ws-schema__sonne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>';
+    var suche = leiste.querySelector(":scope > #quarto-search");
+    leiste.insertBefore(knopf, suche);
+    function beschriften() {
+      var name = S.ist() ? "Light Mode aktivieren" : "Dark Mode aktivieren";
+      knopf.setAttribute("aria-label", name);
+      knopf.title = name;
+    }
+    function zeigen(dunkel) {
+      if (dunkel === S.ist()) { return; }
+      h.classList.add("ws-schema-wechsel");
+      S.anwenden(dunkel);
+      void document.body.offsetHeight;   /* neue Farben sofort berechnen, ohne Übergang */
+      h.classList.remove("ws-schema-wechsel");
+      beschriften();
+    }
+    knopf.addEventListener("click", function () {
+      var dunkel = !S.ist();
+      zeigen(dunkel);
+      S.speichern(dunkel);
+    });
+    window.addEventListener("storage", function (e) {
+      if (e.key === S.schluessel || e.key === null) { zeigen(S.lesen()); }
+    });
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) { zeigen(S.lesen()); }
+    });
+    var vorDemDruck = null;
+    window.addEventListener("beforeprint", function () {
+      vorDemDruck = S.ist();
+      if (vorDemDruck) { S.anwenden(false); }
+    });
+    window.addEventListener("afterprint", function () {
+      if (vorDemDruck) { S.anwenden(true); }
+      vorDemDruck = null;
+    });
+    beschriften();
+  }
+  setupSchema();
 
   /* Quarto markiert in der Kopfzeile „Begriffe“ auf jeder Seite als aktiv. Richtig ist
      die Markierung nur auf der Seite selbst. Der Ausgang „Alle Workshops“ öffnet einen
@@ -426,7 +488,7 @@
         if (zahlen.some(isNaN)) { return null; }
         wert = zahlen.length > 1 ? zahlen : zahlen[0];
       }
-      ziel.push({ el: el, bindung: bindung, wert: wert });
+      ziel.push({ el: el, bindung: bindung, wert: wert, regler: w.jQuery(el).data("ionRangeSlider") || null });
     }
     return ziel.length ? ziel : null;
   }
@@ -449,7 +511,23 @@
       stellSagen("Die App lädt noch. Der Knopf geht, sobald sie bereit ist.");
       return;
     }
-    ziel.forEach(function (z) { z.bindung.receiveMessage(z.el, { value: z.wert }); });
+    ziel.forEach(function (z) {
+      /* Shiny (shiny.js 1.9) setzt beim Stellen über receiveMessage die Zahlenanzeige eines
+         Reglers auf seinen Standard zurück: danach stünde „4.1“ statt „4,1“, an den Enden
+         „2“ statt „2,0“. Die Anzeige der App wird deshalb vorher gemerkt und, sobald Shiny
+         fertig ist (receiveMessage arbeitet asynchron), wieder eingesetzt. Wert und Rechnung
+         ändern sich dadurch nicht. */
+      var r = z.regler, o = r && r.options;
+      var format = o ? o.prettify : null, formatAn = o ? o.prettify_enabled : null;
+      var fertig = z.bindung.receiveMessage(z.el, { value: z.wert });
+      function formatZurueck() {
+        if (typeof format === "function" && r.options &&
+            (r.options.prettify !== format || r.options.prettify_enabled !== formatAn)) {
+          r.update({ prettify: format, prettify_enabled: formatAn });
+        }
+      }
+      if (fertig && typeof fertig.then === "function") { fertig.then(formatZurueck, formatZurueck); } else { formatZurueck(); }
+    });
     b.classList.add("ws-stell--fertig");
     clearTimeout(b._wsStellZeit);
     b._wsStellZeit = setTimeout(function () { b.classList.remove("ws-stell--fertig"); }, 1600);

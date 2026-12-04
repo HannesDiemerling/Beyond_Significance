@@ -107,9 +107,9 @@ format:
     # von einem fremden Server geladen.
     html-math-method: mathml
     include-after-body: assets/ws.html
-    include-in-header:
-      text: |
-        <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    # Apple-Touch-Icon und das frühe Skript für hell/dunkel (setzt das Schema, bevor
+    # die Seite gezeichnet wird; Wahl geteilt mit dem Hub)
+    include-in-header: assets/kopf.html
     # Raster wie im Hub (1220 px): 242 · 24 · 688 · 24 · 242. Ab 1600 px wächst es wie
     # im Hub um 10 Prozent mit (styles.css, Abschnitt „Raster wie im Hub“).
     grid:

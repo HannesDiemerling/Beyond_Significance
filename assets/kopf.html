@@ -1,0 +1,43 @@
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<script>
+/* Beyond p-values, Kopf der drei Workshops (in allen drei Repos gleich, eingebunden über
+   include-in-header in _quarto.yml). Hell oder dunkel: Die Wahl teilt sich der Workshop mit
+   dem Hub. Material (mkdocs) speichert sie im localStorage unter dem Pfad der Hub-Site plus
+   ".__palette", als {"index":1,"color":{"media":"","scheme":"slate",…}} (hell: index 0,
+   scheme "default"). Hub und Workshops liegen unter derselben Herkunft
+   (hannesdiemerling.github.io), deshalb wandert die Wahl in beide Richtungen mit.
+   Dieses Skript läuft im <head>, bevor die Seite gezeichnet wird: kein helles Aufblitzen.
+   Es setzt data-ws-schema="hell" oder "dunkel" am <html>; styles.css färbt danach.
+   Ohne gespeicherte Wahl, ohne Speicher (gesperrt) oder bei unlesbarem Eintrag: hell.
+   Ohne JavaScript bleibt die Seite hell. Schlüssel und Format stehen nur hier;
+   assets/ws.html (Teil 8, Umschalter) nutzt window.wsSchema. */
+(function () {
+  var SCHLUESSEL = "/Frequent-Reformation/.__palette";
+  var h = document.documentElement;
+  function lesen() {
+    try {
+      var p = JSON.parse(localStorage.getItem(SCHLUESSEL));
+      if (p && p.color) {
+        /* Falls der Hub später „wie das System“ anbietet (Eintrag mit media) */
+        if (p.color.media === "(prefers-color-scheme)") {
+          return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+        }
+        return p.color.scheme === "slate";
+      }
+    } catch (e) {}
+    return false;
+  }
+  function ist() { return h.getAttribute("data-ws-schema") === "dunkel"; }
+  function anwenden(dunkel) { h.setAttribute("data-ws-schema", dunkel ? "dunkel" : "hell"); }
+  function speichern(dunkel) {
+    try {
+      localStorage.setItem(SCHLUESSEL, JSON.stringify({
+        index: dunkel ? 1 : 0,
+        color: { media: "", scheme: dunkel ? "slate" : "default", primary: "custom", accent: "custom" }
+      }));
+    } catch (e) {}
+  }
+  anwenden(lesen());
+  window.wsSchema = { schluessel: SCHLUESSEL, lesen: lesen, ist: ist, anwenden: anwenden, speichern: speichern };
+})();
+</script>
