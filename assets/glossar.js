@@ -127,8 +127,10 @@
       });
     });
     formen.sort(function (a, b) { return b.length - a.length; });
+    // Kein Lookbehind (?<!…): Safari vor 16.4 kennt ihn nicht und bricht beim
+    // Laden ab. Die Wortgrenze vor dem Treffer prüft treffer() von Hand.
     muster = formen.length
-      ? new RegExp("(?<![" + WORT + "])(?:" + formen.map(teilMuster).join("|") + ")(?![" + WORT + "])", "g")
+      ? new RegExp("(?:" + formen.map(teilMuster).join("|") + ")(?![" + WORT + "])", "g")
       : null;
   }
 
@@ -158,6 +160,9 @@
     var m;
     while ((m = muster.exec(text)) !== null) {
       var s = m.index;
+      // Wortgrenze davor: Steht ein Wortzeichen vor dem Treffer, ab der
+      // nächsten Stelle weitersuchen (wie der frühere Lookbehind).
+      if (s > 0 && WORT_RE.test(text.charAt(s - 1))) { muster.lastIndex = s + 1; continue; }
       if (sperre.some(function (r) { return s >= r[0] && s < r[1]; })) continue;
       var g = begriffZu(m[0]);
       if (g) out.push({ start: s, ende: s + m[0].length, wort: m[0], id: g.id, begriff: g });
