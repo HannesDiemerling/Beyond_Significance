@@ -35,6 +35,19 @@ abbr.bp-begriff[data-tip] {
   border: 0;
 }
 abbr.bp-begriff.bp-nobreak { white-space: nowrap; }
+/* Begriff im Fettdruck: Die Workshops färben <strong> ein (Navy, im dunklen Schema
+   Hellblau). Ein Begriff darin erbte diese Farbe und sah aus wie ein Link. Er steht
+   deshalb in der Farbe des Fließtexts (--ws-text der Workshops), fett bleibt er.
+   Im Hub ist --ws-text nicht gesetzt: Dort erbt der Begriff wie bisher. Im Kopfbild
+   der Workshops (.ws-hero, weiße Schrift auf Farbe) bleibt er weiß. */
+strong abbr.bp-begriff[data-tip],
+b abbr.bp-begriff[data-tip] {
+  color: var(--ws-text, inherit);
+}
+.ws-hero strong abbr.bp-begriff[data-tip],
+.ws-hero b abbr.bp-begriff[data-tip] {
+  color: inherit;
+}
 abbr.bp-begriff[data-tip]:hover,
 abbr.bp-begriff[data-tip][aria-describedby] {
   text-decoration-thickness: 3px;
