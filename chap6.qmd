@@ -405,7 +405,7 @@ So sieht das für die Strecke München–Frankfurt aus Kapitel&nbsp;1 aus:
 |---|---|
 | „SmartRail wirkt signifikant (p&nbsp;=&nbsp;0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1&nbsp;Minuten (95-%-KI von 0,0 bis 4,2&nbsp;Minuten, d&nbsp;=&nbsp;0.53). Als relevant hatten wir vorab 2&nbsp;Minuten festgelegt.“ |
 
-Der zweite Satz sagt, wie viel SmartRail bringt und woran du es misst. Und er ist ehrlich: Das Intervall reicht von fast nichts bis gut 4&nbsp;Minuten. Mit 30&nbsp;Fahrten je Gruppe weißt du noch nicht genau, wie groß der Effekt ist.
+Die Fassung unter „Besser“ sagt, wie viel SmartRail bringt und woran du es misst. Und sie ist ehrlich: Das Intervall reicht von fast nichts bis gut 4&nbsp;Minuten. Mit 30&nbsp;Fahrten je Gruppe weißt du noch nicht genau, wie groß der Effekt ist.
 
 ## Was du jetzt kannst
 

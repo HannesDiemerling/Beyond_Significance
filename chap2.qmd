@@ -252,12 +252,19 @@ def minus(text):
     """Echtes Minuszeichen statt Bindestrich."""
     return text.replace("-", "−")
 
+def ki_zahl(x):
+    """Grenze des Intervalls mit einer Nachkommastelle. Was gerundet null ist,
+    steht als 0,0, nie als −0,0 (bei 1.720 Fahrten liegt die Grenze bei −0,03)."""
+    text = de(x)
+    return "0,0" if text == "-0,0" else minus(text)
+
 # Farben dieser App, die nicht aus dem Plot kommen, je Schema ein Wert.
 # Das Wort im Infofeld trägt eine Klasse statt einer Farbe aus Python:
-# So zeichnet das Infofeld beim Umschalten nicht neu. Werte wie HELL und DUNKEL.
+# So zeichnet das Infofeld beim Umschalten nicht neu. Werte wie HELL und DUNKEL,
+# nur Korall ist im Hellen dunkler, damit das Wort auf dem Infofeld lesbar bleibt.
 FARB_CSS = """
 .ws-navy { color: #2A3F66; }
-.ws-coral { color: #E27C5C; }
+.ws-coral { color: #B4532F; }   /* dunkles Korall: 4,47:1 auf dem Infofeld (#F7F2EA) */
 @media screen {
   html[data-ws-schema="dunkel"] .ws-navy { color: #9DB4E8; }
   html[data-ws-schema="dunkel"] .ws-coral { color: #EE8C6C; }
@@ -359,8 +366,8 @@ def server(input, output, session):
 
         halb = ki_halb(n)
         # Eine Nachkommastelle: So sieht man, wann das untere Ende die Null erreicht.
-        unten = minus(de(DIFF*60 - halb))
-        oben  = minus(de(DIFF*60 + halb))
+        unten = ki_zahl(DIFF*60 - halb)
+        oben  = ki_zahl(DIFF*60 + halb)
 
         return ui.div(
             ui.tags.p(
@@ -380,7 +387,7 @@ app = App(app_ui, server)
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Bei 20&nbsp;Fahrten je Gruppe ist p&nbsp;=&nbsp;0.8342. Das Intervall reicht von −103,2 bis 127,2&nbsp;Sekunden und enthält die Null. Die Daten passen zu „SmartRail ist fast 2&nbsp;Minuten langsamer“ genauso wie zu „SmartRail ist 2&nbsp;Minuten schneller“.
 2. Bei 500&nbsp;Fahrten ist p&nbsp;=&nbsp;0.2921 (Intervall −10,3 bis 34,3&nbsp;Sekunden), bei 1.000&nbsp;Fahrten p&nbsp;=&nbsp;0.1362 (−3,8 bis 27,8&nbsp;Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12&nbsp;Sekunden.
-3. Der Wechsel liegt zwischen 1.700 und 1.800&nbsp;Fahrten je Gruppe, genau bei 1.740 (p&nbsp;=&nbsp;0.0493). Dort erreicht das untere Ende des Intervalls die Null (0,0&nbsp;Sekunden). Bei 1.720&nbsp;Fahrten liegt es noch knapp darunter, und das Ergebnis ist nicht signifikant. Ein Intervall ohne die Null und ein p-Wert unter 0.05 sind dieselbe Aussage in zwei Formen.
+3. Der Wechsel liegt zwischen 1.700 und 1.800&nbsp;Fahrten je Gruppe, genau bei 1.740 (p&nbsp;=&nbsp;0.0493). Dort erreicht das untere Ende des Intervalls die Null (0,0&nbsp;Sekunden). Bei 1.720&nbsp;Fahrten liegt es noch knapp darunter (gerundet ebenfalls 0,0), und das Ergebnis ist nicht signifikant. Ein Intervall ohne die Null und ein p-Wert unter 0.05 sind dieselbe Aussage in zwei Formen.
 4. Bei 5.000&nbsp;Fahrten ist p&nbsp;=&nbsp;0.0009. Der Effekt beträgt weiter 12&nbsp;Sekunden, das Intervall reicht von 4,9 bis 19,1&nbsp;Sekunden. In einem Satz: Du weißt jetzt sehr genau, dass SmartRail fast nichts bringt.
 
 **Am Effekt hat sich nichts geändert, nur an der Menge der Daten.** „Signifikant“ heißt hier bloß: Es wurden so viele Fahrten gemessen, dass auch ein winziger Unterschied unter die Grenze 0.05 fällt.
@@ -430,7 +437,7 @@ app = App(app_ui, server)
 :::
 
 ::: {.callout-tip title="Merksatz"}
-Mit genug Daten wird jeder noch so kleine Effekt signifikant. Signifikanz sagt, dass genug gemessen wurde. Wie groß ein Effekt ist, sagt sie nicht.
+Mit genug Daten wird jeder noch so kleine Effekt signifikant, wenn er nicht genau null ist. Signifikanz sagt, dass genug gemessen wurde. Wie groß ein Effekt ist, sagt sie nicht.
 :::
 
 ## Wie es weitergeht

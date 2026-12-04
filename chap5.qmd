@@ -43,7 +43,7 @@ Du schaust als Fahrgast auf den unstandardisierten Effekt: 4&nbsp;Sekunden pro F
 
 ### So rechnet der Investitionsrechner
 
-Die App rechnet aus, was eine gesparte Stunde kostet. Angenommen, SmartRail läuft 10 Jahre lang, bei 500.000&nbsp;Fahrten pro Jahr. Das sind 5&nbsp;Millionen Fahrten. Bei 4&nbsp;Sekunden pro Fahrt kommen alle Züge zusammen 20&nbsp;Millionen Sekunden früher an. Das sind 5.556&nbsp;Stunden.
+Die App rechnet aus, was eine gesparte Stunde kostet. Angenommen, SmartRail läuft 10 Jahre lang, bei 500.000&nbsp;Fahrten pro Jahr. Das sind 5&nbsp;Millionen Fahrten. Bei 4&nbsp;Sekunden pro Fahrt kommen alle Züge zusammen 20&nbsp;Millionen Sekunden früher an. Das sind 5.556&nbsp;Stunden, gezählt je Zug und nicht je Fahrgast.
 
 180&nbsp;Millionen Euro geteilt durch 5.556&nbsp;Stunden ergibt 32.400&nbsp;Euro. So viel kostet jede Stunde, die ein Zug früher ankommt.
 
@@ -253,12 +253,19 @@ def kosten_je_stunde(sek):
 # Farben dieser App, die nicht aus dem Plot kommen, je Schema ein Wert.
 # Das Wort im Infofeld trägt eine Klasse statt einer Farbe aus Python:
 # So zeichnet das Infofeld beim Umschalten nicht neu. Werte wie HELL und DUNKEL.
+# „erreicht“ und „nicht erreicht“ sind ein neutraler Stand gegenüber der eigenen
+# Schwelle, kein Urteil: beide in derselben Farbe, das Wort trägt die Aussage.
+# Unter 768 px App-Breite (Handy, schmales Tablet) darf die kleine Zeile umbrechen,
+# statt abgeschnitten zu werden; der p-Wert bleibt dabei zusammen. Am Laptop bleibt
+# sie einzeilig wie alle Zeilen des Infofelds.
 FARB_CSS = """
 .ws-navy { color: #2A3F66; }
-.ws-coral { color: #E27C5C; }
 @media screen {
   html[data-ws-schema="dunkel"] .ws-navy { color: #9DB4E8; }
-  html[data-ws-schema="dunkel"] .ws-coral { color: #EE8C6C; }
+}
+@media (max-width: 767.98px) {
+  .ws-info p.ws-klein { white-space: normal; }
+  .ws-info p.ws-klein .ws-zahl { white-space: nowrap; }
 }
 """
 
@@ -305,8 +312,11 @@ def server(input, output, session):
                     linewidth=5, solid_capstyle="butt", zorder=3)
             ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color=INK,
                     linestyle="dotted", linewidth=2, zorder=4)
+        # Am Handy (Plot schmaler als 500 px) die kurze Legende, sonst läuft sie aus dem Bild.
+        breit = (session.clientdata.output_width("relevanz_plot") or 0) >= 500
         ax.plot([], [], color=INK, linestyle="dotted", linewidth=2,
-                label="Gepunktet: deine Schwelle, in beiden Zeilen")
+                label="Gepunktet: deine Schwelle, in beiden Zeilen" if breit
+                      else "Gepunktet: deine Schwelle")
 
         # Beschriftung über jedem Balken, immer an derselben Stelle
         ax.text(0.01, 1.30, f"Gemessen: {eff} Sekunde" + ("" if eff == 1 else "n"), in_layout=False,
@@ -335,8 +345,7 @@ def server(input, output, session):
         return ui.div(
             ui.tags.p(
                 ui.tags.strong("Deine Schwelle: "),
-                ui.tags.strong("erreicht" if erreicht else "nicht erreicht",
-                               class_="ws-coral" if erreicht else "ws-navy"),
+                ui.tags.strong("erreicht" if erreicht else "nicht erreicht", class_="ws-navy"),
             ),
             ui.tags.p(ui.tags.strong("Investitionsrechner")),
             ui.tags.p("Gesparte Zeit: ",

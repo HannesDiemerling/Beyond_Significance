@@ -37,7 +37,7 @@ Cohens d gibt einen Unterschied in Standardabweichungen an: Unterschied der Mitt
 Beispiel: Zwei Gruppen unterscheiden sich um 2&nbsp;Minuten, die Streuung beträgt 4&nbsp;Minuten. Dann ist d&nbsp;=&nbsp;2&nbsp;÷&nbsp;4&nbsp;=&nbsp;0.50. Die Mittelwerte liegen eine halbe Standardabweichung auseinander.
 :::
 
-**Cohens d misst den Effekt also nicht mehr in Minuten oder Punkten, sondern in Streuungen.** Diese Einheit gibt es in jeder Studie. Deshalb kannst du mit d Studien vergleichen, die ganz verschieden gemessen haben.
+**Cohens d misst den Effekt also nicht mehr in Minuten oder Punkten, sondern in Streuungen.** Diese Einheit gibt es in jeder Studie. Deshalb kannst du mit d Studien vergleichen, die ganz verschieden gemessen haben. Das setzt voraus, dass die Studien dasselbe messen und ihre Gruppen ähnlich gemischt sind. Denn die Streuung, durch die du teilst, hängt auch davon ab, wen eine Studie untersucht und wie genau sie misst.
 
 ::: {.callout-note title="Begriff: Standardisierte Effektgröße"}
 Eine Effektgröße ist eine Zahl, die sagt, wie groß ein Effekt ist. Standardisiert heißt: Die Einheit der Messung ist herausgerechnet. Cohens d ist die bekannteste standardisierte Effektgröße.
@@ -65,7 +65,7 @@ Welches Team hat den größeren Effekt gefunden? An den Punktwerten siehst du es
 
 Die App hat zwei Ansichten, zwischen denen du unter „Ansicht“ umschaltest. Beide zeigen Verteilungen ohne SmartRail (grau) und mit SmartRail (dunkelblau). Unter den Hügeln liegen zwei Balken, die am selben Punkt beginnen: Der korallrote zeigt den Unterschied der Mittelwerte, der türkise die Streuung. **Cohens d sagt, wie oft der türkise Balken in den korallroten passt.** Ist der türkise doppelt so lang, passt er nur ein halbes Mal hinein: d&nbsp;=&nbsp;0.50. Die Balken sind vergrößert gezeichnet. Sie haben einen eigenen Maßstab, nicht den der Achse darüber.
 
-Anders als in Kapitel&nbsp;3 ändert der Regler hier die Streuung in beiden Gruppen, ohne und mit SmartRail. Deshalb zeigt der Direktvergleich bei gleicher Reglerstellung andere Zahlen als dort.
+Anders als in Kapitel&nbsp;3 ändert der Regler hier die Streuung in beiden Gruppen, ohne und mit SmartRail. Deshalb kann der Direktvergleich bei gleicher Reglerstellung andere Zahlen zeigen als dort.
 
 1. **Entdeckbarkeit.** Die App startet mit 2&nbsp;Minuten Unterschied und 4,0&nbsp;Minuten Streuung. Lies d ab. Schiebe die Streuung dann auf 2,0 und auf 8,0 und notiere jeweils d. In welcher Stellung lassen sich die beiden Hügel am besten auseinanderhalten?
 2. **Zielwert.** Bei welcher Streuung ist d&nbsp;=&nbsp;0.80?
@@ -257,22 +257,27 @@ def huegel(ax, x, m_alt, m_neu, sd, y_max, deckung):
     ax.set_yticks([])
     ax.set_ylabel("Häufigkeit")
 
-def balken(ax, unterschied, sd, x_max, text_u, text_s, namen=True):
+def balken(ax, unterschied, sd, x_max, text_u, text_s, namen=True,
+           hinweis="Balken vergrößert", hinweis_links=False, schrift=None):
     """Unterschied und Streuung als zwei Balken: gleicher Startpunkt, gleiche Richtung,
-    eigener Maßstab. So sieht man, wie oft die Streuung in den Unterschied passt."""
+    eigener Maßstab. So sieht man, wie oft die Streuung in den Unterschied passt.
+    hinweis_links: der Hinweis beginnt links unter den Balken und darf nach rechts
+    über die Achse hinaus laufen (am Handy, wo er nur einmal für beide Teams steht).
+    schrift: kleinere Schrift für Zahlen und Namen der Balken (am Handy), sonst Vorgabe."""
+    groesse = {} if schrift is None else {"fontsize": schrift}
     ax.barh([1], [unterschied], height=0.62, color=CORAL)
     ax.barh([0], [sd], height=0.62, color=TEAL)
-    ax.text(unterschied, 1, " " + text_u, ha="left", va="center", in_layout=False)
-    ax.text(sd, 0, " " + text_s, ha="left", va="center", in_layout=False)
+    ax.text(unterschied, 1, " " + text_u, ha="left", va="center", in_layout=False, **groesse)
+    ax.text(sd, 0, " " + text_s, ha="left", va="center", in_layout=False, **groesse)
     ax.set_xlim(0, x_max)
     ax.set_ylim(-0.6, 1.6)
     ax.set_xticks([])
     ax.set_yticks([0, 1])
     ax.set_yticklabels(["Streuung", "Unterschied"] if namen else ["", ""])
-    ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="y", length=0, **({} if schrift is None else {"labelsize": schrift}))
     ax.spines["bottom"].set_visible(False)
     # Die Balken haben einen eigenen Maßstab, nicht den der Achse darüber.
-    ax.set_xlabel("Balken vergrößert")
+    ax.set_xlabel(hinweis, loc="left" if hinweis_links else "center")
 
 def legende_breit(fig, ax, breite_px):
     """Legende unter dem Plot: zweispaltig, wenn der Plot breit genug ist, sonst einspaltig."""
@@ -307,7 +312,11 @@ $(document).on("shiny:sessioninitialized", function () {
 
 # Auswahlknöpfe im dunklen Schema (Shiny-Markup .radio input, nicht .form-check-input):
 # Rand mindestens 3:1 zur Karte, angewählt im hellen Blau mit dunklem Punkt.
+# Infofeld mit fester Mindesthöhe (seine Höhe in beiden Ansichten): Solange es beim Start
+# noch leer ist, wäre die Zeile sonst kurz niedriger. Fiel die Messung des Rahmens
+# (assets/ws.html, alle 500 ms) in diesen Augenblick, blieb der Rahmen bei 508 statt 510 px.
 FARB_CSS = """
+#info_panel { min-height: 140px; }
 @media screen {
   html[data-ws-schema="dunkel"] .shiny-input-container .radio input[type="radio"] { background-color: #222B42; border-color: #7A8296; }
   html[data-ws-schema="dunkel"] .shiny-input-container .radio input[type="radio"]:checked { background-color: #9DB4E8; border-color: #9DB4E8;
@@ -398,7 +407,10 @@ def server(input, output, session):
             return fig
 
         d = input.d_val()
-        fig, ((ax1, ax2), (b1, b2)) = figur(2, 2, gridspec_kw=hoehen)
+        # Am Handy brauchen die Teamtitel zwei Zeilen. Die Balkenzeile bekommt dort etwas
+        # mehr Höhe, sonst stoßen die Zahlen an den beiden Balken aneinander.
+        fig, ((ax1, ax2), (b1, b2)) = figur(2, 2, gridspec_kw=hoehen if breit
+                                             else {"height_ratios": [2, 1.4]})
 
         # Beide Achsen sind gleich viele Streuungen breit: Nord 5 Punkte (0,5 bis 5,5),
         # Süd 100 Punkte, je 8,3 Streuungen. So sehen gleiche d auch gleich aus.
@@ -420,10 +432,19 @@ def server(input, output, session):
 
         # Fester Maßstab je Team: reicht für das größte d des Reglers (1.2).
         faktor = 1.7 if breit else 2.3
-        balken(b1, d * SD_NORD, SD_NORD, faktor * 1.2 * SD_NORD,
-               f"{de(d * SD_NORD, 2)} Punkte", f"{de(SD_NORD, 2)} Punkte")
-        balken(b2, d * SD_SUED, SD_SUED, faktor * 1.2 * SD_SUED,
-               f"{de(d * SD_SUED)} Punkte", f"{de(SD_SUED)} Punkte", namen=False)
+        if breit:
+            balken(b1, d * SD_NORD, SD_NORD, faktor * 1.2 * SD_NORD,
+                   f"{de(d * SD_NORD, 2)} Punkte", f"{de(SD_NORD, 2)} Punkte")
+            balken(b2, d * SD_SUED, SD_SUED, faktor * 1.2 * SD_SUED,
+                   f"{de(d * SD_SUED)} Punkte", f"{de(SD_SUED)} Punkte", namen=False)
+        else:
+            # Am Handy ist jede Spalte rund 110 px breit: Zahlen ohne „Punkte“ (die Einheit
+            # steht an der Achse darüber) und der Hinweis nur einmal, links unter Team Nord.
+            # Rechts ein leerer Hinweis, damit beide Spalten gleich hoch bleiben.
+            balken(b1, d * SD_NORD, SD_NORD, faktor * 1.2 * SD_NORD,
+                   de(d * SD_NORD, 2), de(SD_NORD, 2), hinweis_links=True, schrift=9.5)
+            balken(b2, d * SD_SUED, SD_SUED, faktor * 1.2 * SD_SUED,
+                   de(d * SD_SUED), de(SD_SUED), namen=False, hinweis=" ", schrift=9.5)
         fig.get_layout_engine().set(wspace=0.08)   # Abstand zwischen den beiden Spalten
 
         titel(fig, "Zufriedenheit ohne und mit SmartRail" if breit
@@ -472,7 +493,7 @@ app = App(app_ui, server)
 3. Beide Teams haben d&nbsp;=&nbsp;0.50: 0,30&nbsp;÷&nbsp;0,60 bei Nord und 6,0&nbsp;÷&nbsp;12,0 bei Süd. Sie haben also denselben Effekt gefunden. Deshalb sehen auch die Hügel und Balken beider Teams gleich aus, nur die Zahlen an den Achsen unterscheiden sich. Bei d&nbsp;=&nbsp;1.00 misst Nord 0,60&nbsp;Punkte und Süd 12,0&nbsp;Punkte. Die Punktwerte von Süd sind immer 20-mal so groß, d ist bei beiden gleich.
 4. Du weißt nicht, wie viele Minuten oder Punkte der Effekt ausmacht. Und du weißt nicht, ob er sich lohnt. Dafür brauchst du die echten Einheiten.
 
-**Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar.
+**Je größer die Streuung, desto kleiner d, auch wenn der Unterschied gleich bleibt.** Und: Dasselbe d kann hinter ganz verschiedenen Punktwerten stecken. Genau deshalb macht es Studien vergleichbar, sofern sie dasselbe messen und ähnlich gemischte Gruppen untersuchen.
 :::
 
 ## Prüfe dich

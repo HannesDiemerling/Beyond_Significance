@@ -6,7 +6,7 @@ body-classes: bp-ohne-tips
 
 Hier findest du die Fachbegriffe und Formeln dieses Workshops zum Nachschlagen. Die Erklärungen sind dieselben wie in den Kapiteln. Hinter jedem Begriff steht, in welchem Kapitel er eingeführt wird.
 
-**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen gepunktet unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
+**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
 
 ## Begriffe von A bis Z
 
@@ -17,7 +17,7 @@ Beispiel: Zwei Gruppen unterscheiden sich um 2&nbsp;Minuten, die Streuung beträ
 
 Eingeführt in [Kapitel&nbsp;4](chap4.qmd).
 
-Im Glossar: [Cohen's d ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#cohens-d){target="_blank" rel="noopener"}.
+Im Glossar: [Cohens d ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#cohens-d){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Effekt"}
@@ -57,7 +57,7 @@ Beispiel: Zehn Studien messen die Wirkung desselben Lerntrainings. Die Metaanaly
 
 Eingeführt in [Kapitel&nbsp;6](chap6.qmd).
 
-Im Glossar: [Meta-Analyse ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#meta-analyse){target="_blank" rel="noopener"}.
+Im Glossar: [Metaanalyse ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/#meta-analyse){target="_blank" rel="noopener"}.
 :::
 
 ::: {.callout-note title="Mittelwert"}
@@ -199,7 +199,7 @@ Zur Schreibweise: Im Text stehen Zahlen mit Dezimalkomma (2,1&nbsp;Minuten). Sta
 
 ## Mehr Begriffe
 
-Weitere Begriffe aus allen drei Workshops erklärt das [Glossar von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/).
+Weitere Begriffe aus allen drei Workshops erklärt das [Glossar von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"}.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="index.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">Start</span></a>
