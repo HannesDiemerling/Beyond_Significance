@@ -15,7 +15,9 @@
    7. Textknopf „Stell es für mich ein“ (.ws-stell): ein Knopf im Aufgabenschritt bringt
       die Regler der App in die Ausgangsstellung des Schritts (siehe setupStell).
    8. Umschalter hell/dunkel in der Kopfzeile (siehe setupSchema). Gelesen und gespeichert
-      wird über window.wsSchema aus assets/kopf.html. */
+      wird über window.wsSchema aus assets/kopf.html.
+   9. Breite Tabellen am Handy (siehe setupTabellen): Mindestbreite je Spalte, Ausblenden am
+      rechten Rand, Bedienung mit der Tastatur. */
 (function () {
   "use strict";
 
@@ -49,7 +51,8 @@
     var suche = leiste.querySelector(":scope > #quarto-search");
     leiste.insertBefore(knopf, suche);
     function beschriften() {
-      var name = S.ist() ? "Light Mode aktivieren" : "Dark Mode aktivieren";
+      /* dieselben Namen wie im Hub (mkdocs.yml, theme.palette … toggle.name) */
+      var name = S.ist() ? "Helles Schema aktivieren" : "Dunkles Schema aktivieren";
       knopf.setAttribute("aria-label", name);
       knopf.title = name;
     }
@@ -534,8 +537,63 @@
     stellSagen("Die App ist eingestellt.");
   }
 
+  /* 9. Breite Tabellen. Unter 601 px scrollen Tabellen in sich (styles.css). Ist eine breiter als
+     die Spalte, bekommt sie ws-tab-breit (Mindestbreite je Spalte, Ausblenden rechts) und den
+     Tastaturfokus mit einem Namen; am rechten Ende kommt ws-tab-ende dazu (kein Ausblenden).
+     Geprüft wird beim Laden, bei jeder Größenänderung einer Tabelle (auch wenn ein Kasten mit
+     Tabelle aufklappt) und wenn die Schrift geladen ist. */
+  function setupTabellen() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("main.content table"));
+    if (!tabs.length) { return; }
+    function ende(t) {
+      t.classList.toggle("ws-tab-ende", t.scrollLeft + t.clientWidth >= t.scrollWidth - 2);
+    }
+    function pruefen(t) {
+      var war = t.classList.contains("ws-tab-breit");
+      t.classList.remove("ws-tab-breit");
+      var breit = !!t.clientWidth && getComputedStyle(t).display === "block" && t.scrollWidth > t.clientWidth + 1;
+      if (breit) {
+        t.classList.add("ws-tab-breit");
+        ende(t);
+        if (!t.hasAttribute("tabindex")) {
+          t.setAttribute("tabindex", "0");
+          t.setAttribute("role", "region");
+          t.setAttribute("aria-label", "Tabelle, seitlich verschiebbar");
+          t.setAttribute("data-ws-tab", "1");
+        }
+      } else if (war || t.getAttribute("data-ws-tab")) {
+        t.classList.remove("ws-tab-ende");
+        if (t.getAttribute("data-ws-tab")) {
+          t.removeAttribute("tabindex"); t.removeAttribute("role"); t.removeAttribute("aria-label"); t.removeAttribute("data-ws-tab");
+        }
+      }
+    }
+    function alle() { tabs.forEach(pruefen); }
+    tabs.forEach(function (t) {
+      t.addEventListener("scroll", function () { ende(t); }, { passive: true });
+    });
+    alle();
+    if (window.ResizeObserver) {
+      /* nur auf neue Breite hören (die Klasse ändert die Höhe) und erst im nächsten Bild prüfen,
+         sonst meldet der Browser eine Schleife */
+      var ro = new ResizeObserver(function (eintraege) {
+        eintraege.forEach(function (e) {
+          var t = e.target, b = Math.round(e.contentRect.width);
+          if (t._wsTabB === b) { return; }
+          t._wsTabB = b;
+          requestAnimationFrame(function () { pruefen(t); });
+        });
+      });
+      tabs.forEach(function (t) { ro.observe(t); });
+    } else {
+      window.addEventListener("resize", alle);
+    }
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(alle); }
+  }
+
   function start() {
     setupHeader();
+    setupTabellen();
     setupCallouts();
     setupAppBox();
     setupStell();

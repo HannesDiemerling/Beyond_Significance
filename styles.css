@@ -662,7 +662,11 @@ html.ws-schema-wechsel *::after {
   line-height: 1.3;
   color: var(--ws-text);
   text-decoration: none;
-  hyphens: auto;
+  /* Keine automatische Trennung in den Spalten: Bei 1366 px entstanden sonst
+     „falsch-posi-tive“ und „to-lerierbarer“. Ein Wort, das breiter ist als die Spalte,
+     bricht trotzdem um, statt herauszuragen. Gilt ebenso fürs Inhaltsverzeichnis. */
+  hyphens: manual;
+  overflow-wrap: break-word;
   transition: color 0.2s ease;
 }
 .sidebar-navigation .sidebar-item a.sidebar-link:hover {
@@ -716,7 +720,8 @@ html.ws-schema-wechsel *::after {
   line-height: 1.3;
   color: var(--ws-text);
   text-decoration: none;
-  hyphens: auto;
+  hyphens: manual;
+  overflow-wrap: break-word;
 }
 #quarto-margin-sidebar nav[role="doc-toc"] ul li a:hover {
   color: var(--ws-link-hover);
@@ -1388,11 +1393,28 @@ main.content table > tbody > tr > td {
 main.content table > tbody > tr:nth-child(even) > td {
   background: var(--ws-tabstreifen);
 }
-/* Breite Tabellen scrollen in sich, nicht die ganze Seite */
+/* Breite Tabellen scrollen in sich, nicht die ganze Seite. Ist eine Tabelle breiter als die
+   Spalte, setzt assets/ws.html (Teil 9) ws-tab-breit: Jede Spalte behält eine Mindestbreite,
+   statt auf ein Wort zusammengedrückt zu werden (sonst verschwand eine Spalte fast ganz rechts
+   außerhalb), und der rechte Rand blendet aus, solange rechts noch etwas kommt (bis ws-tab-ende).
+   Die Tabelle nimmt dann den Tastaturfokus an und lässt sich mit den Pfeiltasten schieben.
+   Ab 601 px passen alle Tabellen der Workshops, dort bleibt alles wie bisher. */
 @media (max-width: 600px) {
   main.content table {
     display: block;
     overflow-x: auto;
+  }
+  main.content table.ws-tab-breit > thead > tr > th,
+  main.content table.ws-tab-breit > tbody > tr > td {
+    min-width: 7.5rem;
+  }
+  main.content table.ws-tab-breit:not(.ws-tab-ende) {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), rgba(0, 0, 0, 0.15));
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), rgba(0, 0, 0, 0.15));
+  }
+  main.content table.ws-tab-breit:focus-visible {
+    outline: 3px solid var(--ws-fokus);
+    outline-offset: 2px;
   }
 }
 
@@ -1569,6 +1591,12 @@ main.content .ws-hero p:last-child {
   transform: translateY(-3px);
   border-color: var(--ws-accent-line);
   box-shadow: var(--ws-shadow-md);
+}
+/* Kapitelkarten ohne automatische Trennung (main.content li trennt sonst, es ist
+   spezifischer als .ws-chapters li). Netz für lange Wörter: Umbruch statt Überlauf. */
+main.content .ws-chapters li {
+  hyphens: manual;
+  overflow-wrap: break-word;
 }
 main.content .ws-chapters li a {
   color: var(--ws-kopf);
@@ -2299,12 +2327,12 @@ main.content a.ws-sprung:hover {
   cursor: default;
 }
 /* Shinylive bringt auf Seiten mit App eine globale Regel button:disabled (Grund #c8c8c8) mit,
-   die hier gewinnt. Im Hellen bleibt das so (unverändert), im Dunkeln wäre die Schrift darauf
-   unsichtbar: dort die Fläche wie bei den anderen Knöpfen. */
-@media screen {
-  html[data-ws-schema="dunkel"] .ws-zufall__neu:disabled {
-    background: var(--ws-flaeche);
-  }
+   die gegen .ws-zufall__neu gewinnt. Gesperrt sähe „Von vorn“ dann auf Seiten mit App grau
+   aus, auf Seiten ohne App weiß, im Dunkeln wäre die Schrift darauf unsichtbar. Deshalb in
+   beiden Schemata die Fläche wie bei den anderen Knöpfen (wie die gesperrten Knöpfe der
+   Schritt-Leiste, deren Regel ohnehin gewinnt). */
+button.ws-zufall__neu:disabled {
+  background: var(--ws-flaeche);
 }
 .ws-zufall__reihe {
   display: flex;

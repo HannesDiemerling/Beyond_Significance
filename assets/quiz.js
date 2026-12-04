@@ -335,7 +335,7 @@
         while (liste.children.length >= MUENZE_RUNDEN) { liste.removeChild(liste.firstChild); }
         Array.prototype.forEach.call(liste.children, function (x) { x.classList.remove("ws-zufall__stein--neu"); });
         stein(String(kopf), "ws-zufall__stein--neu");
-        stand.textContent = "Runde " + runde + ": " + kopf + "-mal Kopf, " + (n - kopf) + "-mal Zahl.";
+        stand.textContent = "Runde " + runde + ": " + kopf + " von " + n + (n === 1 ? " Wurf" : " Würfen") + " Kopf.";
       }
       neu.disabled = false;
     }
