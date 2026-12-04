@@ -17,9 +17,29 @@
    8. Umschalter hell/dunkel in der Kopfzeile (siehe setupSchema). Gelesen und gespeichert
       wird über window.wsSchema aus assets/kopf.html.
    9. Breite Tabellen am Handy (siehe setupTabellen): Mindestbreite je Spalte, Ausblenden am
-      rechten Rand, Bedienung mit der Tastatur. */
+      rechten Rand, Bedienung mit der Tastatur.
+  10. Sprung von einem Suchtreffer: Steht das Suchwort nur in einem zugeklappten Kasten
+      („Auflösung“), klappt er auf, und die Fundstelle steht im Bild (siehe setupSuchtreffer). */
 (function () {
   "use strict";
+
+  /* 10. Quarto nimmt ?q= gleich nach dem Markieren aus der Adresse. Das Suchwort wird deshalb
+     hier gemerkt, solange die Seite noch geladen wird (dieses Skript steht am Ende von <body>). */
+  var suchwort = null;
+  try { suchwort = new URLSearchParams(window.location.search).get("q"); } catch (_) { suchwort = null; }
+  /* Quarto löscht die Markierungen, sobald die Kopfzeile auf Scrollen reagiert
+     (quarto-hrChanged) oder ein anderer Abschnitt aktiv wird (quarto-sectionChanged). Gemeint ist
+     eigenes Scrollen, nicht der Sprung beim Laden (setupSuchtreffer): Bis suchRuhe erreichen die
+     beiden Ereignisse Quartos Löschen nicht. Der Empfänger muss vor Quartos eigenem (beim Start
+     der Seite) angemeldet sein, deshalb steht er hier. Die Ruhe gilt schon ab hier: Beim Laden
+     springt der Browser zum Abschnitt aus der Adresse, oft bevor setupSuchtreffer läuft. */
+  var suchRuhe = 0;
+  if (suchwort) {
+    suchRuhe = Date.now() + 10000;
+    ["quarto-hrChanged", "quarto-sectionChanged"].forEach(function (typ) {
+      window.addEventListener(typ, function (e) { if (Date.now() < suchRuhe) { e.stopImmediatePropagation(); } }, true);
+    });
+  }
 
   /* 1. Quarto heftet die Kopfzeile oben an und rechnet den Abstand darunter aus der
      Klasse fixed-top. Ohne sie bleibt der Abstand 0 und die Kopfzeile scrollt mit,
@@ -591,6 +611,97 @@
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(alle); }
   }
 
+  /* 10. Sprung von einem Suchtreffer (seite.html?q=…#abschnitt). Quarto markiert jede Fundstelle
+     mit <mark>, auch in zugeklappten Kästen; der Treffer zeigte dann nichts. Jeder zugeklappte
+     Kasten mit einer Fundstelle klappt deshalb auf wie beim Klick auf seinen Kopf (Bootstrap
+     setzt Pfeil und aria-expanded). Danach steht die erste sichtbare Fundstelle in der Mitte des
+     Fensters, zuerst im Abschnitt des Treffers, sonst auf der Seite. Gibt es keine sichtbare,
+     steht der Abschnitt oben. Ohne ?q= ändert sich nichts. */
+  function setupSuchtreffer() {
+    var wurzel = document.querySelector("main");
+    if (!suchwort || !wurzel || !wurzel.querySelector("mark")) { suchRuhe = 0; return; }
+    var zu = Array.prototype.filter.call(wurzel.querySelectorAll(".callout-collapse.collapse:not(.show)"), function (inhalt) {
+      return !!inhalt.querySelector("mark");
+    });
+    var offen = zu.length, fertig = false;
+    suchRuhe = Date.now() + 1500;   /* auch während die Kästen aufklappen */
+    function sichtbar(m) {
+      if (!m.getClientRects().length || m.closest("[hidden], [aria-hidden='true'], .visually-hidden, .screen-reader-only")) { return false; }
+      var r = m.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(m).visibility !== "hidden";
+    }
+    /* Der Browser springt beim Ende des Ladens (load, auf Seiten mit Apps oft Sekunden später)
+       noch einmal zum Abschnitt aus der Adresse. Deshalb wird der Sprung dann wiederholt, und bis
+       dahin bleiben die Markierungen stehen (höchstens zehn Sekunden). Hat jemand inzwischen
+       selbst gescrollt, bleibt die Seite, wo sie ist. */
+    var gesetztY = null;
+    function springen() {
+      if (fertig) { return; }
+      fertig = true;
+      zielen();
+      if (document.readyState !== "complete") {
+        suchRuhe = Date.now() + 10000;
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            var id = "";
+            try { id = decodeURIComponent((window.location.hash || "").slice(1)); } catch (_) { id = ""; }
+            var abschnitt = id ? document.getElementById(id) : null;
+            var oben = abschnitt ? abschnitt.getBoundingClientRect().top : null;
+            suchRuhe = 0;
+            if (Math.abs(window.pageYOffset - gesetztY) < 2 || (oben !== null && oben > -5 && oben < 150)) { zielen(); }
+          }, 0);
+        }, { once: true });
+      }
+    }
+    function zielen() {
+      var id = "";
+      try { id = decodeURIComponent((window.location.hash || "").slice(1)); } catch (_) { id = ""; }
+      var abschnitt = id ? document.getElementById(id) : null;
+      var ziel = null;
+      [abschnitt, wurzel].forEach(function (wo) {
+        if (ziel || !wo) { return; }
+        ziel = Array.prototype.filter.call(wo.querySelectorAll("mark"), sichtbar)[0] || null;
+      });
+      suchRuhe = Math.max(suchRuhe, Date.now() + 1500);   /* der Sprung selbst löscht die Markierung nicht (oben), auch wenn die Kopfzeile erst spät reagiert */
+      if (ziel) { window.scrollTo(0, zielY(ziel)); }
+      else if (abschnitt) { abschnitt.scrollIntoView({ block: "start" }); }
+      gesetztY = window.pageYOffset;
+    }
+    /* Fundstelle in die Fenstermitte. Quarto löscht die Markierungen, sobald ein anderer Abschnitt
+       des Inhaltsverzeichnisses aktiv wird (aktiv ist der letzte, dessen Oberkante höchstens 200 px
+       unter dem Fensteranfang liegt; am Seitenende der letzte). Das Ziel bleibt deshalb im
+       Abschnitt der Fundstelle, die Markierung bleibt stehen. */
+    function zielY(m) {
+      var oben = m.getBoundingClientRect().top + window.pageYOffset;
+      var y = oben - window.innerHeight / 2;
+      var teile = Array.prototype.map.call(document.querySelectorAll("#TOC a[data-scroll-target^='#']"), function (a) {
+        var id = a.getAttribute("data-scroll-target").slice(1);
+        try { id = decodeURI(id); } catch (_) {}
+        return document.getElementById(id);
+      }).filter(function (s) { return !!s; });
+      var i = -1;
+      teile.forEach(function (s, k) { if (s.offsetTop <= oben) { i = k; } });
+      if (i >= 0) {
+        y = Math.max(y, teile[i].offsetTop - 200 + 1);
+        if (teile[i + 1]) {
+          y = Math.min(y, teile[i + 1].offsetTop - 200 - 1, document.body.offsetHeight - window.innerHeight - 1);
+        }
+      }
+      return Math.max(0, Math.round(y));
+    }
+    var B = window.bootstrap && window.bootstrap.Collapse;
+    zu.forEach(function (inhalt) {
+      inhalt.addEventListener("shown.bs.collapse", function () { if (--offen <= 0) { springen(); } }, { once: true });
+      if (B && B.getOrCreateInstance) {
+        B.getOrCreateInstance(inhalt, { toggle: false }).show();
+      } else {
+        var kopf = inhalt.parentElement && inhalt.parentElement.querySelector(".callout-header[data-bs-toggle]");
+        if (kopf) { kopf.click(); }
+      }
+    });
+    if (!zu.length) { springen(); } else { setTimeout(springen, 1000); }
+  }
+
   function start() {
     setupHeader();
     setupTabellen();
@@ -600,6 +711,8 @@
     setupSteps();
     setupJump();
     layoutApps();
+    /* nach den übrigen Startskripten (Quartos Markierung, Auswahlfragen, Glossar) */
+    setTimeout(setupSuchtreffer, 0);
     window.addEventListener("resize", layoutApps);
     window.addEventListener("scroll", layoutApps, { passive: true });
     if (!document.querySelector(".shinylive-python, .shinylive-wrapper")) { return; }

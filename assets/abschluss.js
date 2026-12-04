@@ -46,6 +46,10 @@
   function zw(a, b, t) { return a + (b - a) * t; }
   var ruhigMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function ruhig() { return !!(ruhigMQ && ruhigMQ.matches); }
+  /* Handy-Ansicht des Rahmens: dieselbe Grenze wie @media (max-width: 760px) in abschluss.css
+     (Bühne ohne feste Höhe, Fuß unter der Bühne). ctx.schmal() und buehneHolen() folgen ihr. */
+  var handyMQ = window.matchMedia ? window.matchMedia("(max-width: 760px)") : null;
+  function handy() { return !!(handyMQ && handyMQ.matches); }
   /* Bewegungskurven: weich auslaufend und eine Feder mit leichtem Überschwingen (gut 8 %) */
   function weich(t) { return 1 - Math.pow(1 - t, 3); }
   function feder(t) { return t >= 1 ? 1 : 1 - Math.exp(-6 * t) * Math.cos(7.5 * t); }
@@ -2154,12 +2158,33 @@
         if (neuH) {
           void fEinsicht.offsetWidth;
           fEinsicht.classList.add("wsp-einsicht-b--da");
-          if (fEinsicht.scrollHeight > fEinsicht.clientHeight + 1) { fEinsicht.classList.add("wsp-einsicht-b--eng"); }
         }
       }
       bWeiter.classList.toggle("wsp-knopf--bereit", !!s.erreicht);
       bZeig.hidden = false;
       bWeiter.querySelector(".wsp-knopf__text").textContent = ort === N - 1 ? "Zum Ziel" : "Weiter";
+      fussPassen();   /* erst nach den Knöpfen: ihre Breite bestimmt die Spalte der Einsicht */
+    }
+    /* Passt die Einsicht auch in kleinerer Schrift nicht in die feste Fußhöhe (schmale Laptop- und
+       Tablet-Fenster: neben den Knöpfen bleibt ihr nur eine schmale Spalte), wächst der Rahmen nach
+       unten. Die Bühne behält ihre Höhe, in ihr springt nichts; nur der Fuß wird höher. */
+    function fussPassen() {
+      /* gemessen wird ohne Übergänge: bei reduzierter Bewegung hat jedes Element einen sehr kurzen
+         Übergang, und im selben Augenblick stünden Abstand und Schrift noch auf dem alten Wert */
+      fuss.classList.add("wsp-fuss--messen");
+      rahmen.classList.remove("wsp-rahmen--fuss-lang");
+      buehne.style.height = "";
+      fEinsicht.classList.remove("wsp-einsicht-b--eng");
+      var zuLang = function () { return fEinsicht.scrollHeight > fEinsicht.clientHeight + 1; };
+      if (rahmen.getAttribute("data-ansicht") === "halt" && fEinsicht.classList.contains("wsp-einsicht-b--da")) {
+        if (zuLang()) { fEinsicht.classList.add("wsp-einsicht-b--eng"); }
+        if (!handy() && zuLang()) {
+          buehne.style.height = buehne.getBoundingClientRect().height.toFixed(2) + "px";
+          rahmen.classList.add("wsp-rahmen--fuss-lang");
+        }
+      }
+      void fEinsicht.offsetWidth;
+      fuss.classList.remove("wsp-fuss--messen");
     }
 
     /* ----- Stationen bauen, zeigen, verlassen ----- */
@@ -2177,7 +2202,13 @@
           var k = alle(":scope > .wsp-text", s.block).filter(function (e) { return e.getAttribute("data-name") === name; })[0];
           return k ? innen(k) : "";
         },
-        auftrag: function (html) { s.auftragJetzt = html == null || html === "" ? null : html; if (st[ort] === s) { kopfZeigen(); } },
+        auftrag: function (html) {
+          s.auftragJetzt = html == null || html === "" ? null : html;
+          if (st[ort] !== s) { return; }
+          var z = zeigSperre, vor = z && z.geholt ? buehne.getBoundingClientRect().top : null;
+          kopfZeigen();
+          if (vor !== null) { kopfFolgen(z, vor); }
+        },
         erreicht: function (html) {
           if (st[ort] === s) { zeigEnde(); }
           var neu = !s.erreicht;
@@ -2189,7 +2220,9 @@
         },
         offen: function () { s.erreicht = false; s.einsichtJetzt = null; if (st[ort] === s) { fussZeigen(); } halteZeigen(); },
         ansagen: ansagen,
-        schmal: function () { return (s.feld.clientWidth || buehne.clientWidth || 0) < 640; },
+        /* schmal, sobald der Rahmen seine Handy-Ansicht zeigt (dort hat die Bühne keine feste
+           Höhe, Flächen mit height: 100 % fielen auf null), sonst bei einem Feld unter 640 px */
+        schmal: function () { return handy() || (s.feld.clientWidth || buehne.clientWidth || 0) < 640; },
         merken: merken,
         aktiv: function () { return st[ort] === s && s.gebaut && !document.hidden; }
       };
@@ -2246,7 +2279,7 @@
       var s = st[ort];
       if (!s || zeigSperre) { return; }
       if (!(s.api && typeof s.api.zeig === "function")) { s.erreicht = true; fussZeigen(); halteZeigen(); return; }
-      var z = zeigSperre = { feld: s.feld, erreicht: false, ruhe: 0, beob: null, max: window.setTimeout(zeigFrei, 12000) };
+      var z = zeigSperre = { feld: s.feld, erreicht: false, ruhe: 0, beob: null, geholt: 0, max: window.setTimeout(zeigFrei, 12000) };
       bZeig.setAttribute("aria-disabled", "true");
       bZeig.classList.add("wsp-knopf--laeuft");
       if (window.MutationObserver && s.feld) {
@@ -2256,16 +2289,32 @@
         z.beob.observe(s.feld, { subtree: true, childList: true, attributes: true, characterData: true });
       }
       if (s.feld) { s.feld.addEventListener("pointerdown", zeigFrei, true); s.feld.addEventListener("keydown", zeigFrei, true); }
-      buehneHolen();
       ruf(s, "zeig");
+      /* erst nach dem Aufruf und dem nächsten Layout: Die Station kann beim Vorführen den
+         Auftrag ändern, der Kopf über der Bühne wird dann höher oder niedriger */
+      var holen = function () { if (zeigSperre === z) { buehneHolen(z); } };
+      if (window.requestAnimationFrame) { window.requestAnimationFrame(holen); } else { window.setTimeout(holen, 16); }
     }
-    /* Im schmalen Fenster steht die Bühne beim Antippen von „Zeig es mir“ oft oben aus dem Bild,
+    /* In der Handy-Ansicht steht die Bühne beim Antippen von „Zeig es mir“ oft oben aus dem Bild,
        weil der Knopf unter ihr liegt. Dann holt der Start der Vorführung sie herein. Der Fokus
        bleibt auf dem Knopf. */
-    function buehneHolen() {
-      if ((window.innerWidth || document.documentElement.clientWidth) >= 700) { return; }
+    function buehneHolen(z) {
+      if (!handy()) { return; }
       if (buehne.getBoundingClientRect().top >= 0) { return; }
+      z.geholt = Date.now();
       try { buehne.scrollIntoView({ block: "start", behavior: ruhig() ? "auto" : "smooth" }); } catch (_) { buehne.scrollIntoView(true); }
+    }
+    /* Ändert die Station den Auftrag, nachdem die Bühne hereingeholt wurde, bleibt die Bühne
+       oben: Läuft das weiche Scrollen noch, zielt es neu; stand die Bühne schon oben, gleicht
+       ein Sprung um den Unterschied die neue Kopfhöhe aus. Hat man selbst gescrollt, bleibt es so. */
+    function kopfFolgen(z, vor) {
+      var nach = buehne.getBoundingClientRect().top;
+      if (Math.abs(nach - vor) < 1) { return; }
+      if (!ruhig() && Date.now() - z.geholt < 1000) {
+        try { buehne.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) { buehne.scrollIntoView(true); }
+      } else if (Math.abs(vor) < 2) {
+        window.scrollBy(0, nach - vor);
+      }
     }
 
     function modus(name) {
@@ -2273,6 +2322,7 @@
       einstieg.hidden = name !== "start";
       halt.hidden = name !== "halt";
       schluss.hidden = name !== "ziel";
+      if (name !== "halt") { fussPassen(); }   /* Start und Ziel haben die feste Rahmenhöhe */
     }
 
     function geh(n, vonHand) {
@@ -2385,7 +2435,13 @@
       if (s && s.gebaut && (b !== gb || hh !== gh)) { ruf(s, "groesse", b, hh); }
       gb = b; gh = hh;
     }
+    window.addEventListener("resize", fussPassen);   /* vor groesse(): erst die Bühne freigeben, dann messen */
     window.addEventListener("resize", groesse);
+    /* Die Knöpfe ändern ihre Breite auch später (Sperre während der Vorführung, „Weiter“ bereit) */
+    if (window.ResizeObserver) { new window.ResizeObserver(fussPassen).observe(fKnoepfe); }
+    /* und eine Schrift wird erst geladen, wenn sie zum ersten Mal gebraucht wird (der fette Vorspann
+       der ersten Einsicht): danach braucht der Satz mehr Platz als beim ersten Messen */
+    if (document.fonts && document.fonts.addEventListener) { document.fonts.addEventListener("loadingdone", fussPassen); }
     if (window.ResizeObserver) { new window.ResizeObserver(groesse).observe(buehne); new window.ResizeObserver(function () { zugSetzen(true); }).observe(strecke); }
     document.addEventListener("visibilitychange", function () { if (document.hidden) { ruf(st[ort], "verlassen"); } else { ruf(st[ort], "zeigen"); } });
 

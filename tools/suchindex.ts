@@ -8,10 +8,16 @@
 //   3. das unsichtbare Wort vor jedem Kastentitel (<span class="screen-reader-only">Hinweis</span>,
 //      im Index klebt es am Titel: „HinweisBegriff: …“),
 //   4. der TeX-Quelltext jeder Formel (<annotation encoding="application/x-tex">), der im Index
-//      direkt hinter der gesetzten Formel steht: „P(θ∣D)P(\theta \mid D)“.
+//      direkt hinter der gesetzten Formel steht: „P(θ∣D)P(\theta \mid D)“,
+//   5. der Ladehinweis über jeder App (<div class="ws-loading">: „Die App wird geladen. …“).
 // Das Skript liest dazu die gebauten HTML-Seiten, sucht die Stellen dort (in Reihenfolge der
 // Seite) und entfernt genau diesen Text aus den Einträgen der Seite. Einträge, die danach nur
 // noch aus der Überschrift bestehen, fallen weg. Mehrfache Leerzeilen werden zusammengefasst.
+// Die gesetzte Formel selbst steht im Index flachgelegt („SE=sn“ für s durch Wurzel aus n). Sie
+// wird durch eine lesbare Zeile ersetzt (formelLesbar): Bruch mit „ / “, Wurzel „√(…)“, Hochzahl
+// „²“ oder „^“, Tiefstellung „₁“ oder „_“, Rechenzeichen mit Leerzeichen, Beschriftungen über
+// und unter einem Teil (\overset, \underset) und \phantom fallen weg: „SE = s / √n“. Was sich so
+// nicht sicher darstellen lässt, steht als „(Formel)“ im Index.
 //
 // Läuft mit dem Deno, das Quarto mitbringt (auch im Deploy), ohne Importe und ohne Netz.
 // Idempotent: ein zweiter Lauf findet nichts mehr und ändert nichts. Bei einem Fehler bleibt
@@ -28,7 +34,7 @@ type Eintrag = {
 };
 
 type Schritt = { pos: number; art: Art; suche: string; ersatz: string; vor: string; nach: string };
-type Art = "code" | "nav" | "label" | "tex";
+type Art = "code" | "nav" | "label" | "tex" | "lade";
 
 const ENTITAETEN: Record<string, string> = {
   amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", shy: "­",
@@ -58,6 +64,146 @@ function textInhalt(html: string): string {
     .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// ---------- Formeln lesbar (MathML, wie Pandoc es schreibt) ----------
+type Knoten = { tag: string; attr: string; kinder: (Knoten | string)[] };
+class KeineFormel extends Error {}
+
+function mathBaum(html: string): Knoten {
+  const wurzel: Knoten = { tag: "#", attr: "", kinder: [] };
+  const stapel = [wurzel];
+  const re = /<!--[\s\S]*?-->|<(\/?)([A-Za-z][\w:-]*)([^>]*?)(\/?)>|([^<]+)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html))) {
+    if (m[0].startsWith("<!--")) continue;
+    const oben = stapel[stapel.length - 1];
+    if (m[5] !== undefined) { oben.kinder.push(dekodieren(m[5])); continue; }
+    if (m[1]) {
+      while (stapel.length > 1 && stapel.pop()!.tag !== m[2]) { /* bis zum passenden Anfang */ }
+      continue;
+    }
+    const k: Knoten = { tag: m[2], attr: m[3], kinder: [] };
+    oben.kinder.push(k);
+    if (!m[4]) stapel.push(k);
+  }
+  return wurzel;
+}
+
+function knotenText(k: Knoten | string): string {
+  return typeof k === "string" ? k : k.kinder.map(knotenText).join("");
+}
+
+// Rechen- und Vergleichszeichen stehen zwischen Leerzeichen; ∣ (bedingt auf) bleibt eng: P(θ∣D)
+const ZEICHEN = new Set(["=", "+", "−", "-", "⋅", "·", "×", "±", "≈", "≤", "≥", "<", ">", "≠", "/", "∝", "→", "⇒", "≡", "∼"]);
+const HOCH: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+const TIEF: Record<string, string> = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+const AKZENT: Record<string, string> = {
+  "‾": "̄", "¯": "̄", "_": "̄", "̄": "̄", "̅": "̄",
+  "~": "̃", "˜": "̃", "̃": "̃", "^": "̂", "ˆ": "̂", "̂": "̂", "˙": "̇", "̇": "̇",
+};
+// ein Wort, eine Zahl oder ein Zeichen mit Akzent, Hoch- oder Tiefzahl: braucht keine Klammer
+const EINZELN = /^[\p{L}\p{N},.̀-ͯ¹²³⁰-₟_]+$/u;
+
+function umschlossen(s: string): boolean {
+  if (!s.startsWith("(") || !s.endsWith(")")) return false;
+  let tiefe = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "(") tiefe++;
+    else if (s[i] === ")" && --tiefe === 0 && i < s.length - 1) return false;
+  }
+  return tiefe === 0;
+}
+function klammer(s: string, noetig: boolean): string {
+  return noetig && !umschlossen(s) ? `(${s})` : s;
+}
+const STRICH = / [=+−\-±≈≤≥<>≠∝→⇒≡∼] /; // Zeichen, die schwächer binden als Mal und Durch
+
+function lin(k: Knoten | string): string {
+  if (typeof k === "string") return "";
+  const kinder = k.kinder.filter((x): x is Knoten => typeof x !== "string");
+  const n = (i: number) => {
+    if (!kinder[i]) throw new KeineFormel();
+    return lin(kinder[i]).trim();
+  };
+  switch (k.tag) {
+    case "#": case "math": case "semantics": case "mrow": case "mstyle": case "mpadded":
+      return reihe(kinder);
+    case "annotation": case "annotation-xml": case "mphantom":
+      return "";
+    case "mspace":
+      return " ";
+    case "mi": case "mn": case "mtext": case "ms": case "mo":
+      return knotenText(k).replace(/\s+/g, " ");
+    case "mfrac": {
+      const z = n(0), ne = n(1);
+      return `${klammer(z, STRICH.test(z))} / ${klammer(ne, / /.test(ne))}`;
+    }
+    case "msqrt": {
+      const w = reihe(kinder).replace(/\s+/g, " ").trim();
+      return EINZELN.test(w) ? `√${w}` : `√(${w})`;
+    }
+    case "msup":
+      return hoch(n(0), n(1));
+    case "msub":
+      return tief(n(0), n(1));
+    case "msubsup": {
+      const s = tief(n(0), n(1));
+      return hoch(/_/.test(s) ? `(${s})` : s, n(2));
+    }
+    case "mover": {
+      const ueber = kinder[1];
+      const a = ueber ? AKZENT[knotenText(ueber).trim()] : undefined;
+      // Akzent (\bar, \tilde) am Zeichen, sonst ist es eine Beschriftung (\overset): weglassen
+      return a && (/accent\s*=\s*"true"/.test(ueber!.attr) || ueber!.tag === "mo") ? n(0) + a : n(0);
+    }
+    case "munder": case "munderover":
+      return n(0); // Beschriftung unter dem Teil (\underset, \underbrace): weglassen
+    default:
+      throw new KeineFormel(); // Tabelle, Wurzel mit Index, Umrandung …: nicht sicher lesbar
+  }
+}
+
+function reihe(kinder: Knoten[]): string {
+  let s = "", zuletzt: "start" | "zeichen" | "auf" | "wert" = "start";
+  for (const k of kinder) {
+    const t = lin(k);
+    if (k.tag === "mo" && ZEICHEN.has(t.trim())) {
+      // Vorzeichen (am Anfang, nach einem Zeichen oder einer Klammer) ohne Leerzeichen
+      s += zuletzt === "wert" ? ` ${t.trim()} ` : t.trim();
+      zuletzt = "zeichen";
+    } else if (t !== "") {
+      s += t;
+      if (t.trim() !== "") zuletzt = k.tag === "mo" && /[(\[{]$/.test(t.trim()) ? "auf" : "wert";
+    }
+  }
+  return s;
+}
+
+function hoch(b: string, e: string): string {
+  const basis = klammer(b, / /.test(b));
+  if (/^[0-9]+$/.test(e)) return basis + [...e].map((c) => HOCH[c]).join("");
+  if (/^[′″‴]+$/.test(e)) return basis + e;
+  return `${basis}^${EINZELN.test(e) ? e : `(${e})`}`;
+}
+function tief(b: string, s: string): string {
+  const basis = klammer(b, / /.test(b));
+  if (/^[0-9]+$/.test(s)) return basis + [...s].map((c) => TIEF[c]).join("");
+  return `${basis}_${EINZELN.test(s) ? s : `(${s})`}`;
+}
+
+// Eine gesetzte Formel (<math>…</math>) als Textzeile für den Index, maskiert wie textInhalt
+function formelLesbar(html: string): string {
+  let t: string;
+  try {
+    t = lin(mathBaum(html));
+  } catch (e) {
+    if (e instanceof KeineFormel) return "(Formel)";
+    throw e;
+  }
+  t = t.replace(/\s+/g, " ").replace(/\( /g, "(").replace(/ \)/g, ")").trim();
+  if (t === "") return "(Formel)";
+  return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 // Die Stellen einer Seite, in Reihenfolge. Jede Stelle bekommt Text aus ihrer Umgebung
 // (vorher bereits bereinigt, nachher bis zur nächsten Stelle, beides nur innerhalb der Zeile),
 // damit kurze Formeln wie D nicht an fremder Stelle treffen und ein zweiter Lauf nichts findet.
@@ -73,6 +219,7 @@ function schritteFuerSeite(html: string): Schritt[] {
       /<nav class="workshop-nav"[^>]*>[\s\S]*?<\/nav>/.source,
       /<span class="screen-reader-only">[^<]*<\/span>/.source,
       /<math\b[^>]*>[\s\S]*?<\/math>/.source,
+      /<div class="ws-loading"[^>]*>[\s\S]*?<\/div>/.source,
     ].join("|"),
     "g",
   );
@@ -91,10 +238,11 @@ function schritteFuerSeite(html: string): Schritt[] {
     if (s.startsWith("<pre")) r = { art: "code", suche: textInhalt(s), ersatz: "" };
     else if (s.startsWith("<nav")) r = { art: "nav", suche: textInhalt(s).trim(), ersatz: "" };
     else if (s.startsWith("<span")) r = { art: "label", suche: textInhalt(s), ersatz: "" };
+    else if (s.startsWith("<div")) r = { art: "lade", suche: textInhalt(s).trim(), ersatz: "" };
     else {
       const ann = reAnn.exec(s);
       const gesetzt = textInhalt(s.replace(reAnn, ""));
-      if (ann && ann[1]) r = { art: "tex", suche: gesetzt + textInhalt(ann[1]), ersatz: gesetzt };
+      if (ann && ann[1]) r = { art: "tex", suche: gesetzt + textInhalt(ann[1]), ersatz: formelLesbar(s) };
       else sauber += textInhalt(s);
     }
     if (r && r.suche.trim()) {
@@ -142,9 +290,10 @@ async function main() {
     seiten.get(seite)!.push(e);
   }
 
-  const zahl: Record<Art, number> = { code: 0, nav: 0, label: 0, tex: 0 };
-  const fehlt: Record<Art, number> = { code: 0, nav: 0, label: 0, tex: 0 };
+  const zahl: Record<Art, number> = { code: 0, nav: 0, label: 0, tex: 0, lade: 0 };
+  const fehlt: Record<Art, number> = { code: 0, nav: 0, label: 0, tex: 0, lade: 0 };
   const geaendert = new Set<Eintrag>();
+  let formelErsatz = 0;
 
   for (const [seite, liste] of seiten) {
     let html: string;
@@ -162,7 +311,7 @@ async function main() {
       // Erst mit Umgebung auf beiden Seiten, dann mit einer. Ohne Umgebung nur App-Code und
       // Navigation: die sind lang und nach dem Bereinigen sicher nicht mehr im Text.
       // Kurze Stellen brauchen mindestens zwei Zeichen Umgebung.
-      const lang = s.art === "code" || s.art === "nav" || s.suche.length >= 12;
+      const lang = s.art === "code" || s.art === "nav" || s.art === "lade" || s.suche.length >= 12;
       const muster: [string, number][] = [];
       for (const [v, n] of [[s.vor, s.nach], ["", s.nach], [s.vor, ""], ["", ""]]) {
         if (lang || v.length + n.length >= 2) muster.push([v + s.suche + n, v.length]);
@@ -179,6 +328,7 @@ async function main() {
       e.text = e.text.slice(0, treffer) + s.ersatz + e.text.slice(treffer + s.suche.length);
       geaendert.add(e);
       zahl[s.art]++;
+      if (s.art === "tex" && s.ersatz === "(Formel)") formelErsatz++;
       gefunden.push(s);
       ei = tei;
       pos = treffer + s.ersatz.length;
@@ -214,7 +364,8 @@ async function main() {
     .filter((k) => fehlt[k] > 0).map((k) => `${k} ${fehlt[k]}`).join(", ");
   console.log(
     `suchindex: ${roh.length} -> ${text.length} Zeichen; entfernt: App-Code ${zahl.code}, ` +
-      `Navigation ${zahl.nav}, Kastenwort ${zahl.label}, TeX ${zahl.tex}, leere Einträge ${weg}` +
+      `Navigation ${zahl.nav}, Kastenwort ${zahl.label}, Ladehinweis ${zahl.lade}, TeX ${zahl.tex} ` +
+      `(Formeln lesbar, davon als „(Formel)“ ${formelErsatz}), leere Einträge ${weg}` +
       (fehltText ? `; nicht im Index: ${fehltText}` : ""),
   );
 }

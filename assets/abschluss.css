@@ -2036,6 +2036,29 @@ main.content .wsp-kopf__titel,
   font-size: 0.8rem;
   line-height: 1.32;
 }
+/* passt sie auch so nicht (schmale Laptop- und Tablet-Fenster), wächst der Rahmen nach unten:
+   abschluss.js (fussPassen) hält die Bühne auf ihrer Höhe und setzt diese Klasse */
+.wsp-rahmen.wsp-rahmen--fuss-lang {
+  height: auto;
+  min-height: 0;
+}
+.wsp-rahmen.wsp-rahmen--fuss-lang .wsp-buehne {
+  flex: 0 0 auto;
+}
+.wsp-rahmen.wsp-rahmen--fuss-lang .wsp-fuss {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 4.375rem;
+}
+.wsp-rahmen.wsp-rahmen--fuss-lang .wsp-einsicht-b--da {
+  max-height: none;
+}
+/* nur für den Augenblick des Messens (fussPassen): kein Übergang, auch nicht der sehr kurze bei
+   reduzierter Bewegung (styles.css), sonst stünden Abstand und Schrift noch auf dem alten Wert */
+.wsp-fuss--messen,
+.wsp-fuss--messen * {
+  transition-property: none !important;
+}
 @keyframes wsp-einsicht {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
@@ -2532,9 +2555,12 @@ main.content .wsa-fertig__text,
 
 /* ---------- Tablet und Handy ---------- */
 @media (max-width: 991.98px) {
+  /* Tablet (761 bis 991 px): feste Höhe, die Stationen füllen sie wie am Laptop. 33rem, damit
+     auch die Wahlstation (Einsortieren, Kurven) und der Berichtssatz bei 768 px ganz hineinpassen.
+     Ab 760 px abwärts gilt die Handy-Ansicht unten (Höhe nach Inhalt). */
   .wsp-buehne {
     flex: 0 0 auto;
-    height: 26rem;
+    height: 33rem;
   }
   .wsp-start {
     grid-template-columns: minmax(0, 1fr);
@@ -2548,6 +2574,14 @@ main.content .wsa-fertig__text,
     grid-template-columns: minmax(0, 1fr);
     /* eine Spalte, Höhe frei: Kernsätze brauchen hier mehr Zeilen als die feste Kartenhöhe */
     grid-auto-rows: minmax(5.25rem, auto);
+  }
+}
+@media (min-width: 760.02px) and (max-width: 991.98px) {
+  /* Wahlstation am Tablet: Das Spiel hat hier die Höhe der Bühne. Seine Spielfläche füllt sie
+     (außerhalb des Parcours wächst sie in dieser Breite mit dem Inhalt, Abschnitt 6a);
+     sonst fiele der Kartenstapel auf seine Mindesthöhe und schnitte die Aussage ab. */
+  .wsp-buehne .wsa-buehne {
+    flex: 1 1 auto;
   }
 }
 @media (max-width: 760px) {
