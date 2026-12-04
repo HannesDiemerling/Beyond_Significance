@@ -750,7 +750,7 @@
      ===================================================================== */
   WSP.station("w01-c", function (ctx) {
     var S_MAX = 300, GEMESSEN = 4;
-    var lagen = [{ name: "knapper Anschluss", s: null }, { name: "Pendelstrecke", s: null }, { name: "Güterzug", s: null }];
+    var lagen = [{ name: "knapper Anschluss", s: null }, { name: "Pendelstrecke", s: null }, { name: "Fernreise ohne Umstieg", s: null }];
     var schwelle = null, aufgedeckt = false, beruehrt = false, stoppZ = null, lauf = 0, gesperrtBis = 0;
     var X = function () { return 0; }, Xr = function () { return 0; }, yA = 0, B = 600, lageY = [50, 80, 110];
 
@@ -889,7 +889,11 @@
       cSw.textContent = gesetzt ? de(kosten(s), 0) + "\u00a0€" : "offen";
       if (!aufgedeckt) { cGw.textContent = "verdeckt"; }
       malFeld.classList.toggle("ist-da", aufgedeckt);
-      if (gesetzt) { var f = s / GEMESSEN; cMal.textContent = de(f, f % 1 ? 2 : 0).replace(/,(\d)0$/, ",$1") + "-mal"; }
+      /* Nur die Zahl mit gleich breiten Ziffern: In „-mal“ würde tabular-nums den Bindestrich verbreitern. */
+      if (gesetzt) {
+        var f = s / GEMESSEN;
+        cMal.innerHTML = '<span class="w1-c__malnum">' + de(f, f % 1 ? 2 : 0).replace(/,(\d)0$/, ",$1") + "</span>-mal";
+      }
       knopf.disabled = !gesetzt;
       knopf.textContent = aufgedeckt ? "Neu ansetzen" : "Ergebnis aufdecken";
       knopf.classList.toggle("wsp-knopf--leise", aufgedeckt);
@@ -936,7 +940,7 @@
       zeig: function () {
         if (aufgedeckt) { cGw.textContent = de(kosten(GEMESSEN), 0) + "\u00a0€"; ctx.erreicht(); return; }
         halt(); ruehr();
-        var meiner = lauf, ZIELE = [120, 60, 240];   /* knapper Anschluss, Pendelstrecke, Güterzug */
+        var meiner = lauf, ZIELE = [120, 60, 240];   /* knapper Anschluss, Pendelstrecke, Fernreise ohne Umstieg */
         var offen = [0, 1, 2].filter(function (k) { return lagen[k].s == null; });
         function lage(i) {
           if (meiner !== lauf) { return; }

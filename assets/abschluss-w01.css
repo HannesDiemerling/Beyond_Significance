@@ -482,7 +482,8 @@ main.content .w1-a__unter {
   opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ws-ease), transform 200ms var(--ws-ease);
 }
 .w1-c__mal.ist-da { opacity: 1; transform: none; transition-duration: 400ms; transition-delay: 500ms; }
-.w1-c__malzahl { font-size: 1.3rem; font-weight: 800; color: var(--w1-rot); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w1-c__malzahl { font-size: 1.3rem; font-weight: 800; color: var(--w1-rot); white-space: nowrap; }
+.w1-c__malnum { font-variant-numeric: tabular-nums; }
 .w1-c__fuss { margin: 0; font-size: 0.78rem; line-height: 1.35; color: var(--ws-muted); }
 .w1-c__knopf { margin-top: auto; align-self: stretch; }
 .w1-c__knopf[disabled] { opacity: 0.45; cursor: default; }
