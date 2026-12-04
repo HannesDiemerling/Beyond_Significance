@@ -77,7 +77,7 @@ Die App zeigt beide Strecken nebeneinander. Unter „Ansicht“ wählst du, wie 
 
 1. **Nur p-Werte.** So startet die App. Lies für beide Strecken den p-Wert und das Urteil ab. Welche Strecke würde das Projektteam als Erfolg melden?
 2. **Daten nur bei Signifikanz.** Wähle die zweite Ansicht. Für welche Strecke siehst du jetzt Daten, für welche nicht? Schiebe dann den Regler von 4,1 auf 4,0. Was passiert mit dem Urteil für Hamburg–Berlin?
-3. **Alle Daten.** Stelle den Regler zurück auf 4,1 und wähle die dritte Ansicht. Vergleiche die beiden Plots. Wie groß ist der Effekt auf jeder Strecke?
+3. **Alle Daten.** [Alle Daten bei Streuung 4,1 zeigen]{.ws-stell data-werte="view_mode=full;sd_hb=4.1"} Stelle den Regler zurück auf 4,1 und wähle die dritte Ansicht. Vergleiche die beiden Plots. Wie groß ist der Effekt auf jeder Strecke?
 4. **Streuung ausreizen.** Schiebe den Regler erst auf 2,0, dann auf 5,0. Was passiert mit dem p-Wert? Was passiert mit dem Effekt?
 
 ::: {.ws-loading}
@@ -238,8 +238,13 @@ $(document).on("shiny:sessioninitialized", function () {
   setTimeout(function () { document.body.classList.add("komma"); }, 0);
   var s = $("#sd_hb").data("ionRangeSlider");
   if (s) {
-    s.update({ prettify_enabled: true,
-               prettify: function (n) { return Number(n).toFixed(1).replace(".", ","); } });
+    // Shiny setzt beim Stellen von außen (Textknopf „Stell es für mich ein“) die
+    // Zahlenformatierung zurück. Deshalb hängt das Komma an jeder Aktualisierung.
+    var komma = { prettify_enabled: true,
+                  prettify: function (n) { return Number(n).toFixed(1).replace(".", ","); } };
+    var update = s.update;
+    s.update = function (o) { return update.call(s, $.extend({}, o, komma)); };
+    s.update({});
   }
 });
 """

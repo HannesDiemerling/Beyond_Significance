@@ -227,10 +227,15 @@ def server(input, output, session):
         # Zwei Balken auf derselben Achse, beide beginnen bei null.
         ax.barh([1], [eff], color=CORAL, height=0.42)
         ax.barh([0], [schwelle], color=NAVY, height=0.42)
-        # Schwellenlinie nur durch die beiden Balken, nicht durch die Beschriftung
+        # Schwellenlinie nur durch die beiden Balken, nicht durch die Beschriftung.
+        # Sie liegt über den Balken und ragt etwas über sie hinaus. Ein weißer Saum
+        # darunter hält sie sichtbar, auch auf dem dunklen Balken und dort, wo ein
+        # Balken genau an der Schwelle endet.
         for y0 in (0, 1):
-            ax.plot([schwelle, schwelle], [y0 - 0.22, y0 + 0.22], color=INK,
-                    linestyle="dotted", linewidth=2)
+            ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color="white",
+                    linewidth=5, solid_capstyle="butt", zorder=3)
+            ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color=INK,
+                    linestyle="dotted", linewidth=2, zorder=4)
         ax.plot([], [], color=INK, linestyle="dotted", linewidth=2,
                 label="Gepunktet: deine Schwelle, in beiden Zeilen")
 

@@ -220,8 +220,13 @@ def server(input, output, session):
                edgecolor=GRAU, linewidth=1.2, linestyle="dashed")
 
         ax.axhline(0, color=INK, linewidth=0.8)
-        ax.axhline(mittel, color=CORAL, linewidth=3)
-        ax.axhline(TRUE_EFFECT, color=INK, linewidth=2, linestyle="dotted")
+        # Reihenfolge von unten nach oben: weißer Saum des wahren Effekts, Durchschnitt,
+        # gepunktete Linie. Der Saum hält die Punkte auf den dunklen Balken sichtbar,
+        # der Durchschnitt liegt darüber und wird vom Saum nie verdeckt. Liegen beide
+        # Werte fast gleich (Regler auf 0 %), sieht man die Punkte auf der Korall-Linie.
+        ax.axhline(TRUE_EFFECT, color="white", linewidth=5, zorder=3)
+        ax.axhline(mittel, color=CORAL, linewidth=3, zorder=4)
+        ax.axhline(TRUE_EFFECT, color=INK, linewidth=2, linestyle="dotted", zorder=5)
 
         # Feste Achsen: alle 40 Studien haben immer denselben Platz.
         ax.set_xlim(-1, N)

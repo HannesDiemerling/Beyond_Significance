@@ -168,6 +168,15 @@ DATA_OLD = MEAN_OLD + SD_OLD * Z_OLD
 BINS  = np.arange(-15, 41, 1)                 # Klassen von je 1 Minute
 ANTEIL = np.full(N_SIM, 100.0 / N_SIM)        # jede Fahrt zählt 1/2000, in Prozent
 
+# Mischfarbe, wo sich beide Histogramme überlagern: Navy (60 % deckend)
+# über Grau (60 % deckend) auf Weiß. Sie bekommt einen eigenen Legendeneintrag.
+from matplotlib.colors import to_rgb
+from matplotlib.patches import Rectangle
+DECKUNG = 0.6
+def _ueber(farbe, grund):
+    return tuple(DECKUNG * f + (1 - DECKUNG) * g for f, g in zip(to_rgb(farbe), grund))
+MISCH = _ueber(NAVY, _ueber(GRAU, (1.0, 1.0, 1.0)))
+
 # Die Regler zeigen Dezimalkomma statt Dezimalpunkt.
 # Bis das Komma gesetzt ist, bleiben die Zahlen am Regler unsichtbar.
 # So steht dort nie kurz ein Dezimalpunkt.
@@ -232,10 +241,13 @@ def server(input, output, session):
 
         fig, ax = figur()
 
-        ax.hist(DATA_OLD, bins=BINS, weights=ANTEIL, alpha=0.6, color=GRAU,
+        ax.hist(DATA_OLD, bins=BINS, weights=ANTEIL, alpha=DECKUNG, color=GRAU,
                 label=f"Ohne SmartRail (Mittel {de(MEAN_OLD)} Minuten)")
-        ax.hist(data_new, bins=BINS, weights=ANTEIL, alpha=0.6, color=NAVY,
+        ax.hist(data_new, bins=BINS, weights=ANTEIL, alpha=DECKUNG, color=NAVY,
                 label=f"Mit SmartRail (Mittel {de(mean_new)} Minuten)")
+        # Nur für die Legende: Fläche ohne Ausdehnung in der Mischfarbe
+        ax.add_patch(Rectangle((0, 0), 0, 0, color=MISCH,
+                               label="Überlappung: beide Verteilungen"))
         ax.axvline(MEAN_OLD, color=GRAU, linestyle="dotted", linewidth=2)
         ax.axvline(mean_new, color=NAVY, linestyle="dotted", linewidth=2)
 
