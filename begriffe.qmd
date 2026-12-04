@@ -4,9 +4,9 @@ title: "Begriffe und Formeln"
 body-classes: bp-ohne-tips
 ---
 
-Hier findest du die Fachbegriffe und Formeln dieses Workshops zum Nachschlagen. Die Erklärungen sind dieselben wie in den Kapiteln. Hinter jedem Begriff steht, in welchem Kapitel er eingeführt wird.
+Hier findest du die Fachbegriffe und Formeln dieses Workshops zum Nachschlagen. Die meisten Erklärungen stehen so auch in den Kästen der Kapitel. Hinter jedem Begriff steht, in welchem Kapitel er eingeführt wird.
 
-**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Dieselben Erklärungen erscheinen in den Kapiteln, wenn du auf einen unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
+**Alle Begriffe der drei Workshops** stehen im [Glossar von [Beyond p-values]{.text-nowrap} ↗](https://hannesdiemerling.github.io/Frequent-Reformation/glossar/){target="_blank" rel="noopener"} (öffnet in neuem Tab). Eine Kurzfassung aus dem Glossar erscheint in den Kapiteln, wenn du auf einen unterstrichenen Begriff zeigst oder tippst. Jeder Kasten unten verweist auf seinen Eintrag dort.
 
 ## Begriffe von A bis Z
 

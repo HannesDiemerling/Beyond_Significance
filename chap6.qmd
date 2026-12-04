@@ -295,15 +295,19 @@ def server(input, output, session):
         titel(fig, "Was 40 Studien messen")
 
         # Legende von Hand: in jeder Stellung dieselben fünf Einträge.
+        # Am Handy (Plot schmaler als 500 px) „Min.“ statt „Minuten“, sonst wird die
+        # längste Zeile am rechten Rand abgeschnitten. Am Laptop wie bisher.
+        breit = (session.clientdata.output_width("results_plot") or 0) >= 500
+        einheit = "Minuten" if breit else "Min."
         fig.legend(handles=[
             Patch(color=NAVY, label="Veröffentlicht, signifikant"),
             Patch(color=TEAL, label="Veröffentlicht, nicht signifikant"),
             Patch(facecolor="none", edgecolor=GRAU, linewidth=1.2, linestyle="dashed",
                   label="Nie eingereicht (Schublade)"),
             Line2D([0], [0], color=INK, linewidth=2, linestyle="dotted",
-                   label="Wahrer Effekt: 2,00 Minuten"),
+                   label=f"Wahrer Effekt: 2,00 {einheit}"),
             Line2D([0], [0], color=CORAL, linewidth=3,
-                   label=f"Durchschnitt veröffentlicht: {de(mittel, 2)} Minuten"),
+                   label=f"Durchschnitt veröffentlicht: {de(mittel, 2)} {einheit}"),
         ], loc="outside lower center", ncols=1)
         return fig
 
@@ -403,7 +407,7 @@ So sieht das für die Strecke München–Frankfurt aus Kapitel&nbsp;1 aus:
 
 | Statt | Besser |
 |---|---|
-| „SmartRail wirkt signifikant (p&nbsp;=&nbsp;0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1&nbsp;Minuten (95-%-KI von 0,0 bis 4,2&nbsp;Minuten, d&nbsp;=&nbsp;0.53). Als relevant hatten wir vorab 2&nbsp;Minuten festgelegt.“ |
+| „SmartRail wirkt signifikant (p&nbsp;=&nbsp;0.047).“ | „SmartRail verringert die Verspätung im Mittel um 2,1&nbsp;Minuten (95-%-KI von 0,03 bis 4,17&nbsp;Minuten, d&nbsp;=&nbsp;0.53). Als relevant hatten wir vorab 2&nbsp;Minuten festgelegt.“ |
 
 Die Fassung unter „Besser“ sagt, wie viel SmartRail bringt und woran du es misst. Und sie ist ehrlich: Das Intervall reicht von fast nichts bis gut 4&nbsp;Minuten. Mit 30&nbsp;Fahrten je Gruppe weißt du noch nicht genau, wie groß der Effekt ist.
 
@@ -420,7 +424,7 @@ Alle Fachwörter findest du gesammelt auf der Seite [Begriffe und Formeln](begri
 
 ## Wie es weitergeht
 
-Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop&nbsp;02&nbsp;·&nbsp;Reprä&shy;sen&shy;ta&shy;ti&shy;vi&shy;tät & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/). Wie du direkt ausrechnest, wie wahrscheinlich ein relevanter Effekt ist, lernst du in [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/). Zum Weiterlesen gibt es die [Literaturseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/). Vorher kannst du im [Abschluss](abschluss.qmd) den ganzen Workshop noch einmal durchspielen, mit neuen Beispielen und in etwa 12 bis 15&nbsp;Minuten.
+Wie du von einer Stichprobe verlässlich auf alle schließt, zeigt [Workshop&nbsp;02&nbsp;·&nbsp;Reprä&shy;sen&shy;ta&shy;ti&shy;vi&shy;tät & Stichprobengröße](https://hannesdiemerling.github.io/True_Reliability/). Wie du direkt ausrechnest, wie wahrscheinlich ein relevanter Effekt ist, lernst du in [Workshop&nbsp;03&nbsp;·&nbsp;Denke Bayesianisch](https://hannesdiemerling.github.io/Thinking_Bayesian/). Zum Weiterlesen gibt es die [Literaturseite von [Beyond p-values]{.text-nowrap}](https://hannesdiemerling.github.io/Frequent-Reformation/ressourcen/literatur/). Vorher kannst du im [Abschluss](abschluss.qmd) den ganzen Workshop noch einmal durchspielen, mit bekannten und neuen Beispielen und in etwa 12 bis 15&nbsp;Minuten.
 
 <nav class="workshop-nav" aria-label="Kapitelnavigation">
   <a class="wnav-prev" href="chap5.html"><span class="wnav-dir">Zurück</span><span class="wnav-sub">5&nbsp;·&nbsp;Praktische Bedeutsamkeit</span></a>

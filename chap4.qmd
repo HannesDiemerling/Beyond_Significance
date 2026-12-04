@@ -420,7 +420,10 @@ def server(input, output, session):
         ax1.set_xticks([1, 2, 3, 4, 5])
         ax1.set_xlabel("Punkte")
         trenner = " · " if breit else "\n"
-        ax1.set_title(f"Team Nord{trenner}Skala 1 bis 5", fontsize=10.5)
+        # Am Handy zweizeilig und etwas kleiner: Sonst stoßen „Skala 1 bis 5“ und
+        # „Skala 0 bis 100“ in der Mitte fast aneinander. Am Laptop wie bisher.
+        teamschrift = 10.5 if breit else 9
+        ax1.set_title(f"Team Nord{trenner}Skala 1 bis 5", fontsize=teamschrift)
 
         x_s = np.linspace(0, 100, 400)
         huegel(ax2, x_s, BASE_SUED, BASE_SUED + d * SD_SUED, SD_SUED, 1.15 * dichte_max(SD_SUED), deckung)
@@ -428,7 +431,7 @@ def server(input, output, session):
         ax2.set_xticks([0, 25, 50, 75, 100])
         ax2.set_xlabel("Punkte")
         ax2.set_ylabel("")
-        ax2.set_title(f"Team Süd{trenner}Skala 0 bis 100", fontsize=10.5)
+        ax2.set_title(f"Team Süd{trenner}Skala 0 bis 100", fontsize=teamschrift)
 
         # Fester Maßstab je Team: reicht für das größte d des Reglers (1.2).
         faktor = 1.7 if breit else 2.3
@@ -531,7 +534,7 @@ app = App(app_ui, server)
 - [ ] „Ja, unterhalb von d&nbsp;=&nbsp;0.50 lohnt sich ein Effekt in der Regel nicht.“
   - Das denken viele, weil feste Grenzen Halt geben. Es gibt aber keine Grenze, ab der ein d zählt. Das hängt vom Feld und vom Nutzen ab.
 - [ ] „Das hängt am p-Wert. Ist er klein, ist auch d&nbsp;=&nbsp;0.20 wichtig.“
-  - Naheliegend, aber der p-Wert sagt nichts über Wichtigkeit. Er hängt vor allem an der Menge der Daten, wie Kapitel&nbsp;2 gezeigt hat.
+  - Naheliegend, aber der p-Wert sagt nichts über Wichtigkeit. Er hängt auch an der Menge der Daten, wie Kapitel&nbsp;2 gezeigt hat.
 - [x] „Ob 0.20 wichtig ist, zeigt erst der Vergleich mit anderen Effekten und dem Nutzen.“
   - Genau. Das Etikett „klein“ ist eine Faustregel ohne inhaltliche Begründung. Ein d von 0.20 kann viel bedeuten, wenn es um etwas Wichtiges geht und viele Menschen betrifft.
 :::

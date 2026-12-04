@@ -23,7 +23,7 @@ Ein Effekt ist praktisch bedeutsam, wenn er groß genug ist, um im Alltag oder f
 Beispiel: Ein Mittel senkt Fieber um 0,1 Grad. Mit genug Messungen wird das signifikant. Geholfen ist damit niemandem.
 :::
 
-**Für die praktische Bedeutsamkeit zählt meist der unstandardisierte Effekt.** Ob sich etwas lohnt, entscheidet sich in echten Einheiten: gesparte Sekunden, eingesparte Euro, gewonnene Lebensjahre. Cohens d macht Studien vergleichbar, wenn sie dasselbe messen. Es sagt aber nicht, ob ein Effekt seine Kosten wert ist.
+**Für die praktische Bedeutsamkeit zählt meist der unstandardisierte Effekt.** Ob sich etwas lohnt, entscheidet sich in echten Einheiten: gesparte Sekunden, eingesparte Euro, gewonnene Lebensjahre. Cohens d macht Studien vergleichbar, wenn sie dasselbe messen und ähnlich gemischte Gruppen untersuchen. Es sagt aber nicht, ob ein Effekt seine Kosten wert ist.
 
 ### Die Relevanzschwelle
 
@@ -307,11 +307,15 @@ def server(input, output, session):
         # Sie liegt über den Balken und ragt etwas über sie hinaus. Ein Saum in der
         # Farbe des Plotgrunds darunter hält sie sichtbar, auch auf dem Navy-Balken und
         # dort, wo ein Balken genau an der Schwelle endet.
+        # Steht die Schwelle am Reglerende (300), liegt die Linie auf dem Achsenrand:
+        # clip_on=False zeigt sie ganz, in_layout=False hält dabei die Achse fest.
         for y0 in (0, 1):
             ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color=GRUND,
-                    linewidth=5, solid_capstyle="butt", zorder=3)
+                    linewidth=5, solid_capstyle="butt", zorder=3,
+                    clip_on=False, in_layout=False)
             ax.plot([schwelle, schwelle], [y0 - 0.26, y0 + 0.26], color=INK,
-                    linestyle="dotted", linewidth=2, zorder=4)
+                    linestyle="dotted", linewidth=2, zorder=4,
+                    clip_on=False, in_layout=False)
         # Am Handy (Plot schmaler als 500 px) die kurze Legende, sonst läuft sie aus dem Bild.
         breit = (session.clientdata.output_width("relevanz_plot") or 0) >= 500
         ax.plot([], [], color=INK, linestyle="dotted", linewidth=2,

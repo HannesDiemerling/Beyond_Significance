@@ -67,7 +67,7 @@ Die Versuchung ist groß, das als technischen Durchbruch zu feiern. Dabei hat si
 
 ## Deine Aufgabe
 
-Die App zeigt zwei Plots. Der Plot mit der Kurve zeigt, wie sich der p-Wert mit der Zahl der Fahrten verändert. Der Plot mit dem Balken zeigt den gemessenen Zeitgewinn und sein 95-%-Konfidenzintervall. Mit dem Regler stellst du ein, wie viele ICE-Fahrten je Gruppe gemessen werden.
+Die App zeigt zwei Plots. Der Plot mit der Kurve zeigt, wie sich der p-Wert mit der Zahl der Fahrten verändert. Der Plot mit dem Balken zeigt den gemessenen Zeitgewinn und sein 95-%-Konfidenzintervall. Mit dem Regler stellst du ein, wie viele ICE-Fahrten je Gruppe gemessen werden. Die App hält den gemessenen Zeitgewinn fest, damit du nur siehst, was die Zahl der Fahrten ändert. Echte Studien messen jedes Mal etwas anderes (Kapitel&nbsp;6).
 
 1. **Wenig Daten.** Die App startet mit 20&nbsp;Fahrten je Gruppe. Lies den p-Wert und das Konfidenzintervall ab. Enthält das Intervall die Null?
 2. **Mehr Daten.** Stelle erst 500, dann 1.000&nbsp;Fahrten ein. Was passiert mit dem p-Wert? Was passiert mit der Breite des Intervalls? Und was passiert mit dem gemessenen Zeitgewinn?
@@ -386,7 +386,7 @@ app = App(app_ui, server)
 
 ::: {.callout-note collapse="true" title="Auflösung"}
 1. Bei 20&nbsp;Fahrten je Gruppe ist p&nbsp;=&nbsp;0.8342. Das Intervall reicht von −103,2 bis 127,2&nbsp;Sekunden und enthält die Null. Die Daten passen zu „SmartRail ist fast 2&nbsp;Minuten langsamer“ genauso wie zu „SmartRail ist 2&nbsp;Minuten schneller“.
-2. Bei 500&nbsp;Fahrten ist p&nbsp;=&nbsp;0.2921 (Intervall −10,3 bis 34,3&nbsp;Sekunden), bei 1.000&nbsp;Fahrten p&nbsp;=&nbsp;0.1362 (−3,8 bis 27,8&nbsp;Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12&nbsp;Sekunden.
+2. Bei 500&nbsp;Fahrten ist p&nbsp;=&nbsp;0.2921 (Intervall −10,3 bis 34,3&nbsp;Sekunden), bei 1.000&nbsp;Fahrten p&nbsp;=&nbsp;0.1362 (−3,8 bis 27,8&nbsp;Sekunden). Der p-Wert sinkt, das Intervall wird schmaler. Der gemessene Zeitgewinn bleibt bei 12&nbsp;Sekunden, weil die App ihn festhält.
 3. Der Wechsel liegt zwischen 1.700 und 1.800&nbsp;Fahrten je Gruppe, genau bei 1.740 (p&nbsp;=&nbsp;0.0493). Dort erreicht das untere Ende des Intervalls die Null (0,0&nbsp;Sekunden). Bei 1.720&nbsp;Fahrten liegt es noch knapp darunter (gerundet ebenfalls 0,0), und das Ergebnis ist nicht signifikant. Ein Intervall ohne die Null und ein p-Wert unter 0.05 sind dieselbe Aussage in zwei Formen.
 4. Bei 5.000&nbsp;Fahrten ist p&nbsp;=&nbsp;0.0009. Der Effekt beträgt weiter 12&nbsp;Sekunden, das Intervall reicht von 4,9 bis 19,1&nbsp;Sekunden. In einem Satz: Du weißt jetzt sehr genau, dass SmartRail fast nichts bringt.
 
@@ -437,7 +437,7 @@ app = App(app_ui, server)
 :::
 
 ::: {.callout-tip title="Merksatz"}
-Mit genug Daten wird jeder noch so kleine Effekt signifikant, wenn er nicht genau null ist. Signifikanz sagt, dass genug gemessen wurde. Wie groß ein Effekt ist, sagt sie nicht.
+Mit genug Daten wird jeder noch so kleine Effekt signifikant, wenn er nicht genau null ist. Ob ein Ergebnis signifikant wird, hängt deshalb auch an der Menge der Daten. Wie groß ein Effekt ist, sagt Signifikanz nicht.
 :::
 
 ## Wie es weitergeht

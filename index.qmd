@@ -60,7 +60,7 @@ Du vergleichst deine Beobachtung mit der Auflösung und beantwortest drei Fragen
 
 Die Apps laufen direkt in deinem Browser. Du musst nichts installieren, und alle Berechnungen bleiben auf deinem Gerät. Beim ersten Aufruf lädt der Browser im Hintergrund eine Python-Umgebung. Das kann bis zu einer Minute dauern.
 
-Auflösungen und Lösungen sind eingeklappt. Überlege erst selbst und klappe sie dann auf.
+Die Auflösungen sind eingeklappt, und bei „Prüfe dich“ erscheint die Rückmeldung erst, wenn du eine Antwort wählst. Überlege erst selbst und schau dann nach.
 
 ## Die Kapitel
 
@@ -75,7 +75,7 @@ Der ganze Workshop dauert etwa 95&nbsp;Minuten. Bei jedem Kapitel steht, wie lan
 6. [Publikationsbias](chap6.qmd) [15&nbsp;min]{.ws-pill}
 :::
 
-Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort arbeitest du als Teil des Projektteams einen Fall durch: ein Parcours aus kleinen Experimenten zum Ausprobieren, etwa 12 bis 15&nbsp;Minuten, mit neuen Beispielen und ohne Punkte.
+Zum Schluss wartet [„Abschluss: Alles zusammen“](abschluss.qmd). Dort arbeitest du als Teil des Projektteams einen Fall durch: ein Parcours aus kleinen Experimenten zum Ausprobieren, etwa 12 bis 15&nbsp;Minuten, mit bekannten und neuen Beispielen und ohne Punkte.
 
 Spickzettel zu diesem Workshop: [ansehen ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-01-beyond-significance.html){target="_blank" rel="noopener"} · [PDF ↗](https://hannesdiemerling.github.io/Frequent-Reformation/cheatsheets/workshop-01-beyond-significance.pdf){target="_blank" rel="noopener"}
 
