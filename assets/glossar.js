@@ -43,29 +43,31 @@
     H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1
   };
   var SKIP = [
-    // beide Sites
+    // beide Sites. Links: In einem Link (Textlink oder klickbare Karte) wird nie
+    // markiert, ein Antippen dort folgt dem Link statt den Tooltip zu öffnen.
+    // Für die Regel „erstes Vorkommen je Abschnitt“ zählt dann das nächste
+    // Vorkommen außerhalb eines Links.
     "h1, h2, h3, h4, h5, h6", "code, pre, kbd, samp, abbr", "math, svg",
     "button, [role=\"button\"]", "summary", "th", "nav", "header", "footer",
-    "a[href^=\"mailto:\"]", ".bp-no-tip", ".ws-zufall", ".ws-stell",
+    "a[href]", ".bp-no-tip", ".ws-zufall", ".ws-stell",
     // Hub: Kopf, Reiter, Navigation, Fußzeile, Suche
     ".md-header", ".md-tabs", ".md-footer", ".md-nav", ".md-search", ".md-sidebar",
-    // Hub: Karten-Titel, Schilder, Zahlen, Knöpfe, Textlinks
+    // Hub: Karten-Titel, Schilder, Zahlen, Knöpfe
     ".bp-card__title", ".bp-card__tag", ".bp-card__num", ".bp-card__meta",
     ".bp-pillar__num", ".bp-stat__num", ".bp-section-head__eyebrow", ".bp-hero__eyebrow",
-    ".bp-pill", ".bp-bento__cell .icon", ".bp-question__icon", ".bp-question__chev",
+    ".bp-pill", ".bp-question__icon", ".bp-question__chev",
     ".bp-question__text strong", ".bp-qlink__tag", ".bp-qlink__title", ".bp-qlink__meta",
-    ".md-button", ".admonition-title", ".md-typeset a:not([class])", ".tabbed-labels",
-    ".bp-partner", ".bp-person .role", ".bp-formula",
+    ".md-button", ".admonition-title", ".tabbed-labels",
+    ".bp-person .role", ".bp-formula",
     ".bp-workshop__num", ".bp-workshop__eyebrow", ".bp-workshop__subtitle",
     ".bp-mode__head", ".bp-timeline__date", ".bp-btn",
     ".bp-glossary",                    // die Glossar-Seite erklärt die Begriffe selbst
     // Workshops: Kopf- und Fußzeile, Kapitelliste, Inhaltsverzeichnis, Titelblock
     "#quarto-header", ".nav-footer", "#quarto-sidebar", "#quarto-margin-sidebar", "#TOC",
     "#title-block-header", ".quarto-secondary-nav",
-    // Workshops: Kästen-Titel, Begriff-Kästen, Pillen, Knöpfe, Textlinks
+    // Workshops: Kästen-Titel, Begriff-Kästen, Pillen, Knöpfe
     ".callout-header", ".callout-title-container", ".bp-begriff-kasten",
     ".ws-pill", ".ws-meta", ".ws-eyebrow", ".ws-btn", ".ws-sprung", ".workshop-nav",
-    "main.content a:not([class])",
     // Workshops: Schritt-Leiste und die Liste, aus der sie gebaut wird, Apps
     ".ws-schritte", "#deine-aufgabe ol", ".ws-loading", ".ws-appbox",
     ".shinylive-wrapper", ".shinylive-python", ".cell-output", ".sourceCode"

@@ -180,13 +180,13 @@
   },
   {
    "id": "cohens-d",
-   "term": "Cohen's d",
+   "term": "Cohens d",
    "formen": [
-    "Cohen's d",
-    "Cohens d"
+    "Cohens d",
+    "Cohen's d"
    ],
    "auch": [
-    "Cohens d"
+    "Cohen's d"
    ],
    "text": "Standardisierte Effektgröße für den Unterschied zweier Mittelwerte: Differenz geteilt durch die gepoolte Standardabweichung. Ob ein Wert viel oder wenig ist, zeigt erst der Vergleich mit ähnlichen Effekten im selben Feld."
   },
@@ -204,12 +204,12 @@
   },
   {
    "id": "drop-out",
-   "term": "Drop-out",
+   "term": "Dropout",
    "formen": [
-    "Drop-out",
-    "Drop-outs",
+    "Dropout",
     "Dropouts",
-    "Dropout"
+    "Drop-out",
+    "Drop-outs"
    ],
    "auch": [],
    "text": "Teilnehmende scheiden vorzeitig aus einer Studie aus. Geschieht das nicht zufällig, verzerrt es die Stichprobe."
@@ -394,7 +394,7 @@
     "Hedges' g"
    ],
    "auch": [],
-   "text": "Cohen's d mit einer Korrektur für kleine Stichproben. In Meta-Analysen wird es oft bevorzugt."
+   "text": "Cohens d mit einer Korrektur für kleine Stichproben. In Meta-Analysen wird es oft bevorzugt."
   },
   {
    "id": "hierarchisches-modell",

@@ -43,10 +43,7 @@ abbr.bp-begriff[data-tip][aria-describedby] {
    dort hat sie die Textfarbe. */
 [data-md-color-scheme="slate"] abbr.bp-begriff[data-tip],
 .bp-hero abbr.bp-begriff[data-tip],
-.bp-callout abbr.bp-begriff[data-tip],
-.bp-bento__cell.tone-navy abbr.bp-begriff[data-tip],
-.bp-bento__cell.tone-coral abbr.bp-begriff[data-tip],
-.bp-bento__cell.tone-teal abbr.bp-begriff[data-tip] {
+.bp-callout abbr.bp-begriff[data-tip] {
   text-decoration-color: currentColor;
 }
 /* Workshops im dunklen Schema (data-ws-schema am <html>, gesetzt von assets/kopf.html):
