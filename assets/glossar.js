@@ -46,7 +46,7 @@
     // beide Sites
     "h1, h2, h3, h4, h5, h6", "code, pre, kbd, samp, abbr", "math, svg",
     "button, [role=\"button\"]", "summary", "th", "nav", "header", "footer",
-    "a[href^=\"mailto:\"]", ".bp-no-tip",
+    "a[href^=\"mailto:\"]", ".bp-no-tip", ".ws-zufall", ".ws-stell",
     // Hub: Kopf, Reiter, Navigation, Fußzeile, Suche
     ".md-header", ".md-tabs", ".md-footer", ".md-nav", ".md-search", ".md-sidebar",
     // Hub: Karten-Titel, Schilder, Zahlen, Knöpfe, Textlinks
