@@ -23,14 +23,24 @@
 (function () {
   "use strict";
 
-  /* 10. Quarto nimmt ?q= gleich nach dem Markieren aus der Adresse. Das Suchwort wird deshalb
-     hier gemerkt, solange die Seite noch geladen wird (dieses Skript steht am Ende von <body>). */
+  /* 10. Quarto nimmt ?q= aus der Adresse: ältere Fassungen gleich nach dem Markieren, neuere
+     (ab 1.9) schon beim Laden ihres Suchskripts im <head>, also bevor dieses Skript am Ende
+     von <body> läuft. Das Suchwort kommt deshalb aus der Adresse und sonst aus dem Eintrag
+     des Browsers zum Seitenaufruf: Der behält die Adresse, mit der die Seite geholt wurde. */
   var suchwort = null;
   try { suchwort = new URLSearchParams(window.location.search).get("q"); } catch (_) { suchwort = null; }
+  if (!suchwort) {
+    try {
+      var aufruf = performance.getEntriesByType("navigation")[0];
+      suchwort = aufruf && aufruf.name ? new URL(aufruf.name).searchParams.get("q") : null;
+    } catch (_) { suchwort = null; }
+  }
   /* Beim ersten Besuch einer Seite mit App lädt Shinylive die Seite einmal neu (sein Service
      Worker steuert sie dann erst). Hat Quarto ?q= bis dahin schon entfernt, käme die Seite ohne
      Markierung und an der alten Scrollstelle wieder. Steht das Neuladen bevor, wird das Suchwort
-     deshalb kurz gemerkt und danach wieder in die Adresse gesetzt, bevor Quarto sie liest. */
+     deshalb kurz gemerkt. Nach dem Neuladen wird die Seite einmal mit dem Suchwort in der
+     Adresse ersetzt (kein Eintrag im Verlauf): Nur so liest es jede Fassung von Quarto. Der
+     Merker wird dabei gelöscht, ein zweites Ersetzen gibt es nicht. */
   try {
     var SUCH_MERK = "ws-suchwort-neuladen";
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
@@ -48,8 +58,7 @@
         var mitQ = new URL(window.location.href);
         mitQ.searchParams.set("q", gemerkt.q);
         if (!mitQ.hash && gemerkt.h) { mitQ.hash = gemerkt.h; }
-        history.replaceState(history.state, "", mitQ.pathname + mitQ.search + mitQ.hash);
-        suchwort = gemerkt.q;
+        window.location.replace(mitQ.pathname + mitQ.search + mitQ.hash);
       }
     }
     /* Nach dem Neuladen die alte Scrollstelle nicht wiederherstellen, setupSuchtreffer setzt die
