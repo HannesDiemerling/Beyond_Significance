@@ -27,17 +27,57 @@
      hier gemerkt, solange die Seite noch geladen wird (dieses Skript steht am Ende von <body>). */
   var suchwort = null;
   try { suchwort = new URLSearchParams(window.location.search).get("q"); } catch (_) { suchwort = null; }
+  /* Beim ersten Besuch einer Seite mit App lädt Shinylive die Seite einmal neu (sein Service
+     Worker steuert sie dann erst). Hat Quarto ?q= bis dahin schon entfernt, käme die Seite ohne
+     Markierung und an der alten Scrollstelle wieder. Steht das Neuladen bevor, wird das Suchwort
+     deshalb kurz gemerkt und danach wieder in die Adresse gesetzt, bevor Quarto sie liest. */
+  try {
+    var SUCH_MERK = "ws-suchwort-neuladen";
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    var neuGeladen = !!nav && nav.type === "reload";
+    if (suchwort) {
+      if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) {
+        sessionStorage.setItem(SUCH_MERK, JSON.stringify({ p: window.location.pathname, q: suchwort, h: window.location.hash, t: Date.now() }));
+      } else {
+        sessionStorage.removeItem(SUCH_MERK);
+      }
+    } else {
+      var gemerkt = JSON.parse(sessionStorage.getItem(SUCH_MERK) || "null");
+      sessionStorage.removeItem(SUCH_MERK);
+      if (gemerkt && gemerkt.q && gemerkt.p === window.location.pathname && Date.now() - gemerkt.t < 20000 && neuGeladen) {
+        var mitQ = new URL(window.location.href);
+        mitQ.searchParams.set("q", gemerkt.q);
+        if (!mitQ.hash && gemerkt.h) { mitQ.hash = gemerkt.h; }
+        history.replaceState(history.state, "", mitQ.pathname + mitQ.search + mitQ.hash);
+        suchwort = gemerkt.q;
+      }
+    }
+    /* Nach dem Neuladen die alte Scrollstelle nicht wiederherstellen, setupSuchtreffer setzt die
+       Lage. Das gilt auch, wenn Shinylive neu lädt, bevor Quarto ?q= entfernt hat. */
+    if (suchwort && neuGeladen && "scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+      window.addEventListener("load", function () {
+        setTimeout(function () { history.scrollRestoration = "auto"; }, 2000);
+      }, { once: true });
+    }
+  } catch (_) {}
   /* Quarto löscht die Markierungen, sobald die Kopfzeile auf Scrollen reagiert
      (quarto-hrChanged) oder ein anderer Abschnitt aktiv wird (quarto-sectionChanged). Gemeint ist
      eigenes Scrollen, nicht der Sprung beim Laden (setupSuchtreffer): Bis suchRuhe erreichen die
      beiden Ereignisse Quartos Löschen nicht. Der Empfänger muss vor Quartos eigenem (beim Start
      der Seite) angemeldet sein, deshalb steht er hier. Die Ruhe gilt schon ab hier: Beim Laden
-     springt der Browser zum Abschnitt aus der Adresse, oft bevor setupSuchtreffer läuft. */
-  var suchRuhe = 0;
+     springt der Browser zum Abschnitt aus der Adresse, oft bevor setupSuchtreffer läuft.
+     Ebenso bis zur ersten eigenen Eingabe (Rad, Berührung, Taste, Maus): Eine App über der
+     Fundstelle wird oft erst nach dem Laden fertig, die Seite wächst, und der Browser rückt
+     die Scrollstelle nach. Das ist kein eigenes Scrollen. */
+  var suchRuhe = 0, eigeneEingabe = false;
   if (suchwort) {
     suchRuhe = Date.now() + 10000;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (typ) {
+      window.addEventListener(typ, function () { eigeneEingabe = true; }, { capture: true, passive: true });
+    });
     ["quarto-hrChanged", "quarto-sectionChanged"].forEach(function (typ) {
-      window.addEventListener(typ, function (e) { if (Date.now() < suchRuhe) { e.stopImmediatePropagation(); } }, true);
+      window.addEventListener(typ, function (e) { if (!eigeneEingabe || Date.now() < suchRuhe) { e.stopImmediatePropagation(); } }, true);
     });
   }
 
